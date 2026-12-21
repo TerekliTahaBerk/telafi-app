@@ -1,4 +1,4 @@
-import { useLastNotificationResponse } from 'expo-notifications';
+import { clearLastNotificationResponse, useLastNotificationResponse } from 'expo-notifications';
 import { useRouter } from 'expo-router';
 import { useEffect, useMemo } from 'react';
 import { AppState } from 'react-native';
@@ -55,6 +55,8 @@ export function useAppServices(ready: boolean) {
 
   const response = useLastNotificationResponse();
   useEffect(() => {
-    if (ready && response?.notification.request.content.data?.open === 'due') router.push({ pathname: '/practice', params: { due: '1' } });
+    if (!ready || response?.notification.request.content.data?.open !== 'due') return;
+    clearLastNotificationResponse();
+    router.push({ pathname: '/practice', params: { due: '1' } });
   }, [ready, response, router]);
 }

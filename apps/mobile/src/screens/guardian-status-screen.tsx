@@ -21,7 +21,7 @@ export function GuardianStatusScreen() {
   const me = useMe();
   const { run, busy, error } = useAction();
   const [said, setSaid] = useState<Key | null>(null);
-  const capture = useCapture('replace');
+  const capture = useCapture('dismissTo');
   const status = me?.guardian.status;
   const email = me?.guardian.email ?? '';
 

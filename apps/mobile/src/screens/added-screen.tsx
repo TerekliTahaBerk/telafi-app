@@ -23,7 +23,7 @@ export function AddedScreen() {
   const { questions } = useNotebook();
   const question = questions.find((q) => q.id === id);
   const topic = useMemo(() => topicSummaries(questions).find((k) => k.path.topic.id === question?.topicId), [questions, question?.topicId]);
-  const capture = useCapture('replace');
+  const capture = useCapture('dismissTo');
 
   useEffect(() => {
     void refreshMe().catch(() => {});

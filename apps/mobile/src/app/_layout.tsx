@@ -19,14 +19,14 @@ import { C } from '@/theme';
 void SplashScreen.preventAutoHideAsync();
 void applyDirection();
 
-export const unstable_settings = { anchor: '(tabs)' };
-
 export default function RootLayout() {
   const [loaded, failed] = useFonts({
     BricolageGrotesque_700Bold, Figtree_400Regular, Figtree_500Medium, Figtree_600SemiBold, Figtree_700Bold, STIXTwoText_400Regular, STIXTwoText_700Bold,
   });
   const me = useMe();
   const ready = !!me && nextStep(me) === null;
+  /** Oturum ya da kayıt durumu değişince kapanan ekranların yerine açılacak ekran. */
+  const start = ready ? '(tabs)' : me ? 'onboarding' : 'welcome';
   const show = loaded || !!failed;
   useAppServices(ready && show);
   useEffect(() => { if (show) void SplashScreen.hideAsync(); }, [show]);
@@ -36,7 +36,7 @@ export default function RootLayout() {
     <>
       <StatusBar style="dark" />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: C.white } }}>
-        <Stack.Protected guard={ready}>
+        <Stack.Protected guard={ready} redirectTo={start}>
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="camera" options={{ gestureEnabled: false, animation: 'fade', contentStyle: { backgroundColor: C.ink } }} />
           <Stack.Screen name="added/[id]" options={{ gestureEnabled: false }} />
@@ -44,10 +44,10 @@ export default function RootLayout() {
           {['ai-consent', 'guardian-status', 'guardian', 'exam', 'queue', 'capture/[id]', 'reason/[id]', 'topic/[id]', 'question/[id]', 'practice', 'booklet/[id]', 'limit', 'reminder', 'language', 'data', 'delete-account']
             .map((name) => <Stack.Screen key={name} name={name} />)}
         </Stack.Protected>
-        <Stack.Protected guard={!!me && !ready}>
+        <Stack.Protected guard={!!me && !ready} redirectTo={start}>
           <Stack.Screen name="onboarding" />
         </Stack.Protected>
-        <Stack.Protected guard={!me}>
+        <Stack.Protected guard={!me} redirectTo={start}>
           <Stack.Screen name="welcome" />
           <Stack.Screen name="sign-in" />
           <Stack.Screen name="code" />

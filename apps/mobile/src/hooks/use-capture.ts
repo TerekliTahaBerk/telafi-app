@@ -5,8 +5,8 @@ import { useQueue } from '@/data/queue';
 import { useMe } from '@/data/session';
 import { captureRoute } from '@/lib/access';
 
-/** Kamerayı ya da önünde duran izin ve sınır ekranını açar. */
-export function useCapture(mode: 'push' | 'replace' = 'push') {
+/** Kamerayı ya da önünde duran izin ve sınır ekranını açar. `dismissTo` açık duran kameraya döner, yoksa bu ekranın yerine geçer. */
+export function useCapture(mode: 'push' | 'dismissTo' = 'push') {
   const router = useRouter();
   const me = useMe();
   const waiting = useQueue().length + useNotebook().questions.filter((q) => q.status === 'queued' || q.status === 'reading').length;

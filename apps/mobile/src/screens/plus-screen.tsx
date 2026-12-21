@@ -29,7 +29,7 @@ export function PlusScreen() {
     return (
       <Screen>
         <StateView
-          tone="filled" title={t('plus.active.title')} body={t('plus.active.body', { n: LIMITS.plus.questionsPerMonth, pdf: LIMITS.plus.pdfPerMonth })}
+          tone="filled" title={t('plus.active.title')} body={t('plus.active.body', { n: LIMITS.plus.questionsPerMonth, day: LIMITS.plus.pdfPerDay, pdf: LIMITS.plus.pdfPerMonth })}
           main={{ label: t('done'), onPress: close }} others={[{ label: t('delete.manage'), onPress: () => void manageSubscription() }]}
         />
       </Screen>
@@ -39,7 +39,7 @@ export function PlusScreen() {
   const table: [Key, string, string][] = [
     ['plus.add', month(LIMITS.free.questionsPerMonth), month(LIMITS.plus.questionsPerMonth)],
     ['plus.insight', t('plus.insight.free'), t('plus.insight.plus')],
-    ['plus.pdf', month(LIMITS.free.pdfPerMonth), month(LIMITS.plus.pdfPerMonth)],
+    ['plus.pdf', month(LIMITS.free.pdfPerMonth), t('plus.pdf.plus', { day: LIMITS.plus.pdfPerDay, n: LIMITS.plus.pdfPerMonth })],
     ['plus.solve', t('plus.yes'), t('plus.yes')],
   ];
   const offer = offers?.[period];

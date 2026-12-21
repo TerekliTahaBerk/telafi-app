@@ -388,6 +388,7 @@ export const ar: Translation = {
   'plus.insight.free': 'ملخص أسبوعي',
   'plus.insight.plus': 'لكل مادة',
   'plus.pdf': 'PDF',
+  'plus.pdf.plus': '{day} في اليوم، {n} في الشهر',
   'plus.solve': 'الحل من جديد',
   'plus.yes': 'نعم',
   'plus.yearly': 'سنوي',
@@ -411,7 +412,7 @@ export const ar: Translation = {
   'plus.restored': 'استُعيد اشتراكك.',
   'plus.nothing': 'لم نجد اشتراكًا فعّالًا في حساب المتجر هذا.',
   'plus.active.title': 'Plus مفعّل',
-  'plus.active.body': 'لديك في الشهر {n} سؤال و{pdf} ملف PDF، مع تحليل لكل مادة.',
+  'plus.active.body': 'لديك {n} سؤال في الشهر، وتحليل منفصل لكل مادة، وحتى {day} ملفات PDF في اليوم ({pdf} في الشهر).',
 
   'error.offline': 'لا يوجد اتصال. حاول من جديد عند عودته.',
   'error.server': 'حدث خطأ ما. حاول بعد قليل.',

@@ -1,7 +1,7 @@
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { Image } from 'expo-image';
 import { launchImageLibraryAsync } from 'expo-image-picker';
-import { useRouter } from 'expo-router';
+import { useIsFocused, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Linking, Pressable, StyleSheet, View } from 'react-native';
@@ -32,6 +32,7 @@ export function CameraScreen() {
   const router = useRouter();
   const { t } = useT();
   const insets = useSafeAreaInsets();
+  const focused = useIsFocused();
   const camera = useRef<CameraView>(null);
   const [permission, ask] = useCameraPermissions();
   const [area, setArea] = useState<Size | null>(null);
@@ -102,7 +103,7 @@ export function CameraScreen() {
         }}
       >
         {picked ? <Image source={{ uri: picked.uri }} style={StyleSheet.absoluteFill} contentFit="contain" accessibilityLabel={t('review.photo')} />
-          : permission?.granted && <CameraView ref={camera} style={StyleSheet.absoluteFill} facing="back" flash={flash ? 'on' : 'off'} onMountError={() => setFailed(true)} />}
+          : permission?.granted && <CameraView ref={camera} style={StyleSheet.absoluteFill} facing="back" active={focused} flash={flash ? 'on' : 'off'} onMountError={() => setFailed(true)} />}
         {frame && bounds && <CropFrame rect={frame} bounds={bounds} onChange={setFrame} />}
         {frame && area && (
           <View pointerEvents="none" style={[styles.hint, { top: Math.min(frame.y + frame.h + 18, area.h - 60) }]}>
