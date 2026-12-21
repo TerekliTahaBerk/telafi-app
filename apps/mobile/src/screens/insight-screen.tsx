@@ -6,7 +6,8 @@ import { Dot, FILLED, OPEN } from '@/components/circles';
 import { NoticeRow, striped } from '@/components/rows';
 import { Bleed, Screen } from '@/components/screen';
 import { Loading, StateView } from '@/components/state-view';
-import { Head, Lead, Marked, Txt } from '@/components/txt';
+import { Marked } from '@/components/marked';
+import { Head, Lead, Txt } from '@/components/txt';
 import { api, failCode, type FailCode } from '@/data/api';
 import { kv } from '@/data/db';
 import { getMe, useMe } from '@/data/session';
@@ -72,7 +73,7 @@ function Week({ insight }: { insight: Insight }) {
   return (
     <>
       <View style={styles.week}><Txt weight={600} color={C.muted}>{t(insight.weekStart < thisMonday() ? 'insight.lastWeek' : 'insight.week', { n: stats.total })}</Txt></View>
-      <Head size={29} leading={1.32} style={styles.sentence}><Marked>{sentence}</Marked></Head>
+      <Marked head size={29} leading={1.32} style={styles.sentence}>{sentence}</Marked>
       <Bleed style={styles.reasons}>
         {reasons.map((r, i) => (
           <View key={r} accessible accessibilityLabel={`${t(`reason.${r}`)}: ${stats.reasons[r]}`} style={[styles.reason, striped(i)]}>

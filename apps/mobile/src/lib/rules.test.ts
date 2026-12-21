@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { captureRoute, nextStep, queueStateFor, retryDelay } from './access';
 import { cropRect, dragCorner, MIN_FRAME, shownRect } from './crop';
+import { linesOf, markRects } from './mark-lines';
 import { mathFlow } from './math-flow';
 import { draftOf, draftProblem, toConfirm, withExam } from './options';
 import { plain } from './plain';
@@ -82,5 +83,21 @@ describe('soru metni akışı', () => {
   it('sade kesir parantezsiz okunur', () => {
     expect(plain(String.raw`Önce $\frac{1}{3}$ ü`)).toBe('Önce 1/3 ü');
     expect(plain(String.raw`$\frac{a+b}{2}$`)).toBe('(a+b)/(2)');
+  });
+  it('üslü ifadeler kesrin içinde de doğru okunur', () => {
+    expect(plain(String.raw`$\frac{2^{5}+2^{5}}{2^{3}}$`)).toBe('(2^5+2^5)/(2^3)');
+    expect(plain(String.raw`$3^{x+1}=81$`)).toBe('3^(x+1)=81');
+    expect(plain(String.raw`$\mathrm{CO_{2}}$ gazı`)).toBe('CO2 gazı');
+    expect(plain(String.raw`$90^{\circ}$`)).toBe('90°');
+  });
+});
+
+describe('sarı vurgu', () => {
+  it('kelimeleri satırlara toplar, uzun formül satırı büyütür', () => {
+    const words = [{ x: 4, y: 2, width: 40, height: 20 }, { x: 48, y: 0, width: 10, height: 26 }, { x: 4, y: 30, width: 30, height: 20 }];
+    expect(linesOf(words)).toEqual([{ x: 4, y: 0, width: 54, height: 26 }, { x: 4, y: 30, width: 30, height: 20 }]);
+  });
+  it('kutu satırda ortalanır, boş satır boyanmaz', () => {
+    expect(markRects([{ x: 0, y: 10, width: 50, height: 30 }, { x: 0, y: 40, width: 0, height: 30 }], 20)).toEqual([{ left: 0, top: 11, width: 58, height: 28 }]);
   });
 });

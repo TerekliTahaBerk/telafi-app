@@ -112,7 +112,7 @@ export const en: Translation = {
   'main.review': { one: '{n} question needs you', other: '{n} questions need you' },
   'main.review.action': 'View',
   'main.offline': 'You’re offline. Your notebook is here, and your answers will be saved when you reconnect.',
-  'main.failed': 'We couldn’t load your notebook.',
+  'main.failed': 'We couldn’t load your notebook',
   'main.hint.bilgi': 'Knowledge gaps in {topic}: {part} of {total} mistakes. Go back to the topic before you practise.',
   'main.hint.islem': 'Calculation errors in {topic}: {part} of {total} mistakes. You know the topic, you’re rushing.',
   'main.hint.dikkat': 'Careless slips in {topic}: {part} of {total} mistakes. Read the question once more.',
@@ -290,7 +290,7 @@ export const en: Translation = {
   'insight.plus': 'A separate insight for each subject with Plus',
   'insight.few.title': 'Your insight needs a few more questions',
   'insight.few.body': { one: 'Add {n} more question this week and we’ll show which mistake you keep making.', other: 'Add {n} more questions this week and we’ll show which mistake you keep making.' },
-  'insight.failed': 'We couldn’t load your insight.',
+  'insight.failed': 'We couldn’t load your insight',
 
   'pdf.title': 'Which topics go in your booklet?',
   'pdf.questions': { one: '{n} question', other: '{n} questions' },

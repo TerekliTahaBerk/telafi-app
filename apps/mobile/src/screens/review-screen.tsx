@@ -9,7 +9,8 @@ import { LetterRow } from '@/components/letter-row';
 import { QuestionPhoto } from '@/components/question-photo';
 import { Bleed, Screen } from '@/components/screen';
 import { type Level, TopicPicker } from '@/components/topic-picker';
-import { Head, Marked, Txt } from '@/components/txt';
+import { Marked } from '@/components/marked';
+import { Head, Txt } from '@/components/txt';
 import { api } from '@/data/api';
 import { getDraft, setDraft as saveDraft } from '@/data/drafts';
 import { useMe } from '@/data/session';
@@ -56,7 +57,7 @@ export function ReviewScreen({ question, onRetake }: { question: Question; onRet
       <BackLink label={t(active ? 'back' : 'read.again')} onPress={() => (active ? router.back() : void onRetake())} />
       <Head size={30} style={styles.title}>{t(active ? 'review.title.edit' : question.status === 'failed' ? 'review.title.manual' : 'review.title')}</Head>
       <Txt leading={1.45} color={C.muted} style={styles.body}>{t('review.body')}</Txt>
-      {!active && question.confidence !== null && question.confidence < LOW_CONFIDENCE && <Txt leading={1.45} weight={600} style={styles.body}><Marked>{t('review.low')}</Marked></Txt>}
+      {!active && question.confidence !== null && question.confidence < LOW_CONFIDENCE && <Marked size={16} leading={1.6} weight={600} style={styles.body}>{t('review.low')}</Marked>}
       {question.photoUrl && <Bleed style={styles.photo}><QuestionPhoto question={question} height={150} /></Bleed>}
       {question.photoUrl && question.hasFigure && <Txt size={14} color={C.muted} style={styles.figure}>{t('review.figure')}</Txt>}
 

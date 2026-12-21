@@ -8,7 +8,8 @@ import { LogoMark } from '@/components/icon';
 import { NoticeRow, striped } from '@/components/rows';
 import { Bleed, Screen } from '@/components/screen';
 import { Loading, StateView } from '@/components/state-view';
-import { Head, Lead, Marked, Txt } from '@/components/txt';
+import { Marked } from '@/components/marked';
+import { Head, Lead, Txt } from '@/components/txt';
 import { kv } from '@/data/db';
 import { useOnline } from '@/data/network';
 import { sync, useNotebook } from '@/data/notebook';
@@ -100,7 +101,7 @@ function Subject({ subject, subjects, onChoose, notices }: { subject: SubjectSum
       <Txt size={14} leading={1.4} color={C.muted} style={styles.legend}>{t('main.legend')}</Txt>
       {sentence ? (
         <Pressable accessibilityRole="button" onPress={() => router.navigate('/insight')} style={styles.hint}>
-          <Txt size={17} leading={1.5} weight={600}><Marked>{sentence}</Marked></Txt>
+          <Marked leading={1.5} weight={600}>{sentence}</Marked>
         </Pressable>
       ) : null}
       <View style={styles.notices}>{notices}</View>

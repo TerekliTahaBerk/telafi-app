@@ -112,7 +112,7 @@ export const de: Translation = {
   'main.review': { one: '{n} Aufgabe wartet auf dich', other: '{n} Aufgaben warten auf dich' },
   'main.review.action': 'Ansehen',
   'main.offline': 'Keine Verbindung. Dein Heft ist da, deine Antworten werden später gespeichert.',
-  'main.failed': 'Wir konnten dein Heft nicht laden.',
+  'main.failed': 'Wir konnten dein Heft nicht laden',
   'main.hint.bilgi': 'Wissenslücken in {topic}: {part} von {total} Fehlern. Geh vor dem Üben zurück zum Thema.',
   'main.hint.islem': 'Rechenfehler in {topic}: {part} von {total} Fehlern. Du kannst das Thema, du bist zu schnell.',
   'main.hint.dikkat': 'Unaufmerksamkeit in {topic}: {part} von {total} Fehlern. Lies die Aufgabe noch einmal.',
@@ -290,7 +290,7 @@ export const de: Translation = {
   'insight.plus': 'Mit Plus ein eigener Einblick für jedes Fach',
   'insight.few.title': 'Für den Einblick fehlen noch ein paar Aufgaben',
   'insight.few.body': { one: 'Füg diese Woche noch {n} Aufgabe hinzu, dann zeigen wir dir, welcher Fehler sich wiederholt.', other: 'Füg diese Woche noch {n} Aufgaben hinzu, dann zeigen wir dir, welcher Fehler sich wiederholt.' },
-  'insight.failed': 'Wir konnten deinen Einblick nicht laden.',
+  'insight.failed': 'Wir konnten deinen Einblick nicht laden',
 
   'pdf.title': 'Welche Themen kommen ins PDF-Heft?',
   'pdf.questions': { one: '{n} Aufgabe', other: '{n} Aufgaben' },

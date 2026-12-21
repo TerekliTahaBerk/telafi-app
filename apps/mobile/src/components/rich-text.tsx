@@ -1,10 +1,12 @@
 import type { MathSvg } from '@telafi/shared';
-import { memo, useMemo } from 'react';
-import { StyleSheet, Text, useWindowDimensions, View, type ViewStyle } from 'react-native';
+import { memo, useMemo, useRef, useState } from 'react';
+import { type LayoutChangeEvent, StyleSheet, Text, useWindowDimensions, View, type ViewStyle } from 'react-native';
 import { SvgXml } from 'react-native-svg';
+import { type Line, linesOf, MARK_PAD } from '@/lib/mark-lines';
 import { type Atom, mathFlow } from '@/lib/math-flow';
 import { plain } from '@/lib/plain';
 import { C, EDGE, FONT } from '@/theme';
+import { MarkLines } from './marked';
 
 type Props = {
   text: string;
@@ -27,11 +29,24 @@ export const RichText = memo(function RichText({ text, math, size = 20, leading 
   const flow = useMemo(() => mathFlow(text, math), [text, math]);
   const em = size * Math.min(fontScale, MAX_SCALE);
   const max = width ?? screen - EDGE * 2;
-  const font = [styles.text, { fontFamily: ui ? FONT[500] : FONT.question, fontSize: size, lineHeight: size * leading, color }, marked && styles.marked];
-
   const hasSvg = flow.some((x) => 'word' in x && x.word.some((a) => 'svg' in a));
+  const font = [styles.text, { fontFamily: ui ? FONT[500] : FONT.question, fontSize: size, lineHeight: size * leading, color }, marked && !hasSvg && styles.inset];
+
+  const [lines, setLines] = useState<Line[]>([]);
+  const words = useRef(new Map<number, Line>());
+  const measure = (i: number) => (e: LayoutChangeEvent) => {
+    words.current.set(i, e.nativeEvent.layout);
+    const all = flow.flatMap((x, n) => ('break' in x ? [] : words.current.get(n) ?? [null]));
+    if (all.every((l) => l !== null)) setLines(linesOf(all).map((l) => ({ ...l, x: l.x - MARK_PAD })));
+  };
+
   if (!hasSvg)
-    return <View style={[styles.ltr, style]}><Text maxFontSizeMultiplier={MAX_SCALE} style={font}>{withoutMarks(text)}</Text></View>;
+    return (
+      <View style={[styles.ltr, style]}>
+        {marked && <MarkLines lines={lines} size={em} />}
+        <Text maxFontSizeMultiplier={MAX_SCALE} style={font} onTextLayout={marked ? (e) => setLines(e.nativeEvent.lines) : undefined}>{withoutMarks(text)}</Text>
+      </View>
+    );
 
   const atom = (a: Atom, i: number) => {
     if ('text' in a) return <Text key={i} maxFontSizeMultiplier={MAX_SCALE} style={font}>{a.text}</Text>;
@@ -45,8 +60,9 @@ export const RichText = memo(function RichText({ text, math, size = 20, leading 
     );
   };
   return (
-    <View accessible accessibilityRole="text" accessibilityLabel={plain(text)} style={[styles.ltr, styles.flow, { columnGap: em * 0.25, rowGap: em * 0.12 }, marked && styles.marked, style]}>
-      {flow.map((x, i) => ('break' in x ? <View key={i} style={styles.break} /> : <View key={i} style={styles.word}>{x.word.map(atom)}</View>))}
+    <View accessible accessibilityRole="text" accessibilityLabel={plain(text)} style={[styles.ltr, styles.flow, { columnGap: em * 0.25, rowGap: em * 0.12 }, marked && styles.padded, style]}>
+      {marked && <MarkLines lines={lines} />}
+      {flow.map((x, i) => ('break' in x ? <View key={i} style={styles.break} /> : <View key={i} style={styles.word} onLayout={marked ? measure(i) : undefined}>{x.word.map(atom)}</View>))}
     </View>
   );
 });
@@ -66,5 +82,6 @@ const styles = StyleSheet.create({
   word: { flexDirection: 'row', alignItems: 'baseline', flexShrink: 1 },
   svg: { position: 'absolute', top: 0, left: 0 },
   break: { width: '100%', height: 0 },
-  marked: { backgroundColor: C.yellow },
+  inset: { marginHorizontal: MARK_PAD },
+  padded: { paddingHorizontal: MARK_PAD },
 });

@@ -2,6 +2,7 @@ import { clearLastNotificationResponse, useLastNotificationResponse } from 'expo
 import { useRouter } from 'expo-router';
 import { useEffect, useMemo } from 'react';
 import { AppState } from 'react-native';
+import '@/data/files'; // çıkışta indirilenleri silen işi kaydeder
 import { onReconnect } from '@/data/network';
 import { sync, useNotebook } from '@/data/notebook';
 import { startPurchases } from '@/data/purchases';

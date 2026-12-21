@@ -111,7 +111,7 @@ export const tr = {
   'main.review': '{n} soru senden bir şey bekliyor',
   'main.review.action': 'Bak',
   'main.offline': 'Bağlantı yok. Defterin burada, çözdüklerin bağlanınca kaydedilir.',
-  'main.failed': 'Defterini getiremedik.',
+  'main.failed': 'Defterini getiremedik',
   'main.hint.bilgi': '{topic} konusundaki {total} yanlışın {part} bilgi eksiği. Tekrardan önce konuya dön.',
   'main.hint.islem': '{topic} konusundaki {total} yanlışın {part} işlem hatası. Konuyu biliyorsun, acele ediyorsun.',
   'main.hint.dikkat': '{topic} konusundaki {total} yanlışın {part} dikkat hatası. Soruyu bir kez daha oku.',
@@ -289,7 +289,7 @@ export const tr = {
   'insight.plus': 'Her ders için ayrı içgörü Plus’ta',
   'insight.few.title': 'İçgörü için biraz daha soru gerekiyor',
   'insight.few.body': 'Bu hafta {n} soru daha eklersen hangi hatayı tekrarladığını gösteririz.',
-  'insight.failed': 'İçgörünü getiremedik.',
+  'insight.failed': 'İçgörünü getiremedik',
 
   'pdf.title': 'Kitapçığına hangi konular girsin?',
   'pdf.questions': '{n} soru',

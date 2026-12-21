@@ -50,7 +50,8 @@ async function endSession() {
   setToken(null);
   await SecureStore.deleteItemAsync(KEY, OPTIONS).catch(() => {});
   local.clear();
-  for (const fn of cleaners) await Promise.resolve(fn()).catch(() => {});
+  // Biri hata verse de kalanlar temizlenir.
+  for (const fn of cleaners) await (async () => fn())().catch(() => {});
   store.set({ me: null });
 }
 onUnauthorized(() => void endSession());
