@@ -11,7 +11,7 @@ Son güncelleme: 2026-12-22, 02:50
 | 3. Fotoğraf okuma | API bitti, sahte modelle denendi. Gerçek model hiç çağrılmadı; ölçüm betiği hazır (`docs/OKUMA.md`). |
 | 4. Defter, tekrar | API ve ekranlar yazıldı. Simülatörde uçtan uca deneme sürüyor. |
 | 5. İçgörü | API ve ekranlar yazıldı. Model cümlesi gerçek modelle denenmedi. |
-| 6. PDF ve mail | PDF yerelde beş dilde basıldı. Canlıdaki işçide henüz denenmedi. |
+| 6. PDF ve mail | PDF yerelde beş dilde basıldı. CI aynı imajın içindeki Chromium ile her push'ta basıyor. Canlı sunucuda bir kullanıcı akışıyla denenmedi. |
 | 7. Abonelik | StoreKit ve sunucu doğrulaması yazıldı, imza denetimi testli. Gerçek satın alma yapılmadı. |
 | 8. Hukuki sayfalar, mağaza | Sayfalar 5 dilde yayında. App Store Connect'te metinler, abonelikler ve adresler girildi. Ekran görüntüsü ve derleme yok. |
 | 9. Derleme ve yükleme | İmzasız arşiv alındı ve denetlendi. Yükleme App Store Connect API anahtarını bekliyor. |
