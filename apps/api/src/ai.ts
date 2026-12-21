@@ -31,6 +31,7 @@ export type ModelReply = { stop: string | null; output: unknown; usage: Usage };
 
 let client: Anthropic | undefined;
 let transport = async (r: ModelRequest): Promise<ModelReply> => {
+  if (env.AI_FAKE) return (await import('./ai-fake.ts')).fakeReply(r);
   if (!env.ANTHROPIC_API_KEY) throw new Error('ANTHROPIC_API_KEY yok');
   client ??= new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 3, timeout: 90_000 });
   const m = await client.messages.create({

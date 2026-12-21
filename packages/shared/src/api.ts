@@ -114,3 +114,16 @@ export const zPdfRequest = z.object({
   workSpace: z.boolean().default(true),
 });
 export type PdfJob = { id: string; status: 'queued' | 'done' | 'failed'; count: number; url: string | null; emailedAt: string | null; createdAt: string };
+
+/** StoreKit 2'nin imzaladığı işlem. Hak, istemcinin söylediğine göre değil bu imzaya göre verilir. */
+export const zPurchase = z.object({ jws: z.string().min(100).max(20_000) });
+
+/** Tarayıcıda açılan sayfalar; hepsi `?dil=tr|en|de|ar|ru` alır. */
+export const PAGES = { privacy: '/gizlilik', notice: '/aydinlatma', terms: '/kosullar', support: '/destek' } as const;
+/*
+ * Uçlar (hepsi oturum ister, /v1/auth/* dışında):
+ * GET/PATCH/DELETE /v1/me · POST /v1/me/guardian · PUT /v1/me/ai-consent · GET /v1/me/export (zip) · POST /v1/logout
+ * GET /v1/questions?since= · POST /v1/questions (multipart: clientId, photo) · GET/PUT/DELETE /v1/questions/:id · POST /v1/questions/:id/retry
+ * POST /v1/attempts · POST /v1/math · GET /v1/insight
+ * POST /v1/pdfs · GET /v1/pdfs/:id · POST /v1/purchases (Me döner)
+ */

@@ -11,6 +11,8 @@ const schema = z.object({
   ANTHROPIC_API_KEY: opt,
   AI_READ_MODEL: z.string().default('claude-haiku-5-5'),
   AI_TEXT_MODEL: z.string().default('claude-haiku-5-5'),
+  /** Yalnızca yerelde: modele gitmeden örnek yanıt verir. Üretimde açılamaz. */
+  AI_FAKE: opt.transform((v) => v === '1'),
   RESEND_API_KEY: opt,
   MAIL_FROM: z.string().default('Telafi <telafi@localhost>'),
   /** Doluysa mail yalnızca bu adreslere gider (virgülle). Test ortamı için. */
@@ -42,3 +44,4 @@ export const env = parsed.data;
 export const isProd = env.NODE_ENV === 'production';
 if (isProd && env.ALLOW_XCODE_IAP) throw new Error('ALLOW_XCODE_IAP üretimde açılamaz');
 if (isProd && !env.S3_ENDPOINT) throw new Error('Üretimde S3_ENDPOINT zorunlu');
+if (isProd && env.AI_FAKE) throw new Error('AI_FAKE üretimde açılamaz');
