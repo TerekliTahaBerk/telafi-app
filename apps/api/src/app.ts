@@ -212,6 +212,7 @@ app.post('/v1/attempts', async (c) => {
 /** Onay ekranında düzeltilen metnin matematiğini çizer. Modele gitmez. */
 app.post('/v1/math', async (c) => {
   const b = await body(c, z.object({ texts: z.array(z.string().max(6000)).max(8) }));
+  await limit(`math:${c.get('userId')}`, 1000, 3600);
   return c.json({ math: renderMath(b.texts) });
 });
 

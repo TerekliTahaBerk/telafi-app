@@ -5,10 +5,15 @@ import { ApiFail } from './errors.ts';
 /** Uzun kenar 1600 px: iki modelde de küçültülmeden okunur ve görsel bedeli sınırlı kalır. */
 export const PHOTO_EDGE = 1600;
 
+/** SVG gibi çizim dosyaları fotoğraf değildir; çözücüye hiç verilmez. */
+const PHOTO_FORMATS: (string | undefined)[] = ['jpeg', 'png', 'webp', 'heif'];
+
 /** Fotoğrafı yeniden kodlar. EXIF, konum ve küçük resim çıktıya hiç taşınmaz. */
 export async function normalizePhoto(input: Buffer) {
   try {
-    const { data, info } = await sharp(input, { limitInputPixels: 60_000_000, failOn: 'error' })
+    const image = sharp(input, { limitInputPixels: 60_000_000, failOn: 'error' });
+    if (!PHOTO_FORMATS.includes((await image.metadata()).format)) throw new Error('biçim');
+    const { data, info } = await image
       .rotate()
       .resize(PHOTO_EDGE, PHOTO_EDGE, { fit: 'inside', withoutEnlargement: true })
       .flatten({ background: '#ffffff' })

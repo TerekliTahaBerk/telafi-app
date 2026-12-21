@@ -1,9 +1,11 @@
 import sharp from 'sharp';
 import { beforeEach, describe, expect, it } from 'vitest';
+import { AI_CALLS_PER_MONTH } from '../src/ai.ts';
 import { signedFileUrl } from '../src/crypto.ts';
 import { cleanPhoto } from '../src/photo.ts';
 import { readSystem, shapeRead } from '../src/reading.ts';
 import { storage } from '../src/storage.ts';
+import { HANDLERS } from '../src/worker.ts';
 import { addQuestion, asked, call, explainJob, goodConfirm, goodRead, jobs, lastLink, model, photo, pool, readJob, ready, signIn, upload } from './helpers.ts';
 
 beforeEach(() => {
@@ -115,6 +117,43 @@ describe('okuma', () => {
   it('fotoğraf olmayan dosya reddedilir', async () => {
     const u = await ready('bozuk@telafi.test');
     expect((await upload(u.token, crypto.randomUUID(), Buffer.from('fotoğraf değil'))).json.error).toBe('photo_invalid');
+  });
+  it('SVG fotoğraf sayılmaz', async () => {
+    const u = await ready('svg@telafi.test');
+    const svg = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600"><rect width="900" height="600" fill="#eee"/></svg>');
+    expect((await upload(u.token, undefined, svg)).json.error).toBe('photo_invalid');
+  });
+  it('bir aylık yapay zekâ tavanı dolunca modele istek gitmez', async () => {
+    const u = await ready('tavan@telafi.test');
+    const q = (await upload(u.token)).json;
+    const active = await addQuestion(u.token);
+    await pool.query(`insert into ai_calls (user_id, kind, model, input_tokens, output_tokens, cost_usd, ok)
+      select $1, 'read', 'deneme', 1, 1, 0, false from generate_series(1, $2)`, [u.id, AI_CALLS_PER_MONTH.free]);
+    asked.length = 0;
+    expect((await upload(u.token)).json.error).toBe('rate_limited');
+    await readJob(q.id);
+    expect((await get(u.token, q.id)).json).toMatchObject({ status: 'failed', failure: 'temporary' });
+    expect((await call('POST', `/v1/questions/${q.id}/retry`, { token: u.token })).json.error).toBe('rate_limited');
+    const edited = await call('PUT', `/v1/questions/${active.id}`, { token: u.token, json: { ...goodConfirm, reason: 'dikkat' } });
+    expect(edited.json).toMatchObject({ reason: 'dikkat', explanationStatus: 'none' });
+    expect(asked.length).toBe(0);
+  });
+  it('yarıda kalan iş yarım saat sonra başarısız sayılır, yenisi beklemeye devam eder', async () => {
+    const u = await ready('yarim@telafi.test');
+    const [stuck, fresh] = [(await upload(u.token)).json, (await upload(u.token)).json];
+    const active = await addQuestion(u.token);
+    await pool.query("update questions set updated_at = now() - interval '31 minutes' where id = any($1::uuid[])", [[stuck.id, active.id]]);
+    await HANDLERS.cleanup({});
+    expect((await get(u.token, stuck.id)).json).toMatchObject({ status: 'failed', failure: 'temporary' });
+    expect((await get(u.token, fresh.id)).json.status).toBe('queued');
+    expect((await get(u.token, active.id)).json).toMatchObject({ status: 'active', explanationStatus: 'failed' });
+  });
+  it('matematik çizimi saatte sınırlıdır', async () => {
+    const u = await signIn('matematik@telafi.test');
+    const draw = () => call('POST', '/v1/math', { token: u.token, json: { texts: ['$x^2$'] } });
+    expect((await draw()).status).toBe(200);
+    await pool.query("insert into rate_events (key) select 'math:' || $1 from generate_series(1, 1000)", [u.id]);
+    expect((await draw()).json.error).toBe('rate_limited');
   });
   it('ücretsizde 21. soru alınmaz; aynı anda gelenler de sınırı aşamaz, silmek hak kazandırmaz', async () => {
     const u = await ready('sinir@telafi.test');

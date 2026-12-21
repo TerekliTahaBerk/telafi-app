@@ -52,7 +52,10 @@ async function verified<T>(jws: string, decode: (v: SignedDataVerifier) => Promi
 
 const isPlus = (id: string | undefined) => (Object.values(PRODUCTS) as string[]).includes(id ?? '');
 
-/** Daha yeni imzalı bilgi gelmeden kayıt geriye alınmaz: bildirimler sırasız gelebilir. */
+/**
+ * Daha yeni imzalı bilgi gelmeden kayıt geriye alınmaz: bildirimler sırasız gelebilir.
+ * Bitmiş bir dönemin iadesi de yeni imzayla gelir; süren dönemi kısaltmaz.
+ */
 async function save(c: PoolClient, userId: string, t: JWSTransactionDecodedPayload, r?: JWSRenewalInfoDecodedPayload) {
   const expires = Math.max(t.expiresDate ?? 0, r?.gracePeriodExpiresDate ?? 0);
   const signed = Math.max(t.signedDate ?? 0, r?.signedDate ?? 0);
@@ -61,7 +64,7 @@ async function save(c: PoolClient, userId: string, t: JWSTransactionDecodedPaylo
      values ($1,$2,$3,$4,$5,$6,coalesce($7, true),$8)
      on conflict (original_transaction_id) do update set user_id = excluded.user_id, product_id = excluded.product_id, environment = excluded.environment,
        expires_at = excluded.expires_at, revoked_at = excluded.revoked_at, auto_renew = coalesce($7, subscriptions.auto_renew), signed_at = excluded.signed_at, updated_at = now()
-     where subscriptions.signed_at <= excluded.signed_at`,
+     where subscriptions.signed_at <= excluded.signed_at and (excluded.expires_at >= subscriptions.expires_at or excluded.expires_at > now())`,
     [t.originalTransactionId, userId, t.productId, t.environment, new Date(expires), t.revocationDate ? new Date(t.revocationDate) : null,
       r ? r.autoRenewStatus === AutoRenewStatus.ON : null, new Date(signed)]);
 }

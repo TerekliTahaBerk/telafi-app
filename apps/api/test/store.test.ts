@@ -111,6 +111,15 @@ describe('App Store bildirimleri', () => {
     expect((await me(u.token)).plan).toBe('free');
     expect((await pool.query('select 1 from store_notifications where uuid = $1', [uuid])).rowCount).toBe(1);
   });
+  it('eski bir dönemin iadesi süren aboneliği kapatmaz', async () => {
+    const u = await ready('eski-iade@telafi.test');
+    const now = transaction((await me(u.token)).appAccountToken, { transactionId: '2' });
+    await buy(u.token, sign(now));
+    const old = { ...now, transactionId: '1', purchaseDate: Date.now() - 40 * DAY, expiresDate: Date.now() - 10 * DAY, signedDate: Date.now() + 1000 };
+    await notify('REFUND', { ...old, revocationDate: Date.now() });
+    await notify('REFUND_REVERSED', { ...old, signedDate: Date.now() + 2000 });
+    expect((await me(u.token)).plan).toBe('plus');
+  });
   it('sahte bildirim reddedilir', async () => {
     const u = await ready('sahte-bildirim@telafi.test');
     const r = await notify('SUBSCRIBED', transaction((await me(u.token)).appAccountToken), undefined, randomUUID(), 'sahte');

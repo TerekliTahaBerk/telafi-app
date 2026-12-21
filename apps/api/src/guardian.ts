@@ -1,4 +1,5 @@
 import type { Locale } from '@telafi/shared';
+import { access } from './access.ts';
 import { hash } from './crypto.ts';
 import { one, pool } from './db.ts';
 import { esc, ltr, page } from './html.ts';
@@ -6,10 +7,13 @@ import { t } from './texts.ts';
 import { deleteAccount } from './users.ts';
 
 type Row = { id: string; user_id: string; email: string; locale: Locale; approved_at: Date | null; revoked_at: Date | null };
-/** Yalnızca en son gönderilen bağlantı geçerlidir. */
-const find = (token: string) => one<Row>(pool, `
+/** Yalnızca en son gönderilen bağlantı geçerlidir; öğrenci 18 yaşını geçince o da kapanır. */
+async function find(token: string) {
+  const r = await one<Row>(pool, `
   select g.id, g.user_id, u.email, u.locale, g.approved_at, g.revoked_at from guardian_consents g join users u on u.id = g.user_id
   where g.token_hash = $1 and not exists (select 1 from guardian_consents n where n.user_id = g.user_id and n.requested_at > g.requested_at)`, [hash('guardian', token)]);
+  return r && (await access(pool, r.user_id)).minor ? r : undefined;
+}
 
 const withEmail = (l: Locale, key: 'guardian.body' | 'guardian.approvedBody', email: string) => esc(t(l, key, { email: '\u0001' })).replace('\u0001', ltr(email));
 const gone = (l: Locale) => page(l, t(l, 'guardian.goneTitle'), `<h1>${esc(t(l, 'guardian.goneTitle'))}</h1><p>${esc(t(l, 'guardian.goneBody'))}</p>`);

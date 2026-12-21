@@ -105,6 +105,16 @@ describe('yaş, veli ve izin', () => {
     expect((await call('POST', old, { form: { islem: 'onay', beyan: '1' } })).status).toBe(404);
     expect((await call('GET', lastLink('dogru@telafi.test'))).status).toBe(200);
   });
+  it('öğrenci 18 yaşını geçince veli bağlantısı kapanır', async () => {
+    const u = await signIn('buyuyen@telafi.test', { birthYear: new Date().getUTCFullYear() - 17 });
+    await call('POST', '/v1/me/guardian', { token: u.token, json: { email: 'veli-buyuyen@telafi.test' } });
+    const link = lastLink('veli-buyuyen@telafi.test');
+    expect((await call('GET', link)).status).toBe(200);
+    await pool.query('update users set birth_year = 1990 where id = $1', [u.id]);
+    expect((await call('GET', link)).status).toBe(404);
+    expect((await call('POST', link, { form: { islem: 'sil', eminim: '1' } })).status).toBe(404);
+    expect((await call('GET', '/v1/me', { token: u.token })).status).toBe(200);
+  });
   it('18 altı doğum yılını değiştirip onayı atlayamaz', async () => {
     const { token } = await signIn('kacak@telafi.test', { birthYear: year - 15 });
     expect((await call('PATCH', '/v1/me', { token, json: { birthYear: year - 25 } })).json.error).toBe('not_editable');

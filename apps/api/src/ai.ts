@@ -2,9 +2,10 @@ import Anthropic from '@anthropic-ai/sdk';
 import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
 import type { z } from 'zod';
 import { assertAiAllowed } from './access.ts';
-import { pool } from './db.ts';
+import { type Db, one, pool } from './db.ts';
 import { env } from './env.ts';
 import { log } from './log.ts';
+import { plan } from './users.ts';
 
 /** 1M token başına dolar: girdi, çıktı, önbellek okuma, önbellek yazma. platform.claude.com fiyat sayfası, 2026-12-22. */
 const PRICES: Record<string, [number, number, number, number]> = {
@@ -56,11 +57,22 @@ export const setModel = (fn: typeof transport) => { transport = fn; };
 export class AiFail extends Error {}
 
 /**
+ * Okunamayan fotoğraf ve yeniden yazılan açıklama soru hakkından düşmez ama para harcar.
+ * Bu tavan olağan kullanımın kat kat üstündedir; yalnızca kötüye kullanımı durdurur.
+ */
+export const AI_CALLS_PER_MONTH = { free: 150, plus: 2500 } as const;
+export async function aiCallsLeft(db: Db, userId: string) {
+  const r = await one<{ n: number }>(db, "select count(*)::int as n from ai_calls where user_id = $1 and at > now() - interval '30 days'", [userId]);
+  return r!.n < AI_CALLS_PER_MONTH[(await plan(db, userId)).plan];
+}
+
+/**
  * Modele giden tek kapı. İzin her çağrıdan hemen önce yeniden denetlenir;
  * yanıt şemaya uymuyorsa hiçbir alanı kullanılmaz.
  */
 export async function askModel<S extends z.ZodType>(userId: string, kind: AiKind, req: Omit<ModelRequest, 'schema'> & { schema: S }): Promise<z.infer<S>> {
   await assertAiAllowed(pool, userId);
+  if (!(await aiCallsLeft(pool, userId))) throw new AiFail('limit');
   let reply: ModelReply;
   try {
     reply = await transport(req);

@@ -2,7 +2,7 @@ import { migrate, pool } from './db.ts';
 import { insightJob } from './insight.ts';
 import { log } from './log.ts';
 import { cleanPdfs, pdfJob, pdfMailJob } from './pdf.ts';
-import { explainJob, readJob } from './questions.ts';
+import { explainJob, failStuck, readJob } from './questions.ts';
 import { type JobName, type Jobs, startQueue, stopQueue } from './queue.ts';
 import { storage } from './storage.ts';
 import { forgetNotifications } from './store.ts';
@@ -19,6 +19,7 @@ export const HANDLERS: { [N in JobName]: Handler<N> } = {
     log('info', 'files_purged', { count: n });
   },
   cleanup: async () => {
+    await failStuck();
     await pool.query("delete from rate_events where at < now() - interval '2 days'");
     await pool.query("delete from login_codes where expires_at < now() - interval '1 day'");
     await pool.query('delete from sessions where expires_at < now()');
@@ -43,7 +44,7 @@ export async function startWorker() {
         }
       }
     });
-  await boss.schedule('cleanup', '17 3 * * *', {}, { tz: 'Europe/Istanbul' });
+  await boss.schedule('cleanup', '7,37 * * * *', {}, { tz: 'Europe/Istanbul' });
   log('info', 'worker_started', { jobs: Object.keys(HANDLERS) });
 }
 

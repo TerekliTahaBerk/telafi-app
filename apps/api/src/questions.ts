@@ -5,6 +5,7 @@ import {
 import type { PoolClient } from 'pg';
 import sharp from 'sharp';
 import { assertAiAllowed } from './access.ts';
+import { aiCallsLeft } from './ai.ts';
 import { signedFileUrl } from './crypto.ts';
 import { type Db, lockUser, one, pool, rows, tx } from './db.ts';
 import { ApiFail } from './errors.ts';
@@ -56,11 +57,16 @@ async function assertQuestionQuota(c: PoolClient, userId: string, exceptId?: str
 const useQuestion = (c: PoolClient, userId: string, id: string) =>
   c.query("insert into usage_events (user_id, kind, ref) values ($1, 'question', $2) on conflict (kind, ref) do nothing", [userId, id]);
 
+const assertAiLeft = async (userId: string) => {
+  if (!(await aiCallsLeft(pool, userId))) throw new ApiFail('rate_limited');
+};
+
 export async function uploadQuestion(userId: string, clientId: string, file: Buffer): Promise<Question> {
   // Aynı fotoğraf bağlantı kopup yeniden gelirse ikinci soru açılmaz.
   const existing = await one(pool, 'select * from questions where user_id = $1 and client_id = $2', [userId, clientId]);
   if (existing) return toQuestion(existing);
   await assertAiAllowed(pool, userId);
+  await assertAiLeft(userId);
   const u = await one<{ exam: Exam | null }>(pool, 'select exam from users where id = $1', [userId]);
   if (!u?.exam) throw new ApiFail('bad_request', 'exam');
   const photo = await normalizePhoto(file);
@@ -80,6 +86,7 @@ export async function uploadQuestion(userId: string, clientId: string, file: Buf
 
 export async function retryQuestion(userId: string, id: string) {
   await assertAiAllowed(pool, userId);
+  await assertAiLeft(userId);
   const row = await tx(async (c) => {
     await lockUser(c, userId);
     const q = await one(c, 'select * from questions where id = $1 and user_id = $2', [id, userId]);
@@ -135,7 +142,7 @@ export async function confirmQuestion(userId: string, id: string, input: Confirm
   if (!letters.includes(input.correctAnswer) || (input.yourAnswer && !letters.includes(input.yourAnswer))) throw new ApiFail('bad_request', 'answer');
   if (input.yourAnswer === input.correctAnswer) throw new ApiFail('bad_request', 'yourAnswer');
   const math = renderMath([input.text, ...input.options.map((o) => o.text)]);
-  const explain = await assertAiAllowed(pool, userId).then(() => true, () => false);
+  const explain = await assertAiAllowed(pool, userId).then(() => aiCallsLeft(pool, userId), () => false);
   const needs = await tx(async (c) => {
     await lockUser(c, userId);
     const q = await one(c, 'select * from questions where id = $1 and user_id = $2', [id, userId]);
@@ -183,6 +190,13 @@ export async function explainJob(questionId: string) {
     log('error', 'explain_failed', { question: questionId, message: (e as Error).message });
     await save('failed', null, null);
   }
+}
+
+/** Süreç yarıda ölürse ya da kuyruğa yazılamazsa iş sonsuza dek beklemesin; kullanıcı yeniden deneyebilsin. */
+export async function failStuck() {
+  await pool.query("update questions set status = 'failed', failure = 'temporary', updated_at = now() where status in ('queued','reading') and updated_at < now() - interval '30 minutes'");
+  await pool.query("update questions set explanation_status = 'failed', updated_at = now() where explanation_status = 'pending' and updated_at < now() - interval '30 minutes'");
+  await pool.query("update pdf_jobs set status = 'failed' where status = 'queued' and created_at < now() - interval '30 minutes'");
 }
 
 export async function deleteQuestion(userId: string, id: string) {
