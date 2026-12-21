@@ -3,6 +3,7 @@ import { captureRoute, nextStep, queueStateFor, retryDelay } from './access';
 import { cropRect, dragCorner, MIN_FRAME, shownRect } from './crop';
 import { mathFlow } from './math-flow';
 import { draftOf, draftProblem, toConfirm, withExam } from './options';
+import { plain } from './plain';
 import { me, question } from './test-data';
 
 describe('kayıt ve izinler', () => {
@@ -74,7 +75,12 @@ describe('soru metni akışı', () => {
     const flow = mathFlow('Bul:\n$$x^2$$ kaçtır?', { '$$x^2': svg });
     expect(flow.map((x) => ('break' in x ? '|' : 'svg' in x.word[0]! ? 'F' : x.word[0]!.text))).toEqual(['Bul:', '|', 'F', '|', 'kaçtır?']);
   });
-  it('çizimi olmayan formül metniyle görünür', () => {
+  it('çizimi olmayan formül düz yazıyla görünür', () => {
+    expect(mathFlow(String.raw`$\frac{2}{3}$`, {})).toEqual([{ word: [{ text: '2/3' }] }]);
     expect(mathFlow('$a$', {})).toEqual([{ word: [{ text: 'a' }] }]);
+  });
+  it('sade kesir parantezsiz okunur', () => {
+    expect(plain(String.raw`Önce $\frac{1}{3}$ ü`)).toBe('Önce 1/3 ü');
+    expect(plain(String.raw`$\frac{a+b}{2}$`)).toBe('(a+b)/(2)');
   });
 });

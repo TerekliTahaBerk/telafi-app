@@ -50,7 +50,7 @@ export function NoticeRow({ text, action, onPress }: { text: string; action?: st
 
 const styles = StyleSheet.create({
   choice: { flexDirection: 'row', alignItems: 'center', gap: 16, paddingHorizontal: EDGE, paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: C.pinkLine },
-  setting: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: 12, minHeight: 54, paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: C.line },
+  setting: { flexDirection: 'row', flexWrap: 'wrap', alignContent: 'center', alignItems: 'center', justifyContent: 'space-between', columnGap: 12, minHeight: 54, paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: C.line },
   value: { flexShrink: 1, textAlign: 'auto' },
   notice: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, minHeight: 48, paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: C.line },
   shrink: { flexShrink: 1 },

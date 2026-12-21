@@ -1,8 +1,9 @@
-import { type MathSvg, plainText } from '@telafi/shared';
+import type { MathSvg } from '@telafi/shared';
 import { memo, useMemo } from 'react';
 import { StyleSheet, Text, useWindowDimensions, View, type ViewStyle } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 import { type Atom, mathFlow } from '@/lib/math-flow';
+import { plain } from '@/lib/plain';
 import { C, EDGE, FONT } from '@/theme';
 
 type Props = {
@@ -36,26 +37,26 @@ export const RichText = memo(function RichText({ text, math, size = 20, leading 
     if ('text' in a) return <Text key={i} maxFontSizeMultiplier={MAX_SCALE} style={font}>{a.text}</Text>;
     const k = em * Math.min(1, max / (a.svg.width * em));
     const depth = a.svg.depth * k;
-    // Kutunun altı taban çizgisidir; formülün çizginin altında kalan kısmı alt boşlukla yer açar.
+    // Kutunun altı taban çizgisidir; formülün altta kalan kısmına alt boşluk yer açar. Çizim akışta olsaydı taban çizgisi onun altından alınırdı.
     return (
       <View key={i} style={{ width: a.svg.width * k, height: a.svg.height * k - depth, marginBottom: depth }}>
-        <SvgXml xml={a.svg.svg} width={a.svg.width * k} height={a.svg.height * k} color={color} />
+        <SvgXml xml={a.svg.svg} width={a.svg.width * k} height={a.svg.height * k} color={color} style={styles.svg} />
       </View>
     );
   };
   return (
-    <View accessible accessibilityRole="text" accessibilityLabel={plainText(text)} style={[styles.ltr, styles.flow, { columnGap: em * 0.25, rowGap: em * 0.12 }, marked && styles.marked, style]}>
+    <View accessible accessibilityRole="text" accessibilityLabel={plain(text)} style={[styles.ltr, styles.flow, { columnGap: em * 0.25, rowGap: em * 0.12 }, marked && styles.marked, style]}>
       {flow.map((x, i) => ('break' in x ? <View key={i} style={styles.break} /> : <View key={i} style={styles.word}>{x.word.map(atom)}</View>))}
     </View>
   );
 });
 
 /** Çizimi olmayan formülde $ işaretleri gösterilmez, satır sonları kalır. */
-const withoutMarks = (text: string) => text.split('\n').map(plainText).join('\n');
+const withoutMarks = (text: string) => text.split('\n').map(plain).join('\n');
 
 /** Liste satırında soru tek satıra iner. */
 export function QuestionLine({ text }: { text: string }) {
-  return <View style={styles.ltr}><Text numberOfLines={1} maxFontSizeMultiplier={MAX_SCALE} style={[styles.text, { fontFamily: FONT.question, fontSize: 17, color: C.ink }]}>{plainText(text)}</Text></View>;
+  return <View style={styles.ltr}><Text numberOfLines={1} maxFontSizeMultiplier={MAX_SCALE} style={[styles.text, { fontFamily: FONT.question, fontSize: 17, color: C.ink }]}>{plain(text)}</Text></View>;
 }
 
 const styles = StyleSheet.create({
@@ -63,6 +64,7 @@ const styles = StyleSheet.create({
   text: { textAlign: 'left', writingDirection: 'ltr' },
   flow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline' },
   word: { flexDirection: 'row', alignItems: 'baseline', flexShrink: 1 },
+  svg: { position: 'absolute', top: 0, left: 0 },
   break: { width: '100%', height: 0 },
   marked: { backgroundColor: C.yellow },
 });

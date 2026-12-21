@@ -94,7 +94,7 @@ function Turn({ question: q, count, last, dots, onEnd, onNext, onRight }: {
         </View>
       </Bleed>
       <RichText text={q.text} math={q.math} size={22} style={styles.question} />
-      {q.hasFigure && <Bleed style={styles.figure}><QuestionPhoto question={q} height={180} /></Bleed>}
+      {q.hasFigure && q.photoUrl && <Bleed style={styles.figure}><QuestionPhoto question={q} height={180} /></Bleed>}
       <View style={styles.options} accessibilityRole="radiogroup">
         {q.options.map((o) => {
           const on = o.letter === chosen;

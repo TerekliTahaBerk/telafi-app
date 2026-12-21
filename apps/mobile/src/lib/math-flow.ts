@@ -1,11 +1,12 @@
 import { type MathSvg, splitMath } from '@telafi/shared';
+import { plain } from './plain';
 
 export type Atom = { text: string } | { svg: MathSvg; display: boolean };
 export type Flow = ({ word: Atom[] } | { break: true })[];
 
 /**
  * Metni sözcüklere böler; formül ile ona bitişik noktalama ayrılmaz.
- * Çizimi olmayan formül (çevrimdışı düzeltme gibi) kendi metniyle gösterilir.
+ * Çizimi olmayan formül (çevrimdışı düzeltme gibi) düz yazıyla gösterilir.
  */
 export function mathFlow(text: string, math: Record<string, MathSvg>): Flow {
   const out: Flow = [];
@@ -15,7 +16,7 @@ export function mathFlow(text: string, math: Record<string, MathSvg>): Flow {
     if (s.type === 'math') {
       const svg = math[s.display ? `$$${s.value}` : s.value];
       if (s.display) { end(); out.push({ break: true }); }
-      word.push(svg ? { svg, display: s.display } : { text: s.value });
+      word.push(svg ? { svg, display: s.display } : { text: plain(`$${s.value}$`) });
       if (s.display) { end(); out.push({ break: true }); }
       continue;
     }

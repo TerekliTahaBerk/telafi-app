@@ -56,18 +56,18 @@ function Detail({ question: q }: { question: Question }) {
         <LinkButton label={t('question.delete')} onPress={remove} disabled={busy} color={C.redText} />
       </View>
     </>}>
-      <BackLink label={findTopic(q.topicId)?.topic.name} onPress={() => router.back()} />
-      <View style={styles.tabs} accessibilityRole="tablist">
+      <BackLink label={findTopic(q.topicId)?.topic.name} onPress={() => (q.topicId ? router.dismissTo({ pathname: '/topic/[id]', params: { id: q.topicId } }) : router.back())} />
+      {q.photoUrl && <View style={styles.tabs} accessibilityRole="tablist">
         {(['text', 'photo'] as const).map((k) => (
           <Pressable key={k} accessibilityRole="tab" accessibilityState={{ selected: tab === k }} onPress={() => setTab(k)} style={[styles.tab, tab === k && styles.tabOn]}>
             <Txt weight={600}>{t(`question.${k}`)}</Txt>
           </Pressable>
         ))}
-      </View>
-      {tab === 'photo' ? <Bleed style={styles.top}><QuestionPhoto question={q} height={260} /></Bleed> : (
+      </View>}
+      {q.photoUrl && tab === 'photo' ? <Bleed style={styles.top}><QuestionPhoto question={q} height={260} /></Bleed> : (
         <View style={styles.top}>
           <RichText text={q.text} math={q.math} size={20} />
-          {q.hasFigure && <Bleed style={styles.figure}><QuestionPhoto question={q} height={180} /></Bleed>}
+          {q.hasFigure && q.photoUrl && <Bleed style={styles.figure}><QuestionPhoto question={q} height={180} /></Bleed>}
         </View>
       )}
       <View style={styles.options}>
