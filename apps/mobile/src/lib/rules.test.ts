@@ -1,11 +1,22 @@
 import { describe, expect, it } from 'vitest';
-import { captureRoute, nextStep, queueStateFor, retryDelay } from './access';
+import { captureRoute, keepsPhoneData, nextStep, queueStateFor, retryDelay } from './access';
 import { cropRect, dragCorner, MIN_FRAME, shownRect } from './crop';
 import { linesOf, markRects } from './mark-lines';
 import { mathFlow } from './math-flow';
 import { draftOf, draftProblem, toConfirm, withExam } from './options';
 import { plain } from './plain';
 import { me, question } from './test-data';
+
+describe('telefondaki veri kimin', () => {
+  it('yalnızca aynı hesap girerse kalır', () => {
+    expect(keepsPhoneData(me({ id: 'elif' }), me({ id: 'elif', locale: 'en' }))).toBe(true);
+    expect(keepsPhoneData(me({ id: 'elif' }), me({ id: 'can' }))).toBe(false);
+  });
+  it('aynı adresle yeniden açılan hesap da yeni hesaptır', () => {
+    expect(keepsPhoneData(me({ id: 'eski', email: 'a@b.test' }), me({ id: 'yeni', email: 'a@b.test' }))).toBe(false);
+  });
+  it('sahibi bilinmeyen veri kalmaz', () => expect(keepsPhoneData(null, me())).toBe(false));
+});
 
 describe('kayıt ve izinler', () => {
   it('eksik adımı sırasıyla ister', () => {

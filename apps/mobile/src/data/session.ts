@@ -2,6 +2,7 @@ import type { Me } from '@telafi/shared';
 import * as SecureStore from 'expo-secure-store';
 import { getCalendars } from 'expo-localization';
 import { currentLocale } from '@/i18n';
+import { keepsPhoneData } from '@/lib/access';
 import { api, onUnauthorized, setToken } from './api';
 import { kv, local } from './db';
 import { createStore } from './store';
@@ -36,6 +37,7 @@ export function setMe(me: Me) {
 
 export async function signIn(email: string, code: string) {
   const r = await api.verify(email, code, currentLocale(), deviceTimeZone());
+  if (!keepsPhoneData(kv.get('me'), r.me)) await clearPhone();
   await SecureStore.setItemAsync(KEY, r.token, OPTIONS);
   setToken(r.token);
   kv.set('me', r.me);
@@ -46,12 +48,16 @@ const cleaners: (() => void | Promise<void>)[] = [];
 /** Çıkışta temizlenecek her yer kendini buraya ekler: defter, fotoğraf sırası, bildirimler. */
 export const onSignOut = (fn: () => void | Promise<void>) => void cleaners.push(fn);
 
-async function endSession() {
-  setToken(null);
-  await SecureStore.deleteItemAsync(KEY, OPTIONS).catch(() => {});
+async function clearPhone() {
   local.clear();
   // Biri hata verse de kalanlar temizlenir.
   for (const fn of cleaners) await (async () => fn())().catch(() => {});
+}
+
+async function endSession() {
+  setToken(null);
+  await SecureStore.deleteItemAsync(KEY, OPTIONS).catch(() => {});
+  await clearPhone();
   store.set({ me: null });
 }
 onUnauthorized(() => void endSession());

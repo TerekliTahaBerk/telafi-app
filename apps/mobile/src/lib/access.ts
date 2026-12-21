@@ -9,6 +9,9 @@ export function nextStep(me: Me): Step | null {
   return null;
 }
 
+/** Yedekten dönen telefonda oturum yoktur ama defter ve fotoğraf sırası vardır; başkası girerse onlar silinmelidir. */
+export const keepsPhoneData = (owner: Me | null, next: Me) => owner?.id === next.id;
+
 export const guardianBlocks = (me: Me) => me.isMinor && me.guardian.status !== 'approved';
 
 /** Kameraya giden yol. Defter hep açıktır; yalnızca fotoğraf ve yapay zekâ izne bağlıdır. */

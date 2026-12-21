@@ -29,10 +29,15 @@ let connection: Promise<unknown> | null = null;
 const connect = () => (connection ??= initConnection().catch((e) => { connection = null; throw e; }));
 
 const inFlight = new Set<string>();
+/** Mağaza penceresi kapandı ama işlenecek satın alma yok: düğme yeniden basılabilir olur. */
+const release = () => { if (store.get().step === 'store') store.set({ step: 'idle' }); };
 /** İşlem ancak sunucu hakkı verince kapatılır. Kapanmayan işlemi mağaza sonraki açılışta yeniden getirir. */
 async function submit(purchase: Purchase, quiet: boolean): Promise<boolean> {
   const jws = purchase.purchaseToken;
-  if (!jws || !getMe() || !OURS.includes(purchase.productId) || inFlight.has(purchase.id)) return false;
+  if (!jws || !getMe() || !OURS.includes(purchase.productId) || inFlight.has(purchase.id)) {
+    release();
+    return false;
+  }
   if (purchase.purchaseState === 'pending') {
     store.set({ step: 'idle', message: 'plus.pending' });
     return false;
@@ -95,7 +100,10 @@ export async function buy(period: Period) {
   store.set({ step: 'store', message: null });
   try {
     const sku = PRODUCTS[period];
-    await requestPurchase({ type: 'subs', request: { apple: { sku, appAccountToken: me.appAccountToken } } });
+    const bought = await requestPurchase({ type: 'subs', request: { apple: { sku, appAccountToken: me.appAccountToken } } });
+    // Satın alma dinleyiciye de gelir; hangisi önce işlerse öbürü boş geçer.
+    for (const p of [bought ?? []].flat()) if (store.get().step === 'store') await submit(p, false);
+    release();
   } catch (e) {
     const code = (e as { code?: string }).code;
     if (store.get().step === 'store') store.set({ step: 'idle', message: code === ErrorCode.UserCancelled ? null : store.get().message ?? 'plus.failed' });
