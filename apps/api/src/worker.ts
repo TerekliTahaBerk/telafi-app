@@ -1,11 +1,14 @@
 import { migrate, pool } from './db.ts';
 import { log } from './log.ts';
+import { explainJob, readJob } from './questions.ts';
 import { type JobName, type Jobs, startQueue, stopQueue } from './queue.ts';
 import { storage } from './storage.ts';
 
 type Handler<N extends JobName> = (data: Jobs[N]) => Promise<void>;
 /** Bir iş türü buraya eklenmeden kuyruğa atılırsa işlenmez; bu yüzden tür listesi tamamlandıkça burası dolar. */
 export const HANDLERS: { [N in JobName]?: Handler<N> } = {
+  read: ({ questionId }) => readJob(questionId),
+  explain: ({ questionId }) => explainJob(questionId),
   'purge-files': async ({ prefix }) => {
     const n = await storage.removePrefix(prefix);
     log('info', 'files_purged', { count: n });
@@ -17,10 +20,13 @@ export const HANDLERS: { [N in JobName]?: Handler<N> } = {
   },
 };
 
+/** Okuma beklenen iş; aynı anda birkaç öğrenci sırada takılmasın. */
+const PARALLEL: Partial<Record<JobName, number>> = { read: 6, explain: 4 };
+
 export async function startWorker() {
   const boss = await startQueue();
   for (const [name, handler] of Object.entries(HANDLERS) as [JobName, Handler<JobName>][])
-    await boss.work<Jobs[JobName]>(name, async (jobs) => {
+    await boss.work<Jobs[JobName]>(name, { localConcurrency: PARALLEL[name] ?? 1, pollingIntervalSeconds: name === 'read' ? 0.5 : 2 }, async (jobs) => {
       for (const job of jobs) {
         try {
           await handler(job.data);

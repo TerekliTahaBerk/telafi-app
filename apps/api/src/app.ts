@@ -1,15 +1,19 @@
-import { type ApiError, isMinorByYear, isTrackOf, pickLocale, zEmail, zExam, zLocale } from '@telafi/shared';
+import { type ApiError, isMinorByYear, isTrackOf, pickLocale, zAttempt, zConfirm, zEmail, zExam, zLocale } from '@telafi/shared';
 import { type Context, Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { secureHeaders } from 'hono/secure-headers';
 import { z } from 'zod';
 import { logout, requestCode, sessionUser, verifyCode } from './auth.ts';
+import { verifyFileUrl } from './crypto.ts';
 import { one, pool } from './db.ts';
 import { env } from './env.ts';
 import { ApiFail } from './errors.ts';
 import { guardianAction, guardianPage } from './guardian.ts';
+import { renderMath } from './latex.ts';
+import { limit } from './limit.ts';
 import { log } from './log.ts';
 import { mailReady } from './mail.ts';
+import { addAttempts, confirmQuestion, deleteQuestion, getQuestion, retryQuestion, syncQuestions, uploadQuestion } from './questions.ts';
 import { storage } from './storage.ts';
 import { deleteAccount, me, requestGuardian, setAiConsent } from './users.ts';
 
@@ -42,7 +46,7 @@ app.get('/health', async (c) => {
   const check = async (fn: () => Promise<unknown>) => fn().then(() => 'ok' as const, () => 'error' as const);
   const [db, files] = await Promise.all([check(() => pool.query('select 1')), check(() => storage.check())]);
   const ok = db === 'ok' && files === 'ok';
-  return c.json({ ok, db, storage: files, mail: mailReady ? 'ready' : 'missing', ai: env.ANTHROPIC_API_KEY ? 'ready' : 'missing', version: process.env.SOURCE_COMMIT?.slice(0, 7) ?? 'dev' }, ok ? 200 : 503);
+  return c.json({ ok, db, storage: files, mail: mailReady ? 'ready' : 'missing', ai: env.ANTHROPIC_API_KEY ? 'ready' : 'missing', version: process.env.SOURCE_COMMIT?.slice(0, 7) || 'dev' }, ok ? 200 : 503);
 });
 
 const small = bodyLimit({ maxSize: 64 * 1024, onError: () => { throw new ApiFail('bad_request'); } });
@@ -67,6 +71,14 @@ app.get('/veli/:token', async (c) => {
 app.post('/veli/:token', async (c) => {
   const r = await guardianAction(c.req.param('token'), await c.req.parseBody(), acceptLocale(c));
   return c.html(r.html, r.status);
+});
+
+/** Depodaki fotoğraf. İmza kullanıcıya özel üretilir ve en çok 30 dakika yaşar. */
+app.get('/dosya/:key', async (c) => {
+  const key = verifyFileUrl(c.req.param('key'), c.req.query('e') ?? '', c.req.query('s') ?? '');
+  const file = key && (await storage.get(key));
+  if (!file) throw new ApiFail('not_found');
+  return c.body(new Uint8Array(file.body), 200, { 'content-type': file.type, 'cache-control': 'private, max-age=900' });
 });
 
 /** Buradan sonraki her /v1 yolu oturum ister. */
@@ -119,4 +131,51 @@ app.put('/v1/me/ai-consent', async (c) => {
   const b = await body(c, z.object({ granted: z.boolean() }));
   await setAiConsent(c.get('userId'), b.granted);
   return c.json(await me(pool, c.get('userId')));
+});
+
+const id = (c: Ctx) => {
+  const r = z.uuid().safeParse(c.req.param('id'));
+  if (!r.success) throw new ApiFail('not_found');
+  return r.data;
+};
+app.use('/v1/questions/:id', small);
+app.use('/v1/questions/:id/*', small);
+app.use('/v1/attempts', small);
+app.use('/v1/math', small);
+
+app.get('/v1/questions', async (c) => {
+  const since = z.iso.datetime({ offset: true }).optional().safeParse(c.req.query('since'));
+  if (!since.success) throw new ApiFail('bad_request', 'since');
+  return c.json(await syncQuestions(c.get('userId'), since.data ? new Date(since.data) : null));
+});
+app.post('/v1/questions', bodyLimit({ maxSize: 15 * 1024 * 1024, onError: () => { throw new ApiFail('photo_invalid'); } }), async (c) => {
+  await limit(`upload:${c.get('userId')}`, 120, 3600);
+  const form = await c.req.formData().catch(() => undefined);
+  const clientId = z.uuid().safeParse(form?.get('clientId'));
+  const photo = form?.get('photo');
+  if (!clientId.success || !photo || typeof photo === 'string') throw new ApiFail('bad_request');
+  return c.json(await uploadQuestion(c.get('userId'), clientId.data, Buffer.from(await photo.arrayBuffer())), 201);
+});
+app.get('/v1/questions/:id', async (c) => c.json(await getQuestion(pool, c.get('userId'), id(c))));
+app.put('/v1/questions/:id', async (c) => {
+  const b = await body(c, zConfirm);
+  await limit(`confirm:${c.get('userId')}`, 200, 3600);
+  return c.json(await confirmQuestion(c.get('userId'), id(c), b));
+});
+app.post('/v1/questions/:id/retry', async (c) => {
+  await limit(`upload:${c.get('userId')}`, 120, 3600);
+  return c.json(await retryQuestion(c.get('userId'), id(c)));
+});
+app.delete('/v1/questions/:id', async (c) => {
+  await deleteQuestion(c.get('userId'), id(c));
+  return c.json({ ok: true });
+});
+app.post('/v1/attempts', async (c) => {
+  const b = await body(c, z.object({ attempts: z.array(zAttempt).min(1).max(200) }));
+  return c.json({ questions: await addAttempts(c.get('userId'), b.attempts) });
+});
+/** Onay ekranında düzeltilen metnin matematiğini çizer. Modele gitmez. */
+app.post('/v1/math', async (c) => {
+  const b = await body(c, z.object({ texts: z.array(z.string().max(6000)).max(8) }));
+  return c.json({ math: renderMath(b.texts) });
 });

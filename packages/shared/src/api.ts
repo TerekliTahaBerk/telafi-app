@@ -48,7 +48,8 @@ export type Question = {
   note: string;
   explanation: string | null;
   hint: string | null;
-  explanationStatus: 'none' | 'pending' | 'ready' | 'failed';
+  /** mismatch: model başka bir şıkka ulaştı; açıklama yazılmaz, kullanıcı doğru cevabı denetler. */
+  explanationStatus: 'none' | 'pending' | 'ready' | 'mismatch' | 'failed';
   stage: number;
   filled: boolean;
   dueOn: string | null;
@@ -85,7 +86,11 @@ export const zConfirm = z.object({
 });
 export type ConfirmInput = z.infer<typeof zConfirm>;
 
-export const zAttempt = z.object({ clientId: z.uuid(), answer: zLetter, at: z.iso.datetime({ offset: true }) });
+export const zAttempt = z.object({ questionId: z.uuid(), clientId: z.uuid(), answer: zLetter, at: z.iso.datetime({ offset: true }) });
+export type AttemptInput = z.infer<typeof zAttempt>;
+
+/** `since` verilirse yalnızca değişenler gelir; `ids` defterde duran soruların tam listesidir, olmayan silinmiştir. */
+export type QuestionSync = { at: string; ids: string[]; questions: Question[] };
 
 export type InsightStats = {
   total: number;

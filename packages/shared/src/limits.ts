@@ -14,3 +14,5 @@ export const GUARDIAN_VERSION = '2026-12-22';
 
 /** Yalnızca doğum yılı biliniyor. Yıl farkı 18 ise doğum günü geçmemiş olabilir: 18 altı say. */
 export const isMinorByYear = (birthYear: number, now: Date) => now.getUTCFullYear() - birthYear <= 18;
+/** Bunun altında okuma "emin değil" sayılır: ekranda uyarı çıkar, PDF'te temizlenmiş fotoğraf kullanılır. */
+export const LOW_CONFIDENCE = 0.75;

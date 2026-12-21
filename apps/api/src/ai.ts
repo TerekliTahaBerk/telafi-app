@@ -1,0 +1,83 @@
+import Anthropic from '@anthropic-ai/sdk';
+import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
+import type { z } from 'zod';
+import { assertAiAllowed } from './access.ts';
+import { pool } from './db.ts';
+import { env } from './env.ts';
+import { log } from './log.ts';
+
+/** 1M token başına dolar: girdi, çıktı, önbellek okuma, önbellek yazma. platform.claude.com fiyat sayfası, 2026-12-22. */
+const PRICES: Record<string, [number, number, number, number]> = {
+  'claude-haiku-5-5': [0.1, 0.5, 0.01, 0.125],
+  'claude-sonnet-5-6': [2, 10, 0.1, 2.5],
+  'claude-opus-5-6': [4, 20, 0.2, 5],
+};
+export type Usage = { input: number; output: number; cacheRead: number; cacheWrite: number };
+export const costUsd = (model: string, u: Usage) => {
+  const p = PRICES[model] ?? PRICES['claude-opus-5-6']!;
+  return (u.input * p[0] + u.output * p[1] + u.cacheRead * p[2] + u.cacheWrite * p[3]) / 1e6;
+};
+
+export type AiKind = 'read' | 'explain' | 'insight';
+export type ModelRequest = {
+  model: string;
+  system: string;
+  content: Anthropic.ContentBlockParam[];
+  schema: z.ZodType;
+  maxTokens: number;
+  effort: 'low' | 'medium' | 'high';
+};
+export type ModelReply = { stop: string | null; output: unknown; usage: Usage };
+
+let client: Anthropic | undefined;
+let transport = async (r: ModelRequest): Promise<ModelReply> => {
+  if (!env.ANTHROPIC_API_KEY) throw new Error('ANTHROPIC_API_KEY yok');
+  client ??= new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 3, timeout: 90_000 });
+  const m = await client.messages.create({
+    model: r.model,
+    max_tokens: r.maxTokens,
+    system: [{ type: 'text', text: r.system, cache_control: { type: 'ephemeral' } }],
+    messages: [{ role: 'user', content: r.content }],
+    output_config: { format: zodOutputFormat(r.schema), effort: r.effort },
+  });
+  const text = m.content.find((b) => b.type === 'text')?.text;
+  let output: unknown;
+  if (m.stop_reason === 'end_turn' && text) try { output = JSON.parse(text); } catch { /* aşağıda şema hatası sayılır */ }
+  return {
+    stop: m.stop_reason,
+    output,
+    usage: { input: m.usage.input_tokens, output: m.usage.output_tokens, cacheRead: m.usage.cache_read_input_tokens ?? 0, cacheWrite: m.usage.cache_creation_input_tokens ?? 0 },
+  };
+};
+/** Testler modele giden isteği görmek ve yanıtı belirlemek için bunu değiştirir. */
+export const setModel = (fn: typeof transport) => { transport = fn; };
+
+export class AiFail extends Error {}
+
+/**
+ * Modele giden tek kapı. İzin her çağrıdan hemen önce yeniden denetlenir;
+ * yanıt şemaya uymuyorsa hiçbir alanı kullanılmaz.
+ */
+export async function askModel<S extends z.ZodType>(userId: string, kind: AiKind, req: Omit<ModelRequest, 'schema'> & { schema: S }): Promise<z.infer<S>> {
+  await assertAiAllowed(pool, userId);
+  let reply: ModelReply;
+  try {
+    reply = await transport(req);
+  } catch (e) {
+    // İçerik değil yalnızca hata türü yazılır.
+    log('error', 'ai_request', { kind, model: req.model, status: (e as { status?: number }).status, name: (e as Error).name });
+    throw new AiFail('request');
+  }
+  const parsed = reply.stop === 'end_turn' ? req.schema.safeParse(reply.output) : undefined;
+  const cost = costUsd(req.model, reply.usage);
+  await pool.query(
+    `insert into ai_calls (user_id, kind, model, input_tokens, output_tokens, cache_read_tokens, cache_write_tokens, cost_usd, ok)
+     select id, $2, $3, $4, $5, $6, $7, $8, $9 from users where id = $1`,
+    [userId, kind, req.model, reply.usage.input, reply.usage.output, reply.usage.cacheRead, reply.usage.cacheWrite, cost, Boolean(parsed?.success)],
+  );
+  if (!parsed?.success) {
+    log('warn', 'ai_output', { kind, model: req.model, stop: reply.stop });
+    throw new AiFail('output');
+  }
+  return parsed.data as z.infer<S>;
+}

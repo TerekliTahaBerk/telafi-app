@@ -1,0 +1,211 @@
+import {
+  answerSrs, type AttemptInput, type ConfirmInput, type Exam, findTopic, initialSrs, lettersFor, LIMITS, localDay,
+  LOW_CONFIDENCE, type Letter, type Locale, type Option, type Question, type QuestionSync, type SrsState, subjectLabel,
+} from '@telafi/shared';
+import type { PoolClient } from 'pg';
+import sharp from 'sharp';
+import { assertAiAllowed } from './access.ts';
+import { signedFileUrl } from './crypto.ts';
+import { type Db, lockUser, one, pool, rows, tx } from './db.ts';
+import { ApiFail } from './errors.ts';
+import { renderMath } from './latex.ts';
+import { log } from './log.ts';
+import { normalizePhoto, PHOTO_EDGE } from './photo.ts';
+import { enqueue } from './queue.ts';
+import { explainQuestion, readPhoto } from './reading.ts';
+import { storage, userPrefix } from './storage.ts';
+import { MONTH_START, plan } from './users.ts';
+
+type Row = Record<string, any>;
+/** jsonb anahtar sırasını değiştirir; metin karşılaştırması yanıltır. */
+const sameOptions = (a: Option[], b: Option[]) => a.length === b.length && a.every((o, i) => o.letter === b[i]!.letter && o.text === b[i]!.text);
+export const questionPrefix = (userId: string, id: string) => `${userPrefix(userId)}q/${id}/`;
+
+const toQuestion = (r: Row): Question => ({
+  id: r.id, clientId: r.client_id, status: r.status, failure: r.failure, exam: r.exam, topicId: r.topic_id,
+  text: r.text, options: r.options, math: r.math, hasFigure: r.has_figure, confidence: r.confidence,
+  photoUrl: r.photo_key ? signedFileUrl(r.photo_key) : null,
+  yourAnswer: r.your_answer, correctAnswer: r.correct_answer, reason: r.reason, note: r.note,
+  explanation: r.explanation, hint: r.hint, explanationStatus: r.explanation_status,
+  stage: r.stage, filled: r.filled, dueOn: r.due_on,
+  createdAt: r.created_at.toISOString(), updatedAt: r.updated_at.toISOString(),
+});
+
+export async function getQuestion(db: Db, userId: string, id: string) {
+  const r = await one(db, 'select * from questions where id = $1 and user_id = $2', [id, userId]);
+  if (!r) throw new ApiFail('not_found');
+  return toQuestion(r);
+}
+
+export async function syncQuestions(userId: string, since: Date | null): Promise<QuestionSync> {
+  // Aynı anda yazılan satır kaçmasın diye pencere iki dakika geriye uzar; tekrar gelen satır zararsızdır.
+  const at = (await one<{ at: Date }>(pool, 'select now() as at'))!.at;
+  const changed = await rows(pool, `select * from questions where user_id = $1 and ($2::timestamptz is null or updated_at >= $2::timestamptz - interval '2 minutes') order by created_at desc`, [userId, since]);
+  const ids = await rows<{ id: string }>(pool, 'select id from questions where user_id = $1', [userId]);
+  return { at: at.toISOString(), ids: ids.map((r) => r.id), questions: changed.map(toQuestion) };
+}
+
+/** Bu ay kullanılan hak ve okunmayı bekleyenler birlikte sayılır; kilit altında çağrılmalı. */
+async function assertQuestionQuota(c: PoolClient, userId: string, exceptId?: string) {
+  const p = await plan(c, userId);
+  const n = await one<{ n: number }>(c, `select
+    (select count(*) from usage_events where user_id = $1 and kind = 'question' and at >= ${MONTH_START} and ref is distinct from $2::uuid)::int
+    + (select count(*) from questions where user_id = $1 and status in ('queued','reading') and id is distinct from $2::uuid)::int as n`, [userId, exceptId ?? null]);
+  if (n!.n >= LIMITS[p.plan].questionsPerMonth) throw new ApiFail('quota_questions');
+}
+const useQuestion = (c: PoolClient, userId: string, id: string) =>
+  c.query("insert into usage_events (user_id, kind, ref) values ($1, 'question', $2) on conflict (kind, ref) do nothing", [userId, id]);
+
+export async function uploadQuestion(userId: string, clientId: string, file: Buffer): Promise<Question> {
+  // Aynı fotoğraf bağlantı kopup yeniden gelirse ikinci soru açılmaz.
+  const existing = await one(pool, 'select * from questions where user_id = $1 and client_id = $2', [userId, clientId]);
+  if (existing) return toQuestion(existing);
+  await assertAiAllowed(pool, userId);
+  const u = await one<{ exam: Exam | null }>(pool, 'select exam from users where id = $1', [userId]);
+  if (!u?.exam) throw new ApiFail('bad_request', 'exam');
+  const photo = await normalizePhoto(file);
+  const row = await tx(async (c) => {
+    await lockUser(c, userId);
+    const again = await one(c, 'select * from questions where user_id = $1 and client_id = $2', [userId, clientId]);
+    if (again) return again;
+    await assertQuestionQuota(c, userId);
+    const r = await one(c, `insert into questions (user_id, client_id, exam) values ($1,$2,$3) returning id`, [userId, clientId, u.exam]);
+    const key = `${questionPrefix(userId, r!.id)}foto.jpg`;
+    await storage.put(key, photo.body, 'image/jpeg');
+    return (await one(c, 'update questions set photo_key = $2 where id = $1 returning *', [r!.id, key]))!;
+  });
+  if (row.status === 'queued') await enqueue('read', { questionId: row.id });
+  return toQuestion(row);
+}
+
+export async function retryQuestion(userId: string, id: string) {
+  await assertAiAllowed(pool, userId);
+  const row = await tx(async (c) => {
+    await lockUser(c, userId);
+    const q = await one(c, 'select * from questions where id = $1 and user_id = $2', [id, userId]);
+    if (!q) throw new ApiFail('not_found');
+    if (q.status !== 'failed' || !q.photo_key) throw new ApiFail('not_editable');
+    await assertQuestionQuota(c, userId, id);
+    return (await one(c, "update questions set status = 'queued', failure = null, updated_at = now() where id = $1 returning *", [id]))!;
+  });
+  await enqueue('read', { questionId: id });
+  return toQuestion(row);
+}
+
+/** Kuyruk işi. Hata olursa soru "okunamadı" olur ve haktan düşmez. */
+export async function readJob(questionId: string) {
+  const q = await one(pool, "update questions set status = 'reading', updated_at = now() where id = $1 and status in ('queued','reading') returning *", [questionId]);
+  if (!q) return;
+  const fail = (failure: string) => pool.query("update questions set status = 'failed', failure = $2, updated_at = now() where id = $1 and status = 'reading'", [questionId, failure]);
+  try {
+    const file = await storage.get(q.photo_key);
+    if (!file) return void (await fail('unreadable'));
+    const meta = await sharp(file.body).metadata();
+    const r = await readPhoto(q.user_id, q.exam, { body: file.body, width: meta.width ?? PHOTO_EDGE, height: meta.height ?? PHOTO_EDGE });
+    if (!r.ok) return void (await fail(r.failure));
+    const math = renderMath([r.text, ...r.options.map((o) => o.text)]);
+    await tx(async (c) => {
+      await lockUser(c, q.user_id);
+      const done = await one(c, `update questions set status = 'review', failure = null, topic_id = $2, text = $3, options = $4, math = $5,
+        has_figure = $6, figure_box = $7, confidence = $8, updated_at = now() where id = $1 and status = 'reading' returning id`,
+        [questionId, r.topicId, r.text, JSON.stringify(r.options), JSON.stringify(math), r.figure !== null, r.figure && JSON.stringify(r.figure), r.confidence]);
+      // Kullanıcı bu arada soruyu sildiyse hak da düşmez.
+      if (done) await useQuestion(c, q.user_id, questionId);
+    });
+  } catch (e) {
+    log('error', 'read_failed', { question: questionId, message: (e as Error).message });
+    await fail('temporary');
+  }
+}
+
+async function replay(c: PoolClient, userId: string, id: string) {
+  const q = (await one(c, 'select q.confirmed_at, u.time_zone from questions q join users u on u.id = q.user_id where q.id = $1 and q.user_id = $2', [id, userId]))!;
+  let s: SrsState = initialSrs(localDay(q.confirmed_at, q.time_zone));
+  for (const a of await rows(c, 'select correct, at from attempts where question_id = $1 order by at, id', [id]))
+    s = answerSrs(s, a.correct, localDay(a.at, q.time_zone));
+  await c.query('update questions set stage = $2, filled = $3, due_on = $4, updated_at = now() where id = $1', [id, s.stage, s.filled, s.dueOn]);
+}
+
+/** İlk onay ve sonraki düzeltmeler aynı yoldan geçer. */
+export async function confirmQuestion(userId: string, id: string, input: ConfirmInput) {
+  const path = findTopic(input.topicId);
+  const letters = lettersFor(input.exam);
+  if (path?.exam !== input.exam) throw new ApiFail('bad_request', 'topicId');
+  if (input.options.length !== letters.length || input.options.some((o, i) => o.letter !== letters[i])) throw new ApiFail('bad_request', 'options');
+  if (!letters.includes(input.correctAnswer) || (input.yourAnswer && !letters.includes(input.yourAnswer))) throw new ApiFail('bad_request', 'answer');
+  if (input.yourAnswer === input.correctAnswer) throw new ApiFail('bad_request', 'yourAnswer');
+  const math = renderMath([input.text, ...input.options.map((o) => o.text)]);
+  const explain = await assertAiAllowed(pool, userId).then(() => true, () => false);
+  const needs = await tx(async (c) => {
+    await lockUser(c, userId);
+    const q = await one(c, 'select * from questions where id = $1 and user_id = $2', [id, userId]);
+    if (!q) throw new ApiFail('not_found');
+    if (!['review', 'failed', 'active'].includes(q.status)) throw new ApiFail('not_editable');
+    // Okunamayan soruyu elle yazmak da deftere bir soru ekler.
+    if (q.status === 'failed') { await assertQuestionQuota(c, userId, id); await useQuestion(c, userId, id); }
+    const same = q.status === 'active' && q.text === input.text && sameOptions(q.options, input.options)
+      && q.correct_answer === input.correctAnswer && q.your_answer === input.yourAnswer && q.reason === input.reason && q.explanation_status === 'ready';
+    // Kullanıcı metni baştan sona gördü; düzelttiği metin artık onun onayıdır.
+    const touched = q.text !== input.text || !sameOptions(q.options, input.options);
+    await c.query(`update questions set status = 'active', failure = null, exam = $2, topic_id = $3, text = $4, options = $5, math = $6,
+      your_answer = $7, correct_answer = $8, reason = $9, note = $10, confirmed_at = coalesce(confirmed_at, now()),
+      confidence = case when $11 then greatest(confidence, $12) else confidence end,
+      explanation = case when $13 then explanation end, hint = case when $13 then hint end, explanation_status = $14, updated_at = now() where id = $1`,
+      [id, input.exam, input.topicId, input.text, JSON.stringify(input.options), JSON.stringify(math), input.yourAnswer, input.correctAnswer, input.reason, input.note,
+        touched && input.options.every((o) => o.text), LOW_CONFIDENCE, same, same ? 'ready' : explain ? 'pending' : 'none']);
+    await c.query('update attempts set correct = (answer = $2) where question_id = $1', [id, input.correctAnswer]);
+    await replay(c, userId, id);
+    return !same && explain;
+  });
+  if (needs) await enqueue('explain', { questionId: id });
+  return getQuestion(pool, userId, id);
+}
+
+export async function explainJob(questionId: string) {
+  const q = await one(pool, "select q.*, u.locale from questions q join users u on u.id = q.user_id where q.id = $1 and q.status = 'active' and q.explanation_status = 'pending'", [questionId]);
+  const path = findTopic(q?.topic_id);
+  if (!q || !path) return;
+  // İş sürerken soru değiştiyse eski açıklama üstüne yazılmaz: yeni iş kendi açıklamasını yazar.
+  const save = (status: string, explanation: string | null, hint: string | null) => pool.query(
+    `update questions set explanation_status = $2, explanation = $3, hint = $4, math = math || $5::jsonb, updated_at = now()
+     where id = $1 and explanation_status = 'pending' and text = $6 and correct_answer = $7 and your_answer is not distinct from $8 and reason = $9`,
+    [questionId, status, explanation, hint, JSON.stringify(renderMath([explanation ?? '', hint ?? ''])), q.text, q.correct_answer, q.your_answer, q.reason]);
+  try {
+    const file = q.has_figure && q.photo_key ? await storage.get(q.photo_key) : null;
+    const r = await explainQuestion(q.user_id, {
+      text: q.text, options: q.options, correct: q.correct_answer as Letter, yours: q.your_answer, reason: q.reason, locale: q.locale as Locale,
+      topicName: `${subjectLabel(path)}, ${path.topic.name}`, figure: file?.body ?? null,
+    });
+    // Model başka bir şıkka vardıysa ya da çözemediyse yanlış bir açıklama göstermektense söylemek daha dürüst.
+    if (r.solved !== q.correct_answer) return void (await save(r.solved === null ? 'failed' : 'mismatch', null, null));
+    await save('ready', r.explanation.trim().slice(0, 600), r.hint.trim().slice(0, 300));
+  } catch (e) {
+    log('error', 'explain_failed', { question: questionId, message: (e as Error).message });
+    await save('failed', null, null);
+  }
+}
+
+export async function deleteQuestion(userId: string, id: string) {
+  const r = await pool.query('delete from questions where id = $1 and user_id = $2', [id, userId]);
+  if (!r.rowCount) throw new ApiFail('not_found');
+  await enqueue('purge-files', { prefix: questionPrefix(userId, id) });
+}
+
+/** Çevrimdışı çözülenler toplu gelir. Aynı cevap iki kez gelirse sayılmaz, takvim bütün cevaplardan yeniden kurulur. */
+export async function addAttempts(userId: string, list: AttemptInput[]) {
+  const touched = await tx(async (c) => {
+    await lockUser(c, userId);
+    const ids = new Set<string>();
+    for (const a of list) {
+      const r = await c.query(
+        `insert into attempts (user_id, question_id, client_id, answer, correct, at)
+         select $1, q.id, $3, $4, q.correct_answer = $4, greatest(least($5::timestamptz, now()), q.confirmed_at)
+         from questions q where q.id = $2 and q.user_id = $1 and q.status = 'active'
+         on conflict (user_id, client_id) do nothing`, [userId, a.questionId, a.clientId, a.answer, a.at]);
+      if (r.rowCount) ids.add(a.questionId);
+    }
+    for (const id of ids) await replay(c, userId, id);
+    return list.map((a) => a.questionId);
+  });
+  return (await rows(pool, 'select * from questions where user_id = $1 and id = any($2::uuid[])', [userId, touched])).map(toQuestion);
+}
