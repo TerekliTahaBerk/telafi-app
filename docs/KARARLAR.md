@@ -21,3 +21,5 @@ Geri alınabilir kararlar, en yenisi altta. Her satır: tarih, karar, neden.
 - PDF'e yalnızca telafi bekleyen sorular girer, en çok 100 soru. Bağlantı 7 gün imzalı açılır, sonra dosya silinir.
 - Sandbox aboneliği üretim sunucusunda da geçerli: App Review ve TestFlight böyle dener.
 - Aynı Apple aboneliği iki Telafi hesabını açamaz; ilk hesap silindiyse yeni hesaba geçer.
+- App Store Connect uygulama kimliği 6850419592, SKU telafi-ios. Çin (anakara) dağıtım dışı: ek güvenlik ve yapay zekâ beyanı istiyor.
+- İlk sürüm yalnızca Türkiye mağazasında. Sınavlar Türkiye'ye ait; AB için gereken DSA satıcı beyanı da hesapta yok. App Store Connect'ten sonradan genişletilebilir.

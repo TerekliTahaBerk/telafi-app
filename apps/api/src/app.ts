@@ -1,4 +1,4 @@
-import { type ApiError, isMinorByYear, isTrackOf, pickLocale, zAttempt, zConfirm, zEmail, zExam, zLocale, zPdfRequest, zPurchase } from '@telafi/shared';
+import { type ApiError, isMinorByYear, isTrackOf, PAGES, pickLocale, zAttempt, zConfirm, zEmail, zExam, zLocale, zPdfRequest, zPurchase } from '@telafi/shared';
 import { type Context, Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { secureHeaders } from 'hono/secure-headers';
@@ -12,6 +12,7 @@ import { exportZip } from './export.ts';
 import { guardianAction, guardianPage } from './guardian.ts';
 import { getInsight } from './insight.ts';
 import { renderMath } from './latex.ts';
+import { LEGAL_KINDS, legalPage } from './legal.ts';
 import { limit } from './limit.ts';
 import { log } from './log.ts';
 import { mailReady } from './mail.ts';
@@ -94,6 +95,17 @@ app.get('/kitapcik/:id/:sig', async (c) => {
   if (r.html) return c.html(r.html, 410);
   return c.body(new Uint8Array(r.file!), 200, { 'content-type': 'application/pdf', 'cache-control': 'private, no-store', ...PDF_NAME });
 });
+
+for (const kind of LEGAL_KINDS) {
+  app.get(PAGES[kind], (c) => {
+    const asked = zLocale.safeParse(c.req.query('dil'));
+    c.header('cache-control', 'public, max-age=3600');
+    if (!asked.success) c.header('vary', 'accept-language');
+    return c.html(legalPage(kind, asked.success ? asked.data : acceptLocale(c)));
+  });
+}
+/** Alan adının kökünü açan kişi destek sayfasını görür. */
+app.get('/', (c) => c.redirect(PAGES.support));
 
 /** App Store Server Notifications V2. Hata kodu dönerse Apple yeniden gönderir. */
 app.post('/apple/bildirim', bodyLimit({ maxSize: 256 * 1024 }), async (c) => {

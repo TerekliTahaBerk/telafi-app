@@ -1,4 +1,5 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
+import { PAGES } from '@telafi/shared';
 import { unzipSync } from 'fflate';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { getInsight, insightJob } from '../src/insight.ts';
@@ -125,4 +126,15 @@ it('veri indirme bütün soruları ve fotoğrafları verir, sır taşımaz', asy
   const text = new TextDecoder().decode(files['telafi-verilerim.json']);
   expect(JSON.parse(text)).toMatchObject({ hesap: { email: 'indir@telafi.test' }, sorular: [{ note: 'Kendi notum' }, {}] });
   expect(text).not.toMatch(/Başkasının|token|hash/);
+});
+
+it('hukuki sayfalar adresten ya da tarayıcının dilinden açılır', async () => {
+  for (const path of Object.values(PAGES)) {
+    const asked = await app.request(`${path}?dil=ar`, { headers: { 'accept-language': 'de' } });
+    expect(asked.status).toBe(200);
+    expect(await asked.text()).toContain('<html lang="ar" dir="rtl">');
+    const own = await app.request(path, { headers: { 'accept-language': 'de-AT,de;q=0.9' } });
+    expect(await own.text()).toContain('<html lang="de"');
+  }
+  expect((await app.request('/')).headers.get('location')).toBe(PAGES.support);
 });
