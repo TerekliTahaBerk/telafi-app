@@ -125,7 +125,7 @@ export async function readJob(questionId: string) {
   }
 }
 
-async function replay(c: PoolClient, userId: string, id: string) {
+export async function replay(c: PoolClient, userId: string, id: string) {
   const q = (await one(c, 'select q.confirmed_at, u.time_zone from questions q join users u on u.id = q.user_id where q.id = $1 and q.user_id = $2', [id, userId]))!;
   let s: SrsState = initialSrs(localDay(q.confirmed_at, q.time_zone));
   for (const a of await rows(c, 'select correct, at from attempts where question_id = $1 order by at, id', [id]))

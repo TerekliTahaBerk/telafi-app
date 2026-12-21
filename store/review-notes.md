@@ -8,7 +8,9 @@ Telafi is a mistake notebook for students preparing for four Turkish exams (YKS,
 SIGN IN
 There are no passwords. The app normally emails a 6-digit code. For the review account, no email is sent: tap "Hesabım var" / "I have an account", enter the user name from Sign-In Information, continue, and enter the password from Sign-In Information as the code.
 
-If the app asks for a birth year, please choose one that makes the user an adult. For anyone who may be under 18, the app emails a parent or guardian and keeps the camera locked until they approve, so a minor account cannot be used fully without that second mailbox. A birth year that makes the user a minor cannot later be changed to an adult one inside the app.
+The review account opens as an adult student preparing for YKS, with 13 sample questions we wrote ourselves. Permission for AI processing is left off so that you can see the request. If you delete the account and sign in again, it is filled again.
+
+New accounts are asked for a birth year. For anyone who may be under 18, the app emails a parent or guardian and keeps the camera locked until they approve, so a minor account cannot be used fully without that second mailbox. A birth year that makes the user a minor cannot later be changed to an adult one inside the app.
 
 MAIN FLOW
 1. Tap the camera button. Before the first photo, the app asks for permission to send photos to our AI provider, Anthropic. It states what is sent, to whom and why. Nothing is uploaded without this permission, and it can be withdrawn in the Account tab.
@@ -34,7 +36,7 @@ The app is independent and is not affiliated with ÖSYM or the Turkish Ministry 
 
 - The review account's email and code are not written in this repository. They go into two places: `REVIEW_EMAIL` and `REVIEW_CODE` (6 to 12 digits, because the app shows a number keypad) on the server, and User name and Password under Sign-In Information in App Store Connect.
 - Deleting both server variables switches this sign-in off. Do that after the review is finished.
-- Sign in once with the review account, set an adult birth year and add a few questions. The account starts empty and nothing fills it automatically. Use questions we wrote ourselves.
+- The server fills the review account at sign-in (`apps/api/src/review-sample.ts`) whenever it has no questions. Sign in once to check it, then log out.
 - PDF booklets go to the review account's address, so use a mailbox we can receive mail in.
 - Check the button names above against the final build.
 - `SUPPORT_EMAIL` has to be set. Without it, the support page has no contact address.

@@ -5,6 +5,7 @@ import { env } from './env.ts';
 import { ApiFail } from './errors.ts';
 import { limit } from './limit.ts';
 import { codeMail, sendMail } from './mail.ts';
+import { fillReviewAccount } from './review-sample.ts';
 
 const MAX_ATTEMPTS = 5;
 const SESSION_DAYS = 180;
@@ -60,6 +61,7 @@ export async function verifyCode(email: string, code: string, ip: string, locale
     const u = await one(c, `insert into users (email, locale, time_zone, is_reviewer) values ($1,$2,$3,$4)
       on conflict (email) do update set time_zone = excluded.time_zone returning id`, [email, locale, timeZone, reviewer(email)]);
     await c.query('insert into sessions (user_id, token_hash, expires_at) values ($1,$2, now() + make_interval(days => $3))', [u!.id, hash('session', token), SESSION_DAYS]);
+    if (reviewer(email)) await fillReviewAccount(c, u!.id);
     return u!.id as string;
   });
   return { token, userId };

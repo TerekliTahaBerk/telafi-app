@@ -1,4 +1,4 @@
-import { compareCatalogs } from '@telafi/shared';
+import { compareCatalogs, findTopic, localDay, type Question, splitMath, zConfirm } from '@telafi/shared';
 import { describe, expect, it } from 'vitest';
 import { assertAiAllowed } from '../src/access.ts';
 import { CATALOGS } from '../src/texts.ts';
@@ -49,6 +49,31 @@ describe('giriş kodu', () => {
     expect((await verify('inceleme@telafi.test', '424242')).status).toBe(200);
     expect((await verify('inceleme@telafi.test', '424243')).json.error).toBe('code_wrong');
     expect((await verify('baskasi@telafi.test', '424242')).json.error).toBe('code_expired');
+  });
+  it('inceleme hesabı dolu açılır, yeniden girince çoğalmaz, silinince yeniden dolar', async () => {
+    const enter = async () => (await verify('inceleme@telafi.test', '424242')).json;
+    const list = async (token: string) => (await call('GET', '/v1/questions', { token })).json.questions as Question[];
+    const first = await enter();
+    expect(first.me).toMatchObject({ exam: 'YKS', isMinor: false, aiConsent: false, plan: 'free', usage: { questions: 0 } });
+    const questions = await list(first.token);
+    expect(questions.length).toBeGreaterThanOrEqual(10);
+    const today = localDay(new Date(), 'Europe/Istanbul');
+    expect(questions.filter((q) => q.dueOn && q.dueOn <= today).length).toBeGreaterThanOrEqual(3);
+    expect(questions.some((q) => q.filled)).toBe(true);
+    for (const q of questions) {
+      expect(zConfirm.safeParse(q).success).toBe(true);
+      expect(findTopic(q.topicId)?.exam).toBe('YKS');
+      expect(q.options.map((o) => o.letter)).toEqual(['A', 'B', 'C', 'D', 'E']);
+      expect(q.yourAnswer).not.toBe(q.correctAnswer);
+      expect(q).toMatchObject({ status: 'active', explanationStatus: 'ready' });
+      const parts = [q.text, q.explanation!, q.hint!, ...q.options.map((o) => o.text)].flatMap(splitMath).filter((p) => p.type === 'math');
+      for (const p of parts) expect(q.math).toHaveProperty([p.value]);
+    }
+    expect((await call('GET', '/v1/insight', { token: first.token })).json.enough).toBe(true);
+    const again = await enter();
+    expect((await list(again.token)).length).toBe(questions.length);
+    await call('DELETE', '/v1/me', { token: again.token });
+    expect((await list((await enter()).token)).length).toBe(questions.length);
   });
   it('oturumsuz istek ve çıkıştan sonraki istek reddedilir', async () => {
     expect((await call('GET', '/v1/me')).status).toBe(401);

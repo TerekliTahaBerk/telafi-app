@@ -23,3 +23,11 @@ Geri alınabilir kararlar, en yenisi altta. Her satır: tarih, karar, neden.
 - Aynı Apple aboneliği iki Telafi hesabını açamaz; ilk hesap silindiyse yeni hesaba geçer.
 - App Store Connect uygulama kimliği 6850419592, SKU telafi-ios. Çin (anakara) dağıtım dışı: ek güvenlik ve yapay zekâ beyanı istiyor.
 - İlk sürüm yalnızca Türkiye mağazasında. Sınavlar Türkiye'ye ait; AB için gereken DSA satıcı beyanı da hesapta yok. App Store Connect'ten sonradan genişletilebilir.
+- Kullanıcı başına 30 günde en çok 150 (Plus'ta 2500) yapay zekâ çağrısı yapılır. Soru hakkından düşmeyen okuma hataları ve yeniden yazılan açıklamalar sınırsız para harcatmasın diye.
+- Bitmiş bir dönemin iadesi süren aboneliği kapatmaz. Fotoğraf olarak yalnızca JPEG, PNG, WebP ve HEIF kabul edilir.
+- Yarım saatten uzun süren okuma, açıklama ve PDF işi başarısız sayılır; kullanıcı yeniden deneyebilir.
+- Veli bağlantısı öğrenci 18 yaşını geçince kapanır; yoksa veli bir yetişkinin hesabını silebilirdi.
+- İnceleme hesabını sunucu 13 kendi sorumuzla doldurur. Yapay zekâ izni kapalı bırakılır; inceleyen izin ekranını görsün.
+- App Store derlemesi EAS yerine `scripts/ios-release.sh` ile bu Mac'te, temiz bir kopyadan alınır. EAS hesabı ya da ücret gerekmez.
+- Sürüm onaylanınca kendiliğinden yayına çıkmaz; "Manually release this version" seçili.
+- İki abonelik ürünü aynı seviyede. İngilizce metin hem ABD hem Birleşik Krallık yerelinde var.

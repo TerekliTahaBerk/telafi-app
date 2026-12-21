@@ -110,7 +110,7 @@ Kaynak: [Complying with encryption export regulations](https://developer.apple.c
 
 Uygulama iletişimde HTTPS'i, oturum anahtarını saklamak için de Keychain'i kullanıyor. İkisi de işletim sisteminin parçası, kendi yazdığımız bir şifreleme yok. Taslak cevap: muaf olmayan şifreleme kullanılmıyor.
 
-- Bunun için `apps/mobile/app.json` içinde `ios.config.usesNonExemptEncryption: false` olmalı. 22 Aralık 2026'da henüz yoktu.
+- Bunun için `apps/mobile/app.json` içinde `ios.config.usesNonExemptEncryption: false` olmalı. Bu satır eklendi.
 - Apple, muaf kullanımda da ABD'ye yıl sonu bildirimi gerekebileceğini yazıyor. Bunun gerekip gerekmediğini kontrol etmedik.
 
 ## Ekran görüntüleri
@@ -121,7 +121,7 @@ Başlıklar ve sıra `store/screenshots.json` içinde. Apple 1-10 görüntü ist
 
 - [ ] `SUPPORT_EMAIL` ve `SELLER_NAME` onaylandı, sunucuya girildi
 - [ ] `REVIEW_EMAIL` ve `REVIEW_CODE` sunucuya ve App Store Connect'e girildi (`store/review-notes.md`)
-- [ ] İnceleme hesabında yetişkin doğum yılı ve birkaç örnek soru var
+- [ ] İnceleme hesabıyla bir kez girildi; örnek soruları sunucu kendisi ekler
 - [ ] Hukuki sayfalar yayında ve beş dilde açılıyor
 - [ ] Gizlilik etiketi, yaş sınıfı, içerik hakları ve şifreleme cevapları onaylandı
 - [ ] Hetzner, Anthropic ve Resend ile veri işleme sözleşmeleri ve KVKK m. 9'daki yurt dışı aktarım yükümlülüğü bir avukatla konuşuldu
