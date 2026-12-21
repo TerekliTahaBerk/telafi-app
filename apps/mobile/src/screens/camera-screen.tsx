@@ -2,7 +2,6 @@ import { CameraView, useCameraPermissions } from 'expo-camera';
 import { Image } from 'expo-image';
 import { launchImageLibraryAsync } from 'expo-image-picker';
 import { useIsFocused, useRouter } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Linking, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -93,7 +92,6 @@ export function CameraScreen() {
   const bounds = area && (picked ? shownRect(area, picked, 'contain') : { x: 8, y: insets.top + 60, w: area.w - 16, h: area.h - insets.top - 120 });
   return (
     <View style={styles.fill}>
-      <StatusBar style="light" />
       <View
         style={styles.fill}
         onLayout={({ nativeEvent: { layout } }) => {

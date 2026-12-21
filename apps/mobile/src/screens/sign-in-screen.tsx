@@ -54,5 +54,5 @@ const styles = StyleSheet.create({
   title: { marginTop: 4 },
   body: { marginTop: 14, marginBottom: 28 },
   legal: { marginTop: 16, marginBottom: 12 },
-  link: { textDecorationLine: 'underline', color: C.ink },
+  link: { textDecorationLine: 'underline', color: C.blue },
 });

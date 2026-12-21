@@ -7,9 +7,9 @@ import { me, question } from './test-data';
 
 describe('kayıt ve izinler', () => {
   it('eksik adımı sırasıyla ister', () => {
-    expect(nextStep(me({ birthYear: null }))).toBe('/onboarding/birth-year');
-    expect(nextStep(me({ isMinor: true, guardian: { status: 'missing', email: null }, exam: null }))).toBe('/onboarding/guardian');
-    expect(nextStep(me({ exam: null }))).toBe('/onboarding/exam');
+    expect(nextStep(me({ birthYear: null }))).toBe('birth-year');
+    expect(nextStep(me({ isMinor: true, guardian: { status: 'missing', email: null }, exam: null }))).toBe('guardian');
+    expect(nextStep(me({ exam: null }))).toBe('exam');
     expect(nextStep(me({ isMinor: true, guardian: { status: 'pending', email: 'v@b.test' } }))).toBeNull();
   });
   it('kamera veli onayı, izin ve haktan sonra açılır', () => {

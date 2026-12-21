@@ -1,5 +1,4 @@
 import { zEmail } from '@telafi/shared';
-import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { BackLink, Button } from '@/components/buttons';
@@ -10,13 +9,11 @@ import { api } from '@/data/api';
 import { setMe, useMe } from '@/data/session';
 import { useAction } from '@/hooks/use-action';
 import { useT } from '@/i18n';
-import { nextStep } from '@/lib/access';
 import { C } from '@/theme';
 
 const SEES = ['guardian.sees.1', 'guardian.sees.2', 'guardian.sees.3'] as const;
 
-export function GuardianScreen({ onboarding }: { onboarding?: boolean }) {
-  const router = useRouter();
+export function GuardianScreen({ onDone, onBack }: { onDone: () => void; onBack: () => void }) {
   const { t } = useT();
   const me = useMe();
   const [email, setEmail] = useState(me?.guardian.email ?? '');
@@ -28,16 +25,14 @@ export function GuardianScreen({ onboarding }: { onboarding?: boolean }) {
     setInvalid(!parsed.success);
     if (!parsed.success) return;
     void run(async () => {
-      const next = await api.guardian(parsed.data);
-      setMe(next);
-      if (onboarding) router.push(nextStep(next) ?? '/onboarding/exam');
-      else router.back();
+      setMe(await api.guardian(parsed.data));
+      onDone();
     });
   };
 
   return (
     <Screen footer={<Button label={t('guardian.send')} onPress={send} busy={busy} />}>
-      <BackLink onPress={() => (router.canGoBack() ? router.back() : router.replace('/onboarding/birth-year'))} />
+      <BackLink onPress={onBack} />
       <Head style={styles.title}>{t('guardian.title')}</Head>
       <Lead style={styles.body}>{t('guardian.body')}</Lead>
       <Field

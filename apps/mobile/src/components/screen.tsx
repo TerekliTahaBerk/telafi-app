@@ -17,10 +17,10 @@ type Props = {
 export function Screen({ children, footer, tabs, bleed, style }: Props) {
   const insets = useSafeAreaInsets();
   return (
-    <KeyboardAvoidingView style={styles.fill} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+    <KeyboardAvoidingView style={[styles.fill, !bleed && { paddingTop: insets.top }]} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
       <ScrollView
         style={styles.fill} keyboardShouldPersistTaps="handled" keyboardDismissMode="interactive" contentInsetAdjustmentBehavior="never" alwaysBounceVertical={false}
-        contentContainerStyle={[styles.content, { paddingTop: bleed ? 0 : insets.top + 5, paddingBottom: tabs ? 16 : Math.max(insets.bottom, 20) + 4 }, style]}
+        contentContainerStyle={[styles.content, { paddingTop: bleed ? 0 : 5, paddingBottom: tabs ? 16 : Math.max(insets.bottom, 20) + 4 }, style]}
       >
         {children}
         {footer ? <View style={styles.footer}>{footer}</View> : null}

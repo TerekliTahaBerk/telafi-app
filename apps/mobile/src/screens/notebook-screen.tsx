@@ -45,13 +45,13 @@ export function NotebookScreen() {
 
   return (
     <Screen tabs>
-      <View style={styles.top}>
+      {(subject || !loaded) && <View style={styles.top}>
         <View style={styles.logo} accessible accessibilityLabel="Telafi">
           <LogoMark />
           <Head size={20} accessibilityRole="text" style={styles.brand}>Telafi</Head>
         </View>
         {me?.exam && <TextLink label={phrases.exam(me)} onPress={() => router.push('/exam')} />}
-      </View>
+      </View>}
       {subject ? <Subject subject={subject} subjects={subjects} onChoose={setChosen} notices={notices} />
         : loaded ? <Empty notices={notices} />
         : error ? <StateView title={t('main.failed')} body={t(errorKey(error))} main={{ label: t('retry'), onPress: () => void sync() }} />
@@ -117,7 +117,7 @@ function Empty({ notices }: { notices: React.ReactNode }) {
       <Lead style={styles.emptyBody}>{t('empty.body')}</Lead>
       <Bleed style={styles.emptyRows}>
         <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-          {Array.from({ length: 4 }, (_, i) => (
+          {Array.from({ length: 5 }, (_, i) => (
             <View key={i} style={[styles.emptyRow, striped(i)]}>{Array.from({ length: 11 }, (_, k) => <Dot key={k} size={22} tone={FAINT} />)}</View>
           ))}
         </View>
@@ -144,7 +144,7 @@ const styles = StyleSheet.create({
   hint: { marginTop: 12 },
   notices: { marginTop: 12 },
   pressed: { opacity: 0.7 },
-  emptyTitle: { marginTop: 16 },
+  emptyTitle: { marginTop: 20 },
   emptyBody: { marginTop: 14 },
   emptyRows: { marginTop: 28, borderTopWidth: 1, borderTopColor: C.pinkLine },
   emptyRow: { height: 58, paddingHorizontal: EDGE, flexDirection: 'row', alignItems: 'center', gap: 8, overflow: 'hidden', borderBottomWidth: 1, borderBottomColor: C.pinkLine },

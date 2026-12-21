@@ -1,5 +1,4 @@
 import { EXAMS, type Exam, TRACKS } from '@telafi/shared';
-import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { BackLink, Button } from '@/components/buttons';
@@ -13,8 +12,7 @@ import { useAction } from '@/hooks/use-action';
 import { useT } from '@/i18n';
 import { C } from '@/theme';
 
-export function ExamScreen({ onboarding }: { onboarding?: boolean }) {
-  const router = useRouter();
+export function ExamScreen({ onDone, onBack }: { onDone?: () => void; onBack: () => void }) {
   const { t } = useT();
   const me = useMe();
   const [exam, setExam] = useState<Exam | null>(me?.exam ?? null);
@@ -23,14 +21,13 @@ export function ExamScreen({ onboarding }: { onboarding?: boolean }) {
 
   const choose = (e: Exam) => { if (e !== exam) { setExam(e); setTrack(null); } };
   const save = () => void run(async () => {
-    // Kayıtta sınav seçilince kök düzen defteri açar.
     setMe(await api.updateMe({ exam: exam!, track }));
-    if (!onboarding) router.back();
+    onDone?.();
   });
 
   return (
     <Screen footer={<><ErrorText text={error} /><Button label={t('continue')} onPress={save} busy={busy} disabled={!exam || !track} /></>}>
-      <BackLink onPress={() => (router.canGoBack() ? router.back() : router.replace('/onboarding/birth-year'))} />
+      <BackLink onPress={onBack} />
       <Head size={34} style={styles.title}>{t('exam.title')}</Head>
       <Bleed style={styles.list}>
         <View accessibilityRole="radiogroup">

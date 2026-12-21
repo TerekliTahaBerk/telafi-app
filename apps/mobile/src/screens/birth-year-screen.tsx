@@ -1,4 +1,3 @@
-import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -10,7 +9,6 @@ import { api } from '@/data/api';
 import { setMe, signOut, useMe } from '@/data/session';
 import { useAction } from '@/hooks/use-action';
 import { useT } from '@/i18n';
-import { nextStep } from '@/lib/access';
 import { C, EDGE } from '@/theme';
 
 const NOW = new Date().getFullYear();
@@ -19,8 +17,7 @@ const ROW = 58;
 /** Liste, sınava girenlerin çoğunun doğum yılını gösterecek yerden açılır. */
 const FIRST_SHOWN = YEARS.indexOf(NOW - 20);
 
-export function BirthYearScreen() {
-  const router = useRouter();
+export function BirthYearScreen({ onDone }: { onDone: () => void }) {
   const { t } = useT();
   const me = useMe();
   const insets = useSafeAreaInsets();
@@ -28,9 +25,8 @@ export function BirthYearScreen() {
   const { run, busy, code, error } = useAction();
 
   const save = () => void run(async () => {
-    const next = await api.updateMe({ birthYear: year! });
-    setMe(next);
-    router.push(nextStep(next) ?? '/onboarding/exam');
+    setMe(await api.updateMe({ birthYear: year! }));
+    onDone();
   });
 
   return (

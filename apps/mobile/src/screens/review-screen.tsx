@@ -80,7 +80,7 @@ export function ReviewScreen({ question, onRetake }: { question: Question; onRet
           <View key={m.level} style={styles.metaRow}>
             <Txt color={C.muted} style={styles.metaLabel}>{t(m.label)}</Txt>
             <Txt weight={600} style={styles.fill} color={m.value === t('review.none') ? C.redText : C.ink}>{m.value}</Txt>
-            <TextLink label={t(m.value === t('review.none') ? 'review.choose' : 'change')} onPress={() => setPicking(m.level)} />
+            <TextLink label={t(m.value === t('review.none') ? 'review.choose' : 'change')} about={t(m.label)} onPress={() => setPicking(m.level)} />
           </View>
         ))}
       </View>

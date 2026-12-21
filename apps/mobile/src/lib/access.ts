@@ -1,10 +1,11 @@
 import type { ErrorCode, Me } from '@telafi/shared';
 
-/** Kayıt bitmeden açılacak sıradaki ekran; bittiyse null. */
-export function nextStep(me: Me): '/onboarding/birth-year' | '/onboarding/guardian' | '/onboarding/exam' | null {
-  if (me.birthYear === null) return '/onboarding/birth-year';
-  if (me.isMinor && me.guardian.status === 'missing') return '/onboarding/guardian';
-  if (me.exam === null) return '/onboarding/exam';
+export type Step = 'birth-year' | 'guardian' | 'exam';
+/** Kaydın eksik kalan ilk adımı; bittiyse null. */
+export function nextStep(me: Me): Step | null {
+  if (me.birthYear === null) return 'birth-year';
+  if (me.isMinor && me.guardian.status === 'missing') return 'guardian';
+  if (me.exam === null) return 'exam';
   return null;
 }
 

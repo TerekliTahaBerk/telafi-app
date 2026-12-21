@@ -8,7 +8,6 @@ import { STIXTwoText_700Bold } from '@expo-google-fonts/stix-two-text/700Bold';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { useMe } from '@/data/session';
 import { useAppServices } from '@/hooks/use-app-services';
@@ -33,26 +32,23 @@ export default function RootLayout() {
   if (!show) return null;
 
   return (
-    <>
-      <StatusBar style="dark" />
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: C.white } }}>
-        <Stack.Protected guard={ready} redirectTo={start}>
-          <Stack.Screen name="(tabs)" />
-          <Stack.Screen name="camera" options={{ gestureEnabled: false, animation: 'fade', contentStyle: { backgroundColor: C.ink } }} />
-          <Stack.Screen name="added/[id]" options={{ gestureEnabled: false }} />
-          <Stack.Screen name="plus" options={{ presentation: 'modal' }} />
-          {['ai-consent', 'guardian-status', 'guardian', 'exam', 'queue', 'capture/[id]', 'reason/[id]', 'topic/[id]', 'question/[id]', 'practice', 'booklet/[id]', 'limit', 'reminder', 'language', 'data', 'delete-account']
-            .map((name) => <Stack.Screen key={name} name={name} />)}
-        </Stack.Protected>
-        <Stack.Protected guard={!!me && !ready} redirectTo={start}>
-          <Stack.Screen name="onboarding" />
-        </Stack.Protected>
-        <Stack.Protected guard={!me} redirectTo={start}>
-          <Stack.Screen name="welcome" />
-          <Stack.Screen name="sign-in" />
-          <Stack.Screen name="code" />
-        </Stack.Protected>
-      </Stack>
-    </>
+    <Stack screenOptions={{ headerShown: false, statusBarStyle: 'dark', contentStyle: { backgroundColor: C.white } }}>
+      <Stack.Protected guard={ready} redirectTo={start}>
+        <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="camera" options={{ gestureEnabled: false, animation: 'fade', statusBarStyle: 'light', contentStyle: { backgroundColor: C.ink } }} />
+        <Stack.Screen name="added/[id]" options={{ gestureEnabled: false }} />
+        <Stack.Screen name="plus" options={{ presentation: 'modal' }} />
+        {['ai-consent', 'guardian-status', 'guardian', 'exam', 'queue', 'capture/[id]', 'reason/[id]', 'topic/[id]', 'question/[id]', 'practice', 'booklet/[id]', 'limit', 'reminder', 'language', 'data', 'delete-account']
+          .map((name) => <Stack.Screen key={name} name={name} />)}
+      </Stack.Protected>
+      <Stack.Protected guard={!!me && !ready} redirectTo={start}>
+        <Stack.Screen name="onboarding" />
+      </Stack.Protected>
+      <Stack.Protected guard={!me} redirectTo={start}>
+        <Stack.Screen name="welcome" />
+        <Stack.Screen name="sign-in" />
+        <Stack.Screen name="code" />
+      </Stack.Protected>
+    </Stack>
   );
 }

@@ -40,9 +40,9 @@ export function BackLink({ label, onPress }: { label?: string; onPress: () => vo
   );
 }
 
-export function TextLink({ label, onPress, size = 15, color = C.blue }: { label: string; onPress: () => void; size?: number; color?: string }) {
+export function TextLink({ label, onPress, size = 15, color = C.blue, about }: { label: string; onPress: () => void; size?: number; color?: string; about?: string }) {
   return (
-    <Pressable accessibilityRole="button" onPress={onPress} hitSlop={6} style={({ pressed }) => [styles.textLink, pressed && styles.pressed]}>
+    <Pressable accessibilityRole="button" accessibilityLabel={about ? `${about}: ${label}` : label} onPress={onPress} hitSlop={6} style={({ pressed }) => [styles.textLink, pressed && styles.pressed]}>
       <Txt size={size} weight={600} color={color}>{label}</Txt>
     </Pressable>
   );
