@@ -1,5 +1,58 @@
+import { BricolageGrotesque_700Bold } from '@expo-google-fonts/bricolage-grotesque/700Bold';
+import { Figtree_400Regular } from '@expo-google-fonts/figtree/400Regular';
+import { Figtree_500Medium } from '@expo-google-fonts/figtree/500Medium';
+import { Figtree_600SemiBold } from '@expo-google-fonts/figtree/600SemiBold';
+import { Figtree_700Bold } from '@expo-google-fonts/figtree/700Bold';
+import { STIXTwoText_400Regular } from '@expo-google-fonts/stix-two-text/400Regular';
+import { STIXTwoText_700Bold } from '@expo-google-fonts/stix-two-text/700Bold';
+import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
+import { useEffect } from 'react';
+import { useMe } from '@/data/session';
+import { useAppServices } from '@/hooks/use-app-services';
+import { applyDirection } from '@/i18n';
+import { nextStep } from '@/lib/access';
+import { C } from '@/theme';
+
+void SplashScreen.preventAutoHideAsync();
+void applyDirection();
+
+export const unstable_settings = { anchor: '(tabs)' };
 
 export default function RootLayout() {
-  return <Stack screenOptions={{ headerShown: false }} />;
+  const [loaded, failed] = useFonts({
+    BricolageGrotesque_700Bold, Figtree_400Regular, Figtree_500Medium, Figtree_600SemiBold, Figtree_700Bold, STIXTwoText_400Regular, STIXTwoText_700Bold,
+  });
+  const me = useMe();
+  const ready = !!me && nextStep(me) === null;
+  const show = loaded || !!failed;
+  useAppServices(ready && show);
+  useEffect(() => { if (show) void SplashScreen.hideAsync(); }, [show]);
+  if (!show) return null;
+
+  return (
+    <>
+      <StatusBar style="dark" />
+      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: C.white } }}>
+        <Stack.Protected guard={ready}>
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="camera" options={{ gestureEnabled: false, animation: 'fade', contentStyle: { backgroundColor: C.ink } }} />
+          <Stack.Screen name="added/[id]" options={{ gestureEnabled: false }} />
+          <Stack.Screen name="plus" options={{ presentation: 'modal' }} />
+          {['ai-consent', 'guardian-status', 'guardian', 'exam', 'queue', 'capture/[id]', 'reason/[id]', 'topic/[id]', 'question/[id]', 'practice', 'booklet/[id]', 'limit', 'reminder', 'language', 'data', 'delete-account']
+            .map((name) => <Stack.Screen key={name} name={name} />)}
+        </Stack.Protected>
+        <Stack.Protected guard={!!me && !ready}>
+          <Stack.Screen name="onboarding" />
+        </Stack.Protected>
+        <Stack.Protected guard={!me}>
+          <Stack.Screen name="welcome" />
+          <Stack.Screen name="sign-in" />
+          <Stack.Screen name="code" />
+        </Stack.Protected>
+      </Stack>
+    </>
+  );
 }

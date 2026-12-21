@@ -1,0 +1,85 @@
+import type { ErrorCode } from '@telafi/shared';
+import { randomUUID } from 'expo-crypto';
+import { Directory, File, Paths } from 'expo-file-system';
+import { queueStateFor, retryDelay } from '@/lib/access';
+import { api, failCode } from './api';
+import { local, type QueueItem } from './db';
+import { putQuestions } from './notebook';
+import { getMe, onSignOut, refreshMe } from './session';
+import { createStore } from './store';
+
+/** Fotoğraflar yüklenene kadar burada durur. Yol her açılışta yeniden kurulur: iOS uygulama klasörünün adını değiştirir. */
+const folder = () => new Directory(Paths.document, 'sira');
+export const queueFile = (item: Pick<QueueItem, 'file'>) => new File(folder(), item.file);
+
+const store = createStore<{ items: QueueItem[] }>({ items: local.queue() });
+export const useQueue = () => store.use().items;
+
+function save(item: QueueItem) {
+  local.saveQueueItem(item);
+  const rest = store.get().items.filter((i) => i.clientId !== item.clientId);
+  store.set({ items: [...rest, item].sort((a, b) => a.createdAt.localeCompare(b.createdAt)) });
+}
+export function removeFromQueue(clientId: string) {
+  const item = store.get().items.find((i) => i.clientId === clientId);
+  local.removeQueueItem(clientId);
+  store.set({ items: store.get().items.filter((i) => i.clientId !== clientId) });
+  if (item) {
+    const f = queueFile(item);
+    if (f.exists) f.delete();
+  }
+}
+
+export async function addPhoto(uri: string): Promise<string> {
+  const clientId = randomUUID();
+  const dir = folder();
+  if (!dir.exists) dir.create({ intermediates: true });
+  const item: QueueItem = { clientId, file: `${clientId}.jpg`, createdAt: new Date().toISOString(), state: 'waiting', reason: null, tries: 0 };
+  await new File(uri).move(queueFile(item));
+  save(item);
+  void runQueue();
+  return clientId;
+}
+
+let running = false;
+let timer: ReturnType<typeof setTimeout> | undefined;
+/** Sıradaki fotoğrafları eskiden yeniye yükler. `retryBlocked`: izin ya da hak açılmış olabilir. */
+export async function runQueue(retryBlocked = false) {
+  if (retryBlocked) for (const i of store.get().items) if (i.state === 'blocked') save({ ...i, state: 'waiting', reason: null });
+  if (running || !getMe()) return;
+  running = true;
+  clearTimeout(timer);
+  let uploaded = false;
+  try {
+    for (;;) {
+      const item = store.get().items.find((i) => i.state === 'waiting');
+      if (!item || !getMe()) break;
+      const file = queueFile(item);
+      if (!file.exists) { removeFromQueue(item.clientId); continue; }
+      try {
+        putQuestions([await api.upload(item.clientId, file)]);
+        removeFromQueue(item.clientId);
+        uploaded = true;
+      } catch (e) {
+        if (!getMe()) break;
+        const code = failCode(e);
+        const state = queueStateFor(code as ErrorCode | 'offline');
+        save({ ...item, state, reason: code, tries: item.tries + 1 });
+        if (state === 'waiting') {
+          timer = setTimeout(() => void runQueue(), retryDelay(item.tries));
+          break;
+        }
+      }
+    }
+  } finally {
+    running = false;
+  }
+  if (uploaded) void refreshMe().catch(() => {});
+}
+
+onSignOut(() => {
+  clearTimeout(timer);
+  store.set({ items: [] });
+  const dir = folder();
+  if (dir.exists) dir.delete();
+});

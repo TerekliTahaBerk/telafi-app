@@ -1,0 +1,12 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Telafi",
+    "NSCameraUsageDescription": "We use the camera to photograph the questions you add to your notebook.",
+    "NSPhotoLibraryUsageDescription": "So you can pick a question for your notebook from your photos.",
+    "NSMicrophoneUsageDescription": "Telafi doesn’t use the microphone or record sound.",
+    "NSFaceIDUsageDescription": "Telafi doesn’t use Face ID at the moment."
+  },
+  "android": {
+    "app_name": "Telafi"
+  }
+}

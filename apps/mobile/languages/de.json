@@ -1,0 +1,12 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Telafi",
+    "NSCameraUsageDescription": "Mit der Kamera fotografierst du die Aufgaben für dein Heft.",
+    "NSPhotoLibraryUsageDescription": "Damit du eine Aufgabe für dein Heft aus deinen Fotos wählen kannst.",
+    "NSMicrophoneUsageDescription": "Telafi nutzt das Mikrofon nicht und nimmt keinen Ton auf.",
+    "NSFaceIDUsageDescription": "Telafi nutzt Face ID derzeit nicht."
+  },
+  "android": {
+    "app_name": "Telafi"
+  }
+}

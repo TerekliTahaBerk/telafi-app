@@ -1,0 +1,80 @@
+import { describe, expect, it } from 'vitest';
+import { captureRoute, nextStep, queueStateFor, retryDelay } from './access';
+import { cropRect, dragCorner, MIN_FRAME, shownRect } from './crop';
+import { mathFlow } from './math-flow';
+import { draftOf, draftProblem, toConfirm, withExam } from './options';
+import { me, question } from './test-data';
+
+describe('kayıt ve izinler', () => {
+  it('eksik adımı sırasıyla ister', () => {
+    expect(nextStep(me({ birthYear: null }))).toBe('/onboarding/birth-year');
+    expect(nextStep(me({ isMinor: true, guardian: { status: 'missing', email: null }, exam: null }))).toBe('/onboarding/guardian');
+    expect(nextStep(me({ exam: null }))).toBe('/onboarding/exam');
+    expect(nextStep(me({ isMinor: true, guardian: { status: 'pending', email: 'v@b.test' } }))).toBeNull();
+  });
+  it('kamera veli onayı, izin ve haktan sonra açılır', () => {
+    const usage = { questions: 18, questionLimit: 20, pdfs: 0, pdfLimit: 1, resetsOn: '2027-01-01' };
+    expect(captureRoute(me({ isMinor: true, guardian: { status: 'pending', email: 'v@b.test' }, aiConsent: false }), 0)).toBe('/guardian-status');
+    expect(captureRoute(me({ aiConsent: false }), 0)).toBe('/ai-consent');
+    expect(captureRoute(me({ usage }), 2)).toBe('/limit');
+    expect(captureRoute(me({ usage }), 1)).toBe('/camera');
+  });
+  it('yüklenemeyen fotoğraf nedenine göre bekler, durur ya da geri çevrilir', () => {
+    expect((['offline', 'server', 'quota_questions', 'photo_invalid'] as const).map(queueStateFor)).toEqual(['waiting', 'waiting', 'blocked', 'rejected']);
+    expect([0, 1, 20].map(retryDelay)).toEqual([2000, 4000, 300_000]);
+  });
+});
+
+describe('kırpma', () => {
+  const view = { w: 390, h: 668 };
+  const frame = { x: 22, y: 226, w: 346, h: 206 };
+  it('kamera önizlemesinde görünen yeri keser', () => {
+    const photo = { w: 3024, h: 4032 };
+    const shown = shownRect(view, photo, 'cover');
+    expect(shown.h).toBeCloseTo(668);
+    expect(shown.x).toBeLessThan(0);
+    const r = cropRect(view, frame, photo, 'cover', 0);
+    expect(r.width / r.height).toBeCloseTo(346 / 206, 1);
+    expect(r.originX).toBe(Math.floor((22 - shown.x) * (3024 / shown.w)));
+  });
+  it('fotoğrafın dışına taşmaz', () => {
+    const photo = { w: 800, h: 400 };
+    expect(cropRect(view, shownRect(view, photo, 'contain'), photo, 'contain')).toEqual({ originX: 0, originY: 0, width: 800, height: 400 });
+  });
+  it('köşe çekince karşı köşe durur ve çerçeve çok küçülmez', () => {
+    const bounds = { x: 0, y: 0, w: 390, h: 668 };
+    expect(dragCorner(frame, 'br', 10, 20, bounds)).toEqual({ x: 22, y: 226, w: 356, h: 226 });
+    expect(dragCorner(frame, 'tl', 999, -999, bounds)).toEqual({ x: 22 + 346 - MIN_FRAME, y: 0, w: MIN_FRAME, h: 432 });
+  });
+});
+
+describe('onay formu', () => {
+  it('sınav değişince şık sayısı ve konu uyar', () => {
+    const d = withExam(draftOf(question({ options: [{ letter: 'A', text: '1' }], correctAnswer: 'E' }), 'YKS'), 'LGS');
+    expect(d.options.map((o) => o.letter)).toEqual(['A', 'B', 'C', 'D']);
+    expect(d).toMatchObject({ topicId: null, correctAnswer: null, yourAnswer: 'A' });
+    expect(draftProblem(d)).toBe('topic');
+  });
+  it('eksikleri sırayla söyler, boş bırakılan cevap kabul edilir', () => {
+    const d = draftOf(question({ yourAnswer: null }), 'YKS');
+    expect(draftProblem(d)).toBeNull();
+    expect(draftProblem({ ...d, text: '  ' })).toBe('text');
+    expect(draftProblem({ ...d, correctAnswer: null })).toBe('correct');
+    expect(draftProblem({ ...d, yourAnswer: 'B' })).toBe('same');
+    expect(toConfirm({ ...d, text: ' x ' }, 'sure', ' not ')).toMatchObject({ text: 'x', note: 'not', reason: 'sure' });
+  });
+});
+
+describe('soru metni akışı', () => {
+  const svg = { svg: '<svg/>', width: 2, height: 1, depth: 0.2 };
+  it('formül ile bitişik noktalama aynı sözcükte kalır', () => {
+    expect(mathFlow('Eğer $x$, ise', { x: svg })).toEqual([{ word: [{ text: 'Eğer' }] }, { word: [{ svg, display: false }, { text: ',' }] }, { word: [{ text: 'ise' }] }]);
+  });
+  it('ayrı satırdaki formül kendi anahtarıyla bulunur', () => {
+    const flow = mathFlow('Bul:\n$$x^2$$ kaçtır?', { '$$x^2': svg });
+    expect(flow.map((x) => ('break' in x ? '|' : 'svg' in x.word[0]! ? 'F' : x.word[0]!.text))).toEqual(['Bul:', '|', 'F', '|', 'kaçtır?']);
+  });
+  it('çizimi olmayan formül metniyle görünür', () => {
+    expect(mathFlow('$a$', {})).toEqual([{ word: [{ text: 'a' }] }]);
+  });
+});

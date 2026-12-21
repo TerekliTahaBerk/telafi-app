@@ -1,0 +1,12 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Telafi",
+    "NSCameraUsageDescription": "نستخدم الكاميرا لتصوير الأسئلة التي تضيفها إلى دفترك.",
+    "NSPhotoLibraryUsageDescription": "كي تختار سؤالًا لدفترك من صورك.",
+    "NSMicrophoneUsageDescription": "لا يستخدم Telafi الميكروفون ولا يسجّل الصوت.",
+    "NSFaceIDUsageDescription": "لا يستخدم Telafi ميزة Face ID حاليًا."
+  },
+  "android": {
+    "app_name": "Telafi"
+  }
+}

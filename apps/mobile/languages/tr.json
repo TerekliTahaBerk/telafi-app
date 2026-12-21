@@ -1,0 +1,12 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Telafi",
+    "NSCameraUsageDescription": "Defterine ekleyeceğin soruyu çekmek için kamerayı kullanırız.",
+    "NSPhotoLibraryUsageDescription": "Defterine ekleyeceğin soruyu galerinden seçebilmen için.",
+    "NSMicrophoneUsageDescription": "Telafi mikrofonu kullanmaz ve ses kaydetmez.",
+    "NSFaceIDUsageDescription": "Telafi şu an Face ID kullanmaz."
+  },
+  "android": {
+    "app_name": "Telafi"
+  }
+}

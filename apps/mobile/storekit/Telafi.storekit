@@ -1,0 +1,107 @@
+{
+  "identifier": "7E1AF1A0",
+  "nonRenewingSubscriptions": [],
+  "products": [],
+  "settings": {
+    "_applicationInternalID": "6850419592",
+    "_failTransactionsEnabled": false,
+    "_locale": "tr",
+    "_storefront": "TUR",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [
+    {
+      "id": "21500001",
+      "localizations": [],
+      "name": "Telafi Plus",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "599.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "6500000001",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Ayda 500 soru, ders ders içgörü, PDF",
+              "displayName": "Yıllık Plus",
+              "locale": "tr"
+            },
+            {
+              "description": "500 questions a month, insights, PDFs",
+              "displayName": "Plus Yearly",
+              "locale": "en_US"
+            },
+            {
+              "description": "500 Aufgaben im Monat, Auswertung, PDFs",
+              "displayName": "Plus Jahresabo",
+              "locale": "de"
+            },
+            {
+              "description": "500 سؤال في الشهر وتحليل لكل مادة وPDF",
+              "displayName": "Plus السنوي",
+              "locale": "ar_SA"
+            },
+            {
+              "description": "500 заданий в месяц, разбор и PDF",
+              "displayName": "Plus на год",
+              "locale": "ru"
+            }
+          ],
+          "productID": "com.digiones.telafi.plus.yillik",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Plus Yearly",
+          "subscriptionGroupID": "21500001",
+          "type": "RecurringSubscription"
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "99.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "6500000002",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Ayda 500 soru, ders ders içgörü, PDF",
+              "displayName": "Aylık Plus",
+              "locale": "tr"
+            },
+            {
+              "description": "500 questions a month, insights, PDFs",
+              "displayName": "Plus Monthly",
+              "locale": "en_US"
+            },
+            {
+              "description": "500 Aufgaben im Monat, Auswertung, PDFs",
+              "displayName": "Plus Monatsabo",
+              "locale": "de"
+            },
+            {
+              "description": "500 سؤال في الشهر وتحليل لكل مادة وPDF",
+              "displayName": "Plus الشهري",
+              "locale": "ar_SA"
+            },
+            {
+              "description": "500 заданий в месяц, разбор и PDF",
+              "displayName": "Plus на месяц",
+              "locale": "ru"
+            }
+          ],
+          "productID": "com.digiones.telafi.plus.aylik",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Plus Monthly",
+          "subscriptionGroupID": "21500001",
+          "type": "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

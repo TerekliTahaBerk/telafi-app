@@ -14,5 +14,9 @@
     "test": "npm run test --workspaces --if-present",
     "db:local": "bash scripts/db-local.sh",
     "secrets:check": "bash scripts/secrets-check.sh"
+  },
+  "overrides": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
   }
 }

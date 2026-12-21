@@ -1,0 +1,31 @@
+import type { ErrorCode, Me } from '@telafi/shared';
+
+/** Kayıt bitmeden açılacak sıradaki ekran; bittiyse null. */
+export function nextStep(me: Me): '/onboarding/birth-year' | '/onboarding/guardian' | '/onboarding/exam' | null {
+  if (me.birthYear === null) return '/onboarding/birth-year';
+  if (me.isMinor && me.guardian.status === 'missing') return '/onboarding/guardian';
+  if (me.exam === null) return '/onboarding/exam';
+  return null;
+}
+
+export const guardianBlocks = (me: Me) => me.isMinor && me.guardian.status !== 'approved';
+
+/** Kameraya giden yol. Defter hep açıktır; yalnızca fotoğraf ve yapay zekâ izne bağlıdır. */
+export function captureRoute(me: Me, waiting: number): '/guardian-status' | '/ai-consent' | '/limit' | '/camera' {
+  if (guardianBlocks(me)) return '/guardian-status';
+  if (!me.aiConsent) return '/ai-consent';
+  if (me.usage.questions + waiting >= me.usage.questionLimit) return '/limit';
+  return '/camera';
+}
+
+export type QueueState = 'waiting' | 'blocked' | 'rejected';
+/** Yüklenemeyen fotoğrafa ne olacak: bekle ve dene, izin ya da hak aç, yeniden çek. */
+export function queueStateFor(code: ErrorCode | 'offline'): QueueState {
+  switch (code) {
+    case 'quota_questions': case 'ai_consent_required': case 'guardian_required': return 'blocked';
+    case 'photo_invalid': case 'bad_request': return 'rejected';
+    default: return 'waiting';
+  }
+}
+/** Sunucu yanıt vermiyorsa denemelerin arası açılır, en çok 5 dakika. */
+export const retryDelay = (tries: number) => Math.min(5 * 60_000, 2000 * 2 ** Math.min(tries, 8));
