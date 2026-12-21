@@ -115,7 +115,7 @@ Uygulama iletişimde HTTPS'i, oturum anahtarını saklamak için de Keychain'i k
 
 ## Ekran görüntüleri
 
-Başlıklar ve sıra `store/screenshots.json` içinde. Apple 1-10 görüntü istiyor, png ya da jpg, saydamlık olmadan. 6,9 inç için boyutlar: 1260×2736, 1290×2796 ya da 1320×2868 ([kaynak](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications)). Uygulama iPad'i de desteklerse iPad görüntüsü de gerekir.
+Başlıklar ve sıra `store/screenshots.json` içinde. Apple 1-10 görüntü istiyor, png ya da jpg, saydamlık olmadan. Zorunlu olan orta boy ekran: 1206×2622 ya da 1179×2556. Büyük ekran seti (1320×2868) verilmezse 6,5 inç seti istenir, bu yüzden ikisini de hazırlıyoruz ([kaynak](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications)). Uygulama iPad'i de desteklerse iPad görüntüsü de gerekir.
 
 ## İncelemeye göndermeden önce
 
