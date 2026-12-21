@@ -12,4 +12,4 @@ Geri alınabilir kararlar, en yenisi altta. Her satır: tarih, karar, neden.
 - 2026-12-22: Giriş kodu maili kuyruğa girmeden doğrudan gönderilir. Kuyruğa girseydi kod veritabanında açık dururdu. Diğer mailler kuyrukta.
 - 2026-12-22: 18 altı biri doğum yılını sonradan 18 üstüne çeviremez; yoksa veli onayı atlanırdı.
 - 2026-12-22: Depo olarak Garage 2.6 (S3 uyumlu, tek düğüm) kullanılıyor. Dışarı açık değil, dosyalar API'nin kısa süreli imzalı adresiyle açılıyor.
-- 2026-12-22: YKS Yabancı Dil Testi (YDT) konu listesinde yok; soru tipleri resmî kaynaktan doğrulanamadı.
+- 2026-12-22: Konu listesi MEB ve ÖSYM kaynaklarından çıkarıldı (`docs/KONULAR.md`). ALES ile KPSS Türkçe, Matematik ve Güncel Bilgiler için ÖSYM yalnızca genel kapsam yayımlıyor; bu derslerin konu adları ve YDT soru tipleri çıkarım.

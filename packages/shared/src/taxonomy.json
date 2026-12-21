@@ -1672,6 +1672,70 @@
               ]
             }
           ]
+        },
+        {
+          "id": "YDT",
+          "name": "YDT",
+          "subjects": [
+            {
+              "id": "ydt-yabanci-dil",
+              "name": "Yabancı Dil",
+              "topics": [
+                {
+                  "id": "ydt-yabanci-dil-kelime-bilgisi",
+                  "name": "Kelime bilgisi"
+                },
+                {
+                  "id": "ydt-yabanci-dil-dil-bilgisi",
+                  "name": "Dil bilgisi"
+                },
+                {
+                  "id": "ydt-yabanci-dil-metinde-bosluk-doldurma",
+                  "name": "Metinde boşluk doldurma"
+                },
+                {
+                  "id": "ydt-yabanci-dil-cumle-tamamlama",
+                  "name": "Cümle tamamlama"
+                },
+                {
+                  "id": "ydt-yabanci-dil-okuma-parcasi",
+                  "name": "Okuma parçası"
+                },
+                {
+                  "id": "ydt-yabanci-dil-diyalog-tamamlama",
+                  "name": "Diyalog tamamlama"
+                },
+                {
+                  "id": "ydt-yabanci-dil-anlamca-en-yakin-cumle",
+                  "name": "Anlamca en yakın cümle"
+                },
+                {
+                  "id": "ydt-yabanci-dil-duruma-uygun-ifade",
+                  "name": "Duruma uygun ifade"
+                },
+                {
+                  "id": "ydt-yabanci-dil-paragraf-tamamlama",
+                  "name": "Paragraf tamamlama"
+                },
+                {
+                  "id": "ydt-yabanci-dil-yabanci-dilden-turkceye-ceviri",
+                  "name": "Yabancı dilden Türkçeye çeviri"
+                },
+                {
+                  "id": "ydt-yabanci-dil-turkceden-yabanci-dile-ceviri",
+                  "name": "Türkçeden yabancı dile çeviri"
+                },
+                {
+                  "id": "ydt-yabanci-dil-anlam-butunlugunu-bozan-cumle",
+                  "name": "Anlam bütünlüğünü bozan cümle"
+                },
+                {
+                  "id": "ydt-yabanci-dil-diger",
+                  "name": "Diğer"
+                }
+              ]
+            }
+          ]
         }
       ]
     },
