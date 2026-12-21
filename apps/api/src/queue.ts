@@ -1,0 +1,39 @@
+import { PgBoss } from 'pg-boss';
+import { env } from './env.ts';
+import { log } from './log.ts';
+
+export type Jobs = {
+  read: { questionId: string };
+  explain: { questionId: string };
+  insight: { userId: string; locale: string };
+  pdf: { pdfId: string };
+  /** Kuyruğa yalnızca mailin türü ve kimlikler girer; kod mailleri kuyruğa girmez. */
+  'pdf-mail': { pdfId: string; token: string };
+  'purge-files': { prefix: string };
+  cleanup: Record<string, never>;
+};
+export type JobName = keyof Jobs;
+export const JOB_NAMES: JobName[] = ['read', 'explain', 'insight', 'pdf', 'pdf-mail', 'purge-files', 'cleanup'];
+
+let boss: PgBoss | undefined;
+export async function startQueue() {
+  if (boss) return boss;
+  const b = new PgBoss({ connectionString: env.DATABASE_URL, max: 4 });
+  b.on('error', (e: Error) => log('error', 'queue', { message: e.message }));
+  await b.start();
+  for (const name of JOB_NAMES)
+    await b.createQueue(name, { retryLimit: 3, retryDelay: 5, retryBackoff: true, expireInSeconds: 300, deleteAfterSeconds: 86400 });
+  boss = b;
+  return b;
+}
+export async function stopQueue() {
+  await boss?.stop({ graceful: true, timeout: 10_000 });
+  boss = undefined;
+}
+
+/** Testler işi elle çalıştırmak için bunu değiştirir. */
+export let enqueue = async <N extends JobName>(name: N, data: Jobs[N]): Promise<void> => {
+  const b = await startQueue();
+  await b.send(name, data);
+};
+export const setEnqueue = (fn: typeof enqueue) => { enqueue = fn; };

@@ -1,0 +1,2741 @@
+{
+  "version": "2026-12-22",
+  "exams": [
+    {
+      "id": "YKS",
+      "optionCount": 5,
+      "sections": [
+        {
+          "id": "TYT",
+          "name": "TYT",
+          "subjects": [
+            {
+              "id": "tyt-turkce",
+              "name": "Türkçe",
+              "topics": [
+                {
+                  "id": "tyt-turkce-sozcukte-anlam",
+                  "name": "Sözcükte anlam"
+                },
+                {
+                  "id": "tyt-turkce-deyimler-ve-atasozleri",
+                  "name": "Deyimler ve atasözleri"
+                },
+                {
+                  "id": "tyt-turkce-cumlede-anlam",
+                  "name": "Cümlede anlam"
+                },
+                {
+                  "id": "tyt-turkce-paragraf",
+                  "name": "Paragraf"
+                },
+                {
+                  "id": "tyt-turkce-ses-bilgisi",
+                  "name": "Ses bilgisi"
+                },
+                {
+                  "id": "tyt-turkce-yazim-kurallari",
+                  "name": "Yazım kuralları"
+                },
+                {
+                  "id": "tyt-turkce-noktalama-isaretleri",
+                  "name": "Noktalama işaretleri"
+                },
+                {
+                  "id": "tyt-turkce-sozcukte-yapi",
+                  "name": "Sözcükte yapı"
+                },
+                {
+                  "id": "tyt-turkce-sozcuk-turleri",
+                  "name": "Sözcük türleri"
+                },
+                {
+                  "id": "tyt-turkce-tamlamalar",
+                  "name": "Tamlamalar"
+                },
+                {
+                  "id": "tyt-turkce-fiiller",
+                  "name": "Fiiller"
+                },
+                {
+                  "id": "tyt-turkce-fiilimsiler",
+                  "name": "Fiilimsiler"
+                },
+                {
+                  "id": "tyt-turkce-cumlenin-ogeleri",
+                  "name": "Cümlenin ögeleri"
+                },
+                {
+                  "id": "tyt-turkce-cumle-turleri",
+                  "name": "Cümle türleri"
+                },
+                {
+                  "id": "tyt-turkce-anlatim-bozuklugu",
+                  "name": "Anlatım bozukluğu"
+                },
+                {
+                  "id": "tyt-turkce-diger",
+                  "name": "Diğer"
+                }
+              ]
+            },
+            {
+              "id": "tyt-matematik",
+              "name": "Matematik",
+              "topics": [
+                {
+                  "id": "tyt-matematik-temel-kavramlar-ve-sayilar",
+                  "name": "Temel kavramlar ve sayılar"
+                },
+                {
+                  "id": "tyt-matematik-sayi-basamaklari",
+                  "name": "Sayı basamakları"
+                },
+                {
+                  "id": "tyt-matematik-bolme-ve-bolunebilme",
+                  "name": "Bölme ve bölünebilme"
+                },
+                {
+                  "id": "tyt-matematik-ebob-ve-ekok",
+                  "name": "EBOB ve EKOK"
+                },
+                {
+                  "id": "tyt-matematik-rasyonel-sayilar",
+                  "name": "Rasyonel sayılar"
+                },
+                {
+                  "id": "tyt-matematik-birinci-dereceden-denklemler",
+                  "name": "Birinci dereceden denklemler"
+                },
+                {
+                  "id": "tyt-matematik-esitsizlikler",
+                  "name": "Eşitsizlikler"
+                },
+                {
+                  "id": "tyt-matematik-mutlak-deger",
+                  "name": "Mutlak değer"
+                },
+                {
+                  "id": "tyt-matematik-uslu-sayilar",
+                  "name": "Üslü sayılar"
+                },
+                {
+                  "id": "tyt-matematik-koklu-sayilar",
+                  "name": "Köklü sayılar"
+                },
+                {
+                  "id": "tyt-matematik-carpanlara-ayirma",
+                  "name": "Çarpanlara ayırma"
+                },
+                {
+                  "id": "tyt-matematik-oran-ve-oranti",
+                  "name": "Oran ve orantı"
+                },
+                {
+                  "id": "tyt-matematik-problemler",
+                  "name": "Problemler"
+                },
+                {
+                  "id": "tyt-matematik-mantik",
+                  "name": "Mantık"
+                },
+                {
+                  "id": "tyt-matematik-kumeler",
+                  "name": "Kümeler"
+                },
+                {
+                  "id": "tyt-matematik-fonksiyonlar",
+                  "name": "Fonksiyonlar"
+                },
+                {
+                  "id": "tyt-matematik-polinomlar",
+                  "name": "Polinomlar"
+                },
+                {
+                  "id": "tyt-matematik-ikinci-dereceden-denklemler",
+                  "name": "İkinci dereceden denklemler"
+                },
+                {
+                  "id": "tyt-matematik-permutasyon-ve-kombinasyon",
+                  "name": "Permütasyon ve kombinasyon"
+                },
+                {
+                  "id": "tyt-matematik-binom-acilimi",
+                  "name": "Binom açılımı"
+                },
+                {
+                  "id": "tyt-matematik-olasilik",
+                  "name": "Olasılık"
+                },
+                {
+                  "id": "tyt-matematik-veri-ve-istatistik",
+                  "name": "Veri ve istatistik"
+                },
+                {
+                  "id": "tyt-matematik-dogruda-acilar",
+                  "name": "Doğruda açılar"
+                },
+                {
+                  "id": "tyt-matematik-ucgenler",
+                  "name": "Üçgenler"
+                },
+                {
+                  "id": "tyt-matematik-eslik-ve-benzerlik",
+                  "name": "Eşlik ve benzerlik"
+                },
+                {
+                  "id": "tyt-matematik-dik-ucgende-trigonometri",
+                  "name": "Dik üçgende trigonometri"
+                },
+                {
+                  "id": "tyt-matematik-cokgenler-ve-dortgenler",
+                  "name": "Çokgenler ve dörtgenler"
+                },
+                {
+                  "id": "tyt-matematik-cember-ve-daire",
+                  "name": "Çember ve daire"
+                },
+                {
+                  "id": "tyt-matematik-analitik-geometri",
+                  "name": "Analitik geometri"
+                },
+                {
+                  "id": "tyt-matematik-kati-cisimler",
+                  "name": "Katı cisimler"
+                },
+                {
+                  "id": "tyt-matematik-diger",
+                  "name": "Diğer"
+                }
+              ]
+            },
+            {
+              "id": "tyt-fizik",
+              "name": "Fizik",
+              "topics": [
+                {
+                  "id": "tyt-fizik-fizik-bilimine-giris",
+                  "name": "Fizik bilimine giriş"
+                },
+                {
+                  "id": "tyt-fizik-madde-ve-ozkutle",
+                  "name": "Madde ve özkütle"
+                },
+                {
+                  "id": "tyt-fizik-dayaniklilik",
+                  "name": "Dayanıklılık"
+                },
+                {
+                  "id": "tyt-fizik-yapisma-ve-birbirini-tutma",
+                  "name": "Yapışma ve birbirini tutma"
+                },
+                {
+                  "id": "tyt-fizik-hareket",
+                  "name": "Hareket"
+                },
+                {
+                  "id": "tyt-fizik-kuvvet-ve-newton-yasalari",
+                  "name": "Kuvvet ve Newton yasaları"
+                },
+                {
+                  "id": "tyt-fizik-surtunme-kuvveti",
+                  "name": "Sürtünme kuvveti"
+                },
+                {
+                  "id": "tyt-fizik-is-guc-ve-enerji",
+                  "name": "İş, güç ve enerji"
+                },
+                {
+                  "id": "tyt-fizik-enerji-kaynaklari",
+                  "name": "Enerji kaynakları"
+                },
+                {
+                  "id": "tyt-fizik-isi-sicaklik-ve-hal-degisimi",
+                  "name": "Isı, sıcaklık ve hâl değişimi"
+                },
+                {
+                  "id": "tyt-fizik-isi-iletimi",
+                  "name": "Isı iletimi"
+                },
+                {
+                  "id": "tyt-fizik-genlesme",
+                  "name": "Genleşme"
+                },
+                {
+                  "id": "tyt-fizik-elektrostatik",
+                  "name": "Elektrostatik"
+                },
+                {
+                  "id": "tyt-fizik-elektrik-akimi-ve-devreler",
+                  "name": "Elektrik akımı ve devreler"
+                },
+                {
+                  "id": "tyt-fizik-miknatis-ve-manyetik-alan",
+                  "name": "Mıknatıs ve manyetik alan"
+                },
+                {
+                  "id": "tyt-fizik-basinc",
+                  "name": "Basınç"
+                },
+                {
+                  "id": "tyt-fizik-kaldirma-kuvveti",
+                  "name": "Kaldırma kuvveti"
+                },
+                {
+                  "id": "tyt-fizik-dalgalarin-temel-ozellikleri",
+                  "name": "Dalgaların temel özellikleri"
+                },
+                {
+                  "id": "tyt-fizik-yay-ve-su-dalgalari",
+                  "name": "Yay ve su dalgaları"
+                },
+                {
+                  "id": "tyt-fizik-ses-ve-deprem-dalgalari",
+                  "name": "Ses ve deprem dalgaları"
+                },
+                {
+                  "id": "tyt-fizik-aydinlanma-ve-golge",
+                  "name": "Aydınlanma ve gölge"
+                },
+                {
+                  "id": "tyt-fizik-yansima-ve-aynalar",
+                  "name": "Yansıma ve aynalar"
+                },
+                {
+                  "id": "tyt-fizik-isigin-kirilmasi",
+                  "name": "Işığın kırılması"
+                },
+                {
+                  "id": "tyt-fizik-mercekler",
+                  "name": "Mercekler"
+                },
+                {
+                  "id": "tyt-fizik-prizma-ve-renk",
+                  "name": "Prizma ve renk"
+                },
+                {
+                  "id": "tyt-fizik-diger",
+                  "name": "Diğer"
+                }
+              ]
+            },
+            {
+              "id": "tyt-kimya",
+              "name": "Kimya",
+              "topics": [
+                {
+                  "id": "tyt-kimya-kimya-bilimi",
+                  "name": "Kimya bilimi"
+                },
+                {
+                  "id": "tyt-kimya-kimyanin-sembolik-dili",
+                  "name": "Kimyanın sembolik dili"
+                },
+                {
+                  "id": "tyt-kimya-atom-modelleri-ve-atomun-yapisi",
+                  "name": "Atom modelleri ve atomun yapısı"
+                },
+                {
+                  "id": "tyt-kimya-periyodik-sistem",
+                  "name": "Periyodik sistem"
+                },
+                {
+                  "id": "tyt-kimya-guclu-etkilesimler",
+                  "name": "Güçlü etkileşimler"
+                },
+                {
+                  "id": "tyt-kimya-zayif-etkilesimler",
+                  "name": "Zayıf etkileşimler"
+                },
+                {
+                  "id": "tyt-kimya-fiziksel-ve-kimyasal-degisimler",
+                  "name": "Fiziksel ve kimyasal değişimler"
+                },
+                {
+                  "id": "tyt-kimya-maddenin-halleri",
+                  "name": "Maddenin hâlleri"
+                },
+                {
+                  "id": "tyt-kimya-su-ve-cevre-kimyasi",
+                  "name": "Su ve çevre kimyası"
+                },
+                {
+                  "id": "tyt-kimya-kimyanin-temel-kanunlari",
+                  "name": "Kimyanın temel kanunları"
+                },
+                {
+                  "id": "tyt-kimya-mol-kavrami",
+                  "name": "Mol kavramı"
+                },
+                {
+                  "id": "tyt-kimya-kimyasal-tepkimeler",
+                  "name": "Kimyasal tepkimeler"
+                },
+                {
+                  "id": "tyt-kimya-kimyasal-hesaplamalar",
+                  "name": "Kimyasal hesaplamalar"
+                },
+                {
+                  "id": "tyt-kimya-karisimlar",
+                  "name": "Karışımlar"
+                },
+                {
+                  "id": "tyt-kimya-ayirma-ve-saflastirma",
+                  "name": "Ayırma ve saflaştırma"
+                },
+                {
+                  "id": "tyt-kimya-asitler-bazlar-ve-tuzlar",
+                  "name": "Asitler, bazlar ve tuzlar"
+                },
+                {
+                  "id": "tyt-kimya-kimya-her-yerde",
+                  "name": "Kimya her yerde"
+                },
+                {
+                  "id": "tyt-kimya-diger",
+                  "name": "Diğer"
+                }
+              ]
+            },
+            {
+              "id": "tyt-biyoloji",
+              "name": "Biyoloji",
+              "topics": [
+                {
+                  "id": "tyt-biyoloji-canlilarin-ortak-ozellikleri",
+                  "name": "Canlıların ortak özellikleri"
+                },
+                {
+                  "id": "tyt-biyoloji-canlilarin-temel-bilesikleri",
+                  "name": "Canlıların temel bileşikleri"
+                },
+                {
+                  "id": "tyt-biyoloji-hucre-ve-organeller",
+                  "name": "Hücre ve organeller"
+                },
+                {
+                  "id": "tyt-biyoloji-hucre-zarindan-madde-gecisi",
+                  "name": "Hücre zarından madde geçişi"
+                },
+                {
+                  "id": "tyt-biyoloji-canlilarin-siniflandirilmasi",
+                  "name": "Canlıların sınıflandırılması"
+                },
+                {
+                  "id": "tyt-biyoloji-canli-alemleri",
+                  "name": "Canlı âlemleri"
+                },
+                {
+                  "id": "tyt-biyoloji-mitoz-ve-eseysiz-ureme",
+                  "name": "Mitoz ve eşeysiz üreme"
+                },
+                {
+                  "id": "tyt-biyoloji-mayoz-ve-eseyli-ureme",
+                  "name": "Mayoz ve eşeyli üreme"
+                },
+                {
+                  "id": "tyt-biyoloji-kalitim",
+                  "name": "Kalıtım"
+                },
+                {
+                  "id": "tyt-biyoloji-ekosistem-ekolojisi",
+                  "name": "Ekosistem ekolojisi"
+                },
+                {
+                  "id": "tyt-biyoloji-guncel-cevre-sorunlari",
+                  "name": "Güncel çevre sorunları"
+                },
+                {
+                  "id": "tyt-biyoloji-diger",
+                  "name": "Diğer"
+                }
+              ]
+            },
+            {
+              "id": "tyt-tarih",
+              "name": "Tarih",
+              "topics": [
+                {
+                  "id": "tyt-tarih-tarih-ve-zaman",
+                  "name": "Tarih ve zaman"
+                },
+                {
+                  "id": "tyt-tarih-ilk-cag-uygarliklari",
+                  "name": "İlk Çağ uygarlıkları"
+                },
+                {
+                  "id": "tyt-tarih-orta-cagda-dunya",
+                  "name": "Orta Çağ’da dünya"
+                },
+                {
+                  "id": "tyt-tarih-islamiyet-oncesi-turk-tarihi",
+                  "name": "İslamiyet öncesi Türk tarihi"
+                },
+                {
+                  "id": "tyt-tarih-islam-medeniyetinin-dogusu",
+                  "name": "İslam medeniyetinin doğuşu"
+                },
+                {
+                  "id": "tyt-tarih-ilk-turk-islam-devletleri",
+                  "name": "İlk Türk İslam devletleri"
+                },
+                {
+                  "id": "tyt-tarih-turkiye-selcuklulari",
+                  "name": "Türkiye Selçukluları"
+                },
+                {
+                  "id": "tyt-tarih-osmanli-kurulus-donemi",
+                  "name": "Osmanlı kuruluş dönemi"
+                },
+                {
+                  "id": "tyt-tarih-osmanli-yukselme-donemi",
+                  "name": "Osmanlı yükselme dönemi"
+                },
+                {
+                  "id": "tyt-tarih-osmanli-kultur-ve-medeniyeti",
+                  "name": "Osmanlı kültür ve medeniyeti"
+                },
+                {
+                  "id": "tyt-tarih-osmanli-duraklama-ve-gerileme",
+                  "name": "Osmanlı duraklama ve gerileme"
+                },
+                {
+                  "id": "tyt-tarih-avrupadaki-gelismeler",
+                  "name": "Avrupa’daki gelişmeler"
+                },
+                {
+                  "id": "tyt-tarih-osmanlida-islahatlar",
+                  "name": "Osmanlı’da ıslahatlar"
+                },
+                {
+                  "id": "tyt-tarih-osmanli-dagilma-donemi",
+                  "name": "Osmanlı dağılma dönemi"
+                },
+                {
+                  "id": "tyt-tarih-birinci-dunya-savasi",
+                  "name": "Birinci Dünya Savaşı"
+                },
+                {
+                  "id": "tyt-tarih-milli-mucadele",
+                  "name": "Millî Mücadele"
+                },
+                {
+                  "id": "tyt-tarih-ataturk-ilke-ve-inkilaplari",
+                  "name": "Atatürk ilke ve inkılapları"
+                },
+                {
+                  "id": "tyt-tarih-ataturk-donemi-dis-politika",
+                  "name": "Atatürk Dönemi dış politika"
+                },
+                {
+                  "id": "tyt-tarih-ikinci-dunya-savasi-ve-sonrasi",
+                  "name": "İkinci Dünya Savaşı ve sonrası"
+                },
+                {
+                  "id": "tyt-tarih-diger",
+                  "name": "Diğer"
+                }
+              ]
+            },
+            {
+              "id": "tyt-cografya",
+              "name": "Coğrafya",
+              "topics": [
+                {
+                  "id": "tyt-cografya-cografyanin-konusu-ve-bolumleri",
+                  "name": "Coğrafyanın konusu ve bölümleri"
+                },
+                {
+                  "id": "tyt-cografya-dunyanin-sekli-ve-hareketleri",
+                  "name": "Dünya’nın şekli ve hareketleri"
+                },
+                {
+                  "id": "tyt-cografya-cografi-konum-ve-yerel-saat",
+                  "name": "Coğrafi konum ve yerel saat"
+                },
+                {
+                  "id": "tyt-cografya-harita-bilgisi",
+                  "name": "Harita bilgisi"
+                },
+                {
+                  "id": "tyt-cografya-atmosfer-ve-iklim-elemanlari",
+                  "name": "Atmosfer ve iklim elemanları"
+                },
+                {
+                  "id": "tyt-cografya-iklim-tipleri",
+                  "name": "İklim tipleri"
+                },
+                {
+                  "id": "tyt-cografya-ic-kuvvetler-ve-kayaclar",
+                  "name": "İç kuvvetler ve kayaçlar"
+                },
+                {
+                  "id": "tyt-cografya-dis-kuvvetler",
+                  "name": "Dış kuvvetler"
+                },
+                {
+                  "id": "tyt-cografya-turkiyenin-yer-sekilleri",
+                  "name": "Türkiye’nin yer şekilleri"
+                },
+                {
+                  "id": "tyt-cografya-su-varliklari",
+                  "name": "Su varlıkları"
+                },
+                {
+                  "id": "tyt-cografya-topraklar",
+                  "name": "Topraklar"
+                },
+                {
+                  "id": "tyt-cografya-bitki-ortusu",
+                  "name": "Bitki örtüsü"
+                },
+                {
+                  "id": "tyt-cografya-nufus",
+                  "name": "Nüfus"
+                },
+                {
+                  "id": "tyt-cografya-goc",
+                  "name": "Göç"
+                },
+                {
+                  "id": "tyt-cografya-yerlesme",
+                  "name": "Yerleşme"
+                },
+                {
+                  "id": "tyt-cografya-ekonomik-faaliyetler",
+                  "name": "Ekonomik faaliyetler"
+                },
+                {
+                  "id": "tyt-cografya-bolgeler-ve-ulkeler",
+                  "name": "Bölgeler ve ülkeler"
+                },
+                {
+                  "id": "tyt-cografya-uluslararasi-ulasim-hatlari",
+                  "name": "Uluslararası ulaşım hatları"
+                },
+                {
+                  "id": "tyt-cografya-dogal-cevre-ve-insan",
+                  "name": "Doğal çevre ve insan"
+                },
+                {
+                  "id": "tyt-cografya-dogal-afetler",
+                  "name": "Doğal afetler"
+                },
+                {
+                  "id": "tyt-cografya-diger",
+                  "name": "Diğer"
+                }
+              ]
+            },
+            {
+              "id": "tyt-felsefe",
+              "name": "Felsefe",
+              "topics": [
+                {
+                  "id": "tyt-felsefe-felsefeyi-tanima",
+                  "name": "Felsefeyi tanıma"
+                },
+                {
+                  "id": "tyt-felsefe-akil-yurutme-ve-arguman",
+                  "name": "Akıl yürütme ve argüman"
+                },
+                {
+                  "id": "tyt-felsefe-varlik-felsefesi",
+                  "name": "Varlık felsefesi"
+                },
+                {
+                  "id": "tyt-felsefe-bilgi-felsefesi",
+                  "name": "Bilgi felsefesi"
+                },
+                {
+                  "id": "tyt-felsefe-bilim-felsefesi",
+                  "name": "Bilim felsefesi"
+                },
+                {
+                  "id": "tyt-felsefe-ahlak-felsefesi",
+                  "name": "Ahlak felsefesi"
+                },
+                {
+                  "id": "tyt-felsefe-din-felsefesi",
+                  "name": "Din felsefesi"
+                },
+                {
+                  "id": "tyt-felsefe-siyaset-felsefesi",
+                  "name": "Siyaset felsefesi"
+                },
+                {
+                  "id": "tyt-felsefe-sanat-felsefesi",
+                  "name": "Sanat felsefesi"
+                },
+                {
+                  "id": "tyt-felsefe-filozoflar-ve-felsefe-tarihi",
+                  "name": "Filozoflar ve felsefe tarihi"
+                },
+                {
+                  "id": "tyt-felsefe-diger",
+                  "name": "Diğer"
+                }
+              ]
+            },
+            {
+              "id": "tyt-din-kulturu",
+              "name": "Din Kültürü ve Ahlak Bilgisi",
+              "topics": [
+                {
+                  "id": "tyt-din-kulturu-bilgi-ve-inanc",
+                  "name": "Bilgi ve inanç"
+                },
+                {
+                  "id": "tyt-din-kulturu-din-ve-islam",
+                  "name": "Din ve İslam"
+                },
+                {
+                  "id": "tyt-din-kulturu-islam-ve-ibadet",
+                  "name": "İslam ve ibadet"
+                },
+                {
+                  "id": "tyt-din-kulturu-genclik-ve-degerler",
+                  "name": "Gençlik ve değerler"
+                },
+                {
+                  "id": "tyt-din-kulturu-gonul-cografyamiz",
+                  "name": "Gönül coğrafyamız"
+                },
+                {
+                  "id": "tyt-din-kulturu-allah-insan-iliskisi",
+                  "name": "Allah insan ilişkisi"
+                },
+                {
+                  "id": "tyt-din-kulturu-hz-muhammed-ve-genclik",
+                  "name": "Hz. Muhammed ve gençlik"
+                },
+                {
+                  "id": "tyt-din-kulturu-din-ve-hayat",
+                  "name": "Din ve hayat"
+                },
+                {
+                  "id": "tyt-din-kulturu-ahlaki-tutum-ve-davranislar",
+                  "name": "Ahlaki tutum ve davranışlar"
+                },
+                {
+                  "id": "tyt-din-kulturu-islam-dusuncesinde-yorumlar",
+                  "name": "İslam düşüncesinde yorumlar"
+                },
+                {
+                  "id": "tyt-din-kulturu-diger",
+                  "name": "Diğer"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "AYT",
+          "name": "AYT",
+          "subjects": [
+            {
+              "id": "ayt-matematik",
+              "name": "Matematik",
+              "topics": [
+                {
+                  "id": "ayt-matematik-sayilar-ve-bolunebilme",
+                  "name": "Sayılar ve bölünebilme"
+                },
+                {
+                  "id": "ayt-matematik-mantik-ve-kumeler",
+                  "name": "Mantık ve kümeler"
+                },
+                {
+                  "id": "ayt-matematik-fonksiyonlar",
+                  "name": "Fonksiyonlar"
+                },
+                {
+                  "id": "ayt-matematik-polinomlar-ve-carpanlara-ayirma",
+                  "name": "Polinomlar ve çarpanlara ayırma"
+                },
+                {
+                  "id": "ayt-matematik-ikinci-dereceden-denklemler",
+                  "name": "İkinci dereceden denklemler"
+                },
+                {
+                  "id": "ayt-matematik-karmasik-sayilar",
+                  "name": "Karmaşık sayılar"
+                },
+                {
+                  "id": "ayt-matematik-parabol",
+                  "name": "Parabol"
+                },
+                {
+                  "id": "ayt-matematik-denklem-ve-esitsizlik-sistemleri",
+                  "name": "Denklem ve eşitsizlik sistemleri"
+                },
+                {
+                  "id": "ayt-matematik-permutasyon-ve-kombinasyon",
+                  "name": "Permütasyon ve kombinasyon"
+                },
+                {
+                  "id": "ayt-matematik-binom-acilimi",
+                  "name": "Binom açılımı"
+                },
+                {
+                  "id": "ayt-matematik-olasilik",
+                  "name": "Olasılık"
+                },
+                {
+                  "id": "ayt-matematik-trigonometri",
+                  "name": "Trigonometri"
+                },
+                {
+                  "id": "ayt-matematik-ustel-fonksiyon-ve-logaritma",
+                  "name": "Üstel fonksiyon ve logaritma"
+                },
+                {
+                  "id": "ayt-matematik-diziler",
+                  "name": "Diziler"
+                },
+                {
+                  "id": "ayt-matematik-limit-ve-sureklilik",
+                  "name": "Limit ve süreklilik"
+                },
+                {
+                  "id": "ayt-matematik-turev-alma-kurallari",
+                  "name": "Türev alma kuralları"
+                },
+                {
+                  "id": "ayt-matematik-turevin-uygulamalari",
+                  "name": "Türevin uygulamaları"
+                },
+                {
+                  "id": "ayt-matematik-belirsiz-integral",
+                  "name": "Belirsiz integral"
+                },
+                {
+                  "id": "ayt-matematik-belirli-integral-ve-alan",
+                  "name": "Belirli integral ve alan"
+                },
+                {
+                  "id": "ayt-matematik-ucgenler",
+                  "name": "Üçgenler"
+                },
+                {
+                  "id": "ayt-matematik-eslik-ve-benzerlik",
+                  "name": "Eşlik ve benzerlik"
+                },
+                {
+                  "id": "ayt-matematik-cokgenler-ve-dortgenler",
+                  "name": "Çokgenler ve dörtgenler"
+                },
+                {
+                  "id": "ayt-matematik-cember-ve-daire",
+                  "name": "Çember ve daire"
+                },
+                {
+                  "id": "ayt-matematik-dogrunun-analitik-incelenmesi",
+                  "name": "Doğrunun analitik incelenmesi"
+                },
+                {
+                  "id": "ayt-matematik-cemberin-analitik-incelenmesi",
+                  "name": "Çemberin analitik incelenmesi"
+                },
+                {
+                  "id": "ayt-matematik-donusum-geometrisi",
+                  "name": "Dönüşüm geometrisi"
+                },
+                {
+                  "id": "ayt-matematik-kati-cisimler",
+                  "name": "Katı cisimler"
+                },
+                {
+                  "id": "ayt-matematik-diger",
+                  "name": "Diğer"
+                }
+              ]
+            },
+            {
+              "id": "ayt-fizik",
+              "name": "Fizik",
+              "topics": [
+                {
+                  "id": "ayt-fizik-vektorler",
+                  "name": "Vektörler"
+                },
+                {
+                  "id": "ayt-fizik-bagil-hareket",
+                  "name": "Bağıl hareket"
+                },
+                {
+                  "id": "ayt-fizik-newtonin-hareket-yasalari",
+                  "name": "Newton’ın hareket yasaları"
+                },
+                {
+                  "id": "ayt-fizik-bir-boyutta-sabit-ivmeli-hareket",
+                  "name": "Bir boyutta sabit ivmeli hareket"
+                },
+                {
+                  "id": "ayt-fizik-iki-boyutta-hareket",
+                  "name": "İki boyutta hareket"
+                },
+                {
+                  "id": "ayt-fizik-enerji-ve-hareket",
+                  "name": "Enerji ve hareket"
+                },
+                {
+                  "id": "ayt-fizik-itme-ve-cizgisel-momentum",
+                  "name": "İtme ve çizgisel momentum"
+                },
+                {
+                  "id": "ayt-fizik-tork-ve-denge",
+                  "name": "Tork ve denge"
+                },
+                {
+                  "id": "ayt-fizik-basit-makineler",
+                  "name": "Basit makineler"
+                },
+                {
+                  "id": "ayt-fizik-elektriksel-kuvvet-ve-alan",
+                  "name": "Elektriksel kuvvet ve alan"
+                },
+                {
+                  "id": "ayt-fizik-elektriksel-potansiyel",
+                  "name": "Elektriksel potansiyel"
+                },
+                {
+                  "id": "ayt-fizik-duzgun-elektrik-alan-ve-siga",
+                  "name": "Düzgün elektrik alan ve sığa"
+                },
+                {
+                  "id": "ayt-fizik-manyetizma-ve-induklenme",
+                  "name": "Manyetizma ve indüklenme"
+                },
+                {
+                  "id": "ayt-fizik-alternatif-akim",
+                  "name": "Alternatif akım"
+                },
+                {
+                  "id": "ayt-fizik-transformatorler",
+                  "name": "Transformatörler"
+                },
+                {
+                  "id": "ayt-fizik-duzgun-cembersel-hareket",
+                  "name": "Düzgün çembersel hareket"
+                },
+                {
+                  "id": "ayt-fizik-donerek-oteleme-hareketi",
+                  "name": "Dönerek öteleme hareketi"
+                },
+                {
+                  "id": "ayt-fizik-acisal-momentum",
+                  "name": "Açısal momentum"
+                },
+                {
+                  "id": "ayt-fizik-kutle-cekimi-ve-kepler-kanunlari",
+                  "name": "Kütle çekimi ve Kepler kanunları"
+                },
+                {
+                  "id": "ayt-fizik-basit-harmonik-hareket",
+                  "name": "Basit harmonik hareket"
+                },
+                {
+                  "id": "ayt-fizik-kirinim-girisim-ve-doppler",
+                  "name": "Kırınım, girişim ve Doppler"
+                },
+                {
+                  "id": "ayt-fizik-elektromanyetik-dalgalar",
+                  "name": "Elektromanyetik dalgalar"
+                },
+                {
+                  "id": "ayt-fizik-atom-modelleri",
+                  "name": "Atom modelleri"
+                },
+                {
+                  "id": "ayt-fizik-buyuk-patlama-ve-evren",
+                  "name": "Büyük patlama ve evren"
+                },
+                {
+                  "id": "ayt-fizik-radyoaktivite",
+                  "name": "Radyoaktivite"
+                },
+                {
+                  "id": "ayt-fizik-ozel-gorelilik",
+                  "name": "Özel görelilik"
+                },
+                {
+                  "id": "ayt-fizik-kuantum-fizigine-giris",
+                  "name": "Kuantum fiziğine giriş"
+                },
+                {
+                  "id": "ayt-fizik-fotoelektrik-olayi",
+                  "name": "Fotoelektrik olayı"
+                },
+                {
+                  "id": "ayt-fizik-compton-ve-de-broglie",
+                  "name": "Compton ve de Broglie"
+                },
+                {
+                  "id": "ayt-fizik-modern-fizigin-uygulamalari",
+                  "name": "Modern fiziğin uygulamaları"
+                },
+                {
+                  "id": "ayt-fizik-diger",
+                  "name": "Diğer"
+                }
+              ]
+            },
+            {
+              "id": "ayt-kimya",
+              "name": "Kimya",
+              "topics": [
+                {
+                  "id": "ayt-kimya-modern-atom-teorisi",
+                  "name": "Modern atom teorisi"
+                },
+                {
+                  "id": "ayt-kimya-periyodik-ozellikler",
+                  "name": "Periyodik özellikler"
+                },
+                {
+                  "id": "ayt-kimya-yukseltgenme-basamaklari",
+                  "name": "Yükseltgenme basamakları"
+                },
+                {
+                  "id": "ayt-kimya-gazlar",
+                  "name": "Gazlar"
+                },
+                {
+                  "id": "ayt-kimya-cozeltiler-ve-derisim",
+                  "name": "Çözeltiler ve derişim"
+                },
+                {
+                  "id": "ayt-kimya-koligatif-ozellikler",
+                  "name": "Koligatif özellikler"
+                },
+                {
+                  "id": "ayt-kimya-cozunurluk",
+                  "name": "Çözünürlük"
+                },
+                {
+                  "id": "ayt-kimya-kimyasal-tepkimelerde-enerji",
+                  "name": "Kimyasal tepkimelerde enerji"
+                },
+                {
+                  "id": "ayt-kimya-kimyasal-tepkimelerde-hiz",
+                  "name": "Kimyasal tepkimelerde hız"
+                },
+                {
+                  "id": "ayt-kimya-kimyasal-denge",
+                  "name": "Kimyasal denge"
+                },
+                {
+                  "id": "ayt-kimya-asit-baz-dengesi",
+                  "name": "Asit-baz dengesi"
+                },
+                {
+                  "id": "ayt-kimya-cozunme-cokelme-dengesi",
+                  "name": "Çözünme-çökelme dengesi"
+                },
+                {
+                  "id": "ayt-kimya-redoks-tepkimeleri",
+                  "name": "Redoks tepkimeleri"
+                },
+                {
+                  "id": "ayt-kimya-elektrokimyasal-piller",
+                  "name": "Elektrokimyasal piller"
+                },
+                {
+                  "id": "ayt-kimya-elektroliz-ve-korozyon",
+                  "name": "Elektroliz ve korozyon"
+                },
+                {
+                  "id": "ayt-kimya-karbon-kimyasina-giris",
+                  "name": "Karbon kimyasına giriş"
+                },
+                {
+                  "id": "ayt-kimya-hibritlesme-ve-molekul-sekli",
+                  "name": "Hibritleşme ve molekül şekli"
+                },
+                {
+                  "id": "ayt-kimya-hidrokarbonlar",
+                  "name": "Hidrokarbonlar"
+                },
+                {
+                  "id": "ayt-kimya-alkoller-ve-eterler",
+                  "name": "Alkoller ve eterler"
+                },
+                {
+                  "id": "ayt-kimya-aldehitler-ve-ketonlar",
+                  "name": "Aldehitler ve ketonlar"
+                },
+                {
+                  "id": "ayt-kimya-karboksilik-asitler-ve-esterler",
+                  "name": "Karboksilik asitler ve esterler"
+                },
+                {
+                  "id": "ayt-kimya-enerji-kaynaklari-ve-nanobilim",
+                  "name": "Enerji kaynakları ve nanobilim"
+                },
+                {
+                  "id": "ayt-kimya-diger",
+                  "name": "Diğer"
+                }
+              ]
+            },
+            {
+              "id": "ayt-biyoloji",
+              "name": "Biyoloji",
+              "topics": [
+                {
+                  "id": "ayt-biyoloji-sinir-sistemi",
+                  "name": "Sinir sistemi"
+                },
+                {
+                  "id": "ayt-biyoloji-endokrin-sistem",
+                  "name": "Endokrin sistem"
+                },
+                {
+                  "id": "ayt-biyoloji-duyu-organlari",
+                  "name": "Duyu organları"
+                },
+                {
+                  "id": "ayt-biyoloji-destek-ve-hareket-sistemi",
+                  "name": "Destek ve hareket sistemi"
+                },
+                {
+                  "id": "ayt-biyoloji-sindirim-sistemi",
+                  "name": "Sindirim sistemi"
+                },
+                {
+                  "id": "ayt-biyoloji-dolasim-ve-bagisiklik-sistemi",
+                  "name": "Dolaşım ve bağışıklık sistemi"
+                },
+                {
+                  "id": "ayt-biyoloji-solunum-sistemi",
+                  "name": "Solunum sistemi"
+                },
+                {
+                  "id": "ayt-biyoloji-uriner-sistem",
+                  "name": "Üriner sistem"
+                },
+                {
+                  "id": "ayt-biyoloji-ureme-sistemi-ve-embriyo",
+                  "name": "Üreme sistemi ve embriyo"
+                },
+                {
+                  "id": "ayt-biyoloji-komunite-ekolojisi",
+                  "name": "Komünite ekolojisi"
+                },
+                {
+                  "id": "ayt-biyoloji-populasyon-ekolojisi",
+                  "name": "Popülasyon ekolojisi"
+                },
+                {
+                  "id": "ayt-biyoloji-nukleik-asitler",
+                  "name": "Nükleik asitler"
+                },
+                {
+                  "id": "ayt-biyoloji-genetik-sifre-ve-protein-sentezi",
+                  "name": "Genetik şifre ve protein sentezi"
+                },
+                {
+                  "id": "ayt-biyoloji-biyoteknoloji",
+                  "name": "Biyoteknoloji"
+                },
+                {
+                  "id": "ayt-biyoloji-canlilik-ve-enerji",
+                  "name": "Canlılık ve enerji"
+                },
+                {
+                  "id": "ayt-biyoloji-fotosentez",
+                  "name": "Fotosentez"
+                },
+                {
+                  "id": "ayt-biyoloji-kemosentez",
+                  "name": "Kemosentez"
+                },
+                {
+                  "id": "ayt-biyoloji-hucresel-solunum",
+                  "name": "Hücresel solunum"
+                },
+                {
+                  "id": "ayt-biyoloji-bitkilerin-yapisi",
+                  "name": "Bitkilerin yapısı"
+                },
+                {
+                  "id": "ayt-biyoloji-bitkilerde-madde-tasinmasi",
+                  "name": "Bitkilerde madde taşınması"
+                },
+                {
+                  "id": "ayt-biyoloji-bitkilerde-eseyli-ureme",
+                  "name": "Bitkilerde eşeyli üreme"
+                },
+                {
+                  "id": "ayt-biyoloji-canlilar-ve-cevre",
+                  "name": "Canlılar ve çevre"
+                },
+                {
+                  "id": "ayt-biyoloji-diger",
+                  "name": "Diğer"
+                }
+              ]
+            },
+            {
+              "id": "ayt-edebiyat",
+              "name": "Türk Dili ve Edebiyatı",
+              "topics": [
+                {
+                  "id": "ayt-edebiyat-anlam-bilgisi-ve-paragraf",
+                  "name": "Anlam bilgisi ve paragraf"
+                },
+                {
+                  "id": "ayt-edebiyat-dil-bilgisi",
+                  "name": "Dil bilgisi"
+                },
+                {
+                  "id": "ayt-edebiyat-edebiyat-ve-diger-alanlar",
+                  "name": "Edebiyat ve diğer alanlar"
+                },
+                {
+                  "id": "ayt-edebiyat-turkcenin-tarihi-gelisimi",
+                  "name": "Türkçenin tarihî gelişimi"
+                },
+                {
+                  "id": "ayt-edebiyat-siir-bilgisi",
+                  "name": "Şiir bilgisi"
+                },
+                {
+                  "id": "ayt-edebiyat-edebi-sanatlar",
+                  "name": "Edebî sanatlar"
+                },
+                {
+                  "id": "ayt-edebiyat-hikaye-ve-roman-turleri",
+                  "name": "Hikâye ve roman türleri"
+                },
+                {
+                  "id": "ayt-edebiyat-masal-fabl-destan-ve-efsane",
+                  "name": "Masal, fabl, destan ve efsane"
+                },
+                {
+                  "id": "ayt-edebiyat-tiyatro",
+                  "name": "Tiyatro"
+                },
+                {
+                  "id": "ayt-edebiyat-ogretici-metinler",
+                  "name": "Öğretici metinler"
+                },
+                {
+                  "id": "ayt-edebiyat-islamiyet-oncesi-turk-edebiyati",
+                  "name": "İslamiyet öncesi Türk edebiyatı"
+                },
+                {
+                  "id": "ayt-edebiyat-gecis-donemi-eserleri",
+                  "name": "Geçiş dönemi eserleri"
+                },
+                {
+                  "id": "ayt-edebiyat-halk-edebiyati",
+                  "name": "Halk edebiyatı"
+                },
+                {
+                  "id": "ayt-edebiyat-divan-edebiyati",
+                  "name": "Divan edebiyatı"
+                },
+                {
+                  "id": "ayt-edebiyat-tanzimat-edebiyati",
+                  "name": "Tanzimat edebiyatı"
+                },
+                {
+                  "id": "ayt-edebiyat-servetifunun-edebiyati",
+                  "name": "Servetifünun edebiyatı"
+                },
+                {
+                  "id": "ayt-edebiyat-fecriati-edebiyati",
+                  "name": "Fecriati edebiyatı"
+                },
+                {
+                  "id": "ayt-edebiyat-milli-edebiyat-donemi",
+                  "name": "Millî Edebiyat Dönemi"
+                },
+                {
+                  "id": "ayt-edebiyat-cumhuriyet-donemi-siiri",
+                  "name": "Cumhuriyet Dönemi şiiri"
+                },
+                {
+                  "id": "ayt-edebiyat-cumhuriyet-hikayesi-ve-romani",
+                  "name": "Cumhuriyet hikâyesi ve romanı"
+                },
+                {
+                  "id": "ayt-edebiyat-edebi-akimlar",
+                  "name": "Edebî akımlar"
+                },
+                {
+                  "id": "ayt-edebiyat-dunya-edebiyati",
+                  "name": "Dünya edebiyatı"
+                },
+                {
+                  "id": "ayt-edebiyat-turk-dunyasi-edebiyati",
+                  "name": "Türk dünyası edebiyatı"
+                },
+                {
+                  "id": "ayt-edebiyat-diger",
+                  "name": "Diğer"
+                }
+              ]
+            },
+            {
+              "id": "ayt-tarih",
+              "name": "Tarih",
+              "topics": [
+                {
+                  "id": "ayt-tarih-tarih-ve-zaman",
+                  "name": "Tarih ve zaman"
+                },
+                {
+                  "id": "ayt-tarih-ilk-cag-uygarliklari",
+                  "name": "İlk Çağ uygarlıkları"
+                },
+                {
+                  "id": "ayt-tarih-orta-cagda-dunya",
+                  "name": "Orta Çağ’da dünya"
+                },
+                {
+                  "id": "ayt-tarih-islamiyet-oncesi-turk-tarihi",
+                  "name": "İslamiyet öncesi Türk tarihi"
+                },
+                {
+                  "id": "ayt-tarih-islam-medeniyetinin-dogusu",
+                  "name": "İslam medeniyetinin doğuşu"
+                },
+                {
+                  "id": "ayt-tarih-ilk-turk-islam-devletleri",
+                  "name": "İlk Türk İslam devletleri"
+                },
+                {
+                  "id": "ayt-tarih-turkiye-selcuklulari",
+                  "name": "Türkiye Selçukluları"
+                },
+                {
+                  "id": "ayt-tarih-osmanli-kurulus-donemi",
+                  "name": "Osmanlı kuruluş dönemi"
+                },
+                {
+                  "id": "ayt-tarih-osmanli-yukselme-donemi",
+                  "name": "Osmanlı yükselme dönemi"
+                },
+                {
+                  "id": "ayt-tarih-osmanli-kultur-ve-medeniyeti",
+                  "name": "Osmanlı kültür ve medeniyeti"
+                },
+                {
+                  "id": "ayt-tarih-osmanli-duraklama-ve-gerileme",
+                  "name": "Osmanlı duraklama ve gerileme"
+                },
+                {
+                  "id": "ayt-tarih-avrupadaki-gelismeler",
+                  "name": "Avrupa’daki gelişmeler"
+                },
+                {
+                  "id": "ayt-tarih-osmanlida-islahatlar",
+                  "name": "Osmanlı’da ıslahatlar"
+                },
+                {
+                  "id": "ayt-tarih-osmanli-dagilma-donemi",
+                  "name": "Osmanlı dağılma dönemi"
+                },
+                {
+                  "id": "ayt-tarih-birinci-dunya-savasi",
+                  "name": "Birinci Dünya Savaşı"
+                },
+                {
+                  "id": "ayt-tarih-milli-mucadele-hazirlik-donemi",
+                  "name": "Millî Mücadele hazırlık dönemi"
+                },
+                {
+                  "id": "ayt-tarih-milli-mucadele-cepheleri",
+                  "name": "Millî Mücadele cepheleri"
+                },
+                {
+                  "id": "ayt-tarih-ataturk-ilkeleri",
+                  "name": "Atatürk ilkeleri"
+                },
+                {
+                  "id": "ayt-tarih-ataturk-donemi-inkilaplari",
+                  "name": "Atatürk Dönemi inkılapları"
+                },
+                {
+                  "id": "ayt-tarih-ataturk-donemi-ic-politika",
+                  "name": "Atatürk Dönemi iç politika"
+                },
+                {
+                  "id": "ayt-tarih-ataturk-donemi-dis-politika",
+                  "name": "Atatürk Dönemi dış politika"
+                },
+                {
+                  "id": "ayt-tarih-iki-savas-arasinda-dunya",
+                  "name": "İki savaş arasında dünya"
+                },
+                {
+                  "id": "ayt-tarih-ikinci-dunya-savasi",
+                  "name": "İkinci Dünya Savaşı"
+                },
+                {
+                  "id": "ayt-tarih-1945-1960-turkiye-ve-dunya",
+                  "name": "1945-1960 Türkiye ve dünya"
+                },
+                {
+                  "id": "ayt-tarih-1960-1990-turkiye-ve-dunya",
+                  "name": "1960-1990 Türkiye ve dünya"
+                },
+                {
+                  "id": "ayt-tarih-1990-sonrasi-turkiye-ve-dunya",
+                  "name": "1990 sonrası Türkiye ve dünya"
+                },
+                {
+                  "id": "ayt-tarih-diger",
+                  "name": "Diğer"
+                }
+              ]
+            },
+            {
+              "id": "ayt-cografya",
+              "name": "Coğrafya",
+              "topics": [
+                {
+                  "id": "ayt-cografya-harita-bilgisi",
+                  "name": "Harita bilgisi"
+                },
+                {
+                  "id": "ayt-cografya-iklim-ve-yer-sekilleri",
+                  "name": "İklim ve yer şekilleri"
+                },
+                {
+                  "id": "ayt-cografya-ekosistem-ve-biyocesitlilik",
+                  "name": "Ekosistem ve biyoçeşitlilik"
+                },
+                {
+                  "id": "ayt-cografya-madde-donguleri-ve-enerji-akisi",
+                  "name": "Madde döngüleri ve enerji akışı"
+                },
+                {
+                  "id": "ayt-cografya-dogal-sistemlerdeki-degisimler",
+                  "name": "Doğal sistemlerdeki değişimler"
+                },
+                {
+                  "id": "ayt-cografya-nufus-politikalari",
+                  "name": "Nüfus politikaları"
+                },
+                {
+                  "id": "ayt-cografya-sehirler-ve-fonksiyonlari",
+                  "name": "Şehirler ve fonksiyonları"
+                },
+                {
+                  "id": "ayt-cografya-goc-sehirlesme-ve-sanayilesme",
+                  "name": "Göç, şehirleşme ve sanayileşme"
+                },
+                {
+                  "id": "ayt-cografya-uretim-dagitim-ve-tuketim",
+                  "name": "Üretim, dağıtım ve tüketim"
+                },
+                {
+                  "id": "ayt-cografya-dogal-kaynaklar-ve-ekonomi",
+                  "name": "Doğal kaynaklar ve ekonomi"
+                },
+                {
+                  "id": "ayt-cografya-turkiyenin-ekonomi-politikalari",
+                  "name": "Türkiye’nin ekonomi politikaları"
+                },
+                {
+                  "id": "ayt-cografya-turkiyede-tarim-ve-hayvancilik",
+                  "name": "Türkiye’de tarım ve hayvancılık"
+                },
+                {
+                  "id": "ayt-cografya-turkiyede-maden-ve-enerji",
+                  "name": "Türkiye’de maden ve enerji"
+                },
+                {
+                  "id": "ayt-cografya-turkiyede-sanayi",
+                  "name": "Türkiye’de sanayi"
+                },
+                {
+                  "id": "ayt-cografya-ulasim",
+                  "name": "Ulaşım"
+                },
+                {
+                  "id": "ayt-cografya-ticaret",
+                  "name": "Ticaret"
+                },
+                {
+                  "id": "ayt-cografya-turizm",
+                  "name": "Turizm"
+                },
+                {
+                  "id": "ayt-cografya-bolgeler-ve-kalkinma-projeleri",
+                  "name": "Bölgeler ve kalkınma projeleri"
+                },
+                {
+                  "id": "ayt-cografya-kultur-bolgeleri",
+                  "name": "Kültür bölgeleri"
+                },
+                {
+                  "id": "ayt-cografya-turk-kulturunun-yayilisi",
+                  "name": "Türk kültürünün yayılışı"
+                },
+                {
+                  "id": "ayt-cografya-bolgesel-ve-kuresel-orgutler",
+                  "name": "Bölgesel ve küresel örgütler"
+                },
+                {
+                  "id": "ayt-cografya-ulkelerin-gelismislik-duzeyi",
+                  "name": "Ülkelerin gelişmişlik düzeyi"
+                },
+                {
+                  "id": "ayt-cografya-jeopolitik-konum",
+                  "name": "Jeopolitik konum"
+                },
+                {
+                  "id": "ayt-cografya-enerji-hatlari-ve-catismalar",
+                  "name": "Enerji hatları ve çatışmalar"
+                },
+                {
+                  "id": "ayt-cografya-cevre-sorunlari",
+                  "name": "Çevre sorunları"
+                },
+                {
+                  "id": "ayt-cografya-cevre-politikalari-ve-anlasmalar",
+                  "name": "Çevre politikaları ve anlaşmalar"
+                },
+                {
+                  "id": "ayt-cografya-diger",
+                  "name": "Diğer"
+                }
+              ]
+            },
+            {
+              "id": "ayt-felsefe-grubu",
+              "name": "Felsefe Grubu",
+              "topics": [
+                {
+                  "id": "ayt-felsefe-grubu-felsefeyi-tanima",
+                  "name": "Felsefeyi tanıma"
+                },
+                {
+                  "id": "ayt-felsefe-grubu-akil-yurutme-ve-arguman",
+                  "name": "Akıl yürütme ve argüman"
+                },
+                {
+                  "id": "ayt-felsefe-grubu-varlik-felsefesi",
+                  "name": "Varlık felsefesi"
+                },
+                {
+                  "id": "ayt-felsefe-grubu-bilgi-felsefesi",
+                  "name": "Bilgi felsefesi"
+                },
+                {
+                  "id": "ayt-felsefe-grubu-bilim-felsefesi",
+                  "name": "Bilim felsefesi"
+                },
+                {
+                  "id": "ayt-felsefe-grubu-ahlak-felsefesi",
+                  "name": "Ahlak felsefesi"
+                },
+                {
+                  "id": "ayt-felsefe-grubu-din-felsefesi",
+                  "name": "Din felsefesi"
+                },
+                {
+                  "id": "ayt-felsefe-grubu-siyaset-felsefesi",
+                  "name": "Siyaset felsefesi"
+                },
+                {
+                  "id": "ayt-felsefe-grubu-sanat-felsefesi",
+                  "name": "Sanat felsefesi"
+                },
+                {
+                  "id": "ayt-felsefe-grubu-mo-6-ms-2-yuzyil-felsefesi",
+                  "name": "MÖ 6. - MS 2. yüzyıl felsefesi"
+                },
+                {
+                  "id": "ayt-felsefe-grubu-ms-2-15-yuzyil-felsefesi",
+                  "name": "MS 2. - 15. yüzyıl felsefesi"
+                },
+                {
+                  "id": "ayt-felsefe-grubu-15-17-yuzyil-felsefesi",
+                  "name": "15. - 17. yüzyıl felsefesi"
+                },
+                {
+                  "id": "ayt-felsefe-grubu-18-19-yuzyil-felsefesi",
+                  "name": "18. - 19. yüzyıl felsefesi"
+                },
+                {
+                  "id": "ayt-felsefe-grubu-20-yuzyil-felsefesi",
+                  "name": "20. yüzyıl felsefesi"
+                },
+                {
+                  "id": "ayt-felsefe-grubu-mantiga-giris",
+                  "name": "Mantığa giriş"
+                },
+                {
+                  "id": "ayt-felsefe-grubu-klasik-mantik",
+                  "name": "Klasik mantık"
+                },
+                {
+                  "id": "ayt-felsefe-grubu-sembolik-mantik",
+                  "name": "Sembolik mantık"
+                },
+                {
+                  "id": "ayt-felsefe-grubu-psikoloji-bilimini-tanima",
+                  "name": "Psikoloji bilimini tanıma"
+                },
+                {
+                  "id": "ayt-felsefe-grubu-gelisim-zeka-ve-kisilik",
+                  "name": "Gelişim, zekâ ve kişilik"
+                },
+                {
+                  "id": "ayt-felsefe-grubu-ogrenme-ve-bellek",
+                  "name": "Öğrenme ve bellek"
+                },
+                {
+                  "id": "ayt-felsefe-grubu-uyum-stres-ve-sosyal-davranis",
+                  "name": "Uyum, stres ve sosyal davranış"
+                },
+                {
+                  "id": "ayt-felsefe-grubu-sosyolojiye-giris",
+                  "name": "Sosyolojiye giriş"
+                },
+                {
+                  "id": "ayt-felsefe-grubu-toplumsal-degisme-ve-gelisme",
+                  "name": "Toplumsal değişme ve gelişme"
+                },
+                {
+                  "id": "ayt-felsefe-grubu-kultur",
+                  "name": "Kültür"
+                },
+                {
+                  "id": "ayt-felsefe-grubu-toplumsal-yapi-ve-tabakalasma",
+                  "name": "Toplumsal yapı ve tabakalaşma"
+                },
+                {
+                  "id": "ayt-felsefe-grubu-toplumsal-kurumlar",
+                  "name": "Toplumsal kurumlar"
+                },
+                {
+                  "id": "ayt-felsefe-grubu-diger",
+                  "name": "Diğer"
+                }
+              ]
+            },
+            {
+              "id": "ayt-din-kulturu",
+              "name": "Din Kültürü ve Ahlak Bilgisi",
+              "topics": [
+                {
+                  "id": "ayt-din-kulturu-dunya-ve-ahiret",
+                  "name": "Dünya ve ahiret"
+                },
+                {
+                  "id": "ayt-din-kulturu-kurana-gore-hz-muhammed",
+                  "name": "Kur’an’a göre Hz. Muhammed"
+                },
+                {
+                  "id": "ayt-din-kulturu-kuranda-bazi-kavramlar",
+                  "name": "Kur’an’da bazı kavramlar"
+                },
+                {
+                  "id": "ayt-din-kulturu-inancla-ilgili-meseleler",
+                  "name": "İnançla ilgili meseleler"
+                },
+                {
+                  "id": "ayt-din-kulturu-yahudilik-ve-hristiyanlik",
+                  "name": "Yahudilik ve Hristiyanlık"
+                },
+                {
+                  "id": "ayt-din-kulturu-islam-ve-bilim",
+                  "name": "İslam ve bilim"
+                },
+                {
+                  "id": "ayt-din-kulturu-anadoluda-islam",
+                  "name": "Anadolu’da İslam"
+                },
+                {
+                  "id": "ayt-din-kulturu-tasavvufi-yorumlar",
+                  "name": "Tasavvufi yorumlar"
+                },
+                {
+                  "id": "ayt-din-kulturu-guncel-dini-meseleler",
+                  "name": "Güncel dinî meseleler"
+                },
+                {
+                  "id": "ayt-din-kulturu-hint-ve-cin-dinleri",
+                  "name": "Hint ve Çin dinleri"
+                },
+                {
+                  "id": "ayt-din-kulturu-diger",
+                  "name": "Diğer"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LGS",
+      "optionCount": 4,
+      "sections": [
+        {
+          "id": "LGS",
+          "name": "LGS",
+          "subjects": [
+            {
+              "id": "lgs-turkce",
+              "name": "Türkçe",
+              "topics": [
+                {
+                  "id": "lgs-turkce-sozcukte-anlam",
+                  "name": "Sözcükte anlam"
+                },
+                {
+                  "id": "lgs-turkce-deyimler-ve-atasozleri",
+                  "name": "Deyimler ve atasözleri"
+                },
+                {
+                  "id": "lgs-turkce-cumlede-anlam",
+                  "name": "Cümlede anlam"
+                },
+                {
+                  "id": "lgs-turkce-soz-sanatlari",
+                  "name": "Söz sanatları"
+                },
+                {
+                  "id": "lgs-turkce-paragraf",
+                  "name": "Paragraf"
+                },
+                {
+                  "id": "lgs-turkce-metin-turleri",
+                  "name": "Metin türleri"
+                },
+                {
+                  "id": "lgs-turkce-anlatim-bicimleri",
+                  "name": "Anlatım biçimleri"
+                },
+                {
+                  "id": "lgs-turkce-dusunceyi-gelistirme-yollari",
+                  "name": "Düşünceyi geliştirme yolları"
+                },
+                {
+                  "id": "lgs-turkce-gorsel-tablo-ve-grafik-okuma",
+                  "name": "Görsel, tablo ve grafik okuma"
+                },
+                {
+                  "id": "lgs-turkce-sozel-mantik",
+                  "name": "Sözel mantık"
+                },
+                {
+                  "id": "lgs-turkce-gecis-ve-baglanti-ifadeleri",
+                  "name": "Geçiş ve bağlantı ifadeleri"
+                },
+                {
+                  "id": "lgs-turkce-yazim-kurallari",
+                  "name": "Yazım kuralları"
+                },
+                {
+                  "id": "lgs-turkce-noktalama-isaretleri",
+                  "name": "Noktalama işaretleri"
+                },
+                {
+                  "id": "lgs-turkce-fiilimsiler",
+                  "name": "Fiilimsiler"
+                },
+                {
+                  "id": "lgs-turkce-fiilde-cati",
+                  "name": "Fiilde çatı"
+                },
+                {
+                  "id": "lgs-turkce-cumlenin-ogeleri",
+                  "name": "Cümlenin ögeleri"
+                },
+                {
+                  "id": "lgs-turkce-cumle-turleri",
+                  "name": "Cümle türleri"
+                },
+                {
+                  "id": "lgs-turkce-anlatim-bozuklugu",
+                  "name": "Anlatım bozukluğu"
+                },
+                {
+                  "id": "lgs-turkce-diger",
+                  "name": "Diğer"
+                }
+              ]
+            },
+            {
+              "id": "lgs-matematik",
+              "name": "Matematik",
+              "topics": [
+                {
+                  "id": "lgs-matematik-carpanlar-ve-katlar",
+                  "name": "Çarpanlar ve katlar"
+                },
+                {
+                  "id": "lgs-matematik-uslu-ifadeler",
+                  "name": "Üslü ifadeler"
+                },
+                {
+                  "id": "lgs-matematik-karekoklu-ifadeler",
+                  "name": "Kareköklü ifadeler"
+                },
+                {
+                  "id": "lgs-matematik-veri-analizi",
+                  "name": "Veri analizi"
+                },
+                {
+                  "id": "lgs-matematik-olasilik",
+                  "name": "Olasılık"
+                },
+                {
+                  "id": "lgs-matematik-cebirsel-ifadeler-ve-ozdeslikler",
+                  "name": "Cebirsel ifadeler ve özdeşlikler"
+                },
+                {
+                  "id": "lgs-matematik-dogrusal-denklemler",
+                  "name": "Doğrusal denklemler"
+                },
+                {
+                  "id": "lgs-matematik-esitsizlikler",
+                  "name": "Eşitsizlikler"
+                },
+                {
+                  "id": "lgs-matematik-ucgenler",
+                  "name": "Üçgenler"
+                },
+                {
+                  "id": "lgs-matematik-eslik-ve-benzerlik",
+                  "name": "Eşlik ve benzerlik"
+                },
+                {
+                  "id": "lgs-matematik-donusum-geometrisi",
+                  "name": "Dönüşüm geometrisi"
+                },
+                {
+                  "id": "lgs-matematik-geometrik-cisimler",
+                  "name": "Geometrik cisimler"
+                },
+                {
+                  "id": "lgs-matematik-diger",
+                  "name": "Diğer"
+                }
+              ]
+            },
+            {
+              "id": "lgs-fen-bilimleri",
+              "name": "Fen Bilimleri",
+              "topics": [
+                {
+                  "id": "lgs-fen-bilimleri-mevsimlerin-olusumu",
+                  "name": "Mevsimlerin oluşumu"
+                },
+                {
+                  "id": "lgs-fen-bilimleri-iklim-ve-hava-hareketleri",
+                  "name": "İklim ve hava hareketleri"
+                },
+                {
+                  "id": "lgs-fen-bilimleri-dna-ve-genetik-kod",
+                  "name": "DNA ve genetik kod"
+                },
+                {
+                  "id": "lgs-fen-bilimleri-kalitim",
+                  "name": "Kalıtım"
+                },
+                {
+                  "id": "lgs-fen-bilimleri-mutasyon-ve-modifikasyon",
+                  "name": "Mutasyon ve modifikasyon"
+                },
+                {
+                  "id": "lgs-fen-bilimleri-adaptasyon",
+                  "name": "Adaptasyon"
+                },
+                {
+                  "id": "lgs-fen-bilimleri-biyoteknoloji",
+                  "name": "Biyoteknoloji"
+                },
+                {
+                  "id": "lgs-fen-bilimleri-basinc",
+                  "name": "Basınç"
+                },
+                {
+                  "id": "lgs-fen-bilimleri-periyodik-sistem",
+                  "name": "Periyodik sistem"
+                },
+                {
+                  "id": "lgs-fen-bilimleri-fiziksel-ve-kimyasal-degisimler",
+                  "name": "Fiziksel ve kimyasal değişimler"
+                },
+                {
+                  "id": "lgs-fen-bilimleri-kimyasal-tepkimeler",
+                  "name": "Kimyasal tepkimeler"
+                },
+                {
+                  "id": "lgs-fen-bilimleri-asitler-ve-bazlar",
+                  "name": "Asitler ve bazlar"
+                },
+                {
+                  "id": "lgs-fen-bilimleri-maddenin-isi-ile-etkilesimi",
+                  "name": "Maddenin ısı ile etkileşimi"
+                },
+                {
+                  "id": "lgs-fen-bilimleri-turkiyede-kimya-endustrisi",
+                  "name": "Türkiye’de kimya endüstrisi"
+                },
+                {
+                  "id": "lgs-fen-bilimleri-basit-makineler",
+                  "name": "Basit makineler"
+                },
+                {
+                  "id": "lgs-fen-bilimleri-besin-zinciri-ve-enerji-akisi",
+                  "name": "Besin zinciri ve enerji akışı"
+                },
+                {
+                  "id": "lgs-fen-bilimleri-fotosentez-ve-solunum",
+                  "name": "Fotosentez ve solunum"
+                },
+                {
+                  "id": "lgs-fen-bilimleri-madde-donguleri-ve-cevre",
+                  "name": "Madde döngüleri ve çevre"
+                },
+                {
+                  "id": "lgs-fen-bilimleri-surdurulebilir-kalkinma",
+                  "name": "Sürdürülebilir kalkınma"
+                },
+                {
+                  "id": "lgs-fen-bilimleri-elektrik-yukleri-ve-elektriklenme",
+                  "name": "Elektrik yükleri ve elektriklenme"
+                },
+                {
+                  "id": "lgs-fen-bilimleri-elektrik-yuklu-cisimler",
+                  "name": "Elektrik yüklü cisimler"
+                },
+                {
+                  "id": "lgs-fen-bilimleri-elektrik-enerjisinin-donusumu",
+                  "name": "Elektrik enerjisinin dönüşümü"
+                },
+                {
+                  "id": "lgs-fen-bilimleri-diger",
+                  "name": "Diğer"
+                }
+              ]
+            },
+            {
+              "id": "lgs-inkilap-tarihi",
+              "name": "T.C. İnkılap Tarihi ve Atatürkçülük",
+              "topics": [
+                {
+                  "id": "lgs-inkilap-tarihi-mustafa-kemalin-hayati",
+                  "name": "Mustafa Kemal’in hayatı"
+                },
+                {
+                  "id": "lgs-inkilap-tarihi-birinci-dunya-savasi",
+                  "name": "Birinci Dünya Savaşı"
+                },
+                {
+                  "id": "lgs-inkilap-tarihi-mondros-ve-kuvayimilliye",
+                  "name": "Mondros ve Kuvayımilliye"
+                },
+                {
+                  "id": "lgs-inkilap-tarihi-kongreler-ve-genelgeler",
+                  "name": "Kongreler ve genelgeler"
+                },
+                {
+                  "id": "lgs-inkilap-tarihi-misakimilli-ve-bmmnin-acilisi",
+                  "name": "Misakımillî ve BMM’nin açılışı"
+                },
+                {
+                  "id": "lgs-inkilap-tarihi-sevr-ve-ayaklanmalar",
+                  "name": "Sevr ve ayaklanmalar"
+                },
+                {
+                  "id": "lgs-inkilap-tarihi-dogu-ve-guney-cepheleri",
+                  "name": "Doğu ve Güney Cepheleri"
+                },
+                {
+                  "id": "lgs-inkilap-tarihi-bati-cephesi",
+                  "name": "Batı Cephesi"
+                },
+                {
+                  "id": "lgs-inkilap-tarihi-lozan-antlasmasi",
+                  "name": "Lozan Antlaşması"
+                },
+                {
+                  "id": "lgs-inkilap-tarihi-ataturk-ilkeleri",
+                  "name": "Atatürk ilkeleri"
+                },
+                {
+                  "id": "lgs-inkilap-tarihi-siyasi-ve-hukuki-inkilaplar",
+                  "name": "Siyasi ve hukuki inkılaplar"
+                },
+                {
+                  "id": "lgs-inkilap-tarihi-egitim-ve-kultur-inkilaplari",
+                  "name": "Eğitim ve kültür inkılapları"
+                },
+                {
+                  "id": "lgs-inkilap-tarihi-toplumsal-alandaki-inkilaplar",
+                  "name": "Toplumsal alandaki inkılaplar"
+                },
+                {
+                  "id": "lgs-inkilap-tarihi-ekonomi-ve-saglik-alani",
+                  "name": "Ekonomi ve sağlık alanı"
+                },
+                {
+                  "id": "lgs-inkilap-tarihi-demokratiklesme-cabalari",
+                  "name": "Demokratikleşme çabaları"
+                },
+                {
+                  "id": "lgs-inkilap-tarihi-ataturk-donemi-dis-politika",
+                  "name": "Atatürk Dönemi dış politika"
+                },
+                {
+                  "id": "lgs-inkilap-tarihi-ataturkun-olumu-ve-sonrasi",
+                  "name": "Atatürk’ün ölümü ve sonrası"
+                },
+                {
+                  "id": "lgs-inkilap-tarihi-diger",
+                  "name": "Diğer"
+                }
+              ]
+            },
+            {
+              "id": "lgs-din-kulturu",
+              "name": "Din Kültürü ve Ahlak Bilgisi",
+              "topics": [
+                {
+                  "id": "lgs-din-kulturu-kader-ve-kaza-inanci",
+                  "name": "Kader ve kaza inancı"
+                },
+                {
+                  "id": "lgs-din-kulturu-zekat-ve-sadaka",
+                  "name": "Zekât ve sadaka"
+                },
+                {
+                  "id": "lgs-din-kulturu-din-ve-hayat",
+                  "name": "Din ve hayat"
+                },
+                {
+                  "id": "lgs-din-kulturu-hz-muhammedin-ornekligi",
+                  "name": "Hz. Muhammed’in örnekliği"
+                },
+                {
+                  "id": "lgs-din-kulturu-kuran-i-kerim-ve-ozellikleri",
+                  "name": "Kur’an-ı Kerim ve özellikleri"
+                },
+                {
+                  "id": "lgs-din-kulturu-peygamberlerin-hayati",
+                  "name": "Peygamberlerin hayatı"
+                },
+                {
+                  "id": "lgs-din-kulturu-ayet-ve-sureler",
+                  "name": "Ayet ve sureler"
+                },
+                {
+                  "id": "lgs-din-kulturu-diger",
+                  "name": "Diğer"
+                }
+              ]
+            },
+            {
+              "id": "lgs-ingilizce",
+              "name": "İngilizce",
+              "topics": [
+                {
+                  "id": "lgs-ingilizce-friendship",
+                  "name": "Friendship"
+                },
+                {
+                  "id": "lgs-ingilizce-teen-life",
+                  "name": "Teen Life"
+                },
+                {
+                  "id": "lgs-ingilizce-in-the-kitchen",
+                  "name": "In the Kitchen"
+                },
+                {
+                  "id": "lgs-ingilizce-on-the-phone",
+                  "name": "On the Phone"
+                },
+                {
+                  "id": "lgs-ingilizce-the-internet",
+                  "name": "The Internet"
+                },
+                {
+                  "id": "lgs-ingilizce-adventures",
+                  "name": "Adventures"
+                },
+                {
+                  "id": "lgs-ingilizce-tourism",
+                  "name": "Tourism"
+                },
+                {
+                  "id": "lgs-ingilizce-chores",
+                  "name": "Chores"
+                },
+                {
+                  "id": "lgs-ingilizce-science",
+                  "name": "Science"
+                },
+                {
+                  "id": "lgs-ingilizce-natural-forces",
+                  "name": "Natural Forces"
+                },
+                {
+                  "id": "lgs-ingilizce-diger",
+                  "name": "Diğer"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ALES",
+      "optionCount": 5,
+      "sections": [
+        {
+          "id": "ALES",
+          "name": "ALES",
+          "subjects": [
+            {
+              "id": "ales-sayisal",
+              "name": "Sayısal",
+              "topics": [
+                {
+                  "id": "ales-sayisal-temel-kavramlar-ve-sayilar",
+                  "name": "Temel kavramlar ve sayılar"
+                },
+                {
+                  "id": "ales-sayisal-sayi-basamaklari",
+                  "name": "Sayı basamakları"
+                },
+                {
+                  "id": "ales-sayisal-bolme-ve-bolunebilme",
+                  "name": "Bölme ve bölünebilme"
+                },
+                {
+                  "id": "ales-sayisal-ebob-ve-ekok",
+                  "name": "EBOB ve EKOK"
+                },
+                {
+                  "id": "ales-sayisal-rasyonel-sayilar",
+                  "name": "Rasyonel sayılar"
+                },
+                {
+                  "id": "ales-sayisal-birinci-dereceden-denklemler",
+                  "name": "Birinci dereceden denklemler"
+                },
+                {
+                  "id": "ales-sayisal-esitsizlikler",
+                  "name": "Eşitsizlikler"
+                },
+                {
+                  "id": "ales-sayisal-mutlak-deger",
+                  "name": "Mutlak değer"
+                },
+                {
+                  "id": "ales-sayisal-uslu-sayilar",
+                  "name": "Üslü sayılar"
+                },
+                {
+                  "id": "ales-sayisal-koklu-sayilar",
+                  "name": "Köklü sayılar"
+                },
+                {
+                  "id": "ales-sayisal-carpanlara-ayirma",
+                  "name": "Çarpanlara ayırma"
+                },
+                {
+                  "id": "ales-sayisal-oran-ve-oranti",
+                  "name": "Oran ve orantı"
+                },
+                {
+                  "id": "ales-sayisal-problemler",
+                  "name": "Problemler"
+                },
+                {
+                  "id": "ales-sayisal-kumeler",
+                  "name": "Kümeler"
+                },
+                {
+                  "id": "ales-sayisal-fonksiyonlar",
+                  "name": "Fonksiyonlar"
+                },
+                {
+                  "id": "ales-sayisal-permutasyon-ve-kombinasyon",
+                  "name": "Permütasyon ve kombinasyon"
+                },
+                {
+                  "id": "ales-sayisal-olasilik",
+                  "name": "Olasılık"
+                },
+                {
+                  "id": "ales-sayisal-tablo-ve-grafik-yorumlama",
+                  "name": "Tablo ve grafik yorumlama"
+                },
+                {
+                  "id": "ales-sayisal-sayisal-mantik",
+                  "name": "Sayısal mantık"
+                },
+                {
+                  "id": "ales-sayisal-dogruda-acilar",
+                  "name": "Doğruda açılar"
+                },
+                {
+                  "id": "ales-sayisal-ucgenler",
+                  "name": "Üçgenler"
+                },
+                {
+                  "id": "ales-sayisal-cokgenler-ve-dortgenler",
+                  "name": "Çokgenler ve dörtgenler"
+                },
+                {
+                  "id": "ales-sayisal-cember-ve-daire",
+                  "name": "Çember ve daire"
+                },
+                {
+                  "id": "ales-sayisal-analitik-geometri",
+                  "name": "Analitik geometri"
+                },
+                {
+                  "id": "ales-sayisal-kati-cisimler",
+                  "name": "Katı cisimler"
+                },
+                {
+                  "id": "ales-sayisal-diger",
+                  "name": "Diğer"
+                }
+              ]
+            },
+            {
+              "id": "ales-sozel",
+              "name": "Sözel",
+              "topics": [
+                {
+                  "id": "ales-sozel-sozcukte-anlam",
+                  "name": "Sözcükte anlam"
+                },
+                {
+                  "id": "ales-sozel-deyimler-ve-atasozleri",
+                  "name": "Deyimler ve atasözleri"
+                },
+                {
+                  "id": "ales-sozel-cumlede-anlam",
+                  "name": "Cümlede anlam"
+                },
+                {
+                  "id": "ales-sozel-cumle-tamamlama",
+                  "name": "Cümle tamamlama"
+                },
+                {
+                  "id": "ales-sozel-paragraf",
+                  "name": "Paragraf"
+                },
+                {
+                  "id": "ales-sozel-anlatim-bozuklugu",
+                  "name": "Anlatım bozukluğu"
+                },
+                {
+                  "id": "ales-sozel-sozel-mantik",
+                  "name": "Sözel mantık"
+                },
+                {
+                  "id": "ales-sozel-diger",
+                  "name": "Diğer"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "KPSS",
+      "optionCount": 5,
+      "sections": [
+        {
+          "id": "GY",
+          "name": "Genel Yetenek",
+          "subjects": [
+            {
+              "id": "kpss-turkce",
+              "name": "Türkçe",
+              "topics": [
+                {
+                  "id": "kpss-turkce-sozcukte-anlam",
+                  "name": "Sözcükte anlam"
+                },
+                {
+                  "id": "kpss-turkce-deyimler-ve-atasozleri",
+                  "name": "Deyimler ve atasözleri"
+                },
+                {
+                  "id": "kpss-turkce-cumlede-anlam",
+                  "name": "Cümlede anlam"
+                },
+                {
+                  "id": "kpss-turkce-paragraf",
+                  "name": "Paragraf"
+                },
+                {
+                  "id": "kpss-turkce-ses-bilgisi",
+                  "name": "Ses bilgisi"
+                },
+                {
+                  "id": "kpss-turkce-yazim-kurallari",
+                  "name": "Yazım kuralları"
+                },
+                {
+                  "id": "kpss-turkce-noktalama-isaretleri",
+                  "name": "Noktalama işaretleri"
+                },
+                {
+                  "id": "kpss-turkce-sozcukte-yapi",
+                  "name": "Sözcükte yapı"
+                },
+                {
+                  "id": "kpss-turkce-sozcuk-turleri",
+                  "name": "Sözcük türleri"
+                },
+                {
+                  "id": "kpss-turkce-tamlamalar",
+                  "name": "Tamlamalar"
+                },
+                {
+                  "id": "kpss-turkce-fiiller",
+                  "name": "Fiiller"
+                },
+                {
+                  "id": "kpss-turkce-fiilimsiler",
+                  "name": "Fiilimsiler"
+                },
+                {
+                  "id": "kpss-turkce-cumlenin-ogeleri",
+                  "name": "Cümlenin ögeleri"
+                },
+                {
+                  "id": "kpss-turkce-cumle-turleri",
+                  "name": "Cümle türleri"
+                },
+                {
+                  "id": "kpss-turkce-anlatim-bozuklugu",
+                  "name": "Anlatım bozukluğu"
+                },
+                {
+                  "id": "kpss-turkce-sozel-mantik",
+                  "name": "Sözel mantık"
+                },
+                {
+                  "id": "kpss-turkce-diger",
+                  "name": "Diğer"
+                }
+              ]
+            },
+            {
+              "id": "kpss-matematik",
+              "name": "Matematik",
+              "topics": [
+                {
+                  "id": "kpss-matematik-temel-kavramlar-ve-sayilar",
+                  "name": "Temel kavramlar ve sayılar"
+                },
+                {
+                  "id": "kpss-matematik-sayi-basamaklari",
+                  "name": "Sayı basamakları"
+                },
+                {
+                  "id": "kpss-matematik-bolme-ve-bolunebilme",
+                  "name": "Bölme ve bölünebilme"
+                },
+                {
+                  "id": "kpss-matematik-ebob-ve-ekok",
+                  "name": "EBOB ve EKOK"
+                },
+                {
+                  "id": "kpss-matematik-rasyonel-sayilar",
+                  "name": "Rasyonel sayılar"
+                },
+                {
+                  "id": "kpss-matematik-birinci-dereceden-denklemler",
+                  "name": "Birinci dereceden denklemler"
+                },
+                {
+                  "id": "kpss-matematik-esitsizlikler",
+                  "name": "Eşitsizlikler"
+                },
+                {
+                  "id": "kpss-matematik-mutlak-deger",
+                  "name": "Mutlak değer"
+                },
+                {
+                  "id": "kpss-matematik-uslu-sayilar",
+                  "name": "Üslü sayılar"
+                },
+                {
+                  "id": "kpss-matematik-koklu-sayilar",
+                  "name": "Köklü sayılar"
+                },
+                {
+                  "id": "kpss-matematik-carpanlara-ayirma",
+                  "name": "Çarpanlara ayırma"
+                },
+                {
+                  "id": "kpss-matematik-oran-ve-oranti",
+                  "name": "Oran ve orantı"
+                },
+                {
+                  "id": "kpss-matematik-problemler",
+                  "name": "Problemler"
+                },
+                {
+                  "id": "kpss-matematik-kumeler",
+                  "name": "Kümeler"
+                },
+                {
+                  "id": "kpss-matematik-fonksiyonlar",
+                  "name": "Fonksiyonlar"
+                },
+                {
+                  "id": "kpss-matematik-permutasyon-ve-kombinasyon",
+                  "name": "Permütasyon ve kombinasyon"
+                },
+                {
+                  "id": "kpss-matematik-olasilik",
+                  "name": "Olasılık"
+                },
+                {
+                  "id": "kpss-matematik-tablo-ve-grafik-yorumlama",
+                  "name": "Tablo ve grafik yorumlama"
+                },
+                {
+                  "id": "kpss-matematik-sayisal-mantik",
+                  "name": "Sayısal mantık"
+                },
+                {
+                  "id": "kpss-matematik-dogruda-acilar",
+                  "name": "Doğruda açılar"
+                },
+                {
+                  "id": "kpss-matematik-ucgenler",
+                  "name": "Üçgenler"
+                },
+                {
+                  "id": "kpss-matematik-cokgenler-ve-dortgenler",
+                  "name": "Çokgenler ve dörtgenler"
+                },
+                {
+                  "id": "kpss-matematik-cember-ve-daire",
+                  "name": "Çember ve daire"
+                },
+                {
+                  "id": "kpss-matematik-analitik-geometri",
+                  "name": "Analitik geometri"
+                },
+                {
+                  "id": "kpss-matematik-kati-cisimler",
+                  "name": "Katı cisimler"
+                },
+                {
+                  "id": "kpss-matematik-diger",
+                  "name": "Diğer"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "GK",
+          "name": "Genel Kültür",
+          "subjects": [
+            {
+              "id": "kpss-tarih",
+              "name": "Tarih",
+              "topics": [
+                {
+                  "id": "kpss-tarih-islamiyet-oncesi-turk-tarihi",
+                  "name": "İslamiyet öncesi Türk tarihi"
+                },
+                {
+                  "id": "kpss-tarih-ilk-turk-islam-devletleri",
+                  "name": "İlk Türk İslam devletleri"
+                },
+                {
+                  "id": "kpss-tarih-turkiye-selcuklulari-ve-beylikler",
+                  "name": "Türkiye Selçukluları ve beylikler"
+                },
+                {
+                  "id": "kpss-tarih-osmanli-kurulus-donemi",
+                  "name": "Osmanlı kuruluş dönemi"
+                },
+                {
+                  "id": "kpss-tarih-osmanli-yukselme-donemi",
+                  "name": "Osmanlı yükselme dönemi"
+                },
+                {
+                  "id": "kpss-tarih-osmanli-duraklama-ve-gerileme",
+                  "name": "Osmanlı duraklama ve gerileme"
+                },
+                {
+                  "id": "kpss-tarih-osmanli-dagilma-donemi",
+                  "name": "Osmanlı dağılma dönemi"
+                },
+                {
+                  "id": "kpss-tarih-osmanlida-islahatlar",
+                  "name": "Osmanlı’da ıslahatlar"
+                },
+                {
+                  "id": "kpss-tarih-osmanli-kultur-ve-medeniyeti",
+                  "name": "Osmanlı kültür ve medeniyeti"
+                },
+                {
+                  "id": "kpss-tarih-20-yuzyil-basinda-osmanli",
+                  "name": "20. yüzyıl başında Osmanlı"
+                },
+                {
+                  "id": "kpss-tarih-birinci-dunya-savasi",
+                  "name": "Birinci Dünya Savaşı"
+                },
+                {
+                  "id": "kpss-tarih-milli-mucadele-hazirlik-donemi",
+                  "name": "Millî Mücadele hazırlık dönemi"
+                },
+                {
+                  "id": "kpss-tarih-milli-mucadele-cepheleri",
+                  "name": "Millî Mücadele cepheleri"
+                },
+                {
+                  "id": "kpss-tarih-ataturk-ilkeleri",
+                  "name": "Atatürk ilkeleri"
+                },
+                {
+                  "id": "kpss-tarih-ataturk-donemi-inkilaplari",
+                  "name": "Atatürk Dönemi inkılapları"
+                },
+                {
+                  "id": "kpss-tarih-ataturk-donemi-ic-politika",
+                  "name": "Atatürk Dönemi iç politika"
+                },
+                {
+                  "id": "kpss-tarih-ataturk-donemi-dis-politika",
+                  "name": "Atatürk Dönemi dış politika"
+                },
+                {
+                  "id": "kpss-tarih-ikinci-dunya-savasi",
+                  "name": "İkinci Dünya Savaşı"
+                },
+                {
+                  "id": "kpss-tarih-soguk-savas-ve-sonrasi",
+                  "name": "Soğuk Savaş ve sonrası"
+                },
+                {
+                  "id": "kpss-tarih-diger",
+                  "name": "Diğer"
+                }
+              ]
+            },
+            {
+              "id": "kpss-cografya",
+              "name": "Coğrafya",
+              "topics": [
+                {
+                  "id": "kpss-cografya-turkiyenin-cografi-konumu",
+                  "name": "Türkiye’nin coğrafi konumu"
+                },
+                {
+                  "id": "kpss-cografya-turkiyenin-yer-sekilleri",
+                  "name": "Türkiye’nin yer şekilleri"
+                },
+                {
+                  "id": "kpss-cografya-turkiyenin-iklimi",
+                  "name": "Türkiye’nin iklimi"
+                },
+                {
+                  "id": "kpss-cografya-turkiyenin-bitki-ortusu",
+                  "name": "Türkiye’nin bitki örtüsü"
+                },
+                {
+                  "id": "kpss-cografya-turkiyenin-su-varliklari",
+                  "name": "Türkiye’nin su varlıkları"
+                },
+                {
+                  "id": "kpss-cografya-turkiyenin-topraklari",
+                  "name": "Türkiye’nin toprakları"
+                },
+                {
+                  "id": "kpss-cografya-dogal-afetler",
+                  "name": "Doğal afetler"
+                },
+                {
+                  "id": "kpss-cografya-nufus",
+                  "name": "Nüfus"
+                },
+                {
+                  "id": "kpss-cografya-goc",
+                  "name": "Göç"
+                },
+                {
+                  "id": "kpss-cografya-yerlesme",
+                  "name": "Yerleşme"
+                },
+                {
+                  "id": "kpss-cografya-tarim",
+                  "name": "Tarım"
+                },
+                {
+                  "id": "kpss-cografya-hayvancilik-ve-ormancilik",
+                  "name": "Hayvancılık ve ormancılık"
+                },
+                {
+                  "id": "kpss-cografya-madenler",
+                  "name": "Madenler"
+                },
+                {
+                  "id": "kpss-cografya-enerji-kaynaklari",
+                  "name": "Enerji kaynakları"
+                },
+                {
+                  "id": "kpss-cografya-sanayi",
+                  "name": "Sanayi"
+                },
+                {
+                  "id": "kpss-cografya-ulasim",
+                  "name": "Ulaşım"
+                },
+                {
+                  "id": "kpss-cografya-ticaret",
+                  "name": "Ticaret"
+                },
+                {
+                  "id": "kpss-cografya-turizm",
+                  "name": "Turizm"
+                },
+                {
+                  "id": "kpss-cografya-bolgeler-ve-kalkinma-projeleri",
+                  "name": "Bölgeler ve kalkınma projeleri"
+                },
+                {
+                  "id": "kpss-cografya-diger",
+                  "name": "Diğer"
+                }
+              ]
+            },
+            {
+              "id": "kpss-vatandaslik",
+              "name": "Vatandaşlık",
+              "topics": [
+                {
+                  "id": "kpss-vatandaslik-hukukun-temel-kavramlari",
+                  "name": "Hukukun temel kavramları"
+                },
+                {
+                  "id": "kpss-vatandaslik-hukukun-dallari-ve-kaynaklari",
+                  "name": "Hukukun dalları ve kaynakları"
+                },
+                {
+                  "id": "kpss-vatandaslik-hak-ve-ehliyet",
+                  "name": "Hak ve ehliyet"
+                },
+                {
+                  "id": "kpss-vatandaslik-devlet-ve-hukumet-sistemleri",
+                  "name": "Devlet ve hükümet sistemleri"
+                },
+                {
+                  "id": "kpss-vatandaslik-anayasa-tarihi",
+                  "name": "Anayasa tarihi"
+                },
+                {
+                  "id": "kpss-vatandaslik-anayasanin-temel-ilkeleri",
+                  "name": "Anayasanın temel ilkeleri"
+                },
+                {
+                  "id": "kpss-vatandaslik-temel-hak-ve-odevler",
+                  "name": "Temel hak ve ödevler"
+                },
+                {
+                  "id": "kpss-vatandaslik-insan-haklari-hukuku",
+                  "name": "İnsan hakları hukuku"
+                },
+                {
+                  "id": "kpss-vatandaslik-yasama",
+                  "name": "Yasama"
+                },
+                {
+                  "id": "kpss-vatandaslik-yurutme",
+                  "name": "Yürütme"
+                },
+                {
+                  "id": "kpss-vatandaslik-yargi",
+                  "name": "Yargı"
+                },
+                {
+                  "id": "kpss-vatandaslik-idarenin-yapisi",
+                  "name": "İdarenin yapısı"
+                },
+                {
+                  "id": "kpss-vatandaslik-kamu-gorevlileri",
+                  "name": "Kamu görevlileri"
+                },
+                {
+                  "id": "kpss-vatandaslik-diger",
+                  "name": "Diğer"
+                }
+              ]
+            },
+            {
+              "id": "kpss-guncel-bilgiler",
+              "name": "Güncel Bilgiler",
+              "topics": [
+                {
+                  "id": "kpss-guncel-bilgiler-siyaset-ve-diplomasi",
+                  "name": "Siyaset ve diplomasi"
+                },
+                {
+                  "id": "kpss-guncel-bilgiler-uluslararasi-kuruluslar",
+                  "name": "Uluslararası kuruluşlar"
+                },
+                {
+                  "id": "kpss-guncel-bilgiler-ekonomi",
+                  "name": "Ekonomi"
+                },
+                {
+                  "id": "kpss-guncel-bilgiler-bilim-teknoloji-ve-uzay",
+                  "name": "Bilim, teknoloji ve uzay"
+                },
+                {
+                  "id": "kpss-guncel-bilgiler-savunma-sanayii",
+                  "name": "Savunma sanayii"
+                },
+                {
+                  "id": "kpss-guncel-bilgiler-kultur-ve-sanat",
+                  "name": "Kültür ve sanat"
+                },
+                {
+                  "id": "kpss-guncel-bilgiler-edebiyat-ve-oduller",
+                  "name": "Edebiyat ve ödüller"
+                },
+                {
+                  "id": "kpss-guncel-bilgiler-dunya-mirasi-ve-turizm",
+                  "name": "Dünya mirası ve turizm"
+                },
+                {
+                  "id": "kpss-guncel-bilgiler-spor",
+                  "name": "Spor"
+                },
+                {
+                  "id": "kpss-guncel-bilgiler-cevre-ve-saglik",
+                  "name": "Çevre ve sağlık"
+                },
+                {
+                  "id": "kpss-guncel-bilgiler-diger",
+                  "name": "Diğer"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

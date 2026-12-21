@@ -1,0 +1,44 @@
+import { z } from 'zod';
+
+const opt = z.string().trim().optional().transform((v) => v || undefined);
+const schema = z.object({
+  NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
+  PORT: z.coerce.number().default(8080),
+  PUBLIC_URL: z.url().default('http://localhost:8080').transform((u) => u.replace(/\/$/, '')),
+  DATABASE_URL: z.string().default('postgres://postgres@127.0.0.1:5544/telafi'),
+  /** Kod, oturum ve imzalı bağlantı özetleri bu sırla üretilir. */
+  APP_SECRET: z.string().min(32),
+  ANTHROPIC_API_KEY: opt,
+  AI_READ_MODEL: z.string().default('claude-haiku-5-5'),
+  AI_TEXT_MODEL: z.string().default('claude-haiku-5-5'),
+  RESEND_API_KEY: opt,
+  MAIL_FROM: z.string().default('Telafi <telafi@localhost>'),
+  /** Doluysa mail yalnızca bu adreslere gider (virgülle). Test ortamı için. */
+  MAIL_ALLOW_ONLY: opt,
+  SUPPORT_EMAIL: opt,
+  S3_ENDPOINT: opt,
+  S3_BUCKET: z.string().default('telafi'),
+  S3_REGION: z.string().default('us-east-1'),
+  S3_ACCESS_KEY: opt,
+  S3_SECRET_KEY: opt,
+  LOCAL_STORAGE_DIR: z.string().default('tmp/depo'),
+  CHROMIUM_PATH: opt,
+  APPLE_BUNDLE_ID: z.string().default('com.digiones.telafi'),
+  APPLE_APP_ID: opt.transform((v) => (v ? Number(v) : undefined)),
+  /** Yalnızca simülatördeki StoreKit test dosyası için. Üretimde açılamaz. */
+  ALLOW_XCODE_IAP: opt.transform((v) => v === '1'),
+  /** App Review hesabı. İkisi birden doluysa sabit kod çalışır; silinince kapanır. */
+  REVIEW_EMAIL: opt.transform((v) => v?.toLowerCase()),
+  REVIEW_CODE: opt,
+});
+
+const parsed = schema.safeParse(process.env);
+if (!parsed.success) {
+  // Değerleri değil yalnızca alan adlarını yaz.
+  console.error('Ortam değişkeni hatalı:', parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; '));
+  process.exit(1);
+}
+export const env = parsed.data;
+export const isProd = env.NODE_ENV === 'production';
+if (isProd && env.ALLOW_XCODE_IAP) throw new Error('ALLOW_XCODE_IAP üretimde açılamaz');
+if (isProd && !env.S3_ENDPOINT) throw new Error('Üretimde S3_ENDPOINT zorunlu');

@@ -1,0 +1,102 @@
+# Coolify: Docker Compose derleme paketi. SERVICE_* değerlerini Coolify üretir, depoda parola yoktur.
+# Yalnızca api dışarı açıktır; veritabanı ve depo iç ağda kalır.
+x-app: &app
+  build:
+    context: .
+    dockerfile: deploy/api.Dockerfile
+    args:
+      SOURCE_COMMIT: ${SOURCE_COMMIT:-}
+  restart: unless-stopped
+  init: true
+  shm_size: 512mb
+  depends_on:
+    db: { condition: service_healthy }
+    depo: { condition: service_started }
+
+x-app-env: &app-env
+  NODE_ENV: production
+  PORT: "8080"
+  PUBLIC_URL: ${PUBLIC_URL:-https://telafi.digiones.com}
+  DATABASE_URL: postgres://telafi:${SERVICE_PASSWORD_64_DB}@db:5432/telafi
+  APP_SECRET: ${SERVICE_PASSWORD_64_APP}
+  S3_ENDPOINT: http://depo:3900
+  S3_BUCKET: telafi
+  S3_REGION: garage
+  S3_ACCESS_KEY: GK${SERVICE_HEX_32_S3ID}
+  S3_SECRET_KEY: ${SERVICE_HEX_64_S3SECRET}
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+  RESEND_API_KEY: ${RESEND_API_KEY:-}
+  MAIL_FROM: ${MAIL_FROM:-Telafi <telafi@onlinedershanem.com>}
+  MAIL_ALLOW_ONLY: ${MAIL_ALLOW_ONLY:-}
+  SUPPORT_EMAIL: ${SUPPORT_EMAIL:-}
+  APPLE_APP_ID: ${APPLE_APP_ID:-}
+  REVIEW_EMAIL: ${REVIEW_EMAIL:-}
+  REVIEW_CODE: ${REVIEW_CODE:-}
+
+services:
+  api:
+    <<: *app
+    environment:
+      <<: *app-env
+      SERVICE_URL_API_8080: /
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+
+  worker:
+    <<: *app
+    environment:
+      <<: *app-env
+    command: ["node", "src/worker.ts"]
+
+  db:
+    image: postgres:17.12-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: telafi
+      POSTGRES_DB: telafi
+      POSTGRES_PASSWORD: ${SERVICE_PASSWORD_64_DB}
+    volumes:
+      - telafi-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "telafi", "-d", "telafi"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  depo:
+    build:
+      context: .
+      dockerfile: deploy/depo.Dockerfile
+    restart: unless-stopped
+    environment:
+      GARAGE_RPC_SECRET: ${SERVICE_HEX_64_S3RPC}
+      GARAGE_DEFAULT_ACCESS_KEY: GK${SERVICE_HEX_32_S3ID}
+      GARAGE_DEFAULT_SECRET_KEY: ${SERVICE_HEX_64_S3SECRET}
+      GARAGE_DEFAULT_BUCKET: telafi
+    volumes:
+      - telafi-depo:/var/lib/garage
+
+  yedek:
+    build:
+      context: .
+      dockerfile: deploy/yedek.Dockerfile
+    restart: unless-stopped
+    init: true
+    environment:
+      PGHOST: db
+      PGUSER: telafi
+      PGDATABASE: telafi
+      PGPASSWORD: ${SERVICE_PASSWORD_64_DB}
+    volumes:
+      - telafi-yedek:/yedek
+    depends_on:
+      db: { condition: service_healthy }
+
+volumes:
+  telafi-db:
+  telafi-depo:
+  telafi-yedek:

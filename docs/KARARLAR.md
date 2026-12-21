@@ -1,0 +1,15 @@
+# Kararlar
+
+Geri alınabilir kararlar, en yenisi altta. Her satır: tarih, karar, neden.
+
+- 2026-12-22: Mağaza adı "Telafi: Yanlış Defteri", bundle ID `com.digiones.telafi`. Görevdeki öneriler; kullanıcı "tam yetkin var" dedi. Bundle ID ilk derleme yüklenene kadar değişebilir.
+- 2026-12-22: API ve hukuki sayfalar `https://telafi.digiones.com` altında. `*.digiones.com` zaten Coolify sunucusuna gidiyor, DNS değişikliği gerekmiyor.
+- 2026-12-22: Mail göndereni `telafi@onlinedershanem.com`. Resend'de doğrulanmış tek domain bu, kullanıcı domain ayarını değiştirme dedi.
+- 2026-12-22: Repo GitHub'da herkese açık. `tasarim/` ve `docs/GOREV.md` commit edilmiyor, yalnızca yerelde duruyor. Repo private yapılırsa `.gitignore` içindeki iki satır silinip eklenebilir.
+- 2026-12-22: Coolify'da önceden duran 7 kaynağa dokunulmuyor. Telafi kaynaklarının hepsi `telafi-` ile başlayacak.
+- 2026-12-22: Satıcı ve veri sorumlusu, App Store Connect hesabındaki kişi (bireysel hesap). Destek adresi sabaha onaylanacak.
+- 2026-12-22: Coolify'da yalnızca yula.co projesinin production ortamı kullanılıyor (kullanıcı bağlantıyı yeniden verdi). "yula.co" proje adı olarak okundu; adres `telafi.digiones.com` kalıyor.
+- 2026-12-22: Giriş kodu maili kuyruğa girmeden doğrudan gönderilir. Kuyruğa girseydi kod veritabanında açık dururdu. Diğer mailler kuyrukta.
+- 2026-12-22: 18 altı biri doğum yılını sonradan 18 üstüne çeviremez; yoksa veli onayı atlanırdı.
+- 2026-12-22: Depo olarak Garage 2.6 (S3 uyumlu, tek düğüm) kullanılıyor. Dışarı açık değil, dosyalar API'nin kısa süreli imzalı adresiyle açılıyor.
+- 2026-12-22: YKS Yabancı Dil Testi (YDT) konu listesinde yok; soru tipleri resmî kaynaktan doğrulanamadı.

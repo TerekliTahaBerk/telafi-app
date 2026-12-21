@@ -1,0 +1,35 @@
+{
+  "name": "@telafi/api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "test": "vitest run",
+    "dev": "node --env-file=../../.env.local --watch src/server.ts",
+    "start": "node src/server.ts",
+    "worker": "node src/worker.ts",
+    "migrate": "node src/migrate.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.24.0",
+    "@apple/app-store-server-library": "^4.0.0",
+    "@aws-sdk/client-s3": "^3.1195.0",
+    "@hono/node-server": "^2.1.13",
+    "@telafi/shared": "*",
+    "hono": "^5.0.4",
+    "mathjax-full": "^3.2.2",
+    "pg": "^8.23.1",
+    "pg-boss": "^12.43.0",
+    "puppeteer-core": "^26.3.0",
+    "resend": "^6.50.1",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "@types/pg": "^8",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

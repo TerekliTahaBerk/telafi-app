@@ -1,0 +1,122 @@
+import { type ApiError, isMinorByYear, isTrackOf, pickLocale, zEmail, zExam, zLocale } from '@telafi/shared';
+import { type Context, Hono } from 'hono';
+import { bodyLimit } from 'hono/body-limit';
+import { secureHeaders } from 'hono/secure-headers';
+import { z } from 'zod';
+import { logout, requestCode, sessionUser, verifyCode } from './auth.ts';
+import { one, pool } from './db.ts';
+import { env } from './env.ts';
+import { ApiFail } from './errors.ts';
+import { guardianAction, guardianPage } from './guardian.ts';
+import { log } from './log.ts';
+import { mailReady } from './mail.ts';
+import { storage } from './storage.ts';
+import { deleteAccount, me, requestGuardian, setAiConsent } from './users.ts';
+
+export type Env = { Variables: { userId: string; token: string } };
+export type Ctx = Context<Env>;
+
+export async function body<T extends z.ZodType>(c: Ctx, schema: T): Promise<z.infer<T>> {
+  const r = schema.safeParse(await c.req.json().catch(() => undefined));
+  if (!r.success) throw new ApiFail('bad_request', r.error.issues.map((i) => i.path.join('.')).join(','));
+  return r.data;
+}
+/** Traefik gerçek adresi listenin sonuna ekler; öncekileri istemci uydurabilir. */
+const ip = (c: Ctx) => c.req.header('x-forwarded-for')?.split(',').at(-1)?.trim() || 'yerel';
+const acceptLocale = (c: Ctx) => pickLocale((c.req.header('accept-language') ?? '').split(',').map((p) => p.split(';')[0]!.trim()));
+const zTimeZone = z.string().max(60).refine((tz) => {
+  try { return Boolean(new Intl.DateTimeFormat('en', { timeZone: tz })); } catch { return false; }
+});
+
+export const app = new Hono<Env>();
+app.use(secureHeaders({ contentSecurityPolicy: { defaultSrc: ["'none'"], styleSrc: ["'unsafe-inline'"], imgSrc: ["'self'", 'data:'], fontSrc: ["'self'"], formAction: ["'self'"], frameAncestors: ["'none'"], baseUri: ["'none'"] } }));
+app.onError((e, c) => {
+  if (e instanceof ApiFail) return c.json({ error: e.code, message: e.message } satisfies ApiError, e.status as 400);
+  // Yol içinde bağlantı anahtarı olabilir; yalnızca eşleşen kalıp yazılır.
+  log('error', 'unhandled', { method: c.req.method, message: e.message, stack: e.stack?.split('\n').slice(1, 4).join(' | ') });
+  return c.json({ error: 'server' } satisfies ApiError, 500);
+});
+app.notFound((c) => c.json({ error: 'not_found' } satisfies ApiError, 404));
+
+app.get('/health', async (c) => {
+  const check = async (fn: () => Promise<unknown>) => fn().then(() => 'ok' as const, () => 'error' as const);
+  const [db, files] = await Promise.all([check(() => pool.query('select 1')), check(() => storage.check())]);
+  const ok = db === 'ok' && files === 'ok';
+  return c.json({ ok, db, storage: files, mail: mailReady ? 'ready' : 'missing', ai: env.ANTHROPIC_API_KEY ? 'ready' : 'missing', version: process.env.SOURCE_COMMIT?.slice(0, 7) ?? 'dev' }, ok ? 200 : 503);
+});
+
+const small = bodyLimit({ maxSize: 64 * 1024, onError: () => { throw new ApiFail('bad_request'); } });
+app.use('/v1/auth/*', small);
+app.use('/veli/*', small);
+
+app.post('/v1/auth/code', async (c) => {
+  const b = await body(c, z.object({ email: zEmail, locale: zLocale }));
+  await requestCode(b.email, ip(c), b.locale);
+  return c.json({ ok: true });
+});
+app.post('/v1/auth/verify', async (c) => {
+  const b = await body(c, z.object({ email: zEmail, code: z.string().regex(/^\d{6,12}$/), locale: zLocale, timeZone: zTimeZone.catch('Europe/Istanbul') }));
+  const { token, userId } = await verifyCode(b.email, b.code, ip(c), b.locale, b.timeZone);
+  return c.json({ token, me: await me(pool, userId) });
+});
+
+app.get('/veli/:token', async (c) => {
+  const r = await guardianPage(c.req.param('token'), acceptLocale(c));
+  return c.html(r.html, r.status);
+});
+app.post('/veli/:token', async (c) => {
+  const r = await guardianAction(c.req.param('token'), await c.req.parseBody(), acceptLocale(c));
+  return c.html(r.html, r.status);
+});
+
+/** Buradan sonraki her /v1 yolu oturum ister. */
+app.use('/v1/*', async (c, next) => {
+  const token = c.req.header('authorization')?.match(/^Bearer ([\w-]{20,100})$/)?.[1];
+  const userId = token && (await sessionUser(token));
+  if (!userId) throw new ApiFail('unauthorized');
+  c.set('userId', userId);
+  c.set('token', token);
+  await next();
+});
+app.use('/v1/me', small);
+app.use('/v1/me/*', small);
+
+app.post('/v1/logout', async (c) => {
+  await logout(c.get('token'));
+  return c.json({ ok: true });
+});
+app.get('/v1/me', async (c) => c.json(await me(pool, c.get('userId'))));
+
+const thisYear = () => new Date().getUTCFullYear();
+app.patch('/v1/me', async (c) => {
+  const id = c.get('userId');
+  const b = await body(c, z.object({
+    locale: zLocale.optional(), timeZone: zTimeZone.optional(), exam: zExam.optional(), track: z.string().max(40).nullable().optional(),
+    birthYear: z.int().refine((y) => y >= thisYear() - 100 && y <= thisYear() - 5).optional(),
+  }).strict());
+  const u = await one(pool, 'select exam, birth_year from users where id = $1', [id]);
+  if (b.birthYear !== undefined && u!.birth_year !== null && u!.birth_year !== b.birthYear) {
+    // 18 altı biri yılını değiştirip veli onayını atlayamasın. Daha küçük yaşa düzeltmek serbest.
+    if (isMinorByYear(u!.birth_year, new Date()) && !isMinorByYear(b.birthYear, new Date())) throw new ApiFail('not_editable');
+  }
+  const exam = b.exam ?? u!.exam;
+  if (b.track && !(exam && isTrackOf(exam, b.track))) throw new ApiFail('bad_request', 'track');
+  await pool.query(`update users set locale = coalesce($2, locale), time_zone = coalesce($3, time_zone), birth_year = coalesce($4, birth_year),
+    track = case when $6 then $7 when $5::text is not null and $5 is distinct from exam then null else track end, exam = coalesce($5, exam) where id = $1`,
+    [id, b.locale ?? null, b.timeZone ?? null, b.birthYear ?? null, b.exam ?? null, b.track !== undefined, b.track ?? null]);
+  return c.json(await me(pool, id));
+});
+app.delete('/v1/me', async (c) => {
+  await deleteAccount(c.get('userId'));
+  return c.json({ ok: true });
+});
+app.post('/v1/me/guardian', async (c) => {
+  const b = await body(c, z.object({ email: zEmail }));
+  await requestGuardian(c.get('userId'), b.email);
+  return c.json(await me(pool, c.get('userId')));
+});
+app.put('/v1/me/ai-consent', async (c) => {
+  const b = await body(c, z.object({ granted: z.boolean() }));
+  await setAiConsent(c.get('userId'), b.granted);
+  return c.json(await me(pool, c.get('userId')));
+});

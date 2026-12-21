@@ -1,0 +1,37 @@
+# anahtarlar
+.env
+.env.*
+!.env.example
+*.p8
+*.p12
+*.mobileprovision
+*.keystore
+*.jks
+credentials.json
+
+# bağımlılık ve derleme
+node_modules/
+dist/
+build/
+.expo/
+.turbo/
+*.tsbuildinfo
+*.ipa
+*.apk
+*.aab
+/apps/mobile/ios/
+/apps/mobile/android/
+
+# test ve geçici
+coverage/
+*.log
+.DS_Store
+tmp/
+
+# yerel Claude ayarları
+.claude/settings.local.json
+.claude/worktrees/
+
+# Repo herkese açık: özel tasarım dosyası ve görev metni yalnızca yerelde durur
+/tasarim/
+/docs/GOREV.md
