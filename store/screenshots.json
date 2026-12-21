@@ -1,0 +1,71 @@
+{
+  "note": "Sıra mağazadaki sıradır. Ekranlardaki sorular bizim yazdığımız örnekler olmalı, gerçek sınav ya da kitap sorusu kullanılmaz.",
+  "screens": [
+    {
+      "id": "kamera",
+      "screen": "Kamera, çerçevede tek soru",
+      "caption": {
+        "tr": "Yanlışını çek",
+        "en-US": "Snap the one you missed",
+        "de-DE": "Fehler fotografieren",
+        "ar-SA": "صوّر السؤال الذي أخطأت فيه",
+        "ru": "Сфотографируй ошибку"
+      }
+    },
+    {
+      "id": "onay",
+      "screen": "Okunan sorunun kontrolü",
+      "caption": {
+        "tr": "Metni kontrol et, deftere ekle",
+        "en-US": "Check the text and save it",
+        "de-DE": "Text prüfen und ins Heft legen",
+        "ar-SA": "راجع النص وأضفه إلى دفترك",
+        "ru": "Проверь текст и добавь в тетрадь"
+      }
+    },
+    {
+      "id": "defter",
+      "screen": "Ana ekran, konular ve yuvarlaklar",
+      "caption": {
+        "tr": "Konularına göre dizilsin",
+        "en-US": "Sorted by topic",
+        "de-DE": "Nach Themen sortiert",
+        "ar-SA": "مرتبة حسب الموضوع",
+        "ru": "Всё разложено по темам"
+      }
+    },
+    {
+      "id": "tekrar",
+      "screen": "Tekrar çözme",
+      "caption": {
+        "tr": "Günü gelince yeniden çöz",
+        "en-US": "Solve it again on review day",
+        "de-DE": "Am Wiederholungstag neu lösen",
+        "ar-SA": "حلّه من جديد في موعده",
+        "ru": "Реши снова в день повторения"
+      }
+    },
+    {
+      "id": "icgoru",
+      "screen": "Haftalık içgörü",
+      "caption": {
+        "tr": "Neyi kaçırdığını gör",
+        "en-US": "See why you miss questions",
+        "de-DE": "Sieh, woran es liegt",
+        "ar-SA": "اعرف سبب أخطائك",
+        "ru": "Узнай, где ошибаешься"
+      }
+    },
+    {
+      "id": "pdf",
+      "screen": "PDF için konu seçimi ya da kitapçık sayfası",
+      "caption": {
+        "tr": "PDF olarak al, yazdır",
+        "en-US": "Get a PDF and print it",
+        "de-DE": "Als PDF holen und drucken",
+        "ar-SA": "احصل على ملف PDF واطبعه",
+        "ru": "Получи PDF и распечатай"
+      }
+    }
+  ]
+}
