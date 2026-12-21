@@ -388,7 +388,7 @@ export const ar: Translation = {
   'plus.insight.free': 'ملخص أسبوعي',
   'plus.insight.plus': 'لكل مادة',
   'plus.pdf': 'PDF',
-  'plus.pdf.plus': '{day} في اليوم، {n} في الشهر',
+  'plus.pdf.plus': '{day} في اليوم، {n} في الشهر',
   'plus.solve': 'الحل من جديد',
   'plus.yes': 'نعم',
   'plus.yearly': 'سنوي',

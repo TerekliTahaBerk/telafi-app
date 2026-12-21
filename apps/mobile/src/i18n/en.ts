@@ -388,7 +388,7 @@ export const en: Translation = {
   'plus.insight.free': 'Weekly summary',
   'plus.insight.plus': 'For each subject',
   'plus.pdf': 'PDF',
-  'plus.pdf.plus': '{day} a day, {n} a month',
+  'plus.pdf.plus': '{day} a day, {n} a month',
   'plus.solve': 'Solving again',
   'plus.yes': 'Yes',
   'plus.yearly': 'Yearly',

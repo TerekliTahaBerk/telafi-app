@@ -388,7 +388,7 @@ export const de: Translation = {
   'plus.insight.free': 'Pro Woche',
   'plus.insight.plus': 'Für jedes Fach',
   'plus.pdf': 'PDF',
-  'plus.pdf.plus': '{day} am Tag, {n} im Monat',
+  'plus.pdf.plus': '{day} am Tag, {n} im Monat',
   'plus.solve': 'Neu lösen',
   'plus.yes': 'Ja',
   'plus.yearly': 'Jährlich',

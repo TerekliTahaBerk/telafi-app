@@ -387,7 +387,7 @@ export const tr = {
   'plus.insight.free': 'Haftalık özet',
   'plus.insight.plus': 'Her ders için',
   'plus.pdf': 'PDF',
-  'plus.pdf.plus': 'Günde {day}, ayda {n}',
+  'plus.pdf.plus': 'Günde {day}, ayda {n}',
   'plus.solve': 'Tekrar çözme',
   'plus.yes': 'Var',
   'plus.yearly': 'Yıllık',

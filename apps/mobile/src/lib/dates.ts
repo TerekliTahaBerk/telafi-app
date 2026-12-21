@@ -50,7 +50,15 @@ export function addedAgo(createdAt: string, today: string, locale: Locale): Ago 
 export const clock = (hour: number, minute: number, locale: Locale) =>
   `${String(hour).padStart(2, '0')}${locale === 'tr' ? '.' : ':'}${String(minute).padStart(2, '0')}`;
 
-/** Mağazanın verdiği yıllık tutardan aylık karşılık. Para birimi de mağazadan gelir. */
-export function perMonth(yearly: number, currency: string, locale: Locale): string {
-  return new Intl.NumberFormat(tag(locale), { style: 'currency', currency, maximumFractionDigits: yearly / 12 < 10 ? 2 : 0 }).format(yearly / 12);
+/**
+ * Mağazanın verdiği yıllık tutardan aylık karşılık. Mağaza fiyatı telefonun diline göre değil ülkesine göre yazar;
+ * iki tutar yan yana durduğu için simge ve ayraç mağazanın yazdığından alınır.
+ */
+export function perMonth(yearly: number, displayPrice: string, currency: string, locale: Locale): string {
+  const month = yearly / 12;
+  const digits = month < 10 ? 2 : 0;
+  const amount = displayPrice.match(/\d[\d.,\s]*\d|\d/)?.[0];
+  if (!amount) return new Intl.NumberFormat(tag(locale), { style: 'currency', currency, maximumFractionDigits: digits }).format(month);
+  const point = amount.match(/([.,])\d{2}$/)?.[1] ?? '.';
+  return displayPrice.replace(amount, month.toFixed(digits).replace('.', point));
 }

@@ -388,7 +388,7 @@ export const ru: Translation = {
   'plus.insight.free': 'За неделю',
   'plus.insight.plus': 'По каждому предмету',
   'plus.pdf': 'PDF',
-  'plus.pdf.plus': '{day} в день, {n} в месяц',
+  'plus.pdf.plus': '{day} в день, {n} в месяц',
   'plus.solve': 'Решать снова',
   'plus.yes': 'Да',
   'plus.yearly': 'На год',

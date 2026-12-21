@@ -27,7 +27,7 @@ export function PlusScreen() {
 
   if (me?.plan === 'plus')
     return (
-      <Screen>
+      <Screen sheet>
         <StateView
           tone="filled" title={t('plus.active.title')} body={t('plus.active.body', { n: LIMITS.plus.questionsPerMonth, day: LIMITS.plus.pdfPerDay, pdf: LIMITS.plus.pdfPerMonth })}
           main={{ label: t('done'), onPress: close }} others={[{ label: t('delete.manage'), onPress: () => void manageSubscription() }]}
@@ -44,7 +44,7 @@ export function PlusScreen() {
   ];
   const offer = offers?.[period];
   return (
-    <Screen footer={<>
+    <Screen sheet footer={<>
       {message && <Txt accessibilityLiveRegion="assertive" size={15} leading={1.45} weight={600} center style={styles.message}>{t(message)}</Txt>}
       {offer ? (
         <>
@@ -60,8 +60,8 @@ export function PlusScreen() {
       )}
       <View style={styles.links}>
         <TextLink size={14} label={t('plus.restore')} onPress={() => void restore()} />
-        <TextLink size={14} color={C.ink} label={t('plus.terms')} onPress={() => void openBrowserAsync(pageUrl('terms', locale))} />
-        <TextLink size={14} color={C.ink} label={t('plus.privacy')} onPress={() => void openBrowserAsync(pageUrl('privacy', locale))} />
+        <TextLink size={14} label={t('plus.terms')} onPress={() => void openBrowserAsync(pageUrl('terms', locale))} />
+        <TextLink size={14} label={t('plus.privacy')} onPress={() => void openBrowserAsync(pageUrl('privacy', locale))} />
       </View>
     </>}>
       <Pressable accessibilityRole="button" accessibilityLabel={t('close')} onPress={close} style={styles.close}><Icon name="close" /></Pressable>
@@ -92,7 +92,7 @@ export function PlusScreen() {
   );
 
   function yearlyBody(o: Offer) {
-    return o.price ? t('plus.yearly.body', { price: perMonth(o.price, o.currency, locale) }) : '';
+    return o.price ? t('plus.yearly.body', { price: perMonth(o.price, o.displayPrice, o.currency, locale) }) : '';
   }
 }
 

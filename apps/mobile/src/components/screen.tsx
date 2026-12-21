@@ -11,13 +11,16 @@ type Props = {
   tabs?: boolean;
   /** Üstteki pembe alan durum çubuğunun altına uzanıyorsa. */
   bleed?: boolean;
+  /** iOS'ta kart olarak açılır; durum çubuğu kartın dışında kalır. */
+  sheet?: boolean;
   style?: ViewStyle;
 };
 
-export function Screen({ children, footer, tabs, bleed, style }: Props) {
+export function Screen({ children, footer, tabs, bleed, sheet, style }: Props) {
   const insets = useSafeAreaInsets();
+  const top = bleed ? 0 : sheet && Platform.OS === 'ios' ? 12 : insets.top;
   return (
-    <KeyboardAvoidingView style={[styles.fill, !bleed && { paddingTop: insets.top }]} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+    <KeyboardAvoidingView style={[styles.fill, { paddingTop: top }]} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
       <ScrollView
         style={styles.fill} keyboardShouldPersistTaps="handled" keyboardDismissMode="interactive" contentInsetAdjustmentBehavior="never" alwaysBounceVertical={false}
         contentContainerStyle={[styles.content, { paddingTop: bleed ? 0 : 5, paddingBottom: tabs ? 16 : Math.max(insets.bottom, 20) + 4 }, style]}

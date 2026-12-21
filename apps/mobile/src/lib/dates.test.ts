@@ -27,8 +27,10 @@ describe('tarih ve saat', () => {
   it('saat ve para biçimi dile uyar', () => {
     expect(clock(19, 0, 'tr')).toBe('19.00');
     expect(clock(7, 5, 'de')).toBe('07:05');
-    expect(perMonth(599.99, 'TRY', 'tr')).toBe('₺50');
-    expect(perMonth(24, 'EUR', 'en')).toBe('€2.00');
+    expect(perMonth(599.99, '₺599,99', 'TRY', 'tr')).toBe('₺50');
+    expect(perMonth(9.99, '$9.99', 'USD', 'tr')).toBe('$0.83');
+    expect(perMonth(24, '24,00 €', 'EUR', 'en')).toBe('2,00 €');
+    expect(perMonth(24, '٢٤٫٠٠ €', 'EUR', 'en')).toBe('€2.00');
     expect(dateOn('2027-01-01', 'de')).toBe('1. Januar');
   });
 });
