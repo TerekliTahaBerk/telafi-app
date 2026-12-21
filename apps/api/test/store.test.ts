@@ -1,0 +1,120 @@
+import { execFileSync } from 'node:child_process';
+import { createSign, randomUUID } from 'node:crypto';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { PRODUCTS } from '@telafi/shared';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { setAppleRoots } from '../src/store.ts';
+import { call, pool, ready } from './helpers.ts';
+
+/** Apple'ınkiyle aynı yapıda bir sertifika zinciri: imza denetimi gerçekten çalışsın diye. */
+const dir = mkdtempSync(join(tmpdir(), 'telafi-apple-'));
+const ssl = (...args: string[]) => execFileSync('openssl', args, { cwd: dir, stdio: 'pipe' });
+const chains: Record<string, { x5c: string[]; key: string }> = {};
+function makeChain(name: string) {
+  const f = (s: string) => `${name}-${s}`;
+  writeFileSync(join(dir, 'ca.ext'), 'basicConstraints=critical,CA:TRUE\nkeyUsage=keyCertSign,cRLSign\n1.2.840.113635.100.6.2.1=ASN1:NULL\n');
+  writeFileSync(join(dir, 'leaf.ext'), 'basicConstraints=critical,CA:FALSE\n1.2.840.113635.100.6.11.1=ASN1:NULL\n');
+  for (const k of ['root', 'mid', 'leaf']) ssl('ecparam', '-name', 'prime256v1', '-genkey', '-noout', '-out', f(`${k}.key`));
+  ssl('req', '-x509', '-new', '-key', f('root.key'), '-subj', `/CN=${name} root`, '-days', '30', '-out', f('root.pem'));
+  for (const [k, by, ext] of [['mid', 'root', 'ca.ext'], ['leaf', 'mid', 'leaf.ext']] as const) {
+    ssl('req', '-new', '-key', f(`${k}.key`), '-subj', `/CN=${name} ${k}`, '-out', f(`${k}.csr`));
+    ssl('x509', '-req', '-in', f(`${k}.csr`), '-CA', f(`${by}.pem`), '-CAkey', f(`${by}.key`), '-CAcreateserial', '-days', '30', '-extfile', ext, '-out', f(`${k}.pem`));
+  }
+  const der = (k: string) => { ssl('x509', '-in', f(`${k}.pem`), '-outform', 'der', '-out', f(`${k}.der`)); return readFileSync(join(dir, f(`${k}.der`))); };
+  chains[name] = { x5c: ['leaf', 'mid', 'root'].map((k) => der(k).toString('base64')), key: readFileSync(join(dir, f('leaf.key')), 'utf8') };
+  return der('root');
+}
+beforeAll(() => { setAppleRoots([makeChain('apple')]); makeChain('sahte'); });
+afterAll(() => rmSync(dir, { recursive: true, force: true }));
+
+const b64 = (o: unknown) => Buffer.from(JSON.stringify(o)).toString('base64url');
+function sign(payload: object, chain = 'apple') {
+  const { x5c, key } = chains[chain]!;
+  const head = `${b64({ alg: 'ES256', x5c })}.${b64(payload)}`;
+  return `${head}.${createSign('SHA256').update(head).sign({ key, dsaEncoding: 'ieee-p1363' }).toString('base64url')}`;
+}
+const DAY = 86400e3;
+const transaction = (token: string | undefined, over: object = {}) => ({
+  transactionId: '1', originalTransactionId: randomUUID(), bundleId: 'com.digiones.telafi', productId: PRODUCTS.monthly, type: 'Auto-Renewable Subscription',
+  environment: 'Sandbox', appAccountToken: token, purchaseDate: Date.now(), expiresDate: Date.now() + 30 * DAY, signedDate: Date.now(), ...over,
+});
+const buy = (token: string, jws: string) => call('POST', '/v1/purchases', { token, json: { jws } });
+const me = async (token: string) => (await call('GET', '/v1/me', { token })).json;
+const notify = (type: string, t: object, renewal?: object, uuid = randomUUID(), chain = 'apple') => call('POST', '/apple/bildirim', {
+  json: { signedPayload: sign({ notificationType: type, notificationUUID: uuid, version: '2.0', signedDate: Date.now(),
+    data: { bundleId: 'com.digiones.telafi', environment: 'Sandbox', signedTransactionInfo: sign(t), ...(renewal ? { signedRenewalInfo: sign(renewal) } : {}) } }, chain) },
+});
+
+describe('satın alma', () => {
+  it('Apple imzası doğruysa Plus açılır, hak 500 olur', async () => {
+    const u = await ready('plus@telafi.test');
+    const { appAccountToken } = await me(u.token);
+    const r = await buy(u.token, sign(transaction(appAccountToken)));
+    expect(r.json).toMatchObject({ plan: 'plus', planAutoRenew: true, usage: { questionLimit: 500, pdfLimit: 100 } });
+  });
+  it('imza, uygulama, ürün ya da ortam yanlışsa açılmaz', async () => {
+    const u = await ready('sahte@telafi.test');
+    const { appAccountToken: a } = await me(u.token);
+    const good = sign(transaction(a));
+    const [h, , s] = good.split('.');
+    const forged = [
+      sign(transaction(a), 'sahte'),
+      `${h}.${b64(transaction(a, { expiresDate: Date.now() + 9999 * DAY }))}.${s}`,
+      sign(transaction(a, { bundleId: 'com.baska.uygulama' })),
+      sign(transaction(a, { productId: 'com.digiones.baska' })),
+      sign(transaction(a, { environment: 'LocalTesting' })),
+      sign(transaction(a, { environment: 'Production' })),
+      sign(transaction(a, { expiresDate: undefined })),
+      'x'.repeat(200),
+    ];
+    for (const jws of forged) expect((await buy(u.token, jws)).json.error).toBe('purchase_invalid');
+    expect((await me(u.token)).plan).toBe('free');
+  });
+  it('aynı abonelik ikinci hesabı açmaz; ilk hesap silinince açar', async () => {
+    const [a, b] = [await ready('ilk@telafi.test'), await ready('ikinci@telafi.test')];
+    const jws = sign(transaction((await me(a.token)).appAccountToken));
+    expect((await buy(b.token, jws)).json.error).toBe('purchase_other_account');
+    await buy(a.token, jws);
+    expect((await buy(b.token, jws)).json.error).toBe('purchase_other_account');
+    await call('DELETE', '/v1/me', { token: a.token });
+    expect((await buy(b.token, jws)).json.plan).toBe('plus');
+  });
+  it('süresi geçmiş abonelik ücretsize döner, defter durur', async () => {
+    const u = await ready('biten@telafi.test');
+    const r = await buy(u.token, sign(transaction((await me(u.token)).appAccountToken, { expiresDate: Date.now() - DAY })));
+    expect(r.json).toMatchObject({ plan: 'free', planUntil: null });
+  });
+});
+
+describe('App Store bildirimleri', () => {
+  it('yenileme, iptal, ek süre ve iade işlenir; eski ve tekrar gelen bildirim sonucu bozmaz', async () => {
+    const u = await ready('bildirim@telafi.test');
+    const t = transaction((await me(u.token)).appAccountToken, { signedDate: Date.now() - 1000 });
+    expect((await notify('SUBSCRIBED', t, { originalTransactionId: t.originalTransactionId, environment: 'Sandbox', autoRenewStatus: 1, signedDate: t.signedDate })).status).toBe(200);
+    expect(await me(u.token)).toMatchObject({ plan: 'plus', planAutoRenew: true });
+
+    await notify('DID_CHANGE_RENEWAL_STATUS', { ...t, signedDate: Date.now() }, { environment: 'Sandbox', autoRenewStatus: 0, signedDate: Date.now() });
+    expect(await me(u.token)).toMatchObject({ plan: 'plus', planAutoRenew: false });
+
+    // Geç gelen eski bildirim iptali geri almaz.
+    await notify('DID_RENEW', { ...t, signedDate: t.signedDate - DAY }, { environment: 'Sandbox', autoRenewStatus: 1, signedDate: t.signedDate - DAY });
+    expect((await me(u.token)).planAutoRenew).toBe(false);
+
+    await notify('DID_FAIL_TO_RENEW', { ...t, expiresDate: Date.now() - DAY, signedDate: Date.now() + 10 }, { environment: 'Sandbox', autoRenewStatus: 1, gracePeriodExpiresDate: Date.now() + 5 * DAY, signedDate: Date.now() + 10 });
+    expect((await me(u.token)).plan).toBe('plus');
+
+    const uuid = randomUUID();
+    const refund = { ...t, revocationDate: Date.now(), signedDate: Date.now() + 20 };
+    await Promise.all([notify('REFUND', refund, undefined, uuid), notify('REFUND', refund, undefined, uuid)]);
+    expect((await me(u.token)).plan).toBe('free');
+    expect((await pool.query('select 1 from store_notifications where uuid = $1', [uuid])).rowCount).toBe(1);
+  });
+  it('sahte bildirim reddedilir', async () => {
+    const u = await ready('sahte-bildirim@telafi.test');
+    const r = await notify('SUBSCRIBED', transaction((await me(u.token)).appAccountToken), undefined, randomUUID(), 'sahte');
+    expect(r.json.error).toBe('purchase_invalid');
+    expect((await me(u.token)).plan).toBe('free');
+  });
+});

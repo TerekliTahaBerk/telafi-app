@@ -13,3 +13,11 @@ Geri alınabilir kararlar, en yenisi altta. Her satır: tarih, karar, neden.
 - 2026-12-22: 18 altı biri doğum yılını sonradan 18 üstüne çeviremez; yoksa veli onayı atlanırdı.
 - 2026-12-22: Depo olarak Garage 2.6 (S3 uyumlu, tek düğüm) kullanılıyor. Dışarı açık değil, dosyalar API'nin kısa süreli imzalı adresiyle açılıyor.
 - 2026-12-22: Konu listesi MEB ve ÖSYM kaynaklarından çıkarıldı (`docs/KONULAR.md`). ALES ile KPSS Türkçe, Matematik ve Güncel Bilgiler için ÖSYM yalnızca genel kapsam yayımlıyor; bu derslerin konu adları ve YDT soru tipleri çıkarım.
+- Sınav, öğrencinin seçtiği sınavdır; model yalnızca o sınavın konu listesinden seçer. Kullanıcı Onay ekranında değiştirebilir.
+- Model soruyu çözüp başka bir şıkka varırsa açıklama yazılmaz; "cevabı bir daha denetle" denir. Yanlış açıklama göstermekten iyidir.
+- Okunamayan soruyu elle yazmak da deftere soru ekler, o yüzden bir hak kullanır. Okuma hataları hak kullanmaz.
+- Okuma ve açıklama için varsayılan model Haiku 5.5 (en ucuz). Karşılaştırma yapılınca ortam değişkeniyle değiştirilebilir.
+- Hafta başında 5 soru birikene kadar içgörüde geçen haftanın özeti durur. Sayıları kod hesaplar; model sayı yazarsa cümlesi kullanılmaz.
+- PDF'e yalnızca telafi bekleyen sorular girer, en çok 100 soru. Bağlantı 7 gün imzalı açılır, sonra dosya silinir.
+- Sandbox aboneliği üretim sunucusunda da geçerli: App Review ve TestFlight böyle dener.
+- Aynı Apple aboneliği iki Telafi hesabını açamaz; ilk hesap silindiyse yeni hesaba geçer.

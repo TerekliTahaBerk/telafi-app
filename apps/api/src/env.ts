@@ -18,6 +18,8 @@ const schema = z.object({
   /** Doluysa mail yalnızca bu adreslere gider (virgülle). Test ortamı için. */
   MAIL_ALLOW_ONLY: opt,
   SUPPORT_EMAIL: opt,
+  /** Hukuki sayfalardaki satıcı ve veri sorumlusu. App Store'da görünen adla aynı olmalı. */
+  SELLER_NAME: z.string().trim().min(1).default('Taha Berk Terekli'),
   S3_ENDPOINT: opt,
   S3_BUCKET: z.string().default('telafi'),
   S3_REGION: z.string().default('us-east-1'),
@@ -27,6 +29,10 @@ const schema = z.object({
   CHROMIUM_PATH: opt,
   APPLE_BUNDLE_ID: z.string().default('com.digiones.telafi'),
   APPLE_APP_ID: opt.transform((v) => (v ? Number(v) : undefined)),
+  /** App Store Connect > In-App Purchase anahtarı. Boşsa hak yalnızca imzalı işlem ve bildirimlerle yürür. */
+  APPLE_IAP_KEY: opt,
+  APPLE_IAP_KEY_ID: opt,
+  APPLE_ISSUER_ID: opt,
   /** Yalnızca simülatördeki StoreKit test dosyası için. Üretimde açılamaz. */
   ALLOW_XCODE_IAP: opt.transform((v) => v === '1'),
   /** App Review hesabı. İkisi birden doluysa sabit kod çalışır; silinince kapanır. */

@@ -44,6 +44,8 @@ jobs:
       - run: docker compose up -d --wait --wait-timeout 120 api worker db depo
       - name: Sağlık ucu
         run: docker compose exec -T api node -e "fetch('http://127.0.0.1:8080/health').then(async r=>{console.log(r.status, await r.text());process.exit(r.ok?0:1)})"
+      - name: Kitapçık PDF'i imajdaki Chromium ile basılıyor
+        run: docker compose exec -T worker node scripts/pdf-dene.ts
       - name: Yedek al ve geri yüklemeyi dene
         run: docker compose run --rm yedek yedek.sh bir-kez
       - if: failure()

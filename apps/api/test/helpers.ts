@@ -69,4 +69,4 @@ export async function addQuestion(token: string, confirm: Record<string, unknown
   if (r.status !== 200) throw new Error(`onaylanmadı: ${r.text}`);
   return r.json;
 }
-export { explainJob, pool, readJob };
+export { app, explainJob, pool, readJob };

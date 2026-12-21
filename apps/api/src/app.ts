@@ -1,4 +1,4 @@
-import { type ApiError, isMinorByYear, isTrackOf, pickLocale, zAttempt, zConfirm, zEmail, zExam, zLocale } from '@telafi/shared';
+import { type ApiError, isMinorByYear, isTrackOf, pickLocale, zAttempt, zConfirm, zEmail, zExam, zLocale, zPdfRequest, zPurchase } from '@telafi/shared';
 import { type Context, Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { secureHeaders } from 'hono/secure-headers';
@@ -8,13 +8,17 @@ import { verifyFileUrl } from './crypto.ts';
 import { one, pool } from './db.ts';
 import { env } from './env.ts';
 import { ApiFail } from './errors.ts';
+import { exportZip } from './export.ts';
 import { guardianAction, guardianPage } from './guardian.ts';
+import { getInsight } from './insight.ts';
 import { renderMath } from './latex.ts';
 import { limit } from './limit.ts';
 import { log } from './log.ts';
 import { mailReady } from './mail.ts';
+import { getPdf, openPdfLink, requestPdf } from './pdf.ts';
 import { addAttempts, confirmQuestion, deleteQuestion, getQuestion, retryQuestion, syncQuestions, uploadQuestion } from './questions.ts';
 import { storage } from './storage.ts';
+import { addPurchase, storeNotification } from './store.ts';
 import { deleteAccount, me, requestGuardian, setAiConsent } from './users.ts';
 
 export type Env = { Variables: { userId: string; token: string } };
@@ -73,12 +77,29 @@ app.post('/veli/:token', async (c) => {
   return c.html(r.html, r.status);
 });
 
-/** Depodaki fotoğraf. İmza kullanıcıya özel üretilir ve en çok 30 dakika yaşar. */
+const PDF_NAME = { 'content-disposition': 'inline; filename="telafi-kitapcigi.pdf"' };
+/** Depodaki fotoğraf ya da PDF. İmza kullanıcıya özel üretilir ve en çok 30 dakika yaşar. */
 app.get('/dosya/:key', async (c) => {
   const key = verifyFileUrl(c.req.param('key'), c.req.query('e') ?? '', c.req.query('s') ?? '');
   const file = key && (await storage.get(key));
   if (!file) throw new ApiFail('not_found');
-  return c.body(new Uint8Array(file.body), 200, { 'content-type': file.type, 'cache-control': 'private, max-age=900' });
+  const name: Record<string, string> = file.type === 'application/pdf' ? PDF_NAME : {};
+  return c.body(new Uint8Array(file.body), 200, { 'content-type': file.type, 'cache-control': 'private, max-age=900', ...name });
+});
+
+/** Maildeki 7 günlük bağlantı. */
+app.get('/kitapcik/:id/:sig', async (c) => {
+  if (!z.uuid().safeParse(c.req.param('id')).success) throw new ApiFail('not_found');
+  const r = await openPdfLink(c.req.param('id'), c.req.param('sig'), acceptLocale(c));
+  if (r.html) return c.html(r.html, 410);
+  return c.body(new Uint8Array(r.file!), 200, { 'content-type': 'application/pdf', 'cache-control': 'private, no-store', ...PDF_NAME });
+});
+
+/** App Store Server Notifications V2. Hata kodu dönerse Apple yeniden gönderir. */
+app.post('/apple/bildirim', bodyLimit({ maxSize: 256 * 1024 }), async (c) => {
+  const b = await body(c, z.object({ signedPayload: z.string().max(200_000) }));
+  await storeNotification(b.signedPayload);
+  return c.json({ ok: true });
 });
 
 /** Buradan sonraki her /v1 yolu oturum ister. */
@@ -142,6 +163,8 @@ app.use('/v1/questions/:id', small);
 app.use('/v1/questions/:id/*', small);
 app.use('/v1/attempts', small);
 app.use('/v1/math', small);
+app.use('/v1/pdfs', small);
+app.use('/v1/purchases', small);
 
 app.get('/v1/questions', async (c) => {
   const since = z.iso.datetime({ offset: true }).optional().safeParse(c.req.query('since'));
@@ -178,4 +201,25 @@ app.post('/v1/attempts', async (c) => {
 app.post('/v1/math', async (c) => {
   const b = await body(c, z.object({ texts: z.array(z.string().max(6000)).max(8) }));
   return c.json({ math: renderMath(b.texts) });
+});
+
+app.get('/v1/insight', async (c) => c.json(await getInsight(c.get('userId'))));
+
+app.post('/v1/pdfs', async (c) => {
+  const b = await body(c, zPdfRequest);
+  await limit(`pdf:${c.get('userId')}`, 20, 3600);
+  return c.json(await requestPdf(c.get('userId'), b), 201);
+});
+app.get('/v1/pdfs/:id', async (c) => c.json(await getPdf(c.get('userId'), id(c))));
+
+app.post('/v1/purchases', async (c) => {
+  const b = await body(c, zPurchase);
+  await limit(`purchase:${c.get('userId')}`, 60, 3600);
+  await addPurchase(c.get('userId'), b.jws);
+  return c.json(await me(pool, c.get('userId')));
+});
+
+app.get('/v1/me/export', async (c) => {
+  await limit(`export:${c.get('userId')}`, 10, 86400);
+  return c.body(await exportZip(c.get('userId')), 200, { 'content-type': 'application/zip', 'content-disposition': 'attachment; filename="telafi-verilerim.zip"', 'cache-control': 'no-store' });
 });

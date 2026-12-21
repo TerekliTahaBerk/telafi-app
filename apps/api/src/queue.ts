@@ -1,3 +1,4 @@
+import type { Locale } from '@telafi/shared';
 import { PgBoss } from 'pg-boss';
 import { env } from './env.ts';
 import { log } from './log.ts';
@@ -5,10 +6,10 @@ import { log } from './log.ts';
 export type Jobs = {
   read: { questionId: string };
   explain: { questionId: string };
-  insight: { userId: string; locale: string };
+  insight: { userId: string; locale: Locale };
   pdf: { pdfId: string };
-  /** Kuyruğa yalnızca mailin türü ve kimlikler girer; kod mailleri kuyruğa girmez. */
-  'pdf-mail': { pdfId: string; token: string };
+  /** Kuyruğa yalnızca kimlik girer; bağlantı imzası iş çalışırken üretilir. Kod mailleri kuyruğa girmez. */
+  'pdf-mail': { pdfId: string };
   'purge-files': { prefix: string };
   cleanup: Record<string, never>;
 };

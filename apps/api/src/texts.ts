@@ -40,6 +40,10 @@ const tr = {
   'pdf.footer': 'İndirme bağlantısı {days} gün açık kalır. Bu maili uygulamadan sen istediğin için gönderdik.',
   'pdf.expiredTitle': 'Bağlantının süresi doldu',
   'pdf.expiredBody': 'Kitapçığı uygulamadan yeniden isteyebilirsin.',
+  'booklet.title': 'Telafi kitapçığı',
+  'booklet.page': 'Sayfa {n}',
+  'booklet.last': 'Cevap anahtarı son sayfada',
+  'booklet.answers': 'Cevap anahtarı',
 } satisfies Record<string, Message>;
 export type TextKey = keyof typeof tr;
 type Catalog = Record<TextKey, Message>;
@@ -80,6 +84,10 @@ const en: Catalog = {
   'pdf.footer': 'The download link stays open for {days} days. We sent this email because you asked for it in the app.',
   'pdf.expiredTitle': 'This link has expired',
   'pdf.expiredBody': 'You can request the booklet again in the app.',
+  'booklet.title': 'Telafi booklet',
+  'booklet.page': 'Page {n}',
+  'booklet.last': 'Answer key on the last page',
+  'booklet.answers': 'Answer key',
 };
 
 const de: Catalog = {
@@ -118,6 +126,10 @@ const de: Catalog = {
   'pdf.footer': 'Der Link bleibt {days} Tage gültig. Du bekommst diese E-Mail, weil du sie in der App angefordert hast.',
   'pdf.expiredTitle': 'Dieser Link ist abgelaufen',
   'pdf.expiredBody': 'Du kannst das Heft in der App noch einmal anfordern.',
+  'booklet.title': 'Telafi-Heft',
+  'booklet.page': 'Seite {n}',
+  'booklet.last': 'Lösungen auf der letzten Seite',
+  'booklet.answers': 'Lösungen',
 };
 
 const ar: Catalog = {
@@ -156,6 +168,10 @@ const ar: Catalog = {
   'pdf.footer': 'يبقى رابط التنزيل صالحًا لمدة {days} أيام. أرسلنا هذه الرسالة لأنك طلبتها من التطبيق.',
   'pdf.expiredTitle': 'انتهت صلاحية الرابط',
   'pdf.expiredBody': 'يمكنك طلب الكتيّب مرة أخرى من التطبيق.',
+  'booklet.title': 'كتيّب Telafi',
+  'booklet.page': 'صفحة {n}',
+  'booklet.last': 'مفتاح الإجابات في الصفحة الأخيرة',
+  'booklet.answers': 'مفتاح الإجابات',
 };
 
 const ru: Catalog = {
@@ -194,6 +210,10 @@ const ru: Catalog = {
   'pdf.footer': 'Ссылка действует {days} дней. Мы отправили это письмо по запросу из приложения.',
   'pdf.expiredTitle': 'Срок действия ссылки истёк',
   'pdf.expiredBody': 'Сборник можно запросить в приложении ещё раз.',
+  'booklet.title': 'Сборник Telafi',
+  'booklet.page': 'Страница {n}',
+  'booklet.last': 'Ответы на последней странице',
+  'booklet.answers': 'Ответы',
 };
 
 export const CATALOGS: Record<Locale, Catalog> = { tr, en, de, ar, ru };

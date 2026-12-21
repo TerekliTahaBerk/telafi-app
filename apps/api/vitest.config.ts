@@ -1,4 +1,7 @@
+import { existsSync } from 'node:fs';
 import { defineConfig } from 'vitest/config';
+
+const chromium = [process.env.CHROMIUM_PATH, '/usr/bin/google-chrome', '/usr/bin/chromium', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find((p) => p && existsSync(p));
 
 export default defineConfig({
   test: {
@@ -10,6 +13,8 @@ export default defineConfig({
       PUBLIC_URL: 'http://telafi.test',
       REVIEW_EMAIL: 'inceleme@telafi.test',
       REVIEW_CODE: '424242',
+      ALLOW_XCODE_IAP: '1',
+      CHROMIUM_PATH: chromium ?? '',
     },
   },
 });

@@ -1,14 +1,19 @@
 import { migrate, pool } from './db.ts';
+import { insightJob } from './insight.ts';
 import { log } from './log.ts';
+import { cleanPdfs, pdfJob, pdfMailJob } from './pdf.ts';
 import { explainJob, readJob } from './questions.ts';
 import { type JobName, type Jobs, startQueue, stopQueue } from './queue.ts';
 import { storage } from './storage.ts';
+import { forgetNotifications } from './store.ts';
 
 type Handler<N extends JobName> = (data: Jobs[N]) => Promise<void>;
-/** Bir iş türü buraya eklenmeden kuyruğa atılırsa işlenmez; bu yüzden tür listesi tamamlandıkça burası dolar. */
-export const HANDLERS: { [N in JobName]?: Handler<N> } = {
+export const HANDLERS: { [N in JobName]: Handler<N> } = {
   read: ({ questionId }) => readJob(questionId),
   explain: ({ questionId }) => explainJob(questionId),
+  insight: ({ userId, locale }) => insightJob(userId, locale),
+  pdf: ({ pdfId }) => pdfJob(pdfId),
+  'pdf-mail': ({ pdfId }) => pdfMailJob(pdfId),
   'purge-files': async ({ prefix }) => {
     const n = await storage.removePrefix(prefix);
     log('info', 'files_purged', { count: n });
@@ -17,6 +22,8 @@ export const HANDLERS: { [N in JobName]?: Handler<N> } = {
     await pool.query("delete from rate_events where at < now() - interval '2 days'");
     await pool.query("delete from login_codes where expires_at < now() - interval '1 day'");
     await pool.query('delete from sessions where expires_at < now()');
+    await forgetNotifications();
+    await cleanPdfs();
   },
 };
 
