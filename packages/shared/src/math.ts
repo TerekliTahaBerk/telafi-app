@@ -34,6 +34,8 @@ export function splitMath(input: string): Segment[] {
 export const hasMath = (s: string) => splitMath(s).some((x) => x.type === 'math');
 
 const WORDS: [RegExp, string][] = [
+  // Üs ve alt simge önce açılır; içlerindeki süslü parantez kesri ve kökü bozmasın.
+  [/\^\{(-?[\p{L}\p{N}]+)\}/gu, '^$1'], [/\^\{([^{}\\°]+)\}/g, '^($1)'], [/_\{([^{}\\]*)\}/g, '$1'],
   [/\\d?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, '($1)/($2)'],
   [/\\sqrt\s*\[([^\]]*)\]\s*\{([^{}]*)\}/g, '$1√($2)'],
   [/\\sqrt\s*\{([^{}]*)\}/g, '√($1)'],

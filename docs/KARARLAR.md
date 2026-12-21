@@ -31,3 +31,4 @@ Geri alınabilir kararlar, en yenisi altta. Her satır: tarih, karar, neden.
 - App Store derlemesi EAS yerine `scripts/ios-release.sh` ile bu Mac'te, temiz bir kopyadan alınır. EAS hesabı ya da ücret gerekmez.
 - Sürüm onaylanınca kendiliğinden yayına çıkmaz; "Manually release this version" seçili.
 - İki abonelik ürünü aynı seviyede. İngilizce metin hem ABD hem Birleşik Krallık yerelinde var.
+- Okuma ölçümü 37 kendi sorumuz ve 3 tuzak fotoğrafla hazır (`scripts/okuma-olc.sh`), 5 dolarda durur. Ölçülene kadar iki iş de Haiku 5.5'te; Sonnet 5.6 bu fiyatla 500 soruda zarar ettirir (`docs/OKUMA.md`).

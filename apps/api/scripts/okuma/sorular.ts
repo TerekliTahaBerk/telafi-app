@@ -1,0 +1,45 @@
+import type { Exam, Letter } from '@telafi/shared';
+import { SAMPLES } from '../../src/review-sample.ts';
+
+export type Item = {
+  exam: Exam; /** İlki beklenen konu, sonrakiler de doğru sayılır. */ topics: string[];
+  text: string; options: string[]; correct: Letter;
+  /** Şekil ya da tablo: kâğıda metinden sonra basılır. */ figure?: string; table?: string[][];
+};
+const fig = (w: number, h: number, body: string) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none" stroke="#111" stroke-width="2" font-family="Figtree" font-size="17">${body}</svg>`;
+const label = (x: number, y: number, s: string) => `<text x="${x}" y="${y}" fill="#111" stroke="none" text-anchor="middle">${s}</text>`;
+
+const ucgen = fig(300, 200, `<path d="M50 160V30L240 160Z M50 145h15v15"/>${label(35, 172, 'A')}${label(40, 24, 'B')}${label(254, 172, 'C')}${label(28, 100, '6 cm')}${label(145, 184, '8 cm')}`);
+const kaldirac = fig(440, 150, `<path d="M40 60H400M220 60l-20 40h40Z${[40, 85, 130, 175, 220, 265, 310, 355, 400].map((x) => `M${x} 52v16`).join('')}M40 68v44l-6-10M40 112l6-10M310 68v14"/><rect x="292" y="82" width="36" height="34"/>${label(40, 136, '30 N')}${label(310, 106, 'K')}`);
+const devre = fig(360, 230, `<path d="M60 40H300M60 40V95M60 110V200H300V40M60 120H60M130 40V105M130 145V200M220 40V105M220 145V200"/><path d="M40 95H80M50 110H70" stroke-width="3"/><rect x="118" y="105" width="24" height="40"/><rect x="208" y="105" width="24" height="40"/>${label(24, 108, '12 V')}${label(165, 131, '6 Ω')}${label(255, 131, '3 Ω')}`);
+const cember = fig(240, 220, `<circle cx="120" cy="105" r="85"/><circle cx="120" cy="105" r="3" fill="#111"/><path d="M52 156H188"/>${label(120, 95, 'O')}${label(40, 170, 'A')}${label(200, 170, 'B')}${label(120, 176, '8 cm')}`);
+const sutun = fig(420, 240, `<path d="M50 20V200H400"/>${([['Ocak', 40], ['Şubat', 25], ['Mart', 60], ['Nisan', 35]] as const).map(([m, n], i) => `<rect x="${80 + i * 80}" y="${200 - n * 2.6}" width="44" height="${n * 2.6}" fill="#bbb"/>${label(102 + i * 80, 220, m)}${label(102 + i * 80, 192 - n * 2.6, String(n))}`).join('')}`);
+
+/** Hepsini biz yazdık; sınavdan, kitaptan ya da siteden alınmadı. */
+export const ITEMS: Item[] = [
+  ...SAMPLES.map((s): Item => ({ exam: 'YKS', topics: [s.topicId], text: s.text, options: s.options, correct: s.correct })),
+  { exam: 'LGS', topics: ['lgs-matematik-karekoklu-ifadeler'], correct: 'C', text: '$\\sqrt{48}+\\sqrt{27}$ işleminin sonucu aşağıdakilerden hangisidir?', options: ['$5\\sqrt{3}$', '$6\\sqrt{3}$', '$7\\sqrt{3}$', '$12\\sqrt{3}$'] },
+  { exam: 'LGS', topics: ['lgs-matematik-ucgenler'], correct: 'B', figure: ucgen, text: 'Şekildeki ABC dik üçgeninde |AB| = 6 cm ve |AC| = 8 cm olduğuna göre |BC| kaç santimetredir?', options: ['9', '10', '12', '14'] },
+  { exam: 'LGS', topics: ['lgs-matematik-veri-analizi'], correct: 'B', table: [['Gün', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe'], ['Kitap', '24', '18', '30', '28']], text: 'Tabloda bir kitapçının dört günlük satışı verilmiştir. Buna göre bu dört günde günlük ortalama kaç kitap satılmıştır?', options: ['24', '25', '26', '28'] },
+  { exam: 'LGS', topics: ['lgs-fen-bilimleri-basinc'], correct: 'A', text: 'Karda yürürken batmamak için geniş tabanlı ayakkabılar giyilir. Bunun nedeni aşağıdakilerden hangisidir?', options: ['Yüzey alanı artınca basınç azalır.', 'Ağırlık azalınca basınç artar.', 'Yüzey alanı artınca ağırlık azalır.', 'Yüzey alanı azalınca basınç azalır.'] },
+  { exam: 'LGS', topics: ['lgs-fen-bilimleri-basit-makineler'], correct: 'C', figure: kaldirac, text: 'Eşit bölmeli, ağırlığı önemsiz kaldıraç şekildeki gibi dengededir. Buna göre K yükü kaç newtondur?', options: ['15', '30', '60', '120'] },
+  { exam: 'LGS', topics: ['lgs-ingilizce-on-the-phone'], correct: 'A', text: 'Clerk: Good morning, City Hospital. How can I help you?\nCaller: Good morning. ---- Dr. Kaya, please?\nClerk: Hold on, please. I will put you through.\nWhich of the following completes the conversation?', options: ['May I speak to', 'Can I leave', 'Would you like', 'Did you call'] },
+  { exam: 'LGS', topics: ['lgs-turkce-paragraf'], correct: 'B', text: 'Eski bir duvar saatini onarmaya karar verdiğimde önce bozuk parçayı aradım. Dişlileri tek tek söktüm, temizledim, yerine taktım. Saat yine çalışmadı. Sonunda sorunun küçük bir toz tanesi olduğunu gördüm. O gün anladım ki büyük aksaklıkların nedeni her zaman büyük değildir.\nBu metnin ana düşüncesi aşağıdakilerden hangisidir?', options: ['Eski eşyalar onarılmadan kullanılmamalıdır.', 'Küçük nedenler büyük sorunlara yol açabilir.', 'Saat onarmak sabır isteyen bir iştir.', 'Bozulan eşyanın yenisi alınmalıdır.'] },
+  { exam: 'YKS', topics: ['tyt-fizik-elektrik-akimi-ve-devreler'], correct: 'D', figure: devre, text: 'Şekildeki devrede üretecin iç direnci önemsizdir. Buna göre ana koldan geçen akım kaç amperdir?', options: ['1', '2', '4', '6', '9'] },
+  { exam: 'YKS', topics: ['tyt-matematik-cember-ve-daire', 'ayt-matematik-cember-ve-daire'], correct: 'B', figure: cember, text: 'O merkezli çemberin yarıçapı 5 cm, AB kirişinin uzunluğu 8 cm’dir. Buna göre O noktasının AB kirişine uzaklığı kaç santimetredir?', options: ['2', '3', '4', '5', '6'] },
+  { exam: 'YKS', topics: ['ayt-matematik-belirli-integral-ve-alan'], correct: 'B', text: '$\\int_{0}^{2}(3x^{2}-2x)\\,dx$ integralinin değeri kaçtır?', options: ['2', '4', '6', '8', '12'] },
+  { exam: 'YKS', topics: ['ayt-matematik-limit-ve-sureklilik'], correct: 'C', text: '$\\lim_{x\\to 3}\\frac{x^{2}-9}{x-3}$ limitinin değeri kaçtır?', options: ['0', '3', '6', '9', '12'] },
+  { exam: 'YKS', topics: ['ayt-kimya-asit-baz-dengesi', 'tyt-kimya-asitler-bazlar-ve-tuzlar'], correct: 'D', text: '25 °C’de $[\\mathrm{H^{+}}]=10^{-3}$ M olan bir sulu çözeltinin pOH değeri kaçtır?', options: ['3', '7', '10', '11', '14'] },
+  { exam: 'YKS', topics: ['ayt-edebiyat-edebi-sanatlar'], correct: 'A', text: '“Rüzgâr bütün gece pencereye adını fısıldadı.” cümlesinde aşağıdaki söz sanatlarından hangisi vardır?', options: ['Kişileştirme', 'Tezat', 'Cinas', 'Tevriye', 'Kinaye'] },
+  { exam: 'YKS', topics: ['tyt-matematik-mutlak-deger', 'tyt-matematik-esitsizlikler'], correct: 'B', text: '$|2x-5|<7$ eşitsizliğini sağlayan kaç farklı $x$ tam sayısı vardır?', options: ['5', '6', '7', '8', '9'] },
+  { exam: 'YKS', topics: ['tyt-biyoloji-mitoz-ve-eseysiz-ureme'], correct: 'C', text: 'Mitoz bölünme ile ilgili,\nI. Kromozom sayısı değişmez.\nII. Homolog kromozomlar birbirinden ayrılır.\nIII. İki hücre oluşur.\nifadelerinden hangileri doğrudur?', options: ['Yalnız I', 'Yalnız II', 'I ve III', 'II ve III', 'I, II ve III'] },
+  { exam: 'YKS', topics: ['tyt-kimya-kimyasal-tepkimeler', 'tyt-kimya-kimyasal-hesaplamalar'], correct: 'C', text: '$\\mathrm{C_{3}H_{8}+5O_{2}\\rightarrow 3CO_{2}+}x\\mathrm{H_{2}O}$ tepkimesi denkleştirildiğine göre $x$ kaçtır?', options: ['2', '3', '4', '5', '8'] },
+  { exam: 'ALES', topics: ['ales-sayisal-oran-ve-oranti'], correct: 'B', text: '$\\frac{a}{b}=\\frac{2}{3}$ ve $\\frac{b}{c}=\\frac{6}{5}$ olduğuna göre $\\frac{a}{c}$ oranı kaçtır?', options: ['$\\frac{2}{5}$', '$\\frac{4}{5}$', '$\\frac{5}{4}$', '$\\frac{3}{2}$', '$\\frac{9}{5}$'] },
+  { exam: 'ALES', topics: ['ales-sayisal-tablo-ve-grafik-yorumlama'], correct: 'D', figure: sutun, text: 'Grafikte bir atölyenin dört ayda ürettiği masa sayıları gösterilmiştir. Buna göre en çok ve en az üretim yapılan aylar arasındaki fark kaçtır?', options: ['15', '20', '25', '35', '60'] },
+  { exam: 'ALES', topics: ['ales-sozel-cumle-tamamlama'], correct: 'B', text: 'Yazar, romanında olayları anlatmakla yetinmiyor; ---- okuru bu olayların nedenlerini düşünmeye çağırıyor.\nBu cümlede boş bırakılan yere aşağıdakilerden hangisi getirilmelidir?', options: ['oysa', 'aynı zamanda', 'buna karşın', 'çünkü', 'yoksa'] },
+  { exam: 'ALES', topics: ['ales-sozel-sozel-mantik'], correct: 'A', text: 'Ayşe, Burak, Cem ve Derya bir sırada yan yana oturmaktadır. Burak en soldadır. Cem ile Derya yan yana değildir.\nBuna göre aşağıdakilerden hangisi kesinlikle doğrudur?', options: ['Ayşe soldan üçüncüdür.', 'Cem en sağdadır.', 'Derya soldan ikincidir.', 'Ayşe en sağdadır.', 'Cem, Burak’ın yanındadır.'] },
+  { exam: 'KPSS', topics: ['kpss-tarih-milli-mucadele-hazirlik-donemi'], correct: 'C', text: 'Mustafa Kemal 19 Mayıs 1919’da aşağıdaki şehirlerin hangisine çıkmıştır?', options: ['Sivas', 'Erzurum', 'Samsun', 'Amasya', 'Trabzon'] },
+  { exam: 'KPSS', topics: ['kpss-vatandaslik-yasama'], correct: 'D', text: 'Türkiye Büyük Millet Meclisi kaç milletvekilinden oluşur?', options: ['400', '450', '550', '600', '650'] },
+  { exam: 'KPSS', topics: ['kpss-cografya-turkiyenin-iklimi'], correct: 'B', text: 'Aşağıdaki illerin hangisine yıl içinde düşen ortalama yağış en fazladır?', options: ['Konya', 'Rize', 'Şanlıurfa', 'Ankara', 'Iğdır'] },
+  { exam: 'KPSS', topics: ['kpss-matematik-problemler'], correct: 'B', text: 'Etiket fiyatı 800 TL olan bir çanta önce %20, sonra indirimli fiyat üzerinden %10 indirimle satılıyor. Çantanın son fiyatı kaç TL’dir?', options: ['560', '576', '600', '640', '648'] },
+];

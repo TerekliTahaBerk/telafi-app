@@ -55,6 +55,9 @@ describe('matematik ayırma', () => {
   it('okunur düz metin üretir', () => {
     expect(plainText('$\\frac{1}{2}$ ve $\\sqrt{3}$')).toBe('(1)/(2) ve √(3)');
     expect(plainText('açı $40^{\\circ}$')).toBe('açı 40°');
+    expect(plainText('$\\frac{2^{5}+2^{5}}{2^{3}}$')).toBe('(2^5+2^5)/(2^3)');
+    expect(plainText('$3^{x+1}$ ve $10^{-3}$')).toBe('3^(x+1) ve 10^-3');
+    expect(plainText('$\\frac{x_{1}}{2}$')).toBe('(x1)/(2)');
   });
 });
 

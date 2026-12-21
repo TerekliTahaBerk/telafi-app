@@ -2,7 +2,7 @@ import type { ModelReply, ModelRequest } from './ai.ts';
 
 /** Anahtar olmadan yerel deneme için kendi yazdığımız sorular. Üretimde yüklenmez. */
 const READS = [
-  { topic: 'problemler', text: 'Bir top kumaşın önce $\\frac{1}{3}$ ü, sonra kalanın yarısı satılıyor. Geriye 12 metre kumaş kaldığına göre kumaşın tamamı kaç metredir?', options: ['24', '30', '36', '42', '48'], solved: 'C' },
+  { topic: 'problemler', text: 'Bir top kumaşın önce $\\frac{1}{3}$’ü, sonra kalanın yarısı satılıyor. Geriye 12 metre kumaş kaldığına göre kumaşın tamamı kaç metredir?', options: ['24', '30', '36', '42', '48'], solved: 'C' },
   { topic: 'koklu-sayilar', text: '$\\sqrt{75} - \\sqrt{27} + \\sqrt{12}$ işleminin sonucu kaçtır?', options: ['$2\\sqrt{3}$', '$3\\sqrt{3}$', '$4\\sqrt{3}$', '$5\\sqrt{3}$', '$6\\sqrt{3}$'], solved: 'C' },
   { topic: 'fonksiyonlar', text: '$f(x) = 3x - 5$ olduğuna göre $f(4) + f^{-1}(4)$ toplamı kaçtır?', options: ['8', '9', '10', '11', '12'], solved: 'C' },
 ];

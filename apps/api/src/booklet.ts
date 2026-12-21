@@ -17,12 +17,12 @@ const FONTS = [
   ['Figtree', 700, 'Figtree_700Bold'], ['STIX Two Text', 400, 'STIXTwoText_400Regular'], ['STIX Two Text', 700, 'STIXTwoText_700Bold'],
 ] as const;
 let fontCss: Promise<string> | undefined;
-const fonts = () => (fontCss ??= Promise.all(FONTS.map(async ([family, weight, file]) => {
+export const fonts = () => (fontCss ??= Promise.all(FONTS.map(async ([family, weight, file]) => {
   const data = (await readFile(new URL(`../fonts/${file}.ttf`, import.meta.url))).toString('base64');
   return `@font-face{font-family:'${family}';font-weight:${weight};src:url(data:font/ttf;base64,${data}) format('truetype')}`;
 })).then((l) => l.join('\n')));
 
-const rich = (s: string, math: Record<string, MathSvg>) => splitMath(s).map((p) => {
+export const rich = (s: string, math: Record<string, MathSvg>) => splitMath(s).map((p) => {
   if (p.type === 'text') return esc(p.value).replace(/\n/g, '<br>');
   const m = math[p.display ? `$$${p.value}` : p.value];
   if (!m) return esc(p.value);

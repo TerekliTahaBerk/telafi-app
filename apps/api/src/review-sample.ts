@@ -13,12 +13,12 @@ type Sample = {
 };
 
 /** App Review hesabı için kendi yazdığımız sorular. Gerçek sınavdan ya da kitaptan alınmadı. */
-const SAMPLES: Sample[] = [
+export const SAMPLES: Sample[] = [
   {
     day: 0, topicId: 'tyt-matematik-problemler', reason: 'dikkat', correct: 'C', yours: 'E',
-    text: 'Bir manav elindeki elmaların $\\frac{2}{5}$ ini sabah, kalanın $\\frac{1}{3}$ ünü öğleden sonra satıyor. Geriye 48 elma kaldığına göre manavın başlangıçta kaç elması vardı?',
+    text: 'Bir manav elindeki elmaların $\\frac{2}{5}$’ini sabah, kalanın $\\frac{1}{3}$’ünü öğleden sonra satıyor. Geriye 48 elma kaldığına göre manavın başlangıçta kaç elması vardı?',
     options: ['90', '100', '120', '150', '180'],
-    tr: ['İkinci satış elmaların tamamının değil, kalanın $\\frac{1}{3}$ ü. Geriye bütünün $\\frac{2}{5}$ i kalır.', 'Sabahki satıştan sonra bütünün kaçta kaçı kaldı?'],
+    tr: ['İkinci satış elmaların tamamının değil, kalanın $\\frac{1}{3}$’ü. Geriye bütünün $\\frac{2}{5}$’i kalır.', 'Sabahki satıştan sonra bütünün kaçta kaçı kaldı?'],
     en: ['The second sale is $\\frac{1}{3}$ of what was left, not of the whole. That leaves $\\frac{2}{5}$ of the apples.', 'What fraction was left after the morning?'],
   },
   {

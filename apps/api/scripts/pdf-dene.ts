@@ -4,7 +4,7 @@ import { LOCALES } from '@telafi/shared';
 import { bookletHtml, renderPdf } from '../src/booklet.ts';
 import { renderMath } from '../src/latex.ts';
 
-const text = 'Bir top kumaşın önce $\\frac{1}{3}$ ü, sonra kalanın yarısı satılıyor. Geriye 12 metre kumaş kaldığına göre kumaşın tamamı kaç metredir?';
+const text = 'Bir top kumaşın önce $\\frac{1}{3}$’ü, sonra kalanın yarısı satılıyor. Geriye 12 metre kumaş kaldığına göre kumaşın tamamı kaç metredir?';
 const options = ['24', '30', '36', '42', '48'].map((t, i) => ({ letter: 'ABCDE'[i] as 'A', text: t }));
 const question = { topicId: 'tyt-matematik-problemler', text, options, math: renderMath([text]), correct: 'C', mode: 'text' as const, image: null };
 for (const locale of LOCALES) {
