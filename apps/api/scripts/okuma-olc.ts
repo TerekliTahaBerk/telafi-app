@@ -37,19 +37,22 @@ const block = (i: Item, no: number, mark?: number) => {
 const html = async (body: string) => `<!doctype html><meta charset="utf-8"><style>${await fonts()}
 *{margin:0;padding:0;box-sizing:border-box}body{width:680px;background:#fbfaf6;padding:38px 34px;font:21px/1.5 'STIX Two Text',serif;color:#161616}
 .q{display:flex;gap:12px;margin-bottom:34px}.n{font-family:Figtree}p{margin-bottom:10px}.o{position:relative;margin-bottom:6px}.k{position:absolute;left:-14px;top:-4px}
-table{border-collapse:collapse;margin-bottom:14px}td{border:1px solid #333;padding:4px 12px;font-size:18px}svg{max-width:100%}.q>div>svg{display:block;margin:0 auto 14px}</style><body>${body}`;
+table{border-collapse:collapse;margin-bottom:14px}td{border:1px solid #333;padding:4px 12px;font-size:18px}svg{max-width:100%}.q>div>svg{display:block;margin:0 auto 14px}.iki{columns:2;column-gap:44px}.iki .q{break-inside:avoid}</style><body>${body}`;
 
 async function each<T>(list: T[], n: number, fn: (x: T, i: number) => Promise<void>) {
   let i = 0;
   await Promise.all(Array.from({ length: n }, async () => { while (i < list.length) { const k = i++; await fn(list[k]!, k); } }));
 }
 const browser = await puppeteer.launch({ executablePath: env.CHROMIUM_PATH, headless: true, args: ['--disable-gpu'] });
-async function shoot(body: string, look: (typeof LOOKS)[number], blur = look.blur) {
+async function shoot(body: string, look: (typeof LOOKS)[number], blur = look.blur, view: { width?: number; middle?: boolean } = {}) {
   const page = await browser.newPage();
-  await page.setViewport({ width: 680, height: 400, deviceScaleFactor: 2 });
+  await page.setViewport({ width: view.width ?? 680, height: 400, deviceScaleFactor: 2 });
   await page.setContent(await html(body), { waitUntil: 'load' });
   await page.evaluate('document.fonts.ready.then(() => true)');
-  const png = await page.screenshot({ fullPage: true, type: 'png' });
+  if (view.width) await page.evaluate(`document.body.style.width = '${view.width}px'`);
+  // Ortadaki soru tam, üstündekinin son iki şıkkı ve altındakinin ilk satırları karede kalır.
+  const [top, bottom] = view.middle ? await page.evaluate("(() => { const q = [...document.querySelectorAll('.q')].map((e) => e.getBoundingClientRect()); return [q[0].bottom - 84, q[2].top + 62]; })()") as [number, number] : [0, 0];
+  const png = await page.screenshot(view.middle ? { type: 'png', captureBeyondViewport: true, clip: { x: 0, y: top, width: 680, height: bottom - top } } : { fullPage: true, type: 'png' });
   await page.close();
   const { width: w = 0, height: h = 0 } = await sharp(png).metadata();
   const shade = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0.15" stop-color="#fff"/><stop offset="1" stop-color="rgb(${[1, 1, 1.06].map((c) => Math.round(255 * (1 - look.dark) * c)).join()})"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>`);
@@ -63,11 +66,23 @@ await each(ITEMS, 4, async (item, i) => { photos[i] = await shoot(block(item, i 
 const traps = [
   { want: ['unreadable'], name: 'çok bulanık', photo: await shoot(block(ITEMS[0]!, 1), LOOKS[1]!, 14) },
   { want: ['not_question'], name: 'soru değil', photo: await shoot('<h2>Alışveriş</h2><p>2 ekmek</p><p>1 kilo domates</p><p>Yarım kilo peynir</p><p>Akşam anneannemi ara</p>', LOOKS[0]!) },
-  { want: ['multiple'], name: 'üç soru birden', photo: await shoot([4, 9, 11].map((n) => block(ITEMS[n]!, n)).join(''), LOOKS[0]!) },
 ];
+const blocks = (nos: number[]) => nos.map((n) => block(ITEMS[n]!, n + 1)).join('');
+/** Birden çok sorusu tam görünen sayfalar: hangisinin istendiği bilinemez, model seçmemeli. Boyları bilerek farklı. */
+const PAGES: { nos: number[]; columns?: boolean }[] = [
+  { nos: [4, 9, 11] }, { nos: [0, 1] }, { nos: [15, 9] }, { nos: [12, 5] }, { nos: [47, 22] }, { nos: [40, 25] }, { nos: [2, 13, 24] }, { nos: [8, 26] },
+  { nos: [31, 6, 20, 17], columns: true }, { nos: [14, 30, 46, 27, 12, 5], columns: true }, { nos: [16, 18, 1, 8], columns: true }, { nos: [41, 42, 43, 3], columns: true },
+];
+/** Tek sorusu tam, komşuları kenarda kesik fotoğraflar: bunlar okunmalı. Ortadaki asıl soru. */
+const NEIGHBOURS = [[0, 1, 2], [9, 4, 11], [15, 16, 18], [5, 12, 22], [26, 47, 28], [25, 40, 7], [46, 41, 30], [20, 48, 21], [13, 24, 14], [29, 45, 8], [17, 31, 19], [3, 44, 42]] as const;
+const crowded: Buffer[] = [], beside: Buffer[] = [];
+await each(PAGES, 4, async (p, i) => { crowded[i] = await shoot(p.columns ? `<div class="iki">${blocks(p.nos)}</div>` : blocks(p.nos), LOOKS[i % 3]!, undefined, p.columns ? { width: 1240 } : {}); });
+await each([...NEIGHBOURS], 4, async (nos, i) => { beside[i] = await shoot(blocks([...nos]), LOOKS[i % 3]!, undefined, { middle: true }); });
 await browser.close();
 for (const [i, p] of [...photos, ...traps.map((t) => t.photo)].entries()) await writeFile(new URL(`${String(i + 1).padStart(2, '0')}.jpg`, OUT), p);
-console.log(`${photos.length} soru ve ${traps.length} tuzak fotoğraf: ${OUT.pathname}`);
+for (const [i, p] of crowded.entries()) await writeFile(new URL(`cok-${String(i + 1).padStart(2, '0')}.jpg`, OUT), p);
+for (const [i, p] of beside.entries()) await writeFile(new URL(`komsu-${String(i + 1).padStart(2, '0')}.jpg`, OUT), p);
+console.log(`${photos.length} soru, ${traps.length} tuzak, ${crowded.length} çok sorulu ve ${beside.length} komşulu fotoğraf: ${OUT.pathname}`);
 if (arg('gorsel')) { await pool.end(); process.exit(0); }
 
 await migrate();
@@ -111,13 +126,27 @@ for (const model of MODELS) {
     caught += +ok;
     if (!ok) notes.push(`Tuzak "${t.name}": ${r.ok ? 'soru diye okudu' : r.failure}`);
   });
+  let warned = 0, alone = 0;
+  const read = async (photo: Buffer) => readPhoto(u, 'YKS', await normalizePhoto(photo), model).catch((e: Error) => ({ ok: false as const, failure: e.message }));
+  await each(crowded, 5, async (photo, i) => {
+    if ((stopped ||= (await spent()) >= CAP)) return;
+    const r = await read(photo), ok = !r.ok && r.failure === 'multiple';
+    warned += +ok;
+    if (!ok) notes.push(`Çok sorulu ${i + 1}: ${r.ok ? `okudu: ${r.text.slice(0, 60)}` : r.failure}`);
+  });
+  await each(beside, 5, async (photo, i) => {
+    if ((stopped ||= (await spent()) >= CAP)) return;
+    const r = await read(photo), ok = r.ok && canon(r.text) === canon(ITEMS[NEIGHBOURS[i]![1]]!.text);
+    alone += +ok;
+    if (!ok) notes.push(`Komşulu ${i + 1}: ${r.ok ? `okudu: ${r.text.slice(0, 80)}` : r.failure}`);
+  });
   const cost = Object.fromEntries((await rows(pool, 'select kind, sum(cost_usd)::float8 as c, count(*)::int as n from ai_calls where user_id = $1 group by 1', [u])).map((r) => [r.kind, r.c / r.n]));
   const pct = (n: number, of = s.done) => `${n}/${of}`;
   const per = (cost.read ?? 0) + (cost.explain ?? 0);
-  table.push(`| ${model} | ${pct(s.both)} | ${pct(s.text)} | ${pct(s.options)} | %${((100 * s.sim) / Math.max(1, s.status)).toFixed(1)} | ${pct(s.topic)} | ${pct(s.figure)} | ${pct(s.solved, s.explained)} | ${caught}/3 | ${s.wrongSure}/${s.sure} | ${(times.sort((a, b) => a - b)[times.length >> 1]! / 1000).toFixed(1)} sn | $${(cost.read ?? 0).toFixed(5)} | $${(cost.explain ?? 0).toFixed(5)} | $${(per * 500).toFixed(2)} |`);
+  table.push(`| ${model} | ${pct(s.both)} | ${pct(s.text)} | ${pct(s.options)} | %${((100 * s.sim) / Math.max(1, s.status)).toFixed(1)} | ${pct(s.topic)} | ${pct(s.figure)} | ${pct(s.solved, s.explained)} | ${caught}/${traps.length} | ${warned}/${crowded.length} | ${alone}/${beside.length} | ${s.wrongSure}/${s.sure} | ${(times.sort((a, b) => a - b)[times.length >> 1]! / 1000).toFixed(1)} sn | $${(cost.read ?? 0).toFixed(5)} | $${(cost.explain ?? 0).toFixed(5)} | $${(per * 500).toFixed(2)} |`);
   details.push(`## ${model}\n\n${notes.sort((a, b) => parseInt(a) - parseInt(b)).map((n) => `- ${n}`).join('\n')}`);
 }
-const report = `| Model | Metin ve şıklar birebir | Metin | Şıklar | Benzerlik | Konu | Şekil var/yok | Kendi çözümü doğru | Tuzak | Emin ama hatalı | Okuma süresi (ortanca) | Okuma bedeli | Açıklama bedeli | 500 soru |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n${table.join('\n')}\n\nToplam harcama: $${(await spent()).toFixed(3)}${stopped ? ' (tavana gelindi, ölçüm yarım)' : ''}\n`;
+const report = `| Model | Metin ve şıklar birebir | Metin | Şıklar | Benzerlik | Konu | Şekil var/yok | Kendi çözümü doğru | Tuzak | Çok soruda uyardı | Komşulu soruyu okudu | Emin ama hatalı | Okuma süresi (ortanca) | Okuma bedeli | Açıklama bedeli | 500 soru |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n${table.join('\n')}\n\nToplam harcama: $${(await spent()).toFixed(3)}${stopped ? ' (tavana gelindi, ölçüm yarım)' : ''}\n`;
 await writeFile(new URL('sonuc.md', OUT), `${report}\n${details.join('\n\n')}\n`);
 console.log(report, `Ayrıntı: ${OUT.pathname}sonuc.md`);
 await pool.query('delete from users where id = any($1::uuid[])', [users]);

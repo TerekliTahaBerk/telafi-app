@@ -1,6 +1,6 @@
 # Fotoğraf okuma: doğruluk ve maliyet
 
-**Durum (22 Aralık 2026): gerçek modelle ölçüldü, toplam 1,3 dolar.** Kendi yazdığımız sorularla: önce 37, okuma yönergesi değişince 57. Gerçek telefon fotoğrafıyla henüz denenmedi.
+**Durum (22 Aralık 2026): gerçek modelle ölçüldü, toplam 1,5 dolar.** Kendi yazdığımız sorularla: önce 37, okuma yönergesi değişince 57. Gerçek telefon fotoğrafıyla henüz denenmedi.
 
 ## Sonuç
 
@@ -15,7 +15,7 @@
 
 **Konu her altı sorudan birinde beklenenden farklı.** Model konuyu eskiden metinden önce, şimdi sonra yazıyor. Nedeni bu sanıldı, ama aynı 57 fotoğrafta ikişer kez denenen dört düzenin hepsi 47-49 arasında kaldı, sonraki ölçümlerde 46 da çıktı; eski kodun kendisi de 48 ve 49 verdi. Önceki 37/37 şanslı bir ölçümdü. Farkların çoğu yakın konular: mol kavramı yerine kimyasal hesaplamalar, tek cümlelik soruda paragraf yerine cümlede anlam. Öğrenci konuyu kontrol ekranında değiştirebilir. Aynı denemede metin ve şıklar yeni yönergeyle 57, 57 ve 56; eskisiyle 55 ve 56 kez birebir çıktı.
 
-- **Tek karede üç soru varsa** model bazen "birden çok soru var" demek yerine ilk soruyu okuyor. Uydurmuyor, metin doğru. Aynı fotoğraf 40 kez okutuldu, hepsinde böyle oldu; önceki basımı ise her seferinde yakalanmıştı. Uygulamada kamera çerçevedeki tek soruyu kestiği için bu daha çok galeriden seçilen fotoğrafta görülür.
+- **Birden çok soru tam görünüyorsa** model seçim yapmaz, uygulama "Birden çok soru var" der. Eski yönerge "ana soru hangisi belli değilse" diyordu ve model bazen ilk soruyu okuyordu. Yeni kural 12 çok sorulu sayfada üçer okumada 36/36 uyardı (eskisi 32/36). Kenarında yarım komşu soru olan 12 fotoğrafta asıl soruyu 36/36 okudu. Eski yönergenin 40 okumada hiç yakalamadığı fotoğrafı yenisi 40/40 yakaladı.
 - Haiku'nun 5 metin farkından 4'ünde sorunun baskı numarası metne karışmış, soru doğru. Birinde model sütun grafiğinin değerlerini metne kendisi eklemiş. Sayı ya da işaret hatası çıkmadı.
 - Birinci ölçümden sonra, numaranın ardından rakam ya da formül geliyorsa numara siliniyor. Harf geliyorsa silinmiyor, çünkü "1. Dünya Savaşı" gibi başlayan sorular bozulurdu. Öğrenci metni kontrol ekranında düzeltebilir.
 - Sonnet'in "yanlışı" bizim hatamızdı: devre çiziminde üreteci kısa devre eden bir tel vardı. Çizim düzeltildi. Haiku bunu fark etmemişti.
@@ -29,7 +29,7 @@ bash scripts/okuma-olc.sh
 
 - Haiku 5.5 ve Sonnet 5.6 ile okur, açıklama da yazdırır. Soruların hepsini biz yazdık: 42 YKS, 7 LGS, 4 ALES, 4 KPSS. Beşi şekilli, biri tablolu.
 - Sorular kâğıt gibi basılıp gölge, eğim, bulanıklık ve kalem işareti eklenerek fotoğrafa çevrilir. Gerçek fotoğrafta sonuç daha düşük çıkabilir.
-- Üç de tuzak var: çok bulanık fotoğraf, alışveriş listesi, tek karede üç soru.
+- İki tuzak var: çok bulanık fotoğraf ve alışveriş listesi. Ayrıca birden çok sorusu tam görünen 12 sayfa (uyarmalı) ve komşu soruları kenarda kesik 12 fotoğraf (okumalı).
 - 5 dolara varınca durur. Sonuç `apps/api/tmp/okuma/sonuc.md` dosyasına yazılır.
 
 ## Elimize geçen para
