@@ -1,10 +1,11 @@
 import { execFileSync } from 'node:child_process';
-import { createSign, randomUUID } from 'node:crypto';
+import { createPrivateKey, createSign, generateKeyPairSync, randomUUID } from 'node:crypto';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { PRODUCTS } from '@telafi/shared';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { keyState, pemKey } from '../src/crypto.ts';
 import { setAppleRoots } from '../src/store.ts';
 import { call, pool, ready } from './helpers.ts';
 
@@ -119,6 +120,13 @@ describe('App Store bildirimleri', () => {
     await notify('REFUND', { ...old, revocationDate: Date.now() });
     await notify('REFUND_REVERSED', { ...old, signedDate: Date.now() + 2000 });
     expect((await me(u.token)).plan).toBe('plus');
+  });
+  it('Apple anahtarı tek satır, başlıksız ya da çok satırlı girilince de okunur', () => {
+    const pem = generateKeyPairSync('ec', { namedCurve: 'P-256' }).privateKey.export({ type: 'pkcs8', format: 'pem' }) as string;
+    const oneLine = pem.trim().replaceAll('\n', '\\n');
+    const noHeader = oneLine.replace(/-----[A-Z ]+-----/g, '');
+    for (const v of [pem, oneLine, noHeader, noHeader.replaceAll('\\n', '')]) expect(createPrivateKey(pemKey(v)).export({ type: 'pkcs8', format: 'pem' })).toBe(pem);
+    expect([keyState(undefined), keyState(noHeader), keyState(noHeader.slice(0, 60))]).toEqual(['missing', 'ready', 'invalid']);
   });
   it('sahte bildirim reddedilir', async () => {
     const u = await ready('sahte-bildirim@telafi.test');

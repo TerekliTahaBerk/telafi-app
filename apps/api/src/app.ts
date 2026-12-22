@@ -4,7 +4,7 @@ import { bodyLimit } from 'hono/body-limit';
 import { secureHeaders } from 'hono/secure-headers';
 import { z } from 'zod';
 import { logout, requestCode, sessionUser, verifyCode } from './auth.ts';
-import { verifyFileUrl } from './crypto.ts';
+import { keyState, verifyFileUrl } from './crypto.ts';
 import { one, pool } from './db.ts';
 import { env } from './env.ts';
 import { ApiFail } from './errors.ts';
@@ -51,7 +51,7 @@ app.get('/health', async (c) => {
   const check = async (fn: () => Promise<unknown>) => fn().then(() => 'ok' as const, () => 'error' as const);
   const [db, files] = await Promise.all([check(() => pool.query('select 1')), check(() => storage.check())]);
   const ok = db === 'ok' && files === 'ok';
-  return c.json({ ok, db, storage: files, mail: mailReady ? 'ready' : 'missing', ai: env.ANTHROPIC_API_KEY ? 'ready' : 'missing', version: process.env.SOURCE_COMMIT?.slice(0, 7) || 'dev' }, ok ? 200 : 503);
+  return c.json({ ok, db, storage: files, mail: mailReady ? 'ready' : 'missing', ai: env.ANTHROPIC_API_KEY ? 'ready' : 'missing', apple: env.APPLE_IAP_KEY_ID && env.APPLE_ISSUER_ID ? keyState(env.APPLE_IAP_KEY) : 'missing', version: process.env.SOURCE_COMMIT?.slice(0, 7) || 'dev' }, ok ? 200 : 503);
 });
 
 const small = bodyLimit({ maxSize: 64 * 1024, onError: () => { throw new ApiFail('bad_request'); } });

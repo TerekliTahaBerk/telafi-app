@@ -5,6 +5,7 @@ import {
 } from '@apple/app-store-server-library';
 import { PRODUCTS } from '@telafi/shared';
 import type { PoolClient } from 'pg';
+import { pemKey } from './crypto.ts';
 import { one, pool, tx } from './db.ts';
 import { env } from './env.ts';
 import { ApiFail } from './errors.ts';
@@ -81,7 +82,7 @@ async function latest(t: JWSTransactionDecodedPayload) {
   const e = t.environment as Environment;
   if (!key || !keyId || !issuer || (e !== Environment.PRODUCTION && e !== Environment.SANDBOX)) return;
   let c = api.get(e);
-  if (!c) api.set(e, (c = new AppStoreServerAPIClient(key.replace(/\\n/g, '\n'), keyId, issuer, env.APPLE_BUNDLE_ID, e)));
+  if (!c) api.set(e, (c = new AppStoreServerAPIClient(pemKey(key), keyId, issuer, env.APPLE_BUNDLE_ID, e)));
   try {
     const s = await c.getAllSubscriptionStatuses(t.originalTransactionId!);
     const item = s.data?.flatMap((g) => g.lastTransactions ?? []).find((x) => x.originalTransactionId === t.originalTransactionId);

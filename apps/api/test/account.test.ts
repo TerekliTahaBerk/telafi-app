@@ -172,7 +172,7 @@ describe('hesap', () => {
   });
   it('sağlık ucu bağımlılıkları bildirir', async () => {
     const r = await call('GET', '/health');
-    expect(r.json).toMatchObject({ ok: true, db: 'ok', storage: 'ok', mail: 'missing', ai: 'missing' });
+    expect(r.json).toMatchObject({ ok: true, db: 'ok', storage: 'ok', mail: 'missing', ai: 'missing', apple: 'missing' });
   });
 });
 
