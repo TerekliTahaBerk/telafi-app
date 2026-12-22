@@ -61,3 +61,4 @@ Geri alınabilir kararlar, en yenisi altta. Her satır: tarih, karar, neden.
 - Yazı boyu 1,3 katı geçince defterde yuvarlaklar konu adının altına iner.
 - İstek gitmediğinde telefon bağlıysa "Bağlantı yok" yerine "Şu an ulaşamıyoruz" yazar.
 - Kamera, sayfada birden çok soru varsa ekranın ortasındakini değil çerçevenin içindekini seçer. Çerçevede iki soru başlıyorsa seçmez, kullanıcı elle çeker.
+- Disk doluyken derleme `AZ_YER=1` ile yapılır: paketler yer kaplamadan kopyalanır, hata ayıklama bilgisi satır numarasıyla sınırlanır. Çökme raporları yine satır gösterir.

@@ -4,6 +4,8 @@
 #   bash scripts/ios-release.sh          arşivle, imzala, yükle (.env.local içinde ASC_* gerekir)
 #   bash scripts/ios-release.sh --arsiv  yalnızca imzasız arşiv; anahtar gerekmez, hiçbir yere bir şey gitmez
 #   bash scripts/ios-release.sh --yukle  var olan arşivi yeniden derlemeden imzala ve yükle
+#   AZ_YER=1 bash scripts/ios-release.sh  disk doluysa: paketleri buradan yer kaplamadan kopyalar (önce `npm ci`),
+#                                         hata ayıklama bilgisini satır numarasıyla sınırlar
 #
 # Son commit'in temiz bir kopyasından derler; çalışma klasöründeki apps/mobile/ios'a dokunmaz.
 set -euo pipefail
@@ -58,7 +60,15 @@ mkdir -p "$SRC"
 git archive HEAD | tar -x -C "$SRC"
 
 echo "1/4 Paketler kuruluyor"
-(cd "$SRC" && npm ci --no-audit --no-fund --loglevel=error) >"$OUT/1-npm.log" 2>&1 || fail "npm ci başarısız: $OUT/1-npm.log"
+SMALL=()
+if [ -n "${AZ_YER:-}" ]; then
+  cmp -s package-lock.json "$SRC/package-lock.json" || fail "package-lock.json commit'tekinden farklı; AZ_YER ile derlenemez."
+  # APFS kopyası: dosyalar değişene kadar diskte yer kaplamaz.
+  for m in node_modules apps/*/node_modules packages/*/node_modules; do [ ! -d "$m" ] || cp -cR "$m" "$SRC/$m"; done
+  SMALL=(CLANG_DEBUG_INFORMATION_LEVEL=line-tables-only COMPILER_INDEX_STORE_ENABLE=NO)
+else
+  (cd "$SRC" && npm ci --no-audit --no-fund --loglevel=error) >"$OUT/1-npm.log" 2>&1 || fail "npm ci başarısız: $OUT/1-npm.log"
+fi
 
 echo "2/4 iOS projesi üretiliyor"
 export EXPO_PUBLIC_API_URL=$API_URL EXPO_NO_TELEMETRY=1 CI=1 LANG=en_US.UTF-8
@@ -72,7 +82,7 @@ xcodebuild archive \
   -workspace "$SRC/apps/mobile/ios/Telafi.xcworkspace" -scheme Telafi -configuration Release \
   -destination 'generic/platform=iOS' -derivedDataPath "$OUT/derived" -archivePath "$ARCHIVE" \
   -jobs "${JOBS:-6}" -quiet \
-  CURRENT_PROJECT_VERSION="$BUILD" DEVELOPMENT_TEAM="$TEAM" CODE_SIGNING_ALLOWED=NO \
+  CURRENT_PROJECT_VERSION="$BUILD" DEVELOPMENT_TEAM="$TEAM" CODE_SIGNING_ALLOWED=NO ${SMALL[@]+"${SMALL[@]}"} \
   >"$OUT/3-archive.log" 2>&1 || fail "arşiv başarısız: $OUT/3-archive.log"
 
 /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $BUILD" "$APP/Info.plist"

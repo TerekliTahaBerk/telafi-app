@@ -86,6 +86,7 @@ Her ekranın açık ve karanlık görüntüsü simülatörde tasarımla yan yana
 - Bağlantı yokken sırada bekleyen fotoğraflar listenin en altındaydı.
 - Sunucu yanıt vermediğinde, telefon bağlıyken bile "Bağlantı yok" yazıyordu. "Yeniden dene" sürerken düğme tepki vermiyordu.
 - Büyük yazıda defterdeki konu ve içgörüdeki ders adları kelime ortasından bölünüyordu.
+- Sayfada alt alta birkaç soru varken kamera, çerçevedeki soruyu değil ekranın ortasındakini arıyordu; çerçeve ortadan yukarıda olduğu için hiç bulamıyordu.
 
 ## Bilerek ayrılan yerler
 
