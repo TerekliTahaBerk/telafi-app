@@ -172,6 +172,10 @@ describe('okuma', () => {
     if (lgs.ok) expect(lgs.options.map((o) => o.letter).join('')).toBe('ABCD');
     expect(shapeRead({ ...goodRead, figure: { left: 100, top: 50, right: 600, bottom: 900 } } as never, 'YKS', size)).toMatchObject({ figure: { x: 0.1, y: 0.1, w: 0.5, h: 0.9 } });
     expect(shapeRead({ ...goodRead, figure: { left: 5, top: 5, right: 5, bottom: 5 } } as never, 'YKS', size)).toMatchObject({ figure: { x: 0, y: 0, w: 1, h: 1 } });
+    const stem = (text: string) => (shapeRead({ ...goodRead, text } as never, 'YKS', size) as { text: string }).text;
+    expect(stem('10. $3(x - 2) = 2x + 5$ ise $x$ kaçtır?')).toBe('$3(x - 2) = 2x + 5$ ise $x$ kaçtır?');
+    expect(stem('7) 0,5 mol gaz kaç gramdır?')).toBe('0,5 mol gaz kaç gramdır?');
+    for (const kept of ['1. Dünya Savaşı ne zaman başladı?', '19. yüzyılda ne oldu?', '3,5 kg elma', '12 $x$ kaçtır?']) expect(stem(kept)).toBe(kept);
   });
 });
 

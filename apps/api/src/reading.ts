@@ -52,7 +52,8 @@ const clamp = (n: number) => Math.min(1, Math.max(0, n));
 /** Şemadan geçen yanıtı sınavın kurallarına oturtur: şık sayısı, bilinen konu, foto sınırları. */
 export function shapeRead(r: z.infer<typeof zRead>, exam: Exam, size: { width: number; height: number }): ReadResult {
   if (r.status !== 'ok') return { ok: false, failure: r.status };
-  const text = r.text.trim().slice(0, 6000);
+  // Baskıdaki soru numarası bazen metne karışıyor. Harften önce dokunulmaz: "1. Dünya Savaşı" sorunun kendisidir.
+  const text = r.text.trim().replace(/^\d{1,3}[.)]\s+(?=[$\d])/, '').slice(0, 6000);
   if (!text) return { ok: false, failure: 'unreadable' };
   const letters = lettersFor(exam);
   const options = letters.map((letter) => ({ letter, text: (r.options.find((o) => o.letter === letter)?.text ?? '').trim().slice(0, 1000) }));

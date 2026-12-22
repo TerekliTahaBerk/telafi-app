@@ -2,13 +2,13 @@
 
 Bağlam sıfırlanırsa önce `docs/GOREV.md` (yalnızca bu Mac'te), sonra bu dosya, sonra `docs/KARARLAR.md` okunur.
 
-Son güncelleme: 2026-12-22, 09:20
+Son güncelleme: 2026-12-22, 09:25
 
 | Aşama | Durum |
 | --- | --- |
 | 1. İskelet, CI, API yayını | Bitti. API `https://telafi.digiones.com` adresinde çalışıyor; veritabanı ve depolama sağlam, mail ve yapay zekâ anahtarı eksik. |
 | 2. Giriş, yaş, veli, izin | Bitti. Kayıt, veli onayı, geri alma, veli eliyle silme, hesap silme ve oturum düşmesi simülatörde denendi. Resend ile gerçek bir deneme maili ulaştı; canlı sunucuda mail henüz kapalı. |
-| 3. Fotoğraf okuma | Bitti, sahte modelle uçtan uca denendi. Gerçek model hiç çağrılmadı; ölçüm betiği hazır (`docs/OKUMA.md`). |
+| 3. Fotoğraf okuma | Bitti. Simülatörde sahte modelle uçtan uca denendi. Gerçek model 37 kendi sorumuzla ölçüldü (`docs/OKUMA.md`). Gerçek telefon fotoğrafı ve canlı sunucu denenmedi. |
 | 4. Defter, tekrar | Bitti. Çevrimiçi ve çevrimdışı tekrar, hatırlatmalar ve hesap değişimi simülatörde denendi. |
 | 5. İçgörü | Bitti. Cümleler gerçek modelle denenmedi. |
 | 6. PDF ve mail | PDF yerelde beş dilde basıldı. CI aynı imajın içindeki Chromium ile her push'ta basıyor. Canlı sunucuda bir kullanıcı akışıyla denenmedi. |
@@ -30,4 +30,4 @@ Son güncelleme: 2026-12-22, 09:20
 - `yedek` servisi günde bir yedek alır ve geçici bir Postgres'e geri yükleyerek dener. Yedek aynı sunucuda durur.
 
 ## Kullanıcıyı bekleyenler
-`.env.local` içinde `ANTHROPIC_API_KEY` boş. Sunucuya girilecekler `scripts/anahtar-tamamla.sh` ile panoya alınıyor. Tam liste `docs/SABAH.md` içinde.
+`.env.local` dolu. Sunucuya girilecekler `scripts/anahtar-tamamla.sh` ile panoya alınıyor. Tam liste `docs/SABAH.md` içinde.

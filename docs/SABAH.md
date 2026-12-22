@@ -8,24 +8,24 @@
 - Onayınla girildi: gizlilik etiketi (yayınlandı), yaş sınıfı (sonuç 4+), içerik hakları ve destek adresi. Adres canlı sayfalarda görünüyor.
 - Resend anahtarı alındı, gerçek bir deneme maili senin adresine ulaştı.
 - Simülatörde uçtan uca, yerel sunucu ve sahte modelle: kayıt, veli onayı, soru, tekrar, PDF, sınırlar, hesap silme.
+- Gerçek okuma ölçüldü (0,67 dolar): Haiku 5.5 iki ölçümde 37 sorunun 34 ve 35'ini birebir, şıkların hepsini doğru okudu. Sorular bizim, fotoğraflar yapay.
 - Bir kullanıcı başkasının verisine ulaşamıyor, izinsiz kullanıcı için modele istek gitmiyor (ikisi de testli).
 
 ## Bitmedi ya da denenmedi
-- Claude anahtarı yok: Console, tarayıcıyı doğrulayamadığı için oluşturmama izin vermedi. Gerçek okuma bu yüzden hiç denenmedi, doğruluk ölçülmedi.
+- Claude, Resend ve Apple anahtarları Coolify'a girilmedi. Canlı sunucuda okuma ve mail bu yüzden kapalı.
+- Gerçek telefonla çekilmiş soru fotoğrafı.
 - App Review notu App Store Connect'te eski sürümde. Apple, iletişim bilgisi girilmeden değiştirmeye izin vermiyor.
 - Tamamlanan satın alma, gerçek telefon, canlı kamera, canlı sunucuda baştan sona kullanım.
 
 ## Senin yapacakların
-1. Claude Console'da açık duran `telafi-api` formunda "Anahtar oluştur"a bas, anahtarı kopyala.
-2. `bash scripts/anahtar-tamamla.sh` çalıştır. Anahtarı kaydeder, Coolify satırlarını panoya koyar.
-3. Coolify, `telafi-app`, Environment Variables, Developer view: **en alta** yapıştır, kaydet. Var olan satırları silme.
-4. App Review iletişimi için telefon numaranı yaz (+90 ile). Adını ve mailini de gireceğimi onaylamış olursun.
-5. App Store Connect, sürüm sayfası, App Review Information: kullanıcı adı ve şifre alanlarına `.env.local` içindeki `REVIEW_EMAIL` ve `REVIEW_CODE` değerlerini yaz. Şifre alanını ben dolduramıyorum.
+1. Coolify, `telafi-app`, Environment Variables, Developer view: "Production" kutusunun **en altına** yapıştır, kaydet. Var olan satırları silme. Pano boşaldıysa önce `bash scripts/anahtar-tamamla.sh` çalıştır.
+2. App Review iletişimi için telefon numaranı yaz (+90 ile). Adını ve mailini de gireceğimi onaylamış olursun.
+3. App Store Connect, sürüm sayfası, App Review Information: kullanıcı adı ve şifre alanlarına `.env.local` içindeki `REVIEW_EMAIL` ve `REVIEW_CODE` değerlerini yaz. Şifre alanını ben dolduramıyorum.
 
-Sonra ben: sunucuyu yeniden yayına alır, okumayı ölçer (en çok 5 dolar), inceleme hesabını denerim. En son sen, abonelik grubunu ve sürümü "Add for Review" ile aynı gönderime ekleyip gönderirsin.
+Sonra ben: sunucuyu yeniden yayına alır, inceleme hesabını canlıda denerim. En son sen, abonelik grubunu ve sürümü "Add for Review" ile aynı gönderime ekleyip gönderirsin.
 
 ## Maliyet
-**Tahmin:** Haiku 5.5 ile 500 soru ayda 27–104 TL. Elimize geçen ise aylık abonede 55 TL, yıllıkta ayda 28 TL. Hakkını her ay dolduran yıllık abone büyük olasılıkla zarar ettirir. Fiyat ya da soru hakkı senin kararın. Ayrıntı: `docs/OKUMA.md`.
+Ölçülen token sayılarıyla, Haiku 5.5 ile 500 soru ayda 19–64 TL. Elimize geçen aylık abonede 55 TL, yıllıkta ayda 28 TL. Hakkını her ay dolduran yıllık abone zarar ettirebilir. Fiyat ya da soru hakkı senin kararın. Ayrıntı: `docs/OKUMA.md`.
 
 ## Bilmen gerekenler
 - **Hukuki metinleri hiçbir avukat görmedi.** Fotoğrafların yurt dışındaki modele gitmesi için KVKK 9. madde işlemleri yapılmadı.
