@@ -1,0 +1,22 @@
+# Canlı sunucuya bir iPhone'un bağlanabildiğini Apple'ın kendi aracıyla denetler. Elle başlatılır: gh workflow run canli
+name: canli
+on: workflow_dispatch
+permissions: {}
+jobs:
+  baglanti:
+    runs-on: macos-latest
+    timeout-minutes: 5
+    env:
+      HOST: telafi.digiones.com
+    steps:
+      - name: Sertifika
+        run: echo | openssl s_client -connect "$HOST:443" -servername "$HOST" 2>/dev/null | openssl x509 -noout -issuer -subject -dates
+      - name: Apple bağlantı kuralları (ATS)
+        run: |
+          nscurl --ats-diagnostics "https://$HOST/health" > ats.txt || true
+          grep -m1 -A6 'Default ATS Secure Connection' ats.txt
+          grep -m1 'Result' ats.txt | grep -q PASS
+      - name: Sağlık
+        run: |
+          curl -fsS "https://$HOST/health" | tee saglik.json
+          jq -e '.ok and .mail == "ready" and .ai == "ready" and .apple == "ready"' saglik.json
