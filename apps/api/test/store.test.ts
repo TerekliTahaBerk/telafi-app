@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { PRODUCTS } from '@telafi/shared';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { keyState, pemKey } from '../src/crypto.ts';
+import { env } from '../src/env.ts';
 import { setAppleRoots } from '../src/store.ts';
 import { call, pool, ready } from './helpers.ts';
 
@@ -27,7 +28,8 @@ function makeChain(name: string) {
   chains[name] = { x5c: ['leaf', 'mid', 'root'].map((k) => der(k).toString('base64')), key: readFileSync(join(dir, f('leaf.key')), 'utf8') };
   return der('root');
 }
-beforeAll(() => { setAppleRoots([makeChain('apple')]); makeChain('sahte'); });
+let roots: Parameters<typeof setAppleRoots>[0] = [];
+beforeAll(() => { roots = [makeChain('apple')]; setAppleRoots(roots); makeChain('sahte'); });
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
 const b64 = (o: unknown) => Buffer.from(JSON.stringify(o)).toString('base64url');
@@ -81,6 +83,26 @@ describe('satın alma', () => {
     expect((await buy(b.token, jws)).json.error).toBe('purchase_other_account');
     await call('DELETE', '/v1/me', { token: a.token });
     expect((await buy(b.token, jws)).json.plan).toBe('plus');
+  });
+  it('mağazadan gelen gerçek satın alma ve yenileme bildirimi, uygulama numarası tanımlıyken işlenir', async () => {
+    const before = env.APPLE_APP_ID;
+    env.APPLE_APP_ID = 6850419592;
+    try {
+      const u = await ready('gercek@telafi.test');
+      const t = transaction((await me(u.token)).appAccountToken, { environment: 'Production', signedDate: Date.now() - 1000 });
+      expect((await buy(u.token, sign(t))).json).toMatchObject({ plan: 'plus', usage: { questionLimit: 500 } });
+      const send = (appAppleId: number) => call('POST', '/apple/bildirim', { json: { signedPayload: sign({
+        notificationType: 'DID_CHANGE_RENEWAL_STATUS', notificationUUID: randomUUID(), version: '2.0', signedDate: Date.now(),
+        data: { bundleId: 'com.digiones.telafi', appAppleId, environment: 'Production', signedTransactionInfo: sign({ ...t, signedDate: Date.now() }),
+          signedRenewalInfo: sign({ environment: 'Production', autoRenewStatus: 0, signedDate: Date.now() }) } }) } });
+      expect((await send(1)).status).not.toBe(200);
+      expect(await me(u.token)).toMatchObject({ plan: 'plus', planAutoRenew: true });
+      expect((await send(6850419592)).status).toBe(200);
+      expect(await me(u.token)).toMatchObject({ plan: 'plus', planAutoRenew: false });
+    } finally {
+      env.APPLE_APP_ID = before;
+      setAppleRoots(roots);
+    }
   });
   it('süresi geçmiş abonelik ücretsize döner, defter durur', async () => {
     const u = await ready('biten@telafi.test');

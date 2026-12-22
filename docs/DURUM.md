@@ -15,10 +15,10 @@ Son güncelleme: 2026-12-22, 19:50
 | 6. PDF ve mail | PDF yerelde basıldı; uygulama karanlık temadayken istenen kitapçık da açık renkte çıktı. CI aynı imajın içindeki Chromium ile her push'ta basıyor. Canlı sunucuda inceleme hesabıyla 9 soruluk kitapçık basıldı, indirildi, maili gitti. Telefondan da bir kitapçık istendi, maili teslim edildi. |
 | 7. Abonelik | StoreKit ve sunucu doğrulaması yazıldı, imza denetimi testli. Satın alma düğmesi Apple giriş penceresini açıyor, iptalden sonra eski hâline dönüyor. Apple'ın deneme bildirimi canlı sunucuya ulaştı. TestFlight'taki derlemeden aylık Plus alındı: Apple'ın `SUBSCRIBED / INITIAL_BUY` bildirimi geldi, abonelik kaydı oluştu. Yıllık alım, yenilenme, iptal ve iade gerçek bildirimle görülmedi. |
 | 8. Hukuki sayfalar, mağaza | Uygulama, sayfalar ve mağaza yalnızca Türkçe. App Store Connect'teki öteki beş dil 22 Aralık'ta kaldırıldı; Türkçe metin, inceleme notu, 7'şer ekran görüntüsü ve aboneliklerin inceleme görüntüsü yeni ekranlara göre yenilendi. Gizlilik etiketi yayınlandı; yaş sınıfı (4+), içerik hakları ve destek adresi girildi. İnceleme iletişim bilgisi, güncel not ve inceleme hesabının adresi girildi, geri okunup doğrulandı. Giriş şifresi de girildi, sunucudaki kodla aynı. |
-| 9. Derleme ve yükleme | `8b6dff5` imzalandı, yüklendi (202612221440), 1.0.0 sürümüne ve TestFlight'taki "İç test" grubuna bağlandı (yalnızca hesap sahibi). İlk abonelik Apple'ın kuralı gereği web sitesinden, abonelik grubu ve sürümle aynı gönderimde yollanır; API ile yollanamaz. Kullanıcının isteğiyle 22 Aralık 19.44'te dört öğe birlikte gönderildi, durum "Waiting for Review". Onaydan sonra yayına elle alınır. |
+| 9. Derleme ve yükleme | `8b6dff5` imzalandı, yüklendi (202612221440), 1.0.0 sürümüne ve TestFlight'taki "İç test" grubuna bağlandı (yalnızca hesap sahibi). İlk abonelik Apple'ın kuralı gereği web sitesinden, abonelik grubu ve sürümle aynı gönderimde yollanır; API ile yollanamaz. Kullanıcının isteğiyle 22 Aralık 19.44'te dört öğe birlikte gönderildi, durum "Waiting for Review". Kullanıcının isteğiyle onaydan sonra kendiliğinden yayına çıkar. |
 
 ## Testler
-`bash scripts/check.sh`: tip denetimi, ortak kod 9, API 90, mobil 118 test, anahtar taraması. CI her push'ta aynısını çalıştırır.
+`bash scripts/check.sh`: tip denetimi, ortak kod 9, API 91, mobil 118 test, anahtar taraması. CI her push'ta aynısını çalıştırır.
 
 ## Yerelde çalıştırma
 - `npm run db:local` bu projeye ait Postgres'i 5544 portunda açar (veriler `tmp/pg`).
@@ -33,4 +33,4 @@ Son güncelleme: 2026-12-22, 19:50
 - `yedek` servisi günde bir yedek alır ve geçici bir Postgres'e geri yükleyerek dener. Yedek aynı sunucuda durur.
 
 ## Kullanıcıyı bekleyenler
-Açık kararlar ve yayına alma. Tam liste `docs/SABAH.md` içinde. İnceleme hesabı canlı denemeden sonra silindi; ilk girişte sunucu örnek sorularla yeniden kurar.
+Açık kararlar. Tam liste `docs/SABAH.md` içinde. İnceleme hesabı canlı denemeden sonra silindi; ilk girişte sunucu örnek sorularla yeniden kurar.

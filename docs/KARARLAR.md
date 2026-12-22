@@ -29,7 +29,7 @@ Geri alınabilir kararlar, en yenisi altta. Her satır: tarih, karar, neden.
 - Veli bağlantısı öğrenci 18 yaşını geçince kapanır; yoksa veli bir yetişkinin hesabını silebilirdi.
 - İnceleme hesabını sunucu 13 kendi sorumuzla doldurur. Yapay zekâ izni kapalı bırakılır; inceleyen izin ekranını görsün.
 - App Store derlemesi EAS yerine `scripts/ios-release.sh` ile bu Mac'te, temiz bir kopyadan alınır. EAS hesabı ya da ücret gerekmez.
-- Sürüm onaylanınca kendiliğinden yayına çıkmaz; "Manually release this version" seçili.
+- Sürüm Apple onaylayınca kendiliğinden yayına çıkar (22 Aralık'ta kullanıcı istedi; önceden elle seçiliydi).
 - İki abonelik ürünü aynı seviyede.
 - Okuma ölçümü 37 kendi sorumuz ve 3 tuzak fotoğrafla yapıldı (`scripts/okuma-olc.sh`). İki iş de Haiku 5.5'te kaldı; Sonnet 5.6 az fark ediyor ve bu fiyatla 500 soruda zarar ettiriyor (`docs/OKUMA.md`).
 - Apple anahtarı panelde başlıksız kalmıştı; sunucu anahtarı gövdesinden kuruyor ve `/health` içinde durumunu bildiriyor.
