@@ -1,6 +1,6 @@
 # Durum raporu, 22 Aralık 2026
 
-**Yeni tasarım ve karanlık tema bitti. Mağaza yalnızca Türkçe, yeni görüntüler yüklü. Yeni derleme (202612221440) 1.0.0 sürümüne ve TestFlight'a bağlı, bütün alanlar dolu.** İncelemeye henüz gönderilmedi; sen "gönder" dedin, sırada o var.
+**Yeni tasarım ve karanlık tema bitti. Mağaza yalnızca Türkçe, yeni görüntüler yüklü. Yeni derleme (202612221440) 1.0.0 sürümüne ve TestFlight'a bağlı, bütün alanlar dolu.** 22 Aralık 19.44'te App Review'a gönderildi: sürüm, abonelik grubu ve iki abonelik aynı gönderimde.
 
 ## Nerede denendi
 | | Ne |
@@ -15,7 +15,7 @@
 3. Hesap > Görünüm'den temayı değiştir, uygulamayı kapatıp aç.
 
 ## Senin yapacakların
-1. Yıllık fiyatı, satıcı adını ve şifreleme beyanını ("muaf olmayan şifreleme yok") onayla.
+1. Apple'dan gelen maili bekle (48 saate kadar sürebilir diyor). Ret gelirse nedenini bana ilet.
 2. Apple onaylayınca yayınlama düğmesine sen basarsın; kendiliğinden yayına çıkmaz.
 
 ## Bilmen gerekenler
