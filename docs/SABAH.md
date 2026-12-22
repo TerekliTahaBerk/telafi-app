@@ -1,33 +1,33 @@
-# Sabah raporu, 22 Aralık 2026
+# Durum raporu, 22 Aralık 2026
 
-**Uygulama henüz "Submit for Review" düğmesine hazır değil.** Kod, sunucu, mağaza metinleri ve ekran görüntüleri hazır. Anahtarlar boş olduğu için derleme yüklenmedi, gerçek okuma ve gerçek mail hiç denenmedi.
+**Derleme App Store Connect'te ve 1.0.0 sürümüne bağlı. Uygulama yine de "Submit for Review" için hazır değil:** canlı sunucuda mail ve yapay zekâ kapalı, mağaza beyanları boş. İncelemeye hiçbir şey gönderilmedi.
 
 ## Bitti
-- Sunucu `https://telafi.digiones.com` adresinde çalışıyor. Coolify'da yalnızca yula.co içine kendi uygulamamı ekledim, öteki yedi kaynağa dokunmadım.
-- App Store Connect: uygulama kaydı, aylık ve yıllık abonelik, 5 dilde metinler ve ekran görüntüleri. Sürüm onaylanınca kendiliğinden yayına çıkmaz.
+- Sunucu `https://telafi.digiones.com` adresinde çalışıyor. Coolify'da yalnızca yula.co içindeki kendi uygulamama dokundum.
+- App Store Connect: kayıt, iki abonelik, 5 dilde metinler ve ekran görüntüleri, imzalı derleme (202612220044, Apple işledi). Onaydan sonra kendiliğinden yayına çıkmaz.
+- Resend anahtarı alındı, gerçek bir deneme maili senin adresine ulaştı.
 - Simülatörde uçtan uca, yerel sunucu ve sahte modelle: kayıt, veli onayı, soru, tekrar, PDF, sınırlar, hesap silme.
-- Bir kullanıcı başkasının verisine ulaşamıyor, izinsiz kullanıcı için modele istek gitmiyor (ikisi de testli). Git geçmişinde anahtar yok.
+- Bir kullanıcı başkasının verisine ulaşamıyor, izinsiz kullanıcı için modele istek gitmiyor (ikisi de testli).
 
 ## Bitmedi ya da denenmedi
-- İmzalı derleme ve yükleme (App Store Connect anahtarı yok). Son koddan imzasız arşiv alındı, denetlendi.
-- Gerçek modelle okuma, gerçek mail, tamamlanan satın alma, gerçek telefon ve canlı kamera.
-- Mağazadaki okuma örnek veriyle çalışan sahte modelden. Kamera görüntüsü, galeriden seçilen fotoğrafın kırpma ekranı.
-- 6,3 inç görüntüler 6,9 inç olanların küçültülmüşü. "Telafi 17 Pro" simülatörüne izin verirsen oradan yeniden çekerim.
+- Claude anahtarı yok: Console, tarayıcıyı doğrulayamadığı için oluşturmama izin vermedi. Gerçek okuma bu yüzden hiç denenmedi, doğruluk ölçülmedi.
+- Tamamlanan satın alma, gerçek telefon, canlı kamera, canlı sunucuda baştan sona kullanım.
 
-## Okuma doğruluğu ve maliyet
-Doğruluk ölçülmedi, 37 soruluk ölçüm hazır. **Tahmin:** Haiku 5.5 ile 500 soru ayda 27–104 TL, elimize geçen ise aylık abonede 55 TL, yıllıkta ayda 28 TL. Hakkını her ay dolduran yıllık abone büyük olasılıkla zarar ettirir. Ayrıntı: `docs/OKUMA.md`.
+## Senin yapacakların
+1. Claude Console'da açık duran `telafi-api` formunda "Anahtar oluştur"a bas, anahtarı kopyala.
+2. `bash scripts/anahtar-tamamla.sh` çalıştır. Anahtarı kaydeder, Coolify satırlarını panoya koyar.
+3. Coolify, `telafi-app`, Environment Variables, Developer view: **en alta** yapıştır, kaydet. Var olan satırları silme.
+4. Gizlilik etiketi, yaş sınıfı, içerik hakları ve destek adresi için bana onay ver (`docs/MAGAZA.md`), App Review için telefon numaranı yaz.
 
-## Sırayla senin yapacakların
-1. `.env.local` dosyasına `ANTHROPIC_API_KEY`, `RESEND_API_KEY` ve üç `ASC_` satırını yaz. Resend anahtarı için Chrome'daki pencere mailine gelen 6 haneli kodu bekliyor. App Store Connect anahtarı en az App Manager yetkili olmalı.
-2. Bana "devam" de: okumayı ölçer, test mailini yalnızca sana atar, derlemeyi yükler ve sürüme bağlarım. Göndermem.
-3. Coolify'da `telafi-app` ortam değişkenlerine aynı iki anahtarı, `SUPPORT_EMAIL` (Apple gerçek iletişim ister), `REVIEW_EMAIL`, `REVIEW_CODE` (6 rakam) ve App Store Connect'ten alınan In-App Purchase anahtarını (`APPLE_IAP_KEY`, `APPLE_IAP_KEY_ID`, `APPLE_ISSUER_ID`) gir, Redeploy'a bas.
-4. App Store Connect, sürüm 1.0.0, App Review Information: adını, telefonunu, mailini, 3. adımdaki inceleme mailini ve kodunu gir; notu `store/review-notes.md` ile değiştir.
-5. `docs/MAGAZA.md` içindeki gizlilik etiketi, yaş sınıfı, içerik hakları ve şifreleme taslaklarını oku, uygunsa gir. Telif satırına adını yazdım, yanlışsa değiştir.
-6. Fiyat kararı: yıllık fiyat ya da 500 soru hakkı kalsın mı?
-7. Sürüm sayfasında In-App Purchases and Subscriptions bölümünden iki Plus ürününü ekle (ilk abonelikler sürümle birlikte gönderilmek zorunda), sonra Submit for Review.
+Sonra ben: yeniden yayına alır, okumayı ölçer (en çok 5 dolar), inceleme hesabını dener, beyanları girerim. En son sen, abonelik grubunu ve sürümü "Add for Review" ile aynı gönderime ekleyip gönderirsin.
+
+## Maliyet
+**Tahmin:** Haiku 5.5 ile 500 soru ayda 27–104 TL. Elimize geçen ise aylık abonede 55 TL, yıllıkta ayda 28 TL. Hakkını her ay dolduran yıllık abone büyük olasılıkla zarar ettirir. Fiyat ya da soru hakkı senin kararın. Ayrıntı: `docs/OKUMA.md`.
 
 ## Bilmen gerekenler
 - **Hukuki metinleri hiçbir avukat görmedi.** Fotoğrafların yurt dışındaki modele gitmesi için KVKK 9. madde işlemleri yapılmadı.
+- `~/.config/telafi` klasörünü yedekle. İçinde Apple'ın yalnızca bir kez indirttiği iki anahtar ve Telafi'nin imza sertifikası var.
+- Destek adresi önerim `telafi@kirmaba.resend.app`. Gelen mail Resend'de "Receiving" altında görünür, sana ayrıca bildirim gelmez.
 - Yalnızca Türkiye'de satışta. Avrupa Birliği için satıcı (DSA) beyanı gerekir.
 - Yedekler aynı sunucuda duruyor. Her yayında 20–30 saniye kesinti olur.
 - ALES, KPSS Türkçe/Matematik/Güncel ve YDT konu adları resmî listeden değil, çıkarım.

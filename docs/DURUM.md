@@ -2,19 +2,19 @@
 
 Bağlam sıfırlanırsa önce `docs/GOREV.md` (yalnızca bu Mac'te), sonra bu dosya, sonra `docs/KARARLAR.md` okunur.
 
-Son güncelleme: 2026-12-22, 04:00
+Son güncelleme: 2026-12-22, 09:10
 
 | Aşama | Durum |
 | --- | --- |
 | 1. İskelet, CI, API yayını | Bitti. API `https://telafi.digiones.com` adresinde çalışıyor; veritabanı ve depolama sağlam, mail ve yapay zekâ anahtarı eksik. |
-| 2. Giriş, yaş, veli, izin | Bitti. Kayıt, veli onayı, geri alma, veli eliyle silme, hesap silme ve oturum düşmesi simülatörde denendi. Gerçek mail gönderilmedi. |
+| 2. Giriş, yaş, veli, izin | Bitti. Kayıt, veli onayı, geri alma, veli eliyle silme, hesap silme ve oturum düşmesi simülatörde denendi. Resend ile gerçek bir deneme maili ulaştı; canlı sunucuda mail henüz kapalı. |
 | 3. Fotoğraf okuma | Bitti, sahte modelle uçtan uca denendi. Gerçek model hiç çağrılmadı; ölçüm betiği hazır (`docs/OKUMA.md`). |
 | 4. Defter, tekrar | Bitti. Çevrimiçi ve çevrimdışı tekrar, hatırlatmalar ve hesap değişimi simülatörde denendi. |
 | 5. İçgörü | Bitti. Cümleler gerçek modelle denenmedi. |
 | 6. PDF ve mail | PDF yerelde beş dilde basıldı. CI aynı imajın içindeki Chromium ile her push'ta basıyor. Canlı sunucuda bir kullanıcı akışıyla denenmedi. |
 | 7. Abonelik | StoreKit ve sunucu doğrulaması yazıldı, imza denetimi testli. Satın alma düğmesi Apple giriş penceresini açıyor, iptalden sonra eski hâline dönüyor. Gerçek satın alma yapılmadı. |
-| 8. Hukuki sayfalar, mağaza | Sayfalar 5 dilde yayında. App Store Connect'te metinler, abonelikler, adresler ve beş dilde ekran görüntüleri var. Derleme, inceleme iletişim bilgisi ve beyanlar eksik. |
-| 9. Derleme ve yükleme | `9c69919` için imzasız arşiv alındı ve denetlendi. Yükleme App Store Connect API anahtarını bekliyor. |
+| 8. Hukuki sayfalar, mağaza | Sayfalar 5 dilde yayında. App Store Connect'te metinler, abonelikler, adresler ve beş dilde ekran görüntüleri var. Derleme bağlı. İnceleme iletişim bilgisi ve beyanlar eksik. |
+| 9. Derleme ve yükleme | `9c69919` imzalandı, yüklendi (202612220044) ve 1.0.0 sürümüne bağlandı. İncelemeye gönderilmedi. |
 
 ## Testler
 `bash scripts/check.sh`: tip denetimi, ortak kod 12, API 104, mobil 50 test, anahtar taraması. CI her push'ta aynısını çalıştırır.
@@ -30,4 +30,4 @@ Son güncelleme: 2026-12-22, 04:00
 - `yedek` servisi günde bir yedek alır ve geçici bir Postgres'e geri yükleyerek dener. Yedek aynı sunucuda durur.
 
 ## Kullanıcıyı bekleyenler
-`.env.local`: `ANTHROPIC_API_KEY`, `RESEND_API_KEY`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_PATH`. Tam liste `docs/SABAH.md` içinde.
+`.env.local` içinde yalnızca `ANTHROPIC_API_KEY` boş. Sunucuya girilecekler `scripts/anahtar-tamamla.sh` ile panoya alınıyor. Tam liste `docs/SABAH.md` içinde.

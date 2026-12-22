@@ -34,3 +34,7 @@ Geri alınabilir kararlar, en yenisi altta. Her satır: tarih, karar, neden.
 - Okuma ölçümü 37 kendi sorumuz ve 3 tuzak fotoğrafla hazır (`scripts/okuma-olc.sh`), 5 dolarda durur. Ölçülene kadar iki iş de Haiku 5.5'te; Sonnet 5.6 bu fiyatla 500 soruda zarar ettirir (`docs/OKUMA.md`).
 - 6,3 inç mağaza görüntüleri 6,9 inç setinden küçültülür; "Telafi 17 Pro" simülatörü için izin verilirse oradan yeniden çekilir.
 - App Store Connect'teki sürüm numarası derlemeyle aynı olsun diye 1.0.0 yazıldı.
+- Derleme, Telafi'ye ait ayrı bir dağıtım sertifikası ve anahtarlıkla (`~/.config/telafi`) imzalanıyor. İlk denemede MathKids'in anahtarlığı kullanılmaya çalışıldı ve şifre penceresi açıldı; artık ona dokunulmuyor.
+- App Store Connect anahtarı "Telafi Build" yalnızca App Manager yetkili. Bulutta imzalama için yetkisi büyütülmedi.
+- Claude anahtarı bir yıl geçerli olacak şekilde hazırlandı (29 Aralık 2027). Süresi dolmadan yenilenmezse okuma durur.
+- Destek ve inceleme adresleri Resend'in hazır alma adresinde (`kirmaba.resend.app`) önerildi. Domain ayarı değişmedi, kişisel mail herkese görünmüyor.
