@@ -5,6 +5,7 @@ import { useMemo } from 'react';
 import { I18nManager } from 'react-native';
 import { kv } from '@/data/db';
 import { createStore } from '@/data/store';
+import { inReadingDirection } from '@/lib/direction';
 import { CATALOGS, type Key } from './catalogs';
 
 export type { Key } from './catalogs';
@@ -13,12 +14,14 @@ const store = createStore<{ locale: Locale }>({ locale: kv.get('locale') ?? pick
 export const currentLocale = () => store.get().locale;
 export const onLocaleChange = store.subscribe;
 
+const text = (locale: Locale, key: Key, vars?: Vars) => inReadingDirection(translate(CATALOGS[locale], locale, key, vars), locale);
+
 /** Ekran dışında (bildirim metni gibi) kullanılır; ekranlar `useT` kullanır. */
-export const tr = (key: Key, vars?: Vars) => translate(CATALOGS[currentLocale()], currentLocale(), key, vars);
+export const tr = (key: Key, vars?: Vars) => text(currentLocale(), key, vars);
 
 export function useT() {
   const { locale } = store.use();
-  return useMemo(() => ({ locale, t: (key: Key, vars?: Vars) => translate(CATALOGS[locale], locale, key, vars) }), [locale]);
+  return useMemo(() => ({ locale, t: (key: Key, vars?: Vars) => text(locale, key, vars) }), [locale]);
 }
 
 /** Arapça ile diğerleri arasında geçişte düzen aynalanır; bu ancak uygulama yeniden yüklenince olur. */

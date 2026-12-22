@@ -1,6 +1,7 @@
 import type { Exam, Me, Question } from '@telafi/shared';
 import { useMemo } from 'react';
 import { type Key, useT } from '@/i18n';
+import { inReadingDirection } from '@/lib/direction';
 import { addedAgo, dateOn, deviceDay, fullDate, whenDue } from '@/lib/dates';
 import { ofThem, ofThemObject } from '@/lib/turkish';
 
@@ -21,7 +22,7 @@ export function usePhrases() {
         const a = addedAgo(q.createdAt, today, locale);
         return t(a.key, { reason: q.reason ? t(`reason.${q.reason}`) : t('review.none'), n: a.n, day: a.day });
       },
-      exam: (me: Pick<Me, 'exam' | 'track'>) => [me.exam, me.track && t(`track.${me.track}` as Key)].filter(Boolean).join(' '),
+      exam: (me: Pick<Me, 'exam' | 'track'>) => inReadingDirection([me.exam, me.track && t(`track.${me.track}` as Key)].filter(Boolean).join(' '), locale),
       examBody: (exam: Exam) => t(`exam.${exam}`),
     };
   }, [t, locale]);
