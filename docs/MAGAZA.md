@@ -17,7 +17,7 @@ Metinler `store/` klasöründe. `node scripts/check-store.mjs` uzunlukları, ba�
 | Gizlilik adresi | https://telafi.digiones.com/gizlilik |
 | Destek adresi | https://telafi.digiones.com/destek |
 
-Destek adresi gerçek bir iletişim bilgisi içermek zorunda. `SUPPORT_EMAIL` boşken sayfada adres görünmez; incelemeye göndermeden önce doldurulmalı.
+Destek adresi gerçek bir iletişim bilgisi içermek zorunda. `SUPPORT_EMAIL` boşken sayfada adres görünmez. 22 Aralık 2026'da `telafi@kirmaba.resend.app` girildi, canlı sayfalarda görünüyor.
 
 ## Türkiye mağazasında hangi diller görünür
 
@@ -57,7 +57,7 @@ Grup: Telafi Plus. Yıllık ve aylık ürün aynı düzeyde (level 1), çünkü 
 
 Açıklamada "sınırsız PDF" demiyoruz, çünkü sınır var: günde 10, ayda 100. İçgörü için de "ders ders" diyoruz, çünkü Plus her ders için ayrı bir cümle yazıyor, her konu için değil.
 
-## Gizlilik etiketi taslağı (kullanıcı onaylayacak)
+## Gizlilik etiketi (22 Aralık 2026'da onaylandı, girişi yarım)
 
 Tanımlar: [App privacy details](https://developer.apple.com/app-store/app-privacy-details/). İzleme (tracking): hayır. Aşağıdakilerin hepsi "kullanıcıyla ilişkili".
 
@@ -73,14 +73,14 @@ Tanımlar: [App privacy details](https://developer.apple.com/app-store/app-priva
 
 Toplanmayanlar: ad, telefon, konum, rehber, sağlık, ödeme bilgisi, reklam kimliği, arama geçmişi, çökme ve performans verisi.
 
-Onaylamadan önce bakılacaklar:
+Her sürümden önce bakılacaklar:
 - Apple, saklanan IP adresinin kullanım amacına göre beyan edilmesini istiyor, özetlenmiş IP için ayrıca bir şey yazmıyor. Biz IP'nin özetini giriş denemelerini sınırlamak için en çok 3 gün tutuyoruz; bu yüzden Other Data Types altına yazdık.
 - `apps/mobile/package.json` içinde analitik, reklam ya da çökme raporu paketi bulunmamalı. 22 Aralık 2026'da yoktu.
 - Bildirimler yalnızca telefonda kurulmalı. Uzak bildirim eklenirse Device ID de beyan edilir.
 
-## Yaş sınıfı taslağı (kullanıcı onaylayacak)
+## Yaş sınıfı (22 Aralık 2026'da onaylandı ve girildi, sonuç 4+)
 
-Tanımlar: [Age ratings values and definitions](https://developer.apple.com/help/app-store-connect/reference/app-information/age-ratings-values-and-definitions). Beklenen sonuç 4+. Kesin sınıfı App Store Connect hesaplar.
+Tanımlar: [Age ratings values and definitions](https://developer.apple.com/help/app-store-connect/reference/app-information/age-ratings-values-and-definitions). App Store Connect'in hesapladığı sonuç 4+.
 
 | Soru | Cevap | Neden |
 | --- | --- | --- |
@@ -94,13 +94,13 @@ Tanımlar: [Age ratings values and definitions](https://developer.apple.com/help
 | Parental Controls | No | Veli onayı var, ama uygulamanın içinde değil, mailde işler |
 | Age Assurance | No | Doğum yılını kullanıcı yazar, doğrulanmaz |
 
-Apple'ın tanım sayfasında yapay zekâ için ayrı bir soru görmedik (sayfanın sonundaki Kore ve Vietnam bölümü okunmadı). Formda böyle bir soru çıkarsa açıklamaları yapay zekânın yazdığı belirtilmeli.
+Apple'ın tanım sayfasında yapay zekâ için ayrı bir soru görmedik (sayfanın sonundaki Kore ve Vietnam bölümü okunmadı). App Store Connect API'sindeki alanlarda da böyle bir soru yok. Web formunda çıkarsa açıklamaları yapay zekânın yazdığı belirtilmeli.
 
-## İçerik hakları taslağı (kullanıcı onaylayacak)
+## İçerik hakları (22 Aralık 2026'da onaylandı ve girildi)
 
 Soru: Uygulama üçüncü taraf içeriği barındırıyor, gösteriyor ya da ona erişiyor mu?
 
-Taslak cevap: Uygulamayla gelen üçüncü taraf içeriği yok. Kullanıcı kendi çektiği soruları yalnızca kendisi görür. Bu sorular bir yayınevine ait olabilir; kullanım koşulları satmayı, yayımlamayı ve toplu dağıtmayı yasaklar. Yazı tiplerinin açık lisansları olduğu ayrıca kontrol edilmeli. Hesap sahibi bu cevabın yeterli olup olmadığına kendisi karar verir.
+Girilen cevap: üçüncü taraf içeriği yok (`DOES_NOT_USE_THIRD_PARTY_CONTENT`). Kullanıcı kendi çektiği soruları yalnızca kendisi görür. Bu sorular bir yayınevine ait olabilir; kullanım koşulları satmayı, yayımlamayı ve toplu dağıtmayı yasaklar. Üç yazı tipi de SIL Open Font License ile geliyor (`apps/api/fonts/OFL-*.txt`).
 
 Ekran görüntülerinde yalnızca bizim yazdığımız sorular kullanılır.
 
@@ -119,9 +119,12 @@ Başlıklar ve sıra `store/screenshots.json` içinde. Apple 1-10 görüntü ist
 
 ## İncelemeye göndermeden önce
 
-- [ ] `SUPPORT_EMAIL` ve `SELLER_NAME` onaylandı, sunucuya girildi
+- [x] `SUPPORT_EMAIL` onaylandı, sunucuya girildi
+- [ ] `SELLER_NAME` onaylandı
 - [ ] `REVIEW_EMAIL` ve `REVIEW_CODE` sunucuya ve App Store Connect'e girildi (`store/review-notes.md`)
 - [ ] İnceleme hesabıyla bir kez girildi; örnek soruları sunucu kendisi ekler
 - [ ] Hukuki sayfalar yayında ve beş dilde açılıyor
-- [ ] Gizlilik etiketi, yaş sınıfı, içerik hakları ve şifreleme cevapları onaylandı
+- [x] Yaş sınıfı ve içerik hakları girildi
+- [ ] Gizlilik etiketi tamamlandı ve yayınlandı
+- [ ] Şifreleme cevabı onaylandı (derlemede "muaf olmayan şifreleme yok" yazıyor)
 - [ ] Hetzner, Anthropic ve Resend ile veri işleme sözleşmeleri ve KVKK m. 9'daki yurt dışı aktarım yükümlülüğü bir avukatla konuşuldu
