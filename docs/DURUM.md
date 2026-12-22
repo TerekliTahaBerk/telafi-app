@@ -2,7 +2,7 @@
 
 Bağlam sıfırlanırsa önce `docs/GOREV.md` (yalnızca bu Mac'te), sonra bu dosya, sonra `docs/KARARLAR.md` okunur.
 
-Son güncelleme: 2026-12-22, 09:10
+Son güncelleme: 2026-12-22, 09:00
 
 | Aşama | Durum |
 | --- | --- |
