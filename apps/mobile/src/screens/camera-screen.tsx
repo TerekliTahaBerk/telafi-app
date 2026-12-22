@@ -9,7 +9,7 @@ import { Button, LinkButton, RoundButton } from '@/components/buttons';
 import { CropFrame } from '@/components/crop-frame';
 import { Icon } from '@/components/icon';
 import { Head, Lead, Txt } from '@/components/txt';
-import { cropPhoto } from '@/data/photos';
+import { cropPhoto, discard } from '@/data/photos';
 import { useNotebook } from '@/data/notebook';
 import { addPhoto, useQueue } from '@/data/queue';
 import { useT } from '@/i18n';
@@ -57,6 +57,7 @@ export function CameraScreen() {
   };
   const close = () => {
     if (!picked) return router.back();
+    discard(picked.uri);
     setPicked(null);
     if (area) setFrame(startFrame(area));
   };

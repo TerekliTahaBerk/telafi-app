@@ -1,4 +1,4 @@
-import { File, Paths } from 'expo-file-system';
+import { Directory, File, Paths } from 'expo-file-system';
 import { Image } from 'expo-image';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import { cropRect, type Rect } from '@/lib/crop';
@@ -21,13 +21,17 @@ export async function cropPhoto(uri: string, view: View, frame: Rect, fit: 'cove
 }
 
 /** Kameranın ve galerinin bıraktığı ara dosya; yalnızca uygulamanın kendi geçici klasöründeyse silinir. */
-function discard(uri: string) {
+export function discard(uri: string) {
   if (!uri.startsWith(Paths.cache.uri)) return;
   const f = new File(uri);
   if (f.exists) f.delete();
 }
 
 onSignOut(async () => {
+  for (const name of ['Camera', 'ImagePicker', 'ImageManipulator']) {
+    const folder = new Directory(Paths.cache, name);
+    if (folder.exists) folder.delete();
+  }
   await Image.clearMemoryCache();
   await Image.clearDiskCache();
 });
