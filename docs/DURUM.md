@@ -13,7 +13,7 @@ Son güncelleme: 2026-12-22, 09:20
 | 5. İçgörü | Bitti. Cümleler gerçek modelle denenmedi. |
 | 6. PDF ve mail | PDF yerelde beş dilde basıldı. CI aynı imajın içindeki Chromium ile her push'ta basıyor. Canlı sunucuda bir kullanıcı akışıyla denenmedi. |
 | 7. Abonelik | StoreKit ve sunucu doğrulaması yazıldı, imza denetimi testli. Satın alma düğmesi Apple giriş penceresini açıyor, iptalden sonra eski hâline dönüyor. Gerçek satın alma yapılmadı. |
-| 8. Hukuki sayfalar, mağaza | Sayfalar 5 dilde yayında. App Store Connect'te metinler, abonelikler, adresler ve beş dilde ekran görüntüleri var. Derleme bağlı. Gizlilik etiketi yayınlandı; yaş sınıfı (4+), içerik hakları, destek adresi ve inceleme notu girildi. İnceleme iletişim ve giriş bilgisi eksik. |
+| 8. Hukuki sayfalar, mağaza | Sayfalar 5 dilde yayında. App Store Connect'te metinler, abonelikler, adresler ve beş dilde ekran görüntüleri var. Derleme bağlı. Gizlilik etiketi yayınlandı; yaş sınıfı (4+), içerik hakları ve destek adresi girildi. İnceleme iletişim ve giriş bilgisi boş. İnceleme notu App Store Connect'te eski sürümde: Apple, iletişim bilgisi boşken güncellemeyi reddetti (409). Güncel metin `store/review-notes.md` içinde. |
 | 9. Derleme ve yükleme | `9c69919` imzalandı, yüklendi (202612220044) ve 1.0.0 sürümüne bağlandı. İncelemeye gönderilmedi. |
 
 ## Testler

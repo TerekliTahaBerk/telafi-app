@@ -12,13 +12,15 @@
 
 ## Bitmedi ya da denenmedi
 - Claude anahtarı yok: Console, tarayıcıyı doğrulayamadığı için oluşturmama izin vermedi. Gerçek okuma bu yüzden hiç denenmedi, doğruluk ölçülmedi.
+- App Review notu App Store Connect'te eski sürümde. Apple, iletişim bilgisi girilmeden değiştirmeye izin vermiyor.
 - Tamamlanan satın alma, gerçek telefon, canlı kamera, canlı sunucuda baştan sona kullanım.
 
 ## Senin yapacakların
 1. Claude Console'da açık duran `telafi-api` formunda "Anahtar oluştur"a bas, anahtarı kopyala.
 2. `bash scripts/anahtar-tamamla.sh` çalıştır. Anahtarı kaydeder, Coolify satırlarını panoya koyar.
 3. Coolify, `telafi-app`, Environment Variables, Developer view: **en alta** yapıştır, kaydet. Var olan satırları silme.
-4. App Review için telefon numaranı yaz.
+4. App Review iletişimi için telefon numaranı yaz (+90 ile). Adını ve mailini de gireceğimi onaylamış olursun.
+5. App Store Connect, sürüm sayfası, App Review Information: kullanıcı adı ve şifre alanlarına `.env.local` içindeki `REVIEW_EMAIL` ve `REVIEW_CODE` değerlerini yaz. Şifre alanını ben dolduramıyorum.
 
 Sonra ben: sunucuyu yeniden yayına alır, okumayı ölçer (en çok 5 dolar), inceleme hesabını denerim. En son sen, abonelik grubunu ve sürümü "Add for Review" ile aynı gönderime ekleyip gönderirsin.
 
