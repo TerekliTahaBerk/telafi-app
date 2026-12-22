@@ -27,6 +27,8 @@ export type ModelRequest = {
   schema: z.ZodType;
   maxTokens: number;
   effort: 'low' | 'medium' | 'high';
+  /** Yanıt yazılırken o ana kadarki metinle çağrılır. Bitmemiş ve denetlenmemiştir; yalnızca ilerleyişi göstermek için. */
+  onText?: (soFar: string) => void;
 };
 export type ModelReply = { stop: string | null; output: unknown; usage: Usage };
 
@@ -35,13 +37,17 @@ let transport = async (r: ModelRequest): Promise<ModelReply> => {
   if (env.AI_FAKE) return (await import('./ai-fake.ts')).fakeReply(r);
   if (!env.ANTHROPIC_API_KEY) throw new Error('ANTHROPIC_API_KEY yok');
   client ??= new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 3, timeout: 90_000 });
-  const m = await client.messages.create({
+  // Şema denetimi aşağıda yapılır; SDK'nın ayrıştırıcısı yarım yanıtta hata atardı.
+  const { type, schema } = zodOutputFormat(r.schema);
+  const stream = client.messages.stream({
     model: r.model,
     max_tokens: r.maxTokens,
     system: [{ type: 'text', text: r.system, cache_control: { type: 'ephemeral' } }],
     messages: [{ role: 'user', content: r.content }],
-    output_config: { format: zodOutputFormat(r.schema), effort: r.effort },
+    output_config: { format: { type, schema }, effort: r.effort },
   });
+  if (r.onText) stream.on('text', (_, soFar) => r.onText!(soFar));
+  const m = await stream.finalMessage();
   const text = m.content.find((b) => b.type === 'text')?.text;
   let output: unknown;
   if (m.stop_reason === 'end_turn' && text) try { output = JSON.parse(text); } catch { /* aşağıda şema hatası sayılır */ }

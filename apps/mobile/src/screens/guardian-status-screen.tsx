@@ -1,7 +1,8 @@
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { BackLink } from '@/components/buttons';
+import { BackLink, Button, LinkButton } from '@/components/buttons';
 import { ErrorText } from '@/components/field';
+import { GuardianWait } from '@/components/guardian-wait';
 import { Screen } from '@/components/screen';
 import { StateView } from '@/components/state-view';
 import { Txt } from '@/components/txt';
@@ -9,14 +10,12 @@ import { api } from '@/data/api';
 import { setMe, useMe } from '@/data/session';
 import { useAction } from '@/hooks/use-action';
 import { useCapture } from '@/hooks/use-capture';
-import { type Key, useT } from '@/i18n';
-import { C } from '@/theme';
+import { type Key, t } from '@/i18n';
 
 const CHECK_EVERY = 8000;
 
 export function GuardianStatusScreen() {
   const router = useRouter();
-  const { t } = useT();
   const me = useMe();
   const { run, busy, error } = useAction();
   const [said, setSaid] = useState<Key | null>(null);
@@ -40,23 +39,29 @@ export function GuardianStatusScreen() {
     setMe(await api.guardian(email));
     setSaid('guardian.resent');
   });
-  const change = { label: t(email ? 'guardian.change' : 'guardian.send'), onPress: () => router.push('/guardian') };
 
+  if (status === 'pending' && email)
+    return (
+      <Screen footer={<>
+        {said && <Txt size={15} weight={600} center accessibilityLiveRegion="polite">{t(said)}</Txt>}
+        <ErrorText text={error} />
+        <Button label={t('guardian.check')} onPress={check} busy={busy} />
+        <LinkButton label={t('guardian.resend')} onPress={resend} disabled={busy} />
+        <LinkButton label={t('guardian.change')} onPress={() => router.push('/guardian')} disabled={busy} />
+      </>}>
+        <BackLink onPress={() => router.back()} />
+        <GuardianWait email={email} />
+      </Screen>
+    );
   return (
     <Screen>
       <BackLink onPress={() => router.back()} />
-      {status === 'approved' || status === 'not_needed' ? <StateView tone="filled" title={t('guardian.ok.title')} body={t('guardian.ok.body')} main={{ label: t('tab.camera'), onPress: capture }} />
-        : status === 'pending' ? (
-          <StateView tone="faint" title={t('guardian.wait.title')} body={t('guardian.wait.body', { email })} main={{ label: t('guardian.check'), onPress: check, busy }} others={[{ label: t('guardian.resend'), onPress: resend, busy }, change]}>
-            {said && <Txt size={15} weight={600} color={C.ink} accessibilityLiveRegion="polite">{t(said)}</Txt>}
-            <ErrorText text={error} />
-          </StateView>
-        ) : (
-          <StateView
-            title={t(status === 'revoked' ? 'guardian.revoked.title' : 'guardian.missing.title')} body={t(status === 'revoked' ? 'guardian.revoked.body' : 'guardian.missing.body')}
-            main={{ label: t('guardian.send'), onPress: () => router.push('/guardian') }}
-          />
-        )}
+      {status === 'approved' || status === 'not_needed' ? <StateView tone="filled" title={t('guardian.ok.title')} body={t('guardian.ok.body')} main={{ label: t('tab.camera'), onPress: capture }} /> : (
+        <StateView
+          title={t(status === 'revoked' ? 'guardian.revoked.title' : 'guardian.missing.title')} body={t(status === 'revoked' ? 'guardian.revoked.body' : 'guardian.missing.body')}
+          main={{ label: t('guardian.send'), onPress: () => router.push('/guardian') }}
+        />
+      )}
     </Screen>
   );
 }

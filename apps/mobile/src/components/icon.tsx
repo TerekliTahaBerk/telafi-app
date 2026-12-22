@@ -1,4 +1,3 @@
-import { I18nManager } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { C } from '@/theme';
 
@@ -7,23 +6,24 @@ const PATHS = {
   next: ['M9 5l7 7-7 7'],
   close: ['M6 6l12 12M18 6L6 18'],
   flash: ['M13 2L5 14h6l-1 8 9-13h-6z'],
-  notebook: ['M6 3h13v18H6zM3 7h5M3 12h5M3 17h5'],
-  insight: ['M4 20V11M10 20V4M16 20v-7M22 20H2'],
-  camera: ['M3 7h4l2-3h6l2 3h4v13H3z'],
-  pdf: ['M5 2h9l5 5v15H5zM14 2v5h5M9 13h6M9 17h6'],
-  account: ['M4 21c0-4 3.5-7 8-7s8 3 8 7'],
+  notebook: ['M7 3.5h11a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1z', 'M4 8h4M4 12h4M4 16h4'],
+  insight: ['M5 12h2a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1z', 'M11 4h2a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z', 'M17 9h2a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z'],
+  camera: ['M4 8h3.2l1.6-2.5h6.4L16.8 8H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z'],
+  pdf: ['M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z', 'M14 3v5h5M9.5 13h5M9.5 17h5'],
+  account: ['M4.5 20.5c.6-4 3.7-6 7.5-6s6.9 2 7.5 6z'],
   check: ['M5 12.5l4.5 4.5L19 7.5'],
+  clock: ['M12 7v5l3 2'],
+  offline: ['M3 9a14 14 0 0 1 5-3M12 5c3.5 0 6.7 1.4 9 4M6 13a9 9 0 0 1 3-2M15 11.5a9 9 0 0 1 3 1.5M12 18.5v.01M4 3l16 17'],
 } as const;
 export type IconName = keyof typeof PATHS;
-const MIRRORED: IconName[] = ['back', 'next'];
 
-export function Icon({ name, size = 24, color = C.ink, width = 2 }: { name: IconName; size?: number; color?: string; width?: number }) {
-  const flip = I18nManager.isRTL && MIRRORED.includes(name);
+export function Icon({ name, size = 24, color = C.ink, width = 2, fill = 'none' }: { name: IconName; size?: number; color?: string; width?: number; fill?: string }) {
   return (
-    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={width} style={flip ? { transform: [{ scaleX: -1 }] } : undefined}>
+    <Svg width={size} height={size} viewBox="0 0 24 24" fill={fill} stroke={color} strokeWidth={width} strokeLinecap="round" strokeLinejoin="round">
       {PATHS[name].map((d) => <Path key={d} d={d} />)}
-      {name === 'camera' && <Circle cx={12} cy={13} r={4} />}
+      {name === 'camera' && <Circle cx={12} cy={13.2} r={3.4} />}
       {name === 'account' && <Circle cx={12} cy={8} r={4} />}
+      {name === 'clock' && <Circle cx={12} cy={12} r={9} />}
     </Svg>
   );
 }

@@ -11,7 +11,7 @@ type Handler<N extends JobName> = (data: Jobs[N]) => Promise<void>;
 export const HANDLERS: { [N in JobName]: Handler<N> } = {
   read: ({ questionId }) => readJob(questionId),
   explain: ({ questionId }) => explainJob(questionId),
-  insight: ({ userId, locale }) => insightJob(userId, locale),
+  insight: ({ userId }) => insightJob(userId),
   pdf: ({ pdfId }) => pdfJob(pdfId),
   'pdf-mail': ({ pdfId }) => pdfMailJob(pdfId),
   'purge-files': async ({ prefix }) => {

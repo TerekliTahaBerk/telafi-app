@@ -1,9 +1,9 @@
-import type { ApiError, AttemptInput, ConfirmInput, ErrorCode, Insight, Locale, MathSvg, Me, PdfJob, Question, QuestionSync } from '@telafi/shared';
+import type { ApiError, AttemptInput, ConfirmInput, ErrorCode, Insight, MathSvg, Me, PdfJob, Question, QuestionSync } from '@telafi/shared';
 import { PAGES } from '@telafi/shared';
 import { type File, UploadType } from 'expo-file-system';
 
 export const API_URL = (process.env.EXPO_PUBLIC_API_URL ?? 'https://telafi.digiones.com').replace(/\/$/, '');
-export const pageUrl = (page: keyof typeof PAGES, locale: Locale) => `${API_URL}${PAGES[page]}?dil=${locale}`;
+export const pageUrl = (page: keyof typeof PAGES) => `${API_URL}${PAGES[page]}`;
 
 export type FailCode = ErrorCode | 'offline';
 export class ApiFail extends Error {
@@ -52,11 +52,11 @@ async function call<T>(method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE', path
   return parse<T>(status, text, sent);
 }
 
-type Profile = { locale?: Locale; timeZone?: string; exam?: Me['exam'] & string; track?: string | null; birthYear?: number };
+type Profile = { timeZone?: string; exam?: Me['exam'] & string; track?: string | null; birthYear?: number };
 
 export const api = {
-  sendCode: (email: string, locale: Locale) => call<{ ok: true }>('POST', '/v1/auth/code', { email, locale }),
-  verify: (email: string, code: string, locale: Locale, timeZone: string) => call<{ token: string; me: Me }>('POST', '/v1/auth/verify', { email, code, locale, timeZone }),
+  sendCode: (email: string) => call<{ ok: true }>('POST', '/v1/auth/code', { email }),
+  verify: (email: string, code: string, timeZone: string) => call<{ token: string; me: Me }>('POST', '/v1/auth/verify', { email, code, timeZone }),
   logout: () => call<{ ok: true }>('POST', '/v1/logout', undefined, 5000),
   me: () => call<Me>('GET', '/v1/me'),
   updateMe: (p: Profile) => call<Me>('PATCH', '/v1/me', p),
@@ -75,11 +75,16 @@ export const api = {
   pdf: (id: string) => call<PdfJob>('GET', `/v1/pdfs/${id}`),
   purchase: (jws: string) => call<Me>('POST', '/v1/purchases', { jws }),
 
-  async upload(clientId: string, photo: File): Promise<Question> {
-    const sent = token;
-    const r = await photo
-      .upload(`${API_URL}/v1/questions`, { uploadType: UploadType.MULTIPART, fieldName: 'photo', mimeType: 'image/jpeg', parameters: { clientId }, headers: authHeaders() })
-      .catch(() => { throw new ApiFail('offline'); });
-    return parse<Question>(r.status, r.body, sent);
-  },
+  upload: (clientId: string, photo: File) => sendPhoto('/v1/questions', photo, { clientId }),
+  /** Aynı sorunun fotoğrafını değiştirir; soru baştan okunur, haktan ikinci kez düşmez. */
+  replacePhoto: (id: string, photo: File) => sendPhoto(`/v1/questions/${id}/photo`, photo),
 };
+
+/** Arka plan oturumu: uygulamadan çıkılsa da başlamış yükleme sürer. */
+async function sendPhoto(path: string, photo: File, parameters: Record<string, string> = {}): Promise<Question> {
+  const sent = token;
+  const r = await photo
+    .upload(`${API_URL}${path}`, { uploadType: UploadType.MULTIPART, sessionType: 'background', fieldName: 'photo', mimeType: 'image/jpeg', parameters, headers: authHeaders() })
+    .catch(() => { throw new ApiFail('offline'); });
+  return parse<Question>(r.status, r.body, sent);
+}

@@ -1,4 +1,4 @@
-import { findTopic, LIMITS, type Locale, LOW_CONFIDENCE, PDF_LINK_DAYS, PDF_MAX_QUESTIONS, type PdfJob, type zPdfRequest } from '@telafi/shared';
+import { findTopic, LIMITS, LOW_CONFIDENCE, PDF_LINK_DAYS, PDF_MAX_QUESTIONS, type PdfJob, type zPdfRequest } from '@telafi/shared';
 import sharp from 'sharp';
 import type { z } from 'zod';
 import { type BookletQuestion, bookletHtml, renderPdf } from './booklet.ts';
@@ -19,7 +19,7 @@ type Row = Record<string, any>;
 const prefix = (r: Row) => `${userPrefix(r.user_id)}pdf/${r.id}/`;
 const live = (r: Row) => r.status === 'done' && r.file_key && r.expires_at > new Date();
 const toJob = (r: Row): PdfJob => ({
-  id: r.id, status: r.status, count: r.question_ids.length, url: live(r) ? signedFileUrl(r.file_key) : null,
+  id: r.id, status: r.status, count: r.question_ids.length, ready: r.ready, url: live(r) ? signedFileUrl(r.file_key) : null,
   emailedAt: r.emailed_at?.toISOString() ?? null, createdAt: r.created_at.toISOString(),
 });
 
@@ -43,7 +43,7 @@ export async function requestPdf(userId: string, input: z.output<typeof zPdfRequ
     const q = await rows<{ id: string }>(c, `select id from questions where user_id = $1 and status = 'active' and not filled and topic_id = any($2) order by array_position($2, topic_id), confirmed_at limit $3`,
       [userId, input.topicIds, PDF_MAX_QUESTIONS]);
     if (!q.length) throw new ApiFail('bad_request', 'topicIds');
-    return (await one(c, `insert into pdf_jobs (user_id, question_ids, answer_key, work_space, locale) select id, $2, $3, $4, locale from users where id = $1 returning *`,
+    return (await one(c, `insert into pdf_jobs (user_id, question_ids, answer_key, work_space) values ($1, $2, $3, $4) returning *`,
       [userId, q.map((r) => r.id), input.answerKey, input.workSpace]))!;
   });
   await enqueue('pdf', { pdfId: row.id });
@@ -70,8 +70,11 @@ export async function pdfJob(pdfId: string) {
     const list = await rows(pool, 'select * from questions where id = any($1::uuid[]) and user_id = $2 order by array_position($1::uuid[], id)', [job.question_ids, job.user_id]);
     if (!list.length) throw new Error('soru kalmadı');
     const questions: BookletQuestion[] = [];
-    for (const q of list) questions.push(await forBooklet(q));
-    const html = await bookletHtml({ locale: job.locale, questions, answerKey: job.answer_key, workSpace: job.work_space });
+    for (const q of list) {
+      questions.push(await forBooklet(q));
+      await pool.query('update pdf_jobs set ready = $2 where id = $1', [pdfId, questions.length]);
+    }
+    const html = await bookletHtml({ questions, answerKey: job.answer_key, workSpace: job.work_space });
     // Chromium açılışta nadiren düşebilir; bir kez daha denenir.
     const { pdf, pages } = await renderPdf(html).catch((e) => { log('warn', 'pdf_retry', { message: (e as Error).message }); return renderPdf(html); });
     const key = `${prefix(job)}kitapcik.pdf`;
@@ -100,19 +103,18 @@ export async function pdfMailJob(pdfId: string) {
   if (!r) return;
   const counts = await rows<{ topic_id: string; n: number }>(pool, 'select topic_id, count(*)::int as n from questions where id = any($1::uuid[]) group by 1 order by n desc', [r.question_ids]);
   await sendMail(pdfMail(r.email, {
-    id: r.id, locale: r.locale as Locale, url: pdfLink(r.id), count: r.question_ids.length, answerKey: r.answer_key,
+    id: r.id, url: pdfLink(r.id), count: r.question_ids.length, answerKey: r.answer_key,
     topics: counts.map((x) => ({ name: findTopic(x.topic_id)?.topic.name ?? '', n: x.n })),
   }));
   await pool.query('update pdf_jobs set emailed_at = now() where id = $1', [pdfId]);
 }
 
 /** Maildeki bağlantı. İmza doğru değilse iş hiç yokmuş gibi davranır. */
-export async function openPdfLink(id: string, sig: string, fallback: Locale) {
+export async function openPdfLink(id: string, sig: string) {
   const r = same(sig, hash('pdf-link', id)) ? await one(pool, 'select * from pdf_jobs where id = $1', [id]) : undefined;
   const file = r && live(r) ? await storage.get(r.file_key) : null;
   if (file) return { file: file.body };
-  const l = (r?.locale as Locale | undefined) ?? fallback;
-  return { html: page(l, t(l, 'pdf.expiredTitle'), `<h1>${esc(t(l, 'pdf.expiredTitle'))}</h1><p>${esc(t(l, 'pdf.expiredBody'))}</p>`) };
+  return { html: page(t('pdf.expiredTitle'), `<h1>${esc(t('pdf.expiredTitle'))}</h1><p>${esc(t('pdf.expiredBody'))}</p>`) };
 }
 
 export async function cleanPdfs() {

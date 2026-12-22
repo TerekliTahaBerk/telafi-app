@@ -2,29 +2,35 @@ import { LIMITS } from '@telafi/shared';
 import { useRouter } from 'expo-router';
 import { openBrowserAsync } from 'expo-web-browser';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { Button, LinkButton, TextLink } from '@/components/buttons';
 import { Dot, FILLED, OPEN } from '@/components/circles';
 import { Icon } from '@/components/icon';
+import { WaitDots } from '@/components/motion';
 import { Bleed, Screen } from '@/components/screen';
 import { StateView } from '@/components/state-view';
 import { Head, Txt } from '@/components/txt';
 import { pageUrl } from '@/data/api';
 import { buy, clearPurchaseMessage, loadOffers, manageSubscription, type Offer, type Period, restore, usePurchases } from '@/data/purchases';
 import { useMe } from '@/data/session';
-import { type Key, useT } from '@/i18n';
+import { useCapture } from '@/hooks/use-capture';
+import { type Key, t } from '@/i18n';
 import { perMonth } from '@/lib/dates';
 import { C, EDGE } from '@/theme';
+import { PlusOpened } from './plus-opened';
 
 export function PlusScreen() {
   const router = useRouter();
-  const { t, locale } = useT();
   const me = useMe();
   const { offers, loading, step, message } = usePurchases();
   const [period, setPeriod] = useState<Period>('yearly');
   useEffect(() => { clearPurchaseMessage(); void loadOffers(); }, []);
   const close = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
+  const capture = useCapture('dismissTo');
+  const [had] = useState(me?.plan === 'plus');
+
+  if (me?.plan === 'plus' && !had) return <PlusOpened me={me} onCapture={capture} onInsight={() => router.dismissTo({ pathname: '/insight', params: { part: 'reasons' } })} />;
   if (me?.plan === 'plus')
     return (
       <Screen sheet>
@@ -51,7 +57,7 @@ export function PlusScreen() {
           <Button label={step === 'checking' ? t('plus.checking') : t(`plus.buy.${period}`)} onPress={() => void buy(period)} busy={step !== 'idle'} />
           <Txt size={14} leading={1.45} color={C.muted} center style={styles.legal}>{t(`plus.legal.${period}`, { price: offer.displayPrice })}</Txt>
         </>
-      ) : loading ? <ActivityIndicator color={C.ink} accessibilityLabel={t('loading')} style={styles.loading} /> : (
+      ) : loading ? <View accessible accessibilityRole="progressbar" accessibilityLabel={t('loading')} style={styles.loading}><WaitDots color={C.ink} /></View> : (
         <View style={styles.store}>
           <Txt size={17} weight={700}>{t('plus.store.title')}</Txt>
           <Txt leading={1.45} color={C.muted}>{t('plus.store.body')}</Txt>
@@ -60,8 +66,8 @@ export function PlusScreen() {
       )}
       <View style={styles.links}>
         <TextLink size={14} label={t('plus.restore')} onPress={() => void restore()} />
-        <TextLink size={14} label={t('plus.terms')} onPress={() => void openBrowserAsync(pageUrl('terms', locale))} />
-        <TextLink size={14} label={t('plus.privacy')} onPress={() => void openBrowserAsync(pageUrl('privacy', locale))} />
+        <TextLink size={14} label={t('plus.terms')} onPress={() => void openBrowserAsync(pageUrl('terms'))} />
+        <TextLink size={14} label={t('plus.privacy')} onPress={() => void openBrowserAsync(pageUrl('privacy'))} />
       </View>
     </>}>
       <Pressable accessibilityRole="button" accessibilityLabel={t('close')} onPress={close} style={styles.close}><Icon name="close" /></Pressable>
@@ -92,7 +98,7 @@ export function PlusScreen() {
   );
 
   function yearlyBody(o: Offer) {
-    return o.price ? t('plus.yearly.body', { price: perMonth(o.price, o.displayPrice, o.currency, locale) }) : '';
+    return o.price ? t('plus.yearly.body', { price: perMonth(o.price, o.displayPrice, o.currency) }) : '';
   }
 }
 
@@ -123,7 +129,7 @@ const styles = StyleSheet.create({
   planText: { flex: 1, gap: 3 },
   message: { marginBottom: 6 },
   legal: { marginTop: 8 },
-  loading: { minHeight: 56 },
+  loading: { minHeight: 56, alignItems: 'center', justifyContent: 'center' },
   store: { gap: 6, padding: 16, borderWidth: 1, borderColor: C.line, borderRadius: 6 },
   links: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: 16 },
 });

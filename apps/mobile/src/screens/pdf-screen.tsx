@@ -14,13 +14,12 @@ import { useNotebook } from '@/data/notebook';
 import { refreshMe, useMe } from '@/data/session';
 import { useAction } from '@/hooks/use-action';
 import { useCapture } from '@/hooks/use-capture';
-import { useT } from '@/i18n';
+import { t } from '@/i18n';
 import { topicSummaries } from '@/lib/notebook';
 import { C } from '@/theme';
 
 export function PdfScreen() {
   const router = useRouter();
-  const { t } = useT();
   const me = useMe();
   const { questions } = useNotebook();
   // Kitapçığa yalnızca telafi bekleyen sorular girer.

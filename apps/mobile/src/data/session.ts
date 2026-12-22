@@ -1,7 +1,6 @@
 import type { Me } from '@telafi/shared';
 import * as SecureStore from 'expo-secure-store';
 import { getCalendars } from 'expo-localization';
-import { currentLocale } from '@/i18n';
 import { keepsPhoneData } from '@/lib/access';
 import { api, onUnauthorized, setToken } from './api';
 import { kv, local } from './db';
@@ -36,7 +35,7 @@ export function setMe(me: Me) {
 }
 
 export async function signIn(email: string, code: string) {
-  const r = await api.verify(email, code, currentLocale(), deviceTimeZone());
+  const r = await api.verify(email, code, deviceTimeZone());
   if (!keepsPhoneData(kv.get('me'), r.me)) await clearPhone();
   await SecureStore.setItemAsync(KEY, r.token, OPTIONS);
   setToken(r.token);
@@ -72,10 +71,10 @@ export async function deleteAccount() {
 }
 
 let lastTimeZone: string | null = null;
-/** Dil ve saat dilimi telefonda değiştiyse sunucuya bildirir; tekrar günü ve mailler ona göre hesaplanır. */
+/** Saat dilimi telefonda değiştiyse sunucuya bildirir; tekrar günü ona göre hesaplanır. */
 export async function refreshMe() {
   const me = await api.me();
-  const change = { locale: currentLocale(), timeZone: deviceTimeZone() };
-  setMe(me.locale !== change.locale || lastTimeZone !== change.timeZone ? await api.updateMe(change) : me);
-  lastTimeZone = change.timeZone;
+  const timeZone = deviceTimeZone();
+  setMe(lastTimeZone !== timeZone ? await api.updateMe({ timeZone }) : me);
+  lastTimeZone = timeZone;
 }

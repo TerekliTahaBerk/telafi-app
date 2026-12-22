@@ -1,4 +1,3 @@
-import type { Locale } from '@telafi/shared';
 import { PgBoss } from 'pg-boss';
 import { env } from './env.ts';
 import { log } from './log.ts';
@@ -6,7 +5,7 @@ import { log } from './log.ts';
 export type Jobs = {
   read: { questionId: string };
   explain: { questionId: string };
-  insight: { userId: string; locale: Locale };
+  insight: { userId: string };
   pdf: { pdfId: string };
   /** Kuyruğa yalnızca kimlik girer; bağlantı imzası iş çalışırken üretilir. Kod mailleri kuyruğa girmez. */
   'pdf-mail': { pdfId: string };

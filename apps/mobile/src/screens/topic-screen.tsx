@@ -8,15 +8,13 @@ import { QuestionLine } from '@/components/rich-text';
 import { Bleed, Screen } from '@/components/screen';
 import { Head, Lead, Txt } from '@/components/txt';
 import { useNotebook } from '@/data/notebook';
-import { usePhrases } from '@/hooks/use-phrases';
-import { useT } from '@/i18n';
+import { phrases } from '@/i18n/phrases';
+import { t } from '@/i18n';
 import { reasonCounts, topicSummaries } from '@/lib/notebook';
 import { C } from '@/theme';
 
 export function TopicScreen() {
   const router = useRouter();
-  const { t } = useT();
-  const phrases = usePhrases();
   const { id } = useLocalSearchParams<{ id: string }>();
   const { questions } = useNotebook();
   const topic = useMemo(() => topicSummaries(questions).find((k) => k.path.topic.id === id), [questions, id]);

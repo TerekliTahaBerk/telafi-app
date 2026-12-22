@@ -1,8 +1,9 @@
 import { addDays, type Question } from '@telafi/shared';
 import { daysBetween, deviceDay } from './dates';
+import { groupBy } from './group';
 
 export type ReminderTime = { hour: number; minute: number };
-export type Reminder = { at: Date; count: number };
+export type Reminder = { at: Date; count: number; topics: { id: string; n: number }[] };
 
 /** iOS en çok 64 bekleyen bildirim tutar. */
 const MAX = 40;
@@ -12,7 +13,7 @@ const DAILY_UNTIL = 14;
 
 /** Yalnızca o gün zamanı gelmiş soru varsa bildirim kurulur. Her cevaptan ve açılıştan sonra baştan hesaplanır. */
 export function planReminders(questions: Question[], time: ReminderTime, now: Date): Reminder[] {
-  const due = questions.filter((q) => q.status === 'active' && q.dueOn).map((q) => q.dueOn!);
+  const due = questions.filter((q) => q.status === 'active' && q.dueOn);
   if (!due.length) return [];
   const today = deviceDay(now);
   const out: Reminder[] = [];
@@ -20,8 +21,10 @@ export function planReminders(questions: Question[], time: ReminderTime, now: Da
     const day = addDays(today, i);
     const at = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i, time.hour, time.minute);
     if (at <= now) continue;
-    const count = due.filter((d) => daysBetween(d, day) >= 0).length;
-    if (count && (i < DAILY_UNTIL || due.includes(day))) out.push({ at, count });
+    const list = due.filter((q) => daysBetween(q.dueOn!, day) >= 0);
+    if (!list.length || (i >= DAILY_UNTIL && !due.some((q) => q.dueOn === day))) continue;
+    const topics = [...groupBy(list, (q) => q.topicId)].flatMap(([id, l]) => (id ? [{ id, n: l.length }] : [])).sort((a, b) => b.n - a.n);
+    out.push({ at, count: list.length, topics });
   }
   return out;
 }

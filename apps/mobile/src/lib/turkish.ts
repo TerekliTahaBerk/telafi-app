@@ -24,3 +24,10 @@ const MONTHS_LOCATIVE = [
 ];
 /** "2027-01-01" -> "1 Ocak’ta" */
 export const onDate = (day: string) => `${Number(day.slice(8, 10))} ${MONTHS_LOCATIVE[Number(day.slice(5, 7)) - 1]}`;
+
+const HOUR_LOCATIVE = ['da', 'de', 'de', 'te', 'te', 'te', 'da', 'de', 'de', 'da', 'da'];
+/** "19.30’da", "07.00’de": buçuklar "otuz" diye okunur, tam saatler son sayının ekini alır. */
+export function atTime(hour: number, minute: number): string {
+  const suffix = minute ? 'da' : hour === 20 ? 'de' : HOUR_LOCATIVE[hour <= 10 ? hour : hour % 10]!;
+  return `${String(hour).padStart(2, '0')}.${String(minute).padStart(2, '0')}’${suffix}`;
+}

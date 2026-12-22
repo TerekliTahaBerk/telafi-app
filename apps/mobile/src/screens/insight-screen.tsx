@@ -11,8 +11,8 @@ import { Head, Lead, Txt } from '@/components/txt';
 import { api, failCode, type FailCode } from '@/data/api';
 import { putInsight, useInsight } from '@/data/insight';
 import { getMe, useMe } from '@/data/session';
-import { usePhrases } from '@/hooks/use-phrases';
-import { useT } from '@/i18n';
+import { phrases } from '@/i18n/phrases';
+import { t } from '@/i18n';
 import { deviceDay } from '@/lib/dates';
 import { errorKey } from '@/lib/errors';
 import { C } from '@/theme';
@@ -21,7 +21,6 @@ import { C } from '@/theme';
 const ASK_AGAIN = [4000, 8000];
 
 export function InsightScreen() {
-  const { t } = useT();
   const insight = useInsight();
   const [failed, setFailed] = useState<FailCode | null>(null);
 
@@ -62,9 +61,8 @@ function thisMonday() {
 
 function Week({ insight }: { insight: Insight }) {
   const router = useRouter();
-  const { t } = useT();
   const me = useMe();
-  const { part } = usePhrases();
+  const { part } = phrases;
   const { stats } = insight;
   const reasons = [...REASONS].sort((a, b) => stats.reasons[b] - stats.reasons[a]);
   const top = reasons[0]!;
@@ -90,14 +88,13 @@ function Week({ insight }: { insight: Insight }) {
         </Txt>
       )}
       <Subjects insight={insight} />
-      {me?.plan === 'free' && <View style={styles.plus}><NoticeRow text={t('insight.plus')} action={t('limit.see')} onPress={() => router.push('/plus')} /></View>}
+      {me?.plan === 'free' && <View style={styles.plus}><NoticeRow text={t('plus.insight.plus')} action={t('limit.see')} onPress={() => router.push('/plus')} /></View>}
     </>
   );
 }
 
 function First({ insight }: { insight: Insight }) {
   const router = useRouter();
-  const { t } = useT();
   const topics = insight.stats.topics.filter((k) => k.open > 0 && findTopic(k.topicId)).slice(0, 3);
   if (!topics.length) return null;
   return (
@@ -115,7 +112,6 @@ function First({ insight }: { insight: Insight }) {
 }
 
 function Subjects({ insight }: { insight: Insight }) {
-  const { t } = useT();
   const names = useMemo(() => new Map(EXAMS.flatMap((exam) => subjectsOf(exam).map((s) => [s.subject.id, subjectLabel({ exam, ...s })] as const))), []);
   if (!insight.subjects.length) return null;
   return (
@@ -132,7 +128,6 @@ function Subjects({ insight }: { insight: Insight }) {
 }
 
 function Few({ insight }: { insight: Insight }) {
-  const { t } = useT();
   const have = Math.min(insight.stats.total, INSIGHT_MIN_QUESTIONS);
   return (
     <>

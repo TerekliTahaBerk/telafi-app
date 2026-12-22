@@ -1,10 +1,11 @@
 import { type ConfirmInput, findTopic, type Question } from '@telafi/shared';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
-import { ActivityIndicator, Alert, Pressable, StyleSheet, View } from 'react-native';
+import { Alert, Pressable, StyleSheet, View } from 'react-native';
 import { BackLink, Button, LinkButton, TextLink } from '@/components/buttons';
 import { ErrorText } from '@/components/field';
 import { LetterCircle } from '@/components/letter-row';
+import { WaitDots } from '@/components/motion';
 import { QuestionPhoto } from '@/components/question-photo';
 import { RichText } from '@/components/rich-text';
 import { Bleed, Screen } from '@/components/screen';
@@ -14,14 +15,13 @@ import { api } from '@/data/api';
 import { dropQuestion, putQuestions, useNotebook } from '@/data/notebook';
 import { useMe } from '@/data/session';
 import { useAction } from '@/hooks/use-action';
-import { usePhrases } from '@/hooks/use-phrases';
-import { useT } from '@/i18n';
+import { phrases } from '@/i18n/phrases';
+import { t } from '@/i18n';
 import { guardianBlocks } from '@/lib/access';
 import { C } from '@/theme';
 
 export function QuestionScreen() {
   const router = useRouter();
-  const { t } = useT();
   const { id } = useLocalSearchParams<{ id: string }>();
   const question = useNotebook().questions.find((q) => q.id === id);
   if (!question || question.status !== 'active')
@@ -31,8 +31,6 @@ export function QuestionScreen() {
 
 function Detail({ question: q }: { question: Question }) {
   const router = useRouter();
-  const { t } = useT();
-  const phrases = usePhrases();
   const [tab, setTab] = useState<'text' | 'photo'>('text');
   const { run, busy, error } = useAction();
   const reason = q.reason ? t(`reason.${q.reason}`) : t('review.none');
@@ -87,14 +85,13 @@ function Detail({ question: q }: { question: Question }) {
       <Explanation question={q} onEdit={edit} />
       {q.note ? <Txt leading={1.45} style={styles.note}><Txt weight={700}>{t('question.note')}: </Txt>{q.note}</Txt> : null}
       <Txt size={15} leading={1.45} color={C.muted} style={styles.note}>
-        {q.dueOn ? t('question.next', { reason, when: phrases.when(q.dueOn) }) : t('question.finished', { reason })}
+        {!q.dueOn ? t('question.finished', { reason }) : phrases.daysTo(q.dueOn) <= 0 ? t('question.next.now', { reason }) : t('question.next', { reason, when: phrases.when(q.dueOn) })}
       </Txt>
     </Screen>
   );
 }
 
 function Explanation({ question: q, onEdit }: { question: Question; onEdit: () => void }) {
-  const { t } = useT();
   const me = useMe();
   const { run, busy, error } = useAction();
   // Açıklama, soru yeniden kaydedilince yazılır.
@@ -103,14 +100,14 @@ function Explanation({ question: q, onEdit }: { question: Question; onEdit: () =
     putQuestions([await api.confirm(q.id, input)]);
   });
   if (q.explanation) return <RichText text={q.explanation} math={q.math} size={17} leading={1.55} ui marked />;
-  if (q.explanationStatus === 'pending') return <View style={styles.pending}><ActivityIndicator color={C.ink} /><Txt size={17} color={C.muted}>{t('question.pending')}</Txt></View>;
+  if (q.explanationStatus === 'pending') return <View style={styles.pending}><WaitDots color={C.ink} size={9} gap={6} /><Txt size={17} color={C.muted}>{t('question.pending')}</Txt></View>;
   if (q.explanationStatus === 'mismatch')
     return <View><Txt size={17} leading={1.5} weight={500}>{t('question.mismatch')}</Txt><TextLink label={t('question.mismatch.action')} onPress={onEdit} size={16} /></View>;
   const allowed = !!me && me.aiConsent && !guardianBlocks(me);
   return (
     <View>
       <Txt size={17} leading={1.5} color={C.muted}>{t(q.explanationStatus === 'failed' ? 'question.failed' : 'question.none')}</Txt>
-      {allowed && (busy ? <ActivityIndicator color={C.ink} style={styles.busy} /> : <TextLink label={t('question.ask')} onPress={ask} size={16} />)}
+      {allowed && (busy ? <View accessible accessibilityRole="progressbar" accessibilityLabel={t('question.pending')} style={styles.busy}><WaitDots color={C.ink} size={9} gap={6} /></View> : <TextLink label={t('question.ask')} onPress={ask} size={16} />)}
       <ErrorText text={error} />
     </View>
   );
@@ -123,7 +120,7 @@ const styles = StyleSheet.create({
   top: { marginTop: 16 },
   figure: { marginTop: 12 },
   options: { marginTop: 12, gap: 2 },
-  option: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 40, paddingVertical: 4, direction: 'ltr' },
+  option: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 40, paddingVertical: 4 },
   optionText: { flex: 1 },
   heading: { marginTop: 20, marginBottom: 8 },
   note: { marginTop: 14 },

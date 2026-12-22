@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, readdirSync } from 'node:fs';
 import sharp from 'sharp';
 
 const root = new URL('../store/screenshots/', import.meta.url).pathname;
-for (const lang of ['tr', 'en', 'de', 'ar', 'ru']) {
+for (const lang of ['tr']) {
   const from = `${root}${lang}/6.9`, to = `${root}${lang}/6.3`;
   if (!existsSync(from)) continue;
   mkdirSync(to, { recursive: true });

@@ -1,5 +1,5 @@
 export type Rect = { x: number; y: number; w: number; h: number };
-type Size = { w: number; h: number };
+export type Size = { w: number; h: number };
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(Math.max(v, lo), hi);
 
@@ -23,6 +23,16 @@ export function cropRect(view: Size, frame: Rect, photo: Size, fit: 'cover' | 'c
   const originX = Math.floor(x0);
   const originY = Math.floor(y0);
   return { originX, originY, width: Math.min(Math.round(x1 - x0), photo.w - originX), height: Math.min(Math.round(y1 - y0), photo.h - originY) };
+}
+
+/** Ekrandaki çerçevenin fotoğrafa oranı. Fotoğraf başka bir boyda gösterilince `viewPart` ile aynı yere konur. */
+export function photoPart(view: Size, frame: Rect, photo: Size, fit: 'cover' | 'contain'): Rect {
+  const s = shownRect(view, photo, fit);
+  return { x: (frame.x - s.x) / s.w, y: (frame.y - s.y) / s.h, w: frame.w / s.w, h: frame.h / s.h };
+}
+export function viewPart(view: Size, part: Rect, photo: Size, fit: 'cover' | 'contain'): Rect {
+  const s = shownRect(view, photo, fit);
+  return { x: s.x + part.x * s.w, y: s.y + part.y * s.h, w: part.w * s.w, h: part.h * s.h };
 }
 
 export type Corner = 'tl' | 'tr' | 'bl' | 'br';

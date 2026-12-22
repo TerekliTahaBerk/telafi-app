@@ -12,7 +12,6 @@ const keep = [
 
 export default {
   updated: 'Son güncelleme',
-  languages: 'Dil',
   more: 'Diğer sayfalar',
   docs: {
     privacy: {
@@ -26,7 +25,7 @@ export default {
           'Verini istediğin an indirebilir, hesabını uygulamadan silebilirsin.',
         ]] },
         { h: 'Topladığımız veriler', b: [[
-          'Hesap: e-posta adresin, doğum yılın, uygulama dilin, saat dilimin, sınavın ve alanın.',
+          'Hesap: e-posta adresin, doğum yılın, saat dilimin, sınavın ve alanın.',
           'Defter: soru fotoğrafı, sorunun metni ve şıkları, senin cevabın, doğru cevap, neden yapamadığın, konusu, kendine yazdığın not, yapay zekânın yazdığı açıklama ve haftalık içgörü, sonraki çözümlerin ve tarihleri.',
           '18 yaşından küçüksen: velinin e-posta adresi ile onayın istendiği, verildiği ve geri alındığı tarihler.',
           'İzin: yapay zekâ iznini verdiğin ve geri aldığın tarihler.',
@@ -44,7 +43,7 @@ export default {
           'Sen izin vermeden, 18 yaşından küçüksen velin de onaylamadan yapay zekâya hiçbir şey göndermeyiz. İzni ve onayı her istekten hemen önce yeniden kontrol ederiz.',
           [
             'Soruyu okumak için: fotoğraf ve sınavın.',
-            'Hatanı açıklamak için: soru metni, şıklar, doğru cevap, senin cevabın, seçtiğin neden, konu adı ve uygulama dilin. Soruda şekil varsa fotoğraf da gider.',
+            'Hatanı açıklamak için: soru metni, şıklar, doğru cevap, senin cevabın, seçtiğin neden ve konu adı. Soruda şekil varsa fotoğraf da gider.',
             'Haftalık içgörü için: ders ve konu adları ile soru sayıları.',
           ],
           'E-posta adresin, doğum yılın, velinin adresi ve kendine yazdığın not gitmez. Fotoğraf ise olduğu gibi gider: karede adın, yüzün ya da başkasına ait bir bilgi varsa onu da göndermiş olursun. Yalnızca soruyu çek.',
@@ -97,7 +96,7 @@ export default {
         { h: 'Veri sorumlusu', b: ['{seller}. Telafi uygulamasını yayımlayan ve işleten kişidir.', { mail: 'İletişim: {email}' }] },
         { h: 'Hangi veriyi, neden ve hangi hukuki sebeple işliyoruz', b: [
           [
-            'E-posta adresi, uygulama dili, saat dilimi, oturum kaydı: hesap açmak ve giriş yapmak için. Sözleşmenin kurulması ve ifası (m. 5/2-c).',
+            'E-posta adresi, saat dilimi, oturum kaydı: hesap açmak ve giriş yapmak için. Sözleşmenin kurulması ve ifası (m. 5/2-c).',
             'Sınav, alan, soru fotoğrafı, soru metni ve şıklar, cevaplar, yanlış nedeni, konu, not, tekrar tarihleri, soru ekleme ve PDF tarihleri: yanlış defterini tutmak, tekrar takvimini ve kullanım haklarını hesaplamak için. Sözleşmenin ifası (m. 5/2-c).',
             'Doğum yılı, velinin e-posta adresi, onay tarihleri: 18 yaşından küçükler için veli onayı almak ve bu onayı gösterebilmek için. Hukuki yükümlülük ve bir hakkın korunması (m. 5/2-ç ve e).',
             'Soru fotoğrafı, soru metni ve şıklar, cevaplar, yanlış nedeni, konu adı, soru sayıları: yapay zekâ ile soruyu okumak, hatayı açıklamak ve haftalık içgörü cümlesini yazmak için. Açık rıza (m. 5/1).',

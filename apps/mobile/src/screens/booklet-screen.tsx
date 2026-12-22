@@ -13,12 +13,11 @@ import { api } from '@/data/api';
 import { openPdf } from '@/data/files';
 import { useMe } from '@/data/session';
 import { useAction } from '@/hooks/use-action';
-import { useT } from '@/i18n';
+import { t } from '@/i18n';
 import { C } from '@/theme';
 
 export function BookletScreen() {
   const router = useRouter();
-  const { t } = useT();
   const me = useMe();
   const { id, n } = useLocalSearchParams<{ id: string; n: string }>();
   const [job, setJob] = useState<PdfJob | null>(null);
@@ -67,7 +66,6 @@ export function BookletScreen() {
 
 /** Kitapçığın ilk sayfasının çizimi. */
 function Paper() {
-  const { t } = useT();
   const insets = useSafeAreaInsets();
   return (
     <Bleed style={[styles.top, { paddingTop: insets.top + 24 }]}>

@@ -9,11 +9,10 @@ import { Head, Txt } from '@/components/txt';
 import { api } from '@/data/api';
 import { setMe, useMe } from '@/data/session';
 import { useAction } from '@/hooks/use-action';
-import { useT } from '@/i18n';
+import { t } from '@/i18n';
 import { C } from '@/theme';
 
 export function ExamScreen({ onDone, onBack }: { onDone?: () => void; onBack: () => void }) {
-  const { t } = useT();
   const me = useMe();
   const [exam, setExam] = useState<Exam | null>(me?.exam ?? null);
   const [track, setTrack] = useState<string | null>(me?.track ?? null);

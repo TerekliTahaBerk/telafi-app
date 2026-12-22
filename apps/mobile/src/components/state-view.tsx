@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
-import { useT } from '@/i18n';
-import { C } from '@/theme';
+import { StyleSheet, View } from 'react-native';
+import { t } from '@/i18n';
 import { Button, LinkButton } from './buttons';
 import { Dot, FAINT, FILLED, OPEN } from './circles';
+import { LogoDots } from './motion';
 import { Head, Lead } from './txt';
 
 type Action = { label: string; onPress: () => void; busy?: boolean };
@@ -32,8 +32,7 @@ export function StateView({ title, body, tone = 'open', main, others = [], child
 }
 
 export function Loading() {
-  const { t } = useT();
-  return <View style={styles.center}><ActivityIndicator accessibilityLabel={t('loading')} color={C.ink} size="large" /></View>;
+  return <View accessible accessibilityRole="progressbar" accessibilityLabel={t('loading')} style={styles.center}><LogoDots /></View>;
 }
 
 const styles = StyleSheet.create({

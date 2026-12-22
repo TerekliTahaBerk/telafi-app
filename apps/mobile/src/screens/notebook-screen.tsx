@@ -2,68 +2,61 @@ import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Button, TextLink } from '@/components/buttons';
-import { Circles, Dot, FAINT } from '@/components/circles';
+import { Circles } from '@/components/circles';
 import { LogoMark } from '@/components/icon';
+import { Marked } from '@/components/marked';
+import { OfflineBand } from '@/components/offline-band';
 import { NoticeRow, striped } from '@/components/rows';
 import { Bleed, Screen } from '@/components/screen';
-import { Loading, StateView } from '@/components/state-view';
-import { Marked } from '@/components/marked';
-import { Head, Lead, Txt } from '@/components/txt';
+import { Head, Txt } from '@/components/txt';
 import { useInsight } from '@/data/insight';
 import { useOnline } from '@/data/network';
-import { sync, useNotebook } from '@/data/notebook';
+import { useNotebook } from '@/data/notebook';
 import { useQueue } from '@/data/queue';
 import { useMe } from '@/data/session';
-import { useCapture } from '@/hooks/use-capture';
-import { usePhrases } from '@/hooks/use-phrases';
-import { useT } from '@/i18n';
+import { phrases } from '@/i18n/phrases';
+import { t } from '@/i18n';
 import { deviceDay } from '@/lib/dates';
-import { errorKey } from '@/lib/errors';
 import { dueQuestions, type SubjectSummary, subjectHint, subjectSummaries, unfinished } from '@/lib/notebook';
 import { C, EDGE } from '@/theme';
+import { NotebookEmpty, NotebookFailed, NotebookLoading } from './notebook-states';
 
 export function NotebookScreen() {
   const router = useRouter();
-  const { t } = useT();
   const me = useMe();
   const { questions, loaded, error } = useNotebook();
   const waiting = useQueue().length + unfinished(questions).length;
   const online = useOnline();
-  const phrases = usePhrases();
   const subjects = useMemo(() => subjectSummaries(questions), [questions]);
   const due = useMemo(() => dueQuestions(questions, deviceDay()).length, [questions]);
   const [chosen, setChosen] = useState<string | null>(null);
   const subject = subjects.find((s) => s.id === chosen) ?? subjects[0];
 
+  if (!subject && !loaded) return error ? <NotebookFailed error={error} /> : <NotebookLoading />;
+
   const notices = (
     <>
       {!online && <NoticeRow text={t('main.offline')} />}
-      {due > 0 && <NoticeRow text={t('main.due', { n: due })} action={t('main.due.action')} onPress={() => router.push({ pathname: '/practice', params: { due: '1' } })} />}
       {waiting > 0 && <NoticeRow text={t('main.review', { n: waiting })} action={t('main.review.action')} onPress={() => router.push('/queue')} />}
     </>
   );
-
   return (
-    <Screen tabs>
-      {(subject || !loaded) && <View style={styles.top}>
+    <Screen tabs band={online ? undefined : <OfflineBand />}>
+      <View style={styles.top}>
         <View style={styles.logo} accessible accessibilityLabel="Telafi">
           <LogoMark />
           <Head size={20} accessibilityRole="text" style={styles.brand}>Telafi</Head>
         </View>
         {me?.exam && <TextLink label={phrases.exam(me)} onPress={() => router.push('/exam')} />}
-      </View>}
-      {subject ? <Subject subject={subject} subjects={subjects} onChoose={setChosen} notices={notices} />
-        : loaded ? <Empty notices={notices} />
-        : error ? <StateView title={t('main.failed')} body={t(errorKey(error))} main={{ label: t('retry'), onPress: () => void sync() }} />
-        : <Loading />}
+      </View>
+      {subject ? <Subject subject={subject} subjects={subjects} onChoose={setChosen} due={due} notices={notices} /> : <NotebookEmpty notices={notices} />}
     </Screen>
   );
 }
 
-function Subject({ subject, subjects, onChoose, notices }: { subject: SubjectSummary; subjects: SubjectSummary[]; onChoose: (id: string) => void; notices: React.ReactNode }) {
+function Subject({ subject, subjects, onChoose, due, notices }: { subject: SubjectSummary; subjects: SubjectSummary[]; onChoose: (id: string) => void; due: number; notices: React.ReactNode }) {
   const router = useRouter();
-  const { t } = useT();
-  const { part } = usePhrases();
+  const { part } = phrases;
   const saved = useInsight();
   const written = saved?.subjects.find((s) => s.subjectId === subject.id)?.sentence;
   const hint = written ? null : subjectHint(subject);
@@ -97,32 +90,12 @@ function Subject({ subject, subjects, onChoose, notices }: { subject: SubjectSum
           </Pressable>
         ))}
       </Bleed>
-      <Txt size={14} leading={1.4} color={C.muted} style={styles.legend}>{t('main.legend')}</Txt>
       {sentence ? (
-        <Pressable accessibilityRole="button" onPress={() => router.navigate('/insight')} style={styles.hint}>
-          <Marked leading={1.5} weight={600}>{sentence}</Marked>
+        <Pressable accessibilityRole="button" onPress={() => router.navigate({ pathname: '/insight', params: { part: 'reasons' } })} style={styles.hint}>
+          <Marked size={16} leading={1.5} weight={600}>{sentence}</Marked>
         </Pressable>
       ) : null}
-      <View style={styles.notices}>{notices}</View>
-    </>
-  );
-}
-
-function Empty({ notices }: { notices: React.ReactNode }) {
-  const { t } = useT();
-  const capture = useCapture();
-  return (
-    <>
-      <Head style={styles.emptyTitle}>{t('empty.title')}</Head>
-      <Lead style={styles.emptyBody}>{t('empty.body')}</Lead>
-      <Bleed style={styles.emptyRows}>
-        <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-          {Array.from({ length: 5 }, (_, i) => (
-            <View key={i} style={[styles.emptyRow, striped(i)]}>{Array.from({ length: 11 }, (_, k) => <Dot key={k} size={22} tone={FAINT} />)}</View>
-          ))}
-        </View>
-      </Bleed>
-      <Button label={t('empty.start')} onPress={capture} style={styles.emptyButton} />
+      {due > 0 && <Button label={t('main.solve', { n: due })} onPress={() => router.push({ pathname: '/practice', params: { due: '1' } })} style={styles.solve} />}
       <View style={styles.notices}>{notices}</View>
     </>
   );
@@ -132,21 +105,16 @@ const styles = StyleSheet.create({
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, minHeight: 44 },
   logo: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   brand: { lineHeight: 26 },
-  title: { marginTop: 10 },
-  tabs: { gap: 22, paddingHorizontal: EDGE, paddingTop: 12 },
+  title: { marginTop: 8 },
+  tabs: { gap: 22, paddingHorizontal: EDGE, paddingTop: 10 },
   tab: { minHeight: 44, justifyContent: 'center', borderBottomWidth: 3, borderBottomColor: 'transparent' },
   tabOn: { borderBottomColor: C.ink },
   topics: { borderTopWidth: 1, borderBottomWidth: 1, borderColor: C.pinkLine },
   topic: { justifyContent: 'center', gap: 8, minHeight: 66, paddingHorizontal: EDGE, paddingVertical: 10 },
   topicTop: { flexDirection: 'row', justifyContent: 'space-between', gap: 12 },
   shrink: { flexShrink: 1 },
-  legend: { marginTop: 10 },
-  hint: { marginTop: 12 },
+  hint: { marginTop: 16 },
+  solve: { marginTop: 14, minHeight: 52 },
   notices: { marginTop: 12 },
   pressed: { opacity: 0.7 },
-  emptyTitle: { marginTop: 20 },
-  emptyBody: { marginTop: 14 },
-  emptyRows: { marginTop: 28, borderTopWidth: 1, borderTopColor: C.pinkLine },
-  emptyRow: { height: 58, paddingHorizontal: EDGE, flexDirection: 'row', alignItems: 'center', gap: 8, overflow: 'hidden', borderBottomWidth: 1, borderBottomColor: C.pinkLine },
-  emptyButton: { marginTop: 28 },
 });

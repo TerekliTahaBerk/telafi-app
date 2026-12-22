@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { answerSrs, compareCatalogs, hasMath, initialSrs, INTERVALS, isMinorByYear, localDay, pickLocale, plainText, pluralForm, splitMath, translate } from './index.ts';
+import { answerSrs, hasMath, initialSrs, INTERVALS, isMinorByYear, localDay, plainText, splitMath, translate } from './index.ts';
 
 describe('aralıklı tekrar', () => {
   it('günü gelince doğru cevapla 1, 3, 7, 15, 30 gün ilerler ve biter', () => {
@@ -61,21 +61,10 @@ describe('matematik ayırma', () => {
   });
 });
 
-describe('dil', () => {
-  it('Rusça ve Arapça çoğul biçimleri', () => {
-    expect([1, 2, 5, 11, 21, 22, 112].map((n) => pluralForm('ru', n))).toEqual(['one', 'few', 'many', 'many', 'one', 'few', 'many']);
-    expect([0, 1, 2, 3, 11, 100, 103].map((n) => pluralForm('ar', n))).toEqual(['zero', 'one', 'two', 'few', 'many', 'other', 'few']);
-  });
+describe('metinler', () => {
   it('değişken yerleştirir ve eksik anahtarda hata verir', () => {
-    expect(translate({ a: { one: '{n} soru', other: '{n} sorular' } }, 'en', 'a', { n: 2 })).toBe('2 sorular');
-    expect(() => translate({}, 'tr', 'yok')).toThrow();
-  });
-  it('katalog farkını bulur', () => {
-    expect(compareCatalogs({ a: '{n} x', b: 'y' }, { a: 'x', c: 'z' })).toEqual(['değişken farkı: a ({n} / )', 'eksik: b', 'fazla: c']);
-  });
-  it('dil etiketini eşler', () => {
-    expect(pickLocale(['de-AT'])).toBe('de');
-    expect(pickLocale(['fr-FR', 'tr-TR'])).toBe('tr');
-    expect(pickLocale(['ja'])).toBe('en');
+    const catalog = { a: { one: 'tek soru', other: '{n} soru' } };
+    expect([translate(catalog, 'a', { n: 1 }), translate(catalog, 'a', { n: 2 })]).toEqual(['tek soru', '2 soru']);
+    expect(() => translate({}, 'yok')).toThrow();
   });
 });

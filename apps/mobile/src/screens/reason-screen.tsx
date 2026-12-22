@@ -11,13 +11,12 @@ import { api } from '@/data/api';
 import { dropDraft, getDraft, setDraft } from '@/data/drafts';
 import { putQuestions } from '@/data/notebook';
 import { useAction } from '@/hooks/use-action';
-import { useT } from '@/i18n';
+import { t } from '@/i18n';
 import { toConfirm } from '@/lib/options';
 import { C } from '@/theme';
 
 export function ReasonScreen() {
   const router = useRouter();
-  const { t } = useT();
   const { id } = useLocalSearchParams<{ id: string }>();
   const [saved] = useState(() => getDraft(id));
   const [reason, setReason] = useState(saved?.reason ?? null);

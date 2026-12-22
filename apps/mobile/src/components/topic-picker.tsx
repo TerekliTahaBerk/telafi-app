@@ -2,7 +2,7 @@ import { EXAMS, type Exam, findTopic, type Subject, subjectLabel, subjectsOf } f
 import { useMemo, useState } from 'react';
 import { FlatList, Modal, Pressable, StyleSheet, View } from 'react-native';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useT } from '@/i18n';
+import { t } from '@/i18n';
 import { C, EDGE } from '@/theme';
 import { TextLink } from './buttons';
 import { Field } from './field';
@@ -25,7 +25,6 @@ export function TopicPicker(props: Props) {
 
 /** Sınav, ders, konu sırasıyla ilerler. Arama, sınavın bütün konularında çalışır. */
 function Picker({ level: start, exam, topicId, onExam, onTopic, onClose }: Props) {
-  const { t } = useT();
   const insets = useSafeAreaInsets();
   const [level, setLevel] = useState(start);
   const [chosenExam, setExam] = useState(exam);

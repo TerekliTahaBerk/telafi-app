@@ -1,13 +1,14 @@
+import { findTopic } from '@telafi/shared';
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
-import { currentLocale, tr as translateNow } from '@/i18n';
-import { planReminders, type ReminderTime } from '@/lib/reminder-plan';
+import { t } from '@/i18n';
+import { planReminders, type Reminder, type ReminderTime } from '@/lib/reminder-plan';
 import { kv } from './db';
 import { getNotebook, onNotebookChange } from './notebook';
 import { getMe, onSignOut } from './session';
 import { createStore } from './store';
 
-export const DEFAULT_TIME: ReminderTime = { hour: 19, minute: 0 };
+export const DEFAULT_TIME: ReminderTime = { hour: 19, minute: 30 };
 const CHANNEL = 'tekrar';
 
 const store = createStore<{ time: ReminderTime | 'off' }>({ time: kv.get('reminder') ?? DEFAULT_TIME });
@@ -15,6 +16,12 @@ export const useReminder = () => store.use().time;
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({ shouldShowBanner: true, shouldShowList: true, shouldPlaySound: false, shouldSetBadge: false }),
+});
+
+/** Bildirimde en çok üç konu adı geçer; uzarsa iOS zaten keser. */
+export const reminderText = (r: Pick<Reminder, 'count' | 'topics'>) => ({
+  title: t('reminder.push.title', { n: r.count }),
+  body: t('reminder.push.body', { topics: r.topics.slice(0, 3).map((k) => `${findTopic(k.id)?.topic.name} ${k.n}`).join(', ') }),
 });
 
 let version = 0;
@@ -26,11 +33,11 @@ export async function scheduleReminders() {
   await Notifications.cancelAllScheduledNotificationsAsync();
   const { time } = store.get();
   if (!granted || time === 'off' || !getMe()) return;
-  if (Platform.OS === 'android') await Notifications.setNotificationChannelAsync(CHANNEL, { name: translateNow('reminder.title'), importance: Notifications.AndroidImportance.DEFAULT });
+  if (Platform.OS === 'android') await Notifications.setNotificationChannelAsync(CHANNEL, { name: t('reminder.title'), importance: Notifications.AndroidImportance.DEFAULT });
   for (const r of planReminders(getNotebook().questions, time, new Date())) {
     if (mine !== version) return;
     await Notifications.scheduleNotificationAsync({
-      content: { title: translateNow('reminder.push.title', { n: r.count }), body: translateNow('reminder.push.body'), data: { open: 'due' } },
+      content: { ...reminderText(r), data: { open: 'due' } },
       trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: r.at, channelId: CHANNEL },
     });
   }
@@ -42,7 +49,7 @@ export function setReminder(time: ReminderTime | 'off') {
   void scheduleReminders().catch(() => {});
 }
 
-/** İlk soru eklenince bir kez sorulur; reddedilirse uygulama bir daha sormaz. */
+/** iOS'un sorusu bir kez çıkar; reddedilirse yalnızca Ayarlar'dan açılır. */
 export async function askReminderPermission(): Promise<boolean> {
   const p = await Notifications.getPermissionsAsync();
   if (p.granted) return true;
@@ -53,11 +60,11 @@ export async function askReminderPermission(): Promise<boolean> {
 }
 
 let timer: ReturnType<typeof setTimeout> | undefined;
-let plannedFor: { questions: unknown; locale: string } | null = null;
+let plannedFor: unknown;
 onNotebookChange(() => {
-  const now = { questions: getNotebook().questions, locale: currentLocale() };
-  if (plannedFor?.questions === now.questions && plannedFor.locale === now.locale) return;
-  plannedFor = now;
+  const { questions } = getNotebook();
+  if (plannedFor === questions) return;
+  plannedFor = questions;
   clearTimeout(timer);
   timer = setTimeout(() => void scheduleReminders().catch(() => {}), 1500);
 });
@@ -68,6 +75,11 @@ onSignOut(async () => {
   await Notifications.cancelAllScheduledNotificationsAsync();
   await Notifications.dismissAllNotificationsAsync();
 });
+/** Sorulmadıysa ilk soru eklenince hatırlatma ekranı bir kez açılır. */
+export const canAskReminder = async () => {
+  const p = await Notifications.getPermissionsAsync();
+  return !p.granted && p.canAskAgain;
+};
 export const reminderAllowed = async () => {
   const p = await Notifications.getPermissionsAsync();
   return p.granted || p.canAskAgain;

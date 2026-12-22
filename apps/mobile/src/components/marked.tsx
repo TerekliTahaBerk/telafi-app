@@ -6,7 +6,7 @@ import { Head, Txt, type TxtProps } from './txt';
 
 /** Sarı fosforlu kalem: her satırın arkası yalnızca o satırın genişliği kadar boyanır. `size` ekrandaki yazı boyudur; verilmezse satırın tam yüksekliği boyanır. */
 export const MarkLines = ({ lines, size }: { lines: Line[]; size?: number }) => (
-  <View pointerEvents="none" style={styles.layer}>
+  <View pointerEvents="none" style={StyleSheet.absoluteFill}>
     {markRects(lines, size).map((r, i) => <View key={i} style={[styles.mark, r]} />)}
   </View>
 );
@@ -24,8 +24,6 @@ export function Marked({ head, size = 17, style, ...rest }: TxtProps & { head?: 
 }
 
 const styles = StyleSheet.create({
-  // Satır yerleri soldan ölçülür; Arapçada da öyle kalsın.
-  layer: { ...StyleSheet.absoluteFill, direction: 'ltr' },
   mark: { position: 'absolute', backgroundColor: C.yellow },
   text: { marginHorizontal: MARK_PAD },
 });

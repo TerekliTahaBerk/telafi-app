@@ -1,4 +1,4 @@
-import { CODE_MINUTES, type Locale } from '@telafi/shared';
+import { CODE_MINUTES } from '@telafi/shared';
 import { hash, newCode, newToken, same } from './crypto.ts';
 import { one, pool, tx } from './db.ts';
 import { env } from './env.ts';
@@ -12,7 +12,7 @@ const SESSION_DAYS = 180;
 const reviewer = (email: string) => Boolean(env.REVIEW_EMAIL && env.REVIEW_CODE && env.REVIEW_CODE.length >= 6 && email === env.REVIEW_EMAIL);
 const codeHash = (email: string, code: string) => hash('code', `${email}\0${code}`);
 
-export async function requestCode(email: string, ip: string, locale: Locale) {
+export async function requestCode(email: string, ip: string) {
   const who = hash('rate', email);
   await limit(`code-ip:${hash('rate', ip)}`, 30, 3600);
   await limit(`code:${who}`, 6, 3600);
@@ -25,7 +25,7 @@ export async function requestCode(email: string, ip: string, locale: Locale) {
     return r!.id as string;
   });
   try {
-    await sendMail(codeMail(email, code, locale));
+    await sendMail(codeMail(email, code));
   } catch (e) {
     await pool.query('delete from login_codes where id = $1', [id]);
     throw e;
@@ -52,14 +52,14 @@ async function checkCode(email: string, code: string) {
   });
 }
 
-export async function verifyCode(email: string, code: string, ip: string, locale: Locale, timeZone: string) {
+export async function verifyCode(email: string, code: string, ip: string, timeZone: string) {
   await limit(`verify-ip:${hash('rate', ip)}`, 60, 3600);
   const fail = await checkCode(email, code);
   if (fail) throw new ApiFail(fail);
   const token = newToken();
   const userId = await tx(async (c) => {
-    const u = await one(c, `insert into users (email, locale, time_zone, is_reviewer) values ($1,$2,$3,$4)
-      on conflict (email) do update set time_zone = excluded.time_zone returning id`, [email, locale, timeZone, reviewer(email)]);
+    const u = await one(c, `insert into users (email, time_zone, is_reviewer) values ($1,$2,$3)
+      on conflict (email) do update set time_zone = excluded.time_zone returning id`, [email, timeZone, reviewer(email)]);
     await c.query('insert into sessions (user_id, token_hash, expires_at) values ($1,$2, now() + make_interval(days => $3))', [u!.id, hash('session', token), SESSION_DAYS]);
     if (reviewer(email)) await fillReviewAccount(c, u!.id);
     return u!.id as string;

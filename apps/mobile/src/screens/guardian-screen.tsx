@@ -8,13 +8,12 @@ import { Head, Lead, Txt } from '@/components/txt';
 import { api } from '@/data/api';
 import { setMe, useMe } from '@/data/session';
 import { useAction } from '@/hooks/use-action';
-import { useT } from '@/i18n';
+import { t } from '@/i18n';
 import { C } from '@/theme';
 
 const SEES = ['guardian.sees.1', 'guardian.sees.2', 'guardian.sees.3'] as const;
 
 export function GuardianScreen({ onDone, onBack }: { onDone: () => void; onBack: () => void }) {
-  const { t } = useT();
   const me = useMe();
   const [email, setEmail] = useState(me?.guardian.email ?? '');
   const [invalid, setInvalid] = useState(false);

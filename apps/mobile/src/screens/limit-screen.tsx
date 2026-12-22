@@ -9,15 +9,14 @@ import { Bleed, Screen } from '@/components/screen';
 import { Head, Lead, Txt } from '@/components/txt';
 import { loadOffers, usePurchases } from '@/data/purchases';
 import { useMe } from '@/data/session';
-import { usePhrases } from '@/hooks/use-phrases';
-import { useT } from '@/i18n';
+import { phrases } from '@/i18n/phrases';
+import { t } from '@/i18n';
 import { C } from '@/theme';
 
 export function LimitScreen() {
   const router = useRouter();
-  const { t } = useT();
   const me = useMe();
-  const { on } = usePhrases();
+  const { on } = phrases;
   const { kind } = useLocalSearchParams<{ kind?: string }>();
   const { offers } = usePurchases();
   const { height } = useWindowDimensions();

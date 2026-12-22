@@ -5,7 +5,7 @@ import { Button, LinkButton } from '@/components/buttons';
 import { Dot, FILLED, OPEN } from '@/components/circles';
 import { Bleed, Screen } from '@/components/screen';
 import { Head, Lead } from '@/components/txt';
-import { useT } from '@/i18n';
+import { t } from '@/i18n';
 import { C } from '@/theme';
 
 /** Tasarımdaki dizilim: dolu yuvarlaklar telafi edilen sorular. */
@@ -15,7 +15,6 @@ const ROW = 45;
 
 export function WelcomeScreen() {
   const router = useRouter();
-  const { t } = useT();
   const { height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const rows = Math.max(4, Math.min(PATTERN.length / COLUMNS, Math.floor((height * 0.55 - insets.top) / ROW)));

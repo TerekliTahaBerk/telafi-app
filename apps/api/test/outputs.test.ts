@@ -22,9 +22,9 @@ describe('içgörü', () => {
     const first = await getInsight(u.id);
     expect(first).toMatchObject({ enough: true, sentence: null, subjects: [], stats: { total: 5, reasons: { islem: 4, dikkat: 1, bilgi: 0, sure: 0 }, topics: [{ topicId: goodRead.topicId, open: 5, filled: 0, total: 5 }], recovered: null } });
     await getInsight(u.id);
-    expect(jobs).toEqual([{ name: 'insight', data: { userId: u.id, locale: 'tr' } }]);
+    expect(jobs).toEqual([{ name: 'insight', data: { userId: u.id } }]);
     model.reply = () => ({ output: { sentence: 'Yolu biliyorsun, hesapta kaçırıyorsun.', subjects: [{ subjectId: 'tyt-matematik', sentence: 'Ücretsizde gösterilmez.' }] } });
-    await insightJob(u.id, 'tr');
+    await insightJob(u.id);
     expect(JSON.stringify(asked)).not.toContain('icgoru@');
     expect(await getInsight(u.id)).toMatchObject({ sentence: 'Yolu biliyorsun, hesapta kaçırıyorsun.', subjects: [] });
   });
@@ -35,7 +35,7 @@ describe('içgörü', () => {
     const subjectId = (await import('@telafi/shared')).findTopic(goodRead.topicId)!.subject.id;
     model.reply = () => ({ output: { sentence: 'Yanlışlarının %80’i işlem hatası.', subjects: [{ subjectId, sentence: 'Problemlerde ara adımları yaz.' }, { subjectId: 'uydurma', sentence: 'x' }] } });
     await getInsight(u.id);
-    await insightJob(u.id, 'tr');
+    await insightJob(u.id);
     expect(await getInsight(u.id)).toMatchObject({ sentence: null, subjects: [{ subjectId, sentence: 'Problemlerde ara adımları yaz.' }] });
   });
   it('izin yoksa sayılar görünür, model çağrılmaz', async () => {
@@ -44,7 +44,7 @@ describe('içgörü', () => {
     await call('PUT', '/v1/me/ai-consent', { token: u.token, json: { granted: false } });
     jobs.length = 0; asked.length = 0;
     expect((await call('GET', '/v1/insight', { token: u.token })).json).toMatchObject({ enough: true, sentence: null });
-    await insightJob(u.id, 'tr');
+    await insightJob(u.id);
     expect([jobs.length, asked.length]).toEqual([0, 0]);
   });
 });
@@ -67,9 +67,10 @@ describe.skipIf(!process.env.CHROMIUM_PATH)('PDF', () => {
     expect([a.status, b.status].sort()).toEqual([201, 402]);
     const job = (a.status === 201 ? a : b).json;
     expect(job).toMatchObject({ status: 'queued', count: 9, url: null });
+    expect(job.ready).toBe(0);
     await pdfJob(job.id);
     const done = (await call('GET', `/v1/pdfs/${job.id}`, { token: u.token })).json;
-    expect(done.status).toBe('done');
+    expect([done.status, done.ready]).toEqual(['done', 9]);
     const file = await raw(path(done.url));
     expect(file.headers.get('content-type')).toBe('application/pdf');
     const bytes = Buffer.from(await file.arrayBuffer());
@@ -128,13 +129,17 @@ it('veri indirme bütün soruları ve fotoğrafları verir, sır taşımaz', asy
   expect(text).not.toMatch(/Başkasının|token|hash/);
 });
 
-it('hukuki sayfalar adresten ya da tarayıcının dilinden açılır', async () => {
-  for (const path of Object.values(PAGES)) {
-    const asked = await app.request(`${path}?dil=ar`, { headers: { 'accept-language': 'de' } });
-    expect(asked.status).toBe(200);
-    expect(await asked.text()).toContain('<html lang="ar" dir="rtl">');
-    const own = await app.request(path, { headers: { 'accept-language': 'de-AT,de;q=0.9' } });
-    expect(await own.text()).toContain('<html lang="de"');
+it('hukuki sayfalar açılır; eski uygulamanın dil isteği yok sayılır', async () => {
+  for (const path of Object.values(PAGES)) for (const url of [path, `${path}?dil=ar`]) {
+    const r = await app.request(url, { headers: { 'accept-language': 'de' } });
+    expect([r.status, (await r.text()).includes('<html lang="tr">')]).toEqual([200, true]);
   }
   expect((await app.request('/')).headers.get('location')).toBe(PAGES.support);
+});
+it('eski uygulamanın gönderdiği dil bilgisi girişi ve hesabı bozmaz', async () => {
+  const r = await call('POST', '/v1/auth/code', { json: { email: 'eski-uygulama@telafi.test', locale: 'de' } });
+  expect(r.status).toBe(200);
+  expect(mails.at(-1)!.subject).toBe('Telafi giriş kodun');
+  const u = await ready('eski-hesap@telafi.test');
+  expect((await call('PATCH', '/v1/me', { token: u.token, json: { locale: 'de', timeZone: 'Europe/Berlin' } })).status).toBe(200);
 });

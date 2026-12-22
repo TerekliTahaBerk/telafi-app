@@ -100,7 +100,7 @@ for (const model of MODELS) {
       if (!q.topics.includes(r.topicId ?? '')) notes.push(`${i + 1}. konu: ${r.topicId} (beklenen ${q.topics[0]})`);
     }
     const yours = LETTERS[(LETTERS.indexOf(q.correct) + 1) % q.options.length] as Letter;
-    const e = await explainQuestion(u, { text: q.text + (q.table ? `\n${q.table.map((x) => x.join(' | ')).join('\n')}` : ''), options: q.options.map((text, n) => ({ letter: LETTERS[n]!, text })), correct: q.correct, yours, reason: 'bilgi', locale: 'tr', topicName: '', figure: q.figure ? photo.body : null }, model).catch(() => null);
+    const e = await explainQuestion(u, { text: q.text + (q.table ? `\n${q.table.map((x) => x.join(' | ')).join('\n')}` : ''), options: q.options.map((text, n) => ({ letter: LETTERS[n]!, text })), correct: q.correct, yours, reason: 'bilgi', topicName: '', figure: q.figure ? photo.body : null }, model).catch(() => null);
     if (e) { s.explained++; s.solved += +(e.solved === q.correct); notes.push(`${i + 1}. açıklama (${e.solved === q.correct ? 'doğru' : `çözüm ${e.solved}, beklenen ${q.correct}`}): ${e.explanation}`); }
   });
   let caught = 0;

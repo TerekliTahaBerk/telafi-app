@@ -3,10 +3,10 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { AI_CALLS_PER_MONTH } from '../src/ai.ts';
 import { signedFileUrl } from '../src/crypto.ts';
 import { cleanPhoto } from '../src/photo.ts';
-import { readSystem, shapeRead } from '../src/reading.ts';
+import { finishedFields, readSystem, shapeRead } from '../src/reading.ts';
 import { storage } from '../src/storage.ts';
 import { HANDLERS } from '../src/worker.ts';
-import { addQuestion, asked, call, explainJob, goodConfirm, goodRead, jobs, lastLink, model, photo, pool, readJob, ready, signIn, upload } from './helpers.ts';
+import { addQuestion, asked, call, explainJob, goodConfirm, goodRead, jobs, lastLink, model, photo, pool, readJob, ready, replacePhoto, signIn, upload } from './helpers.ts';
 
 beforeEach(() => {
   asked.length = 0;
@@ -179,6 +179,93 @@ describe('okuma', () => {
   });
 });
 
+describe('okumanın ilerleyişi', () => {
+  it('yarım yanıttan yalnızca bitmiş alanlar okunur', () => {
+    expect(finishedFields('{"status":"ok","text":"a, \\"b\\" {","options":[{"letter":"A","text":"1"},{"le')).toEqual({ status: 'ok', text: 'a, "b" {' });
+    expect(finishedFields('{"status":"o')).toEqual({});
+    expect(finishedFields('')).toEqual({});
+  });
+  it('metin ve şıklar model yazdıkça görünür, soru okunurken onaya düşmez', async () => {
+    const u = await ready('ilerleme@telafi.test');
+    const q = (await upload(u.token)).json;
+    const whole = JSON.stringify(goodRead);
+    const seen: unknown[] = [];
+    const after = async (r: { onText?: (t: string) => void }, part: string) => {
+      r.onText?.(whole.slice(0, whole.indexOf(part)));
+      await new Promise((ok) => setTimeout(ok, 60));
+      const now = (await get(u.token, q.id)).json;
+      seen.push([now.status, now.text, now.options.length, now.topicId, Object.keys(now.math).length]);
+    };
+    model.reply = async (r) => { await after(r, '"text"'); await after(r, '"options"'); await after(r, '"figure"'); return { output: goodRead }; };
+    await readJob(q.id);
+    expect(seen).toEqual([['reading', '', 0, null, 0], ['reading', goodRead.text, 0, null, 1], ['reading', goodRead.text, 5, null, 1]]);
+    expect((await get(u.token, q.id)).json).toMatchObject({ status: 'review', topicId: goodRead.topicId });
+  });
+  it('yarıda kalan okumanın metni bir sonraki denemeye taşınmaz', async () => {
+    const u = await ready('ilerleme-hata@telafi.test');
+    const q = (await upload(u.token)).json;
+    model.reply = async (r) => { r.onText?.(JSON.stringify(goodRead)); return { stop: 'max_tokens' }; };
+    await readJob(q.id);
+    expect((await get(u.token, q.id)).json).toMatchObject({ status: 'failed', failure: 'temporary', text: '', options: [] });
+  });
+  it('kesik şıklar adıyla bildirilir, okunan kısım elle tamamlamak için kalır', async () => {
+    const u = await ready('kesik@telafi.test');
+    const q = (await upload(u.token)).json;
+    model.reply = () => ({ output: { ...goodRead, status: 'unreadable', options: goodRead.options.slice(0, 3), missing: ['D', 'E'], confidence: 0 } });
+    await readJob(q.id);
+    const r = (await get(u.token, q.id)).json;
+    expect(r).toMatchObject({ status: 'failed', failure: 'unreadable', missing: ['D', 'E'], text: goodRead.text });
+    expect(r.options.map((o: { text: string }) => o.text)).toEqual(['12', '14', '16', '', '']);
+    expect((await call('GET', '/v1/me', { token: u.token })).json.usage.questions).toBe(0);
+  });
+  it('emin olunmayan yerlerden yalnızca metinde gerçekten geçenler saklanır', async () => {
+    const u = await ready('suphe@telafi.test');
+    const q = (await upload(u.token)).json;
+    model.reply = () => ({ output: { ...goodRead, unsure: ['12 ise', 'uydurma', ''] } });
+    await readJob(q.id);
+    expect((await get(u.token, q.id)).json.unsure).toEqual(['12 ise']);
+  });
+});
+
+describe('kadrajı düzeltme', () => {
+  it('aynı soru yeni fotoğrafla yeniden okunur, ikinci hak düşmez', async () => {
+    const u = await ready('kadraj@telafi.test');
+    const q = (await upload(u.token)).json;
+    await readJob(q.id);
+    jobs.length = 0;
+    const r = await replacePhoto(u.token, q.id);
+    expect(r.json).toMatchObject({ id: q.id, status: 'queued', text: '', options: [] });
+    expect(path(r.json.photoUrl).split('?')[0]).not.toBe(path(q.photoUrl).split('?')[0]);
+    expect(jobs.map((j) => j.name).sort()).toEqual(['purge-files', 'read']);
+    await HANDLERS['purge-files'](jobs.find((j) => j.name === 'purge-files')!.data as { prefix: string });
+    expect(await storage.get(`u/${u.id}/q/${q.id}/foto.jpg`)).toBeNull();
+    expect(await storage.get(Buffer.from(r.json.photoUrl.match(/dosya\/([^?]+)/)[1], 'base64url').toString())).not.toBeNull();
+    await readJob(q.id);
+    expect((await get(u.token, q.id)).json.status).toBe('review');
+    expect((await call('GET', '/v1/me', { token: u.token })).json.usage.questions).toBe(1);
+  });
+  it('eski fotoğrafın geç gelen sonucu yenisinin üstüne yazılmaz', async () => {
+    const u = await ready('kadraj-yaris@telafi.test');
+    const q = (await upload(u.token)).json;
+    model.reply = async (r) => { await replacePhoto(u.token, q.id); r.onText?.(JSON.stringify(goodRead)); return { output: goodRead }; };
+    await readJob(q.id);
+    expect((await get(u.token, q.id)).json).toMatchObject({ status: 'queued', text: '' });
+    model.reply = async () => { throw new Error('ağ'); };
+    await readJob(q.id);
+    expect((await get(u.token, q.id)).json.status).toBe('failed');
+  });
+  it('defterdeki sorunun ve başkasının sorusunun fotoğrafı değişmez; izin yoksa da değişmez', async () => {
+    const u = await ready('kadraj-sinir@telafi.test');
+    const other = await ready('kadraj-yabanci@telafi.test');
+    const active = await addQuestion(u.token);
+    expect((await replacePhoto(u.token, active.id)).json.error).toBe('not_editable');
+    const q = (await upload(u.token)).json;
+    expect((await replacePhoto(other.token, q.id)).status).toBe(404);
+    await call('PUT', '/v1/me/ai-consent', { token: u.token, json: { granted: false } });
+    expect((await replacePhoto(u.token, q.id)).json.error).toBe('ai_consent_required');
+  });
+});
+
 describe('onay ve tekrar', () => {
   it('geçersiz düzeltme reddedilir', async () => {
     const u = await ready('gecersiz@telafi.test');
@@ -191,13 +278,13 @@ describe('onay ve tekrar', () => {
     expect((await put({ yourAnswer: null, reason: 'sure' })).json).toMatchObject({ status: 'active', yourAnswer: null, stage: 0, filled: false, explanationStatus: 'pending' });
   });
   it('açıklama hazır olur; model başka şıkka varırsa açıklama yazılmaz', async () => {
-    const u = await ready('acikla@telafi.test', { locale: 'de' });
+    const u = await ready('acikla@telafi.test');
     const q = await addQuestion(u.token);
-    model.reply = () => ({ output: { solved: 'C', explanation: 'Teile $12$ durch 3.', hint: 'Was ist ein Viertel?' } });
+    model.reply = () => ({ output: { solved: 'C', explanation: '$12$ sayısını 3’e böl.', hint: 'Bir çeyreği kaç?' } });
     await explainJob(q.id);
-    expect(asked.at(-1)!.system).toContain('in German');
+    expect(asked.at(-1)!.system).toContain('in Turkish');
     const r = (await get(u.token, q.id)).json;
-    expect(r).toMatchObject({ explanationStatus: 'ready', explanation: 'Teile $12$ durch 3.' });
+    expect(r).toMatchObject({ explanationStatus: 'ready', explanation: '$12$ sayısını 3’e böl.' });
     expect(r.math['12']).toBeTruthy();
     const other = await addQuestion(u.token);
     model.reply = () => ({ output: { solved: 'B', explanation: 'yanlış', hint: 'yanlış' } });

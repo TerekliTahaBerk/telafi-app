@@ -1,4 +1,4 @@
-import type { AttemptInput, Insight, Locale, Me, Question } from '@telafi/shared';
+import type { AttemptInput, Insight, Me, Question } from '@telafi/shared';
 import { openDatabaseSync } from 'expo-sqlite';
 import type { QueueState } from '@/lib/access';
 import type { ReminderTime } from '@/lib/reminder-plan';
@@ -16,13 +16,12 @@ type Values = {
   me: Me;
   since: string;
   insight: Insight;
-  locale: Locale;
-  /** Yazım yönü için en son yeniden yüklenen dil; yön değişmezse döngüye girilmez. */
-  direction: Locale;
   reminder: ReminderTime | 'off';
+  /** Kamera soruyu bulup sabit kalınca kendisi çeksin. */
+  autoShoot: boolean;
 };
-/** Dil bir telefon tercihi; çıkışta yalnızca o kalır. */
-const KEPT: (keyof Values)[] = ['locale', 'direction'];
+/** Otomatik çekim telefonun tercihi; çıkışta yalnızca o kalır. */
+const KEPT: (keyof Values)[] = ['autoShoot'];
 
 export const kv = {
   get<K extends keyof Values>(key: K): Values[K] | null {

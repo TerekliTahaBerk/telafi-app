@@ -1,15 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { captureRoute, keepsPhoneData, nextStep, queueStateFor, retryDelay } from './access';
-import { cropRect, dragCorner, MIN_FRAME, shownRect } from './crop';
+import { cropRect, dragCorner, MIN_FRAME, shownRect, photoPart, viewPart } from './crop';
 import { linesOf, markRects } from './mark-lines';
 import { mathFlow } from './math-flow';
 import { draftOf, draftProblem, toConfirm, withExam } from './options';
 import { plain } from './plain';
+import { stepsDone } from './reading';
 import { me, question } from './test-data';
 
 describe('telefondaki veri kimin', () => {
   it('yalnızca aynı hesap girerse kalır', () => {
-    expect(keepsPhoneData(me({ id: 'elif' }), me({ id: 'elif', locale: 'en' }))).toBe(true);
+    expect(keepsPhoneData(me({ id: 'elif' }), me({ id: 'elif', email: 'yeni@b.test' }))).toBe(true);
     expect(keepsPhoneData(me({ id: 'elif' }), me({ id: 'can' }))).toBe(false);
   });
   it('aynı adresle yeniden açılan hesap da yeni hesaptır', () => {
@@ -83,6 +84,15 @@ describe('soru metni akışı', () => {
   it('formül ile bitişik noktalama aynı sözcükte kalır', () => {
     expect(mathFlow('Eğer $x$, ise', { x: svg })).toEqual([{ word: [{ text: 'Eğer' }] }, { word: [{ svg, display: false }, { text: ',' }] }, { word: [{ text: 'ise' }] }]);
   });
+  it('emin olunmayan yer bitişiğindeki noktalamadan ayrı işaretlenir', () => {
+    expect(mathFlow('önce %20, son', {}, ['%20'])).toEqual([{ word: [{ text: 'önce' }] }, { word: [{ text: '%20', unsure: true }, { text: ',' }] }, { word: [{ text: 'son' }] }]);
+  });
+  it('formülün içindeki emin olunmayan yer formülün tamamını işaretler', () => {
+    expect(mathFlow('a $x^2$ b', { 'x^2': svg }, ['^2'])).toEqual([{ word: [{ text: 'a' }] }, { word: [{ svg, display: false, unsure: true }] }, { word: [{ text: 'b' }] }]);
+  });
+  it('metinde kalmayan yer işaretlenmez', () => {
+    expect(mathFlow('önce %25', {}, ['%20', ''])).toEqual([{ word: [{ text: 'önce' }] }, { word: [{ text: '%25' }] }]);
+  });
   it('ayrı satırdaki formül kendi anahtarıyla bulunur', () => {
     const flow = mathFlow('Bul:\n$$x^2$$ kaçtır?', { '$$x^2': svg });
     expect(flow.map((x) => ('break' in x ? '|' : 'svg' in x.word[0]! ? 'F' : x.word[0]!.text))).toEqual(['Bul:', '|', 'F', '|', 'kaçtır?']);
@@ -110,5 +120,32 @@ describe('sarı vurgu', () => {
   });
   it('kutu satırda ortalanır, boş satır boyanmaz', () => {
     expect(markRects([{ x: 0, y: 10, width: 50, height: 30 }, { x: 0, y: 40, width: 0, height: 30 }], 20)).toEqual([{ left: 0, top: 11, width: 58, height: 28 }]);
+  });
+});
+
+describe('kadrajı düzeltme', () => {
+  const photo = { w: 3000, h: 4000 };
+  it('çerçevenin fotoğraftaki yeri başka bir görünümde aynı yere oturur', () => {
+    const camera = { w: 390, h: 654 };
+    const frame = { x: 22, y: 220, w: 346, h: 206 };
+    const part = photoPart(camera, frame, photo, 'cover');
+    expect(part.x).toBeGreaterThan(0);
+    const back = viewPart(camera, part, photo, 'cover');
+    for (const k of ['x', 'y', 'w', 'h'] as const) expect(back[k]).toBeCloseTo(frame[k], 5);
+    const contained = viewPart({ w: 390, h: 500 }, part, photo, 'contain');
+    expect(contained.w / contained.h).toBeCloseTo(frame.w / frame.h, 5);
+  });
+});
+
+describe('okuma adımları', () => {
+  it('yalnızca sunucudan gelen bilgiyle ilerler', () => {
+    const options = [{ letter: 'A' as const, text: '1' }];
+    expect([
+      stepsDone(undefined),
+      stepsDone(question({ status: 'queued', text: '' })),
+      stepsDone(question({ status: 'reading', text: 'x kaçtır?' })),
+      stepsDone(question({ status: 'reading', text: 'x kaçtır?', options })),
+      stepsDone(question({ status: 'review', options })),
+    ]).toEqual([0, 1, 2, 3, 4]);
   });
 });

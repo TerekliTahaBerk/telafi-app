@@ -1,4 +1,4 @@
-import { type ApiError, isMinorByYear, isTrackOf, PAGES, pickLocale, zAttempt, zConfirm, zEmail, zExam, zLocale, zPdfRequest, zPurchase } from '@telafi/shared';
+import { type ApiError, isMinorByYear, isTrackOf, PAGES, zAttempt, zConfirm, zEmail, zExam, zPdfRequest, zPurchase } from '@telafi/shared';
 import { type Context, Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { secureHeaders } from 'hono/secure-headers';
@@ -17,7 +17,7 @@ import { limit } from './limit.ts';
 import { log } from './log.ts';
 import { mailReady } from './mail.ts';
 import { getPdf, openPdfLink, requestPdf } from './pdf.ts';
-import { addAttempts, confirmQuestion, deleteQuestion, getQuestion, retryQuestion, syncQuestions, uploadQuestion } from './questions.ts';
+import { addAttempts, confirmQuestion, deleteQuestion, getQuestion, replacePhoto, retryQuestion, syncQuestions, uploadQuestion } from './questions.ts';
 import { storage } from './storage.ts';
 import { addPurchase, storeNotification } from './store.ts';
 import { deleteAccount, me, requestGuardian, setAiConsent } from './users.ts';
@@ -32,7 +32,6 @@ export async function body<T extends z.ZodType>(c: Ctx, schema: T): Promise<z.in
 }
 /** Traefik gerçek adresi listenin sonuna ekler; öncekileri istemci uydurabilir. */
 const ip = (c: Ctx) => c.req.header('x-forwarded-for')?.split(',').at(-1)?.trim() || 'yerel';
-const acceptLocale = (c: Ctx) => pickLocale((c.req.header('accept-language') ?? '').split(',').map((p) => p.split(';')[0]!.trim()));
 const zTimeZone = z.string().max(60).refine((tz) => {
   try { return Boolean(new Intl.DateTimeFormat('en', { timeZone: tz })); } catch { return false; }
 });
@@ -59,22 +58,22 @@ app.use('/v1/auth/*', small);
 app.use('/veli/*', small);
 
 app.post('/v1/auth/code', async (c) => {
-  const b = await body(c, z.object({ email: zEmail, locale: zLocale }));
-  await requestCode(b.email, ip(c), b.locale);
+  const b = await body(c, z.object({ email: zEmail }));
+  await requestCode(b.email, ip(c));
   return c.json({ ok: true });
 });
 app.post('/v1/auth/verify', async (c) => {
-  const b = await body(c, z.object({ email: zEmail, code: z.string().regex(/^\d{6,12}$/), locale: zLocale, timeZone: zTimeZone.catch('Europe/Istanbul') }));
-  const { token, userId } = await verifyCode(b.email, b.code, ip(c), b.locale, b.timeZone);
+  const b = await body(c, z.object({ email: zEmail, code: z.string().regex(/^\d{6,12}$/), timeZone: zTimeZone.catch('Europe/Istanbul') }));
+  const { token, userId } = await verifyCode(b.email, b.code, ip(c), b.timeZone);
   return c.json({ token, me: await me(pool, userId) });
 });
 
 app.get('/veli/:token', async (c) => {
-  const r = await guardianPage(c.req.param('token'), acceptLocale(c));
+  const r = await guardianPage(c.req.param('token'));
   return c.html(r.html, r.status);
 });
 app.post('/veli/:token', async (c) => {
-  const r = await guardianAction(c.req.param('token'), await c.req.parseBody(), acceptLocale(c));
+  const r = await guardianAction(c.req.param('token'), await c.req.parseBody());
   return c.html(r.html, r.status);
 });
 
@@ -91,17 +90,15 @@ app.get('/dosya/:key', async (c) => {
 /** Maildeki 7 günlük bağlantı. */
 app.get('/kitapcik/:id/:sig', async (c) => {
   if (!z.uuid().safeParse(c.req.param('id')).success) throw new ApiFail('not_found');
-  const r = await openPdfLink(c.req.param('id'), c.req.param('sig'), acceptLocale(c));
+  const r = await openPdfLink(c.req.param('id'), c.req.param('sig'));
   if (r.html) return c.html(r.html, 410);
   return c.body(new Uint8Array(r.file!), 200, { 'content-type': 'application/pdf', 'cache-control': 'private, no-store', ...PDF_NAME });
 });
 
 for (const kind of LEGAL_KINDS) {
   app.get(PAGES[kind], (c) => {
-    const asked = zLocale.safeParse(c.req.query('dil'));
     c.header('cache-control', 'public, max-age=3600');
-    if (!asked.success) c.header('vary', 'accept-language');
-    return c.html(legalPage(kind, asked.success ? asked.data : acceptLocale(c)));
+    return c.html(legalPage(kind));
   });
 }
 /** Alan adının kökünü açan kişi destek sayfasını görür. */
@@ -136,7 +133,9 @@ const thisYear = () => new Date().getUTCFullYear();
 app.patch('/v1/me', async (c) => {
   const id = c.get('userId');
   const b = await body(c, z.object({
-    locale: zLocale.optional(), timeZone: zTimeZone.optional(), exam: zExam.optional(), track: z.string().max(40).nullable().optional(),
+    /** 1.0.0'ın ilk derlemesi dil de gönderir; uygulama artık yalnızca Türkçe olduğu için okunmaz. */
+    locale: z.string().optional(),
+    timeZone: zTimeZone.optional(), exam: zExam.optional(), track: z.string().max(40).nullable().optional(),
     birthYear: z.int().refine((y) => y >= thisYear() - 100 && y <= thisYear() - 5).optional(),
   }).strict());
   const u = await one(pool, 'select exam, birth_year from users where id = $1', [id]);
@@ -146,9 +145,9 @@ app.patch('/v1/me', async (c) => {
   }
   const exam = b.exam ?? u!.exam;
   if (b.track && !(exam && isTrackOf(exam, b.track))) throw new ApiFail('bad_request', 'track');
-  await pool.query(`update users set locale = coalesce($2, locale), time_zone = coalesce($3, time_zone), birth_year = coalesce($4, birth_year),
-    track = case when $6 then $7 when $5::text is not null and $5 is distinct from exam then null else track end, exam = coalesce($5, exam) where id = $1`,
-    [id, b.locale ?? null, b.timeZone ?? null, b.birthYear ?? null, b.exam ?? null, b.track !== undefined, b.track ?? null]);
+  await pool.query(`update users set time_zone = coalesce($2, time_zone), birth_year = coalesce($3, birth_year),
+    track = case when $5 then $6 when $4::text is not null and $4 is distinct from exam then null else track end, exam = coalesce($4, exam) where id = $1`,
+    [id, b.timeZone ?? null, b.birthYear ?? null, b.exam ?? null, b.track !== undefined, b.track ?? null]);
   return c.json(await me(pool, id));
 });
 app.delete('/v1/me', async (c) => {
@@ -172,7 +171,7 @@ const id = (c: Ctx) => {
   return r.data;
 };
 app.use('/v1/questions/:id', small);
-app.use('/v1/questions/:id/*', small);
+app.use('/v1/questions/:id/retry', small);
 app.use('/v1/attempts', small);
 app.use('/v1/math', small);
 app.use('/v1/pdfs', small);
@@ -183,7 +182,8 @@ app.get('/v1/questions', async (c) => {
   if (!since.success) throw new ApiFail('bad_request', 'since');
   return c.json(await syncQuestions(c.get('userId'), since.data ? new Date(since.data) : null));
 });
-app.post('/v1/questions', bodyLimit({ maxSize: 15 * 1024 * 1024, onError: () => { throw new ApiFail('photo_invalid'); } }), async (c) => {
+const photoLimit = bodyLimit({ maxSize: 15 * 1024 * 1024, onError: () => { throw new ApiFail('photo_invalid'); } });
+app.post('/v1/questions', photoLimit, async (c) => {
   await limit(`upload:${c.get('userId')}`, 120, 3600);
   const form = await c.req.formData().catch(() => undefined);
   const clientId = z.uuid().safeParse(form?.get('clientId'));
@@ -196,6 +196,12 @@ app.put('/v1/questions/:id', async (c) => {
   const b = await body(c, zConfirm);
   await limit(`confirm:${c.get('userId')}`, 200, 3600);
   return c.json(await confirmQuestion(c.get('userId'), id(c), b));
+});
+app.post('/v1/questions/:id/photo', photoLimit, async (c) => {
+  await limit(`upload:${c.get('userId')}`, 120, 3600);
+  const photo = (await c.req.formData().catch(() => undefined))?.get('photo');
+  if (!photo || typeof photo === 'string') throw new ApiFail('bad_request');
+  return c.json(await replacePhoto(c.get('userId'), id(c), Buffer.from(await photo.arrayBuffer())));
 });
 app.post('/v1/questions/:id/retry', async (c) => {
   await limit(`upload:${c.get('userId')}`, 120, 3600);

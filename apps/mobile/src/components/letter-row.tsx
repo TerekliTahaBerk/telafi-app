@@ -33,7 +33,7 @@ export function LetterCircle({ letter, size, line, fill, text }: { letter: strin
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', flexWrap: 'wrap', alignContent: 'center', alignItems: 'center', justifyContent: 'space-between', minHeight: 50 },
   label: { flexShrink: 1 },
-  letters: { flexDirection: 'row', gap: 2, direction: 'ltr' },
+  letters: { flexDirection: 'row', gap: 2 },
   touch: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   circle: { borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
 });

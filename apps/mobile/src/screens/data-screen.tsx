@@ -9,12 +9,11 @@ import { Head, Txt } from '@/components/txt';
 import { pageUrl } from '@/data/api';
 import { exportMyData } from '@/data/files';
 import { useAction } from '@/hooks/use-action';
-import { useT } from '@/i18n';
+import { t } from '@/i18n';
 import { C } from '@/theme';
 
 export function DataScreen() {
   const router = useRouter();
-  const { t, locale } = useT();
   const { run, busy, error } = useAction();
   return (
     <Screen footer={<>
@@ -25,7 +24,7 @@ export function DataScreen() {
       <BackLink onPress={() => router.back()} />
       <Head size={32} style={styles.title}>{t('data.title')}</Head>
       <View style={styles.rows}>
-        {(['notice', 'privacy', 'terms'] as const).map((p) => <SettingRow key={p} label={t(`data.${p}`)} onPress={() => void openBrowserAsync(pageUrl(p, locale))} />)}
+        {(['notice', 'privacy', 'terms'] as const).map((p) => <SettingRow key={p} label={t(`data.${p}`)} onPress={() => void openBrowserAsync(pageUrl(p))} />)}
         <SettingRow label={t('account.delete')} danger onPress={() => router.push('/delete-account')} />
       </View>
     </Screen>

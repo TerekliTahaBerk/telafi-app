@@ -7,13 +7,12 @@ import { Head, Txt } from '@/components/txt';
 import { api } from '@/data/api';
 import { setMe, useMe } from '@/data/session';
 import { useAction } from '@/hooks/use-action';
-import { useT } from '@/i18n';
+import { t } from '@/i18n';
 import { captureRoute } from '@/lib/access';
 import { C } from '@/theme';
 
 export function AiConsentScreen() {
   const router = useRouter();
-  const { t } = useT();
   const me = useMe();
   const { from } = useLocalSearchParams<{ from?: string }>();
   const { run, busy, error } = useAction();

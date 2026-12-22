@@ -4,7 +4,7 @@ import { Directory, File, Paths } from 'expo-file-system';
 import { opensUploads, queueStateFor, retryDelay } from '@/lib/access';
 import { api, failCode } from './api';
 import { local, type QueueItem } from './db';
-import { putQuestions } from './notebook';
+import { findQuestion, putQuestions } from './notebook';
 import { getMe, onSessionChange, onSignOut, refreshMe } from './session';
 import { createStore } from './store';
 
@@ -41,6 +41,22 @@ export async function addPhoto(uri: string): Promise<string> {
   return clientId;
 }
 
+/** Kadrajı düzeltilen fotoğraf: yüklenmediyse sıradakinin yerine geçer, yüklendiyse sunucudaki soru yeniden okunur. */
+export async function recrop(clientId: string, uri: string) {
+  await uploads.get(clientId)?.catch(() => {});
+  const item = store.get().items.find((i) => i.clientId === clientId);
+  if (item) {
+    await new File(uri).move(queueFile(item), { overwrite: true });
+    // Fotoğraf değişti: takılı kalan da baştan denenir.
+    save({ ...item, state: 'waiting', reason: null });
+    void runQueue();
+    return;
+  }
+  const q = findQuestion(clientId);
+  if (q) putQuestions([await api.replacePhoto(q.id, new File(uri))]);
+}
+
+const uploads = new Map<string, Promise<unknown>>();
 let running = false;
 let timer: ReturnType<typeof setTimeout> | undefined;
 /** Sıradaki fotoğrafları eskiden yeniye yükler. `retryBlocked`: izin ya da hak açılmış olabilir. */
@@ -57,8 +73,12 @@ export async function runQueue(retryBlocked = false) {
       const file = queueFile(item);
       if (!file.exists) { removeFromQueue(item.clientId); continue; }
       try {
-        putQuestions([await api.upload(item.clientId, file)]);
-        removeFromQueue(item.clientId);
+        const sent = api.upload(item.clientId, file).then((q) => {
+          putQuestions([q]);
+          removeFromQueue(item.clientId);
+        });
+        uploads.set(item.clientId, sent);
+        await sent.finally(() => uploads.delete(item.clientId));
         stale = true;
       } catch (e) {
         if (!getMe()) break;

@@ -1,12 +1,11 @@
-import { compareCatalogs, findTopic, localDay, type Question, splitMath, zConfirm } from '@telafi/shared';
+import { findTopic, localDay, type Question, splitMath, zConfirm } from '@telafi/shared';
 import { describe, expect, it } from 'vitest';
 import { assertAiAllowed } from '../src/access.ts';
-import { CATALOGS } from '../src/texts.ts';
 import { call, jobs, lastCode, lastLink, mails, pool, signIn } from './helpers.ts';
 
 const year = new Date().getUTCFullYear();
-const verify = (email: string, code: string) => call('POST', '/v1/auth/verify', { json: { email, code, locale: 'tr', timeZone: 'Europe/Istanbul' } });
-const ask = (email: string, locale = 'tr') => call('POST', '/v1/auth/code', { json: { email, locale } });
+const verify = (email: string, code: string) => call('POST', '/v1/auth/verify', { json: { email, code, timeZone: 'Europe/Istanbul' } });
+const ask = (email: string) => call('POST', '/v1/auth/code', { json: { email } });
 const wrong = (code: string) => (code === '000000' ? '111111' : '000000');
 
 describe('giriş kodu', () => {
@@ -174,8 +173,4 @@ describe('hesap', () => {
     const r = await call('GET', '/health');
     expect(r.json).toMatchObject({ ok: true, db: 'ok', storage: 'ok', mail: 'missing', ai: 'missing', apple: 'missing' });
   });
-});
-
-it('sunucu metinleri beş dilde eksiksiz', () => {
-  for (const [l, cat] of Object.entries(CATALOGS)) if (l !== 'tr') expect([l, compareCatalogs(CATALOGS.tr, cat)]).toEqual([l, []]);
 });

@@ -8,49 +8,49 @@
 
 | Konu | Tasarım | Uygulama | Yapılacak | Durum |
 | --- | --- | --- | --- | --- |
-| Navbar | Yüzen hap: 4 sekme, 68 yükseklik, yarı saydam beyaz ve bulanık zemin. Yanında ayrı, 68'lik mavi kamera düğmesi. | Ekrana yapışık çubuk, 5 bölme, kamera ortada. | Tek bileşen. Seçili zemin sekmeler arasında kayar. İçerik çubuğun üstünde biter. | Bekliyor |
-| Yükleniyor | Beş yuvarlak dağılıp T olur, 1,8 sn döngü. | Dönen iOS göstergesi. | `LogoLoader` | Bekliyor |
-| Düğme bekliyor | Düğme yerinde durur, yazının yerine beş nokta sıçrar. | Düğmenin içinde iOS göstergesi. | `Button` içinde | Bekliyor |
-| Liste geliyor | Boş yuvarlaklardan pembe bir dalga geçer. | Yok. | `Skeleton` | Bekliyor |
-| Yanlış eklendi | Yuvarlak yukarıdan düşer, bir kez seker, 700 ms, hafif titreşim. | Yok. | Eklendi ekranı | Bekliyor |
-| Telafi edildi | Yuvarlak içten dolar, sarı halka açılır, 450 ms, başarı titreşimi. | Yok. | Çözüm ekranı | Bekliyor |
+| Navbar | Yüzen hap: 4 sekme, 68 yükseklik, yarı saydam beyaz ve bulanık zemin. Yanında ayrı, 68'lik mavi kamera düğmesi. | Ekrana yapışık çubuk, 5 bölme, kamera ortada. | Tek bileşen. Seçili zemin sekmeler arasında kayar. İçerik çubuğun üstünde biter. | Yazıldı |
+| Yükleniyor | Beş yuvarlak dağılıp T olur, 1,8 sn döngü. | Dönen iOS göstergesi. | `LogoLoader` | Yazıldı |
+| Düğme bekliyor | Düğme yerinde durur, yazının yerine beş nokta sıçrar. | Düğmenin içinde iOS göstergesi. | `Button` içinde | Yazıldı |
+| Liste geliyor | Boş yuvarlaklardan pembe bir dalga geçer. | Yok. | `Skeleton` | Yazıldı |
+| Yanlış eklendi | Yuvarlak yukarıdan düşer, bir kez seker, 700 ms, hafif titreşim. | Yok. | Eklendi ekranı | Yazıldı |
+| Telafi edildi | Yuvarlak içten dolar, sarı halka açılır, 450 ms, başarı titreşimi. | Yok. | Çözüm ekranı | Yazıldı |
 | Soru okunuyor | Fosforlu kalem satırı izler, satır başına 340 ms. | Yok. | Okunuyor ekranı | Bekliyor |
-| Hareketi Azalt | Hepsi kapalı. | Yalnızca iOS'un kendi geçişleri. | Bütün hareketlerde ve titreşimlerde denetlenir. | Bekliyor |
+| Hareketi Azalt | Hepsi kapalı. | Yalnızca iOS'un kendi geçişleri. | Bütün hareketlerde ve titreşimlerde denetlenir. | Yazıldı |
 
 ## Ekranlar
 
 | Ekran | Fark | Yapılacak | Durum |
 | --- | --- | --- | --- |
-| Açılış (yeni) | Mavi zeminde A'dan E'ye beş beyaz yuvarlak T'ye dönüşür, altında Telafi yazısı belirir. | Açılış resmi yuvarlakların ilk hâliyle değişir, üstüne hareket gelir. | Bekliyor |
-| Defter (değişti) | "Bugünkü 7 tekrarı çöz" büyük düğme oldu, sarı not Nedenler'e gidiyor, açıklama satırı kalktı. | Uygulanır. | Bekliyor |
-| Defter yükleniyor (yeni) | "Defterin açılıyor" ve iskelet satırlar. | Uygulanır. | Bekliyor |
-| Defter boş (değişti) | Satırlar 54 yüksekliğinde, navbar yeni. | Uygulanır. | Bekliyor |
-| Bağlantı yok (yeni) | Koyu üst bant, sıradaki fotoğraflar ve çekildikleri zaman. | Sıra ekranının çevrimdışı hâli olur. Defterde aynı bant görünür, defter gezilmeye devam eder. | Bekliyor |
-| Bir sorun oldu (yeni) | Pembe alanda dağılmış T, "Defterin şu an açılmıyor", destek bağlantısı. | Uygulanır. | Bekliyor |
-| Kamera (değişti) | Soru canlı görüntüde bulunur, sarı köşeler üstüne oturur, halka dolunca kendiliğinden çeker. Otomatik çekim düğmesi, galeri ve sıra küçük resimleri. | Kendi kamera modülümüz: iOS Vision ile cihazda metin bulma. Emin değilse çerçeve sarı olmaz ve elle çekilir. | Bekliyor |
-| Kamera izni kapalı (yeni) | Pembe alan, "Kameraya erişemiyoruz", Ayarları aç, Galeriden seç. | Uygulanır. | Bekliyor |
+| Açılış (yeni) | Mavi zeminde A'dan E'ye beş beyaz yuvarlak T'ye dönüşür, altında Telafi yazısı belirir. | Açılış resmi yuvarlakların ilk hâliyle değişir, üstüne hareket gelir. | Yazıldı |
+| Defter (değişti) | "Bugünkü 7 tekrarı çöz" büyük düğme oldu, sarı not Nedenler'e gidiyor, açıklama satırı kalktı. | Uygulanır. | Yazıldı |
+| Defter yükleniyor (yeni) | "Defterin açılıyor" ve iskelet satırlar. | Uygulanır. | Yazıldı |
+| Defter boş (değişti) | Satırlar 54 yüksekliğinde, navbar yeni. | Uygulanır. | Yazıldı |
+| Bağlantı yok (yeni) | Koyu üst bant, sıradaki fotoğraflar ve çekildikleri zaman. | Sıra ekranının çevrimdışı hâli olur. Defterde aynı bant görünür, defter gezilmeye devam eder. | Yazıldı |
+| Bir sorun oldu (yeni) | Pembe alanda dağılmış T, "Defterin şu an açılmıyor", destek bağlantısı. | Uygulanır. | Yazıldı |
+| Kamera (değişti) | Soru canlı görüntüde bulunur, sarı köşeler üstüne oturur, halka dolunca kendiliğinden çeker. Otomatik çekim düğmesi, galeri ve sıra küçük resimleri. | Kendi kamera modülümüz: iOS Vision ile cihazda metin bulma. Emin değilse çerçeve sarı olmaz ve elle çekilir. | Yazıldı |
+| Kamera izni kapalı (yeni) | Pembe alan, "Kameraya erişemiyoruz", Ayarları aç, Galeriden seç. | Uygulanır. | Yazıldı |
 | Okunuyor (yeni) | Dört adım, fosforlu kalem, dolan şıklar, "Sıradaki soruyu çek". | Sunucu yanıtı akarken okur ve biten adımı yazar. Uygulama yalnızca biten adımı işaretler. | Bekliyor |
 | Kadrajı düzelt (yeni) | Tam fotoğraf üstünde dört köşe, "Bu alanı oku", "Kadrajı sıfırla". | Tam fotoğraf onaya kadar telefonda tutulur. Yeni alan aynı soru için yeniden okunur, ek hak kullanmaz. | Bekliyor |
 | Okunamadı (yeni) | "Şıkların bir kısmı dışarıda kalmış. D ve E şıkkını göremedik." | Görülmeyen şıkları sunucu ayırt eder. "Eksiği elle yaz" okunan kısmı dolu açar. | Bekliyor |
 | Onay (değişti) | "Sarı yerden emin değiliz", metinde yalnızca şüpheli yer sarı. | Model emin olmadığı parçaları ayrıca bildirir. Şüphe yoksa eski cümle kalır. | Bekliyor |
-| Eklendi (değişti) | Üstte soru kâğıdı ve düşen yuvarlak, altta 1, 3, 7, 15, 30. gün çizgisi, "Şimdilik bu kadar". | Uygulanır. | Bekliyor |
-| Hatırlatma izni (yeni) | Örnek bildirim, üç saat seçeneği. | Uygulanır. Eski saat listesi "Başka bir saat" altında durur, kapatma da kalır. | Bekliyor |
-| Çözüm (değişti) | Sonuç alttan açılan sarı ya da pembe kartta. | Uygulanır. | Bekliyor |
-| Tekrar bitti (yeni) | Büyük yuvarlaklar, "9 sorunun 6'sını telafi ettin", sıradaki tekrarlar, "3 yanlışı şimdi çöz". | Uygulanır. | Bekliyor |
-| Soru (değişti) | Tekrar günü gelmişse "günü bugün" der. | Uygulanır. | Bekliyor |
+| Eklendi (değişti) | Üstte soru kâğıdı ve düşen yuvarlak, altta 1, 3, 7, 15, 30. gün çizgisi, "Şimdilik bu kadar". | Uygulanır. | Yazıldı |
+| Hatırlatma izni (yeni) | Örnek bildirim, üç saat seçeneği. | Uygulanır. Eski saat listesi "Başka bir saat" altında durur, kapatma da kalır. | Yazıldı |
+| Çözüm (değişti) | Sonuç alttan açılan sarı ya da pembe kartta. | Uygulanır. | Yazıldı |
+| Tekrar bitti (yeni) | Büyük yuvarlaklar, "9 sorunun 6'sını telafi ettin", sıradaki tekrarlar, "3 yanlışı şimdi çöz". | Uygulanır. | Yazıldı |
+| Soru (değişti) | Tekrar günü gelmişse "günü bugün" der. | Uygulanır. | Yazıldı |
 | İçgörü, Gidişat (yeni içerik) | 8 haftalık eklenen ve telafi çubukları, çalışılan günler. | Sunucu haftaları ve günleri cevap geçmişinden sayar. | Bekliyor |
 | İçgörü, Nedenler (yeni) | Ders ve neden tablosu, yuvarlağın büyüklüğü soru sayısı. "15 soruyu çöz". | Açık sorulardan çizilir, çözme düğmesi o hücrenin sorularını açar. | Bekliyor |
 | İçgörü, Konular (yeni) | Konu başına telafi oranı, 1–30. gün doğru oranı çizgisi. | Uygulanır. | Bekliyor |
 | İçgörü, kilitli (yeni) | Ücretsiz planda soluk örnek tablo ve "Plus'ı incele". | Nedenler ve Konular için. Gidişat herkese açık. | Bekliyor |
-| PDF seç (değişti) | Navbar yeni, düğme hazırlanıyor ekranına gidiyor. | Uygulanır. | Bekliyor |
+| PDF seç (değişti) | Navbar yeni, düğme hazırlanıyor ekranına gidiyor. | Uygulanır. | Yazıldı |
 | PDF hazırlanıyor (yeni) | "22 sorunun 14'ü hazır" ve çubuk. | Sunucu dizilen soruyu sayar, çubuk onu gösterir. | Bekliyor |
-| Hesap (değişti) | Navbar yeni, hatırlatma ve silme yeni ekranlara gidiyor. | Uygulanır. | Bekliyor |
-| Hesap silme (yeni) | Soru sayısı, Plus uyarısı, "Sorularımı PDF olarak al". | Uygulanır. İki adımlı onay kalır. | Bekliyor |
-| Plus açıldı (yeni) | Mavi ekran, T'ye dönüşen yuvarlaklar, açılan haklar, yenilenme günü. | Uygulanır. | Bekliyor |
-| Kod (değişti) | Altı yuvarlak hane. | Uygulanır. | Bekliyor |
-| Doğum yılı (değişti) | Liste kendi alanında kayar, 1984'e kadar iner. | Uygulanır. | Bekliyor |
-| Veli bekleniyor (yeni) | Üç adımlı çizgi, "Sınavımı seç", "Maili tekrar gönder". | Uygulanır. | Bekliyor |
-| Veli onayı (değişti) | Gönderince bekleme ekranına gider. | Uygulanır. | Bekliyor |
+| Hesap (değişti) | Navbar yeni, hatırlatma ve silme yeni ekranlara gidiyor. | Uygulanır. | Yazıldı |
+| Hesap silme (yeni) | Soru sayısı, Plus uyarısı, "Sorularımı PDF olarak al". | Uygulanır. İki adımlı onay kalır. | Yazıldı |
+| Plus açıldı (yeni) | Mavi ekran, T'ye dönüşen yuvarlaklar, açılan haklar, yenilenme günü. | Uygulanır. | Yazıldı |
+| Kod (değişti) | Altı yuvarlak hane. | Uygulanır. | Yazıldı |
+| Doğum yılı (değişti) | Liste kendi alanında kayar, 1984'e kadar iner. | Uygulanır. | Yazıldı |
+| Veli bekleniyor (yeni) | Üç adımlı çizgi, "Sınavımı seç", "Maili tekrar gönder". | Uygulanır. | Yazıldı |
+| Veli onayı (değişti) | Gönderince bekleme ekranına gider. | Uygulanır. | Yazıldı |
 
 ## Bilerek ayrılan yerler
 
@@ -61,4 +61,5 @@
 - **Okunuyor ekranında önce çekilen fotoğraf durur.** Metin sunucudan gelmeden yazılmış gibi gösterilmez.
 - **Çalışılan günler takvim haftasıyla dizilir.** Gün başlıkları Pazartesi'den başladığı için içinde bulunulan haftanın gelecek günleri boş kalır.
 - **Az veriyle grafik çizilmez.** Yerine kaç soru ya da tekrar daha gerektiği yazar.
-- **Dil seçimi ve veli satırı Hesap ekranında kalır.** Tasarımda yok, uygulamada çalışıyor.
+- **Veli satırı Hesap ekranında kalır.** Tasarımda yok, uygulamada çalışıyor.
+- **Dil seçimi kalktı.** Uygulama yalnızca Türkçe; Arapça düzen denetimi de bu yüzden yapılmadı.

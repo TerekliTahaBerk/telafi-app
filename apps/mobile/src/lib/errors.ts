@@ -1,5 +1,5 @@
 import type { ErrorCode } from '@telafi/shared';
-import type { Key } from '@/i18n/catalogs';
+import type { Key } from '@/i18n';
 
 const KEYS: Partial<Record<ErrorCode | 'offline', Key>> = {
   offline: 'error.offline',

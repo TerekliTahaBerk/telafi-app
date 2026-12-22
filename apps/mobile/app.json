@@ -9,19 +9,13 @@
     "backgroundColor": "#FFFFFF",
     "primaryColor": "#2743D6",
     "icon": "./assets/icon.png",
-    "locales": {
-      "tr": "./languages/tr.json",
-      "en": "./languages/en.json",
-      "de": "./languages/de.json",
-      "ar": "./languages/ar.json",
-      "ru": "./languages/ru.json"
-    },
+    "locales": { "tr": "./languages/tr.json" },
     "ios": {
       "bundleIdentifier": "com.digiones.telafi",
       "supportsTablet": false,
       "icon": { "light": "./assets/icon.png", "dark": "./assets/icon-dark.png", "tinted": "./assets/icon-tinted.png" },
       "config": { "usesNonExemptEncryption": false },
-      "infoPlist": { "CFBundleAllowMixedLocalizations": true, "CFBundleDevelopmentRegion": "tr" },
+      "infoPlist": { "CFBundleDevelopmentRegion": "tr" },
       "privacyManifests": {
         "NSPrivacyTracking": false,
         "NSPrivacyTrackingDomains": [],
@@ -55,7 +49,7 @@
     "plugins": [
       "expo-router",
       ["expo-secure-store", { "faceIDPermission": "Telafi şu an Face ID kullanmaz." }],
-      ["expo-localization", { "supportsRTL": true, "supportedLocales": { "ios": ["tr", "en", "de", "ar", "ru"], "android": ["tr", "en", "de", "ar", "ru"] } }],
+      "expo-localization",
       "expo-sqlite",
       "expo-sharing",
       "expo-iap",
@@ -63,7 +57,7 @@
       ["expo-camera", { "cameraPermission": "Defterine ekleyeceğin soruyu çekmek için kamerayı kullanırız.", "microphonePermission": "Telafi mikrofonu kullanmaz ve ses kaydetmez.", "recordAudioAndroid": false, "barcodeScannerEnabled": false }],
       ["expo-image-picker", { "photosPermission": "Defterine ekleyeceğin soruyu galerinden seçebilmen için.", "cameraPermission": "Defterine ekleyeceğin soruyu çekmek için kamerayı kullanırız.", "microphonePermission": "Telafi mikrofonu kullanmaz ve ses kaydetmez." }],
       ["expo-notifications", { "enableRemoteNotifications": false, "icon": "./assets/android-monochrome.png", "color": "#2743D6" }],
-      ["expo-splash-screen", { "image": "./assets/splash.png", "imageWidth": 160, "backgroundColor": "#2743D6" }]
+      ["expo-splash-screen", { "backgroundColor": "#2743D6", "ios": { "image": "./assets/splash-ios.png", "imageWidth": 262, "backgroundColor": "#2743D6" }, "android": { "image": "./assets/splash.png", "imageWidth": 160, "backgroundColor": "#2743D6" } }]
     ]
   }
 }

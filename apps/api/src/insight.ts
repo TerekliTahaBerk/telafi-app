@@ -1,5 +1,5 @@
 import {
-  findTopic, type Insight, INSIGHT_MIN_QUESTIONS, type InsightStats, type Locale, type Reason, REASONS, subjectLabel, addDays,
+  findTopic, type Insight, INSIGHT_MIN_QUESTIONS, type InsightStats, type Reason, REASONS, subjectLabel, addDays,
 } from '@telafi/shared';
 import { z } from 'zod';
 import { assertAiAllowed } from './access.ts';
@@ -9,7 +9,6 @@ import { env } from './env.ts';
 import { ApiFail } from './errors.ts';
 import { log } from './log.ts';
 import { enqueue } from './queue.ts';
-import { LANGUAGE } from './reading.ts';
 import { plan } from './users.ts';
 
 type Week = { reason: Reason; topic_id: string; n: number };
@@ -64,26 +63,25 @@ const hashOf = (cur: Week[], stats: InsightStats, plus: boolean) => {
 };
 
 export async function getInsight(userId: string): Promise<Insight> {
-  const u = await one<{ locale: Locale }>(pool, 'select locale from users where id = $1', [userId]);
   const [{ weekStart, cur, stats }, p] = [await weekStats(pool, userId), await plan(pool, userId)];
   const enough = stats.total >= INSIGHT_MIN_QUESTIONS;
   const empty: Insight = { weekStart, enough, stats, sentence: null, subjects: [] };
-  if (!enough || !u) return empty;
+  if (!enough) return empty;
   const plus = p.plan === 'plus';
   const hash = hashOf(cur, stats, plus);
   // Satırı alan istek işi kuyruğa koyar; aynı anda gelen ikinci istek yeniden koymaz.
   const claimed = await assertAiAllowed(pool, userId).then(() => true, () => false) && await one(pool, `
-    insert into insights (user_id, week_start, locale, stats_hash) values ($1,$2,$3,$4)
-    on conflict (user_id, week_start, locale) do update set stats_hash = $4, tried_at = now()
-      where insights.stats_hash <> $4 or (insights.sentence is null and insights.tried_at < now() - interval '1 hour')
-    returning user_id`, [userId, weekStart, u.locale, hash]);
-  if (claimed) await enqueue('insight', { userId, locale: u.locale });
-  const row = await one(pool, 'select sentence, subjects from insights where user_id = $1 and week_start = $2 and locale = $3', [userId, weekStart, u.locale]);
+    insert into insights (user_id, week_start, stats_hash) values ($1,$2,$3)
+    on conflict (user_id, week_start) do update set stats_hash = $3, tried_at = now()
+      where insights.stats_hash <> $3 or (insights.sentence is null and insights.tried_at < now() - interval '1 hour')
+    returning user_id`, [userId, weekStart, hash]);
+  if (claimed) await enqueue('insight', { userId });
+  const row = await one(pool, 'select sentence, subjects from insights where user_id = $1 and week_start = $2', [userId, weekStart]);
   return { ...empty, sentence: row?.sentence ?? null, subjects: plus ? (row?.subjects ?? []) : [] };
 }
 
 export const zInsight = z.object({ sentence: z.string(), subjects: z.array(z.object({ subjectId: z.string(), sentence: z.string() })) });
-const system = (l: Locale) => `You write the weekly note in a student's exam mistake notebook, in ${LANGUAGE[l]}, addressing the student informally.
+const SYSTEM = `You write the weekly note in a student's exam mistake notebook, in Turkish, addressing the student informally.
 
 You get counts of the questions they got wrong this week, by reason and by topic. The reasons are what the student marked:
 bilgi = did not know the topic, islem = calculation slip, dikkat = misread the question, sure = ran out of time.
@@ -99,7 +97,7 @@ const clean = (s: string, max: number) => {
   return v && v.length <= max && !/[\d٠-٩%]/.test(v) ? v : null;
 };
 
-export async function insightJob(userId: string, locale: Locale) {
+export async function insightJob(userId: string) {
   const { weekStart, cur, stats } = await weekStats(pool, userId);
   if (stats.total < INSIGHT_MIN_QUESTIONS) return;
   const plus = (await plan(pool, userId)).plan === 'plus';
@@ -112,15 +110,15 @@ export async function insightJob(userId: string, locale: Locale) {
   ].join('\n');
   try {
     const r = await askModel(userId, 'insight', {
-      model: env.AI_TEXT_MODEL, system: system(locale), schema: zInsight, maxTokens: 8000, effort: 'low', content: [{ type: 'text', text }],
+      model: env.AI_TEXT_MODEL, system: SYSTEM, schema: zInsight, maxTokens: 8000, effort: 'low', content: [{ type: 'text', text }],
     });
     const known = new Set(detailed.map((s) => s.id));
     const list = r.subjects.flatMap((s) => {
       const sentence = known.delete(s.subjectId) ? clean(s.sentence, 260) : null;
       return sentence ? [{ subjectId: s.subjectId, sentence }] : [];
     });
-    await pool.query('update insights set sentence = $4, subjects = $5, created_at = now() where user_id = $1 and week_start = $2 and locale = $3',
-      [userId, weekStart, locale, clean(r.sentence, 180), JSON.stringify(list)]);
+    await pool.query('update insights set sentence = $3, subjects = $4, created_at = now() where user_id = $1 and week_start = $2',
+      [userId, weekStart, clean(r.sentence, 180), JSON.stringify(list)]);
   } catch (e) {
     log('error', 'insight_failed', { message: (e as Error).message });
   }

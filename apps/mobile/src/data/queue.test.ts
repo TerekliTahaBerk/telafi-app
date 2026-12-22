@@ -5,20 +5,20 @@ import type { QueueItem } from './db';
 
 const fake = vi.hoisted(() => ({
   me: null as unknown, listeners: [] as (() => void)[], refusal: null as string | null,
-  refreshMe: vi.fn(async () => {}), upload: vi.fn(), rows: [] as unknown[],
+  refreshMe: vi.fn(async () => {}), upload: vi.fn(), replacePhoto: vi.fn(), rows: [] as unknown[], questions: [] as unknown[], moved: [] as string[],
 }));
 vi.mock('expo-crypto', () => ({ randomUUID: () => 'yeni' }));
 vi.mock('expo-file-system', () => ({
   Paths: { document: '' },
   Directory: class { exists = true; create() {} delete() {} },
-  File: class { exists = true; uri = ''; async move() {} delete() {} },
+  File: class { exists = true; uri: string; constructor(...parts: unknown[]) { this.uri = String(parts.at(-1)); } async move() { fake.moved.push(this.uri); } delete() {} },
 }));
 vi.mock('./db', () => ({ local: { queue: () => fake.rows, saveQueueItem() {}, removeQueueItem() {} } }));
-vi.mock('./notebook', () => ({ putQuestions() {} }));
+vi.mock('./notebook', () => ({ putQuestions: (q: unknown[]) => fake.questions.push(...q), findQuestion: (id: string) => fake.questions.find((q) => (q as { clientId: string }).clientId === id) }));
 vi.mock('./session', () => ({
   getMe: () => fake.me, onSignOut() {}, refreshMe: fake.refreshMe, onSessionChange: (fn: () => void) => void fake.listeners.push(fn),
 }));
-vi.mock('./api', () => ({ api: { upload: fake.upload }, failCode: (e: Error) => e.message }));
+vi.mock('./api', () => ({ api: { upload: fake.upload, replacePhoto: fake.replacePhoto }, failCode: (e: Error) => e.message }));
 
 const student = (guardian: Me['guardian']['status'], more: Partial<Me> = {}) =>
   me({ isMinor: true, guardian: { status: guardian, email: 'veli@ornek.com' }, ...more });
@@ -34,7 +34,10 @@ beforeEach(() => {
   vi.resetModules();
   fake.listeners.length = 0;
   fake.refreshMe.mockClear();
-  fake.upload.mockReset().mockResolvedValue({ id: 'soru' });
+  fake.upload.mockReset().mockResolvedValue({ id: 'soru', clientId: 'foto' });
+  fake.replacePhoto.mockReset().mockResolvedValue({ id: 'soru', clientId: 'foto', status: 'queued' });
+  fake.questions.length = 0;
+  fake.moved.length = 0;
 });
 
 it('sunucu izin yok derse hesap bilgisi yenilenir: ekranlar eski onayı göstermesin', async () => {
@@ -59,4 +62,23 @@ it('izin değişmeden gelen hesap bilgisi yüklemeyi yeniden denemez', async () 
   become(student('revoked'));
   await new Promise((r) => setTimeout(r, 20));
   expect(fake.upload).not.toHaveBeenCalled();
+});
+
+it('yüklenmemiş fotoğrafın kadrajı telefonda değişir, yalnızca yenisi yüklenir', async () => {
+  const { recrop } = await start(student('approved'), photo('waiting', null));
+  await recrop('foto', 'yeni.jpg');
+  await vi.waitFor(() => expect(fake.upload).toHaveBeenCalledTimes(1));
+  expect([fake.moved, fake.replacePhoto.mock.calls.length]).toEqual([['yeni.jpg'], 0]);
+});
+it('yükleme sürerken düzeltilen kadraj, yükleme bitince sunucudaki soruya yazılır', async () => {
+  let finish = (_: unknown) => {};
+  fake.upload.mockReturnValue(new Promise((ok) => { finish = ok; }));
+  const { recrop, runQueue } = await start(student('approved'), photo('waiting', null));
+  void runQueue();
+  await vi.waitFor(() => expect(fake.upload).toHaveBeenCalledTimes(1));
+  const done = recrop('foto', 'yeni.jpg');
+  finish({ id: 'soru', clientId: 'foto' });
+  await done;
+  expect(fake.replacePhoto.mock.calls.map((c) => c[0])).toEqual(['soru']);
+  expect(fake.moved).toEqual([]);
 });

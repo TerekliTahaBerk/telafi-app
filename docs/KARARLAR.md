@@ -30,7 +30,7 @@ Geri alınabilir kararlar, en yenisi altta. Her satır: tarih, karar, neden.
 - İnceleme hesabını sunucu 13 kendi sorumuzla doldurur. Yapay zekâ izni kapalı bırakılır; inceleyen izin ekranını görsün.
 - App Store derlemesi EAS yerine `scripts/ios-release.sh` ile bu Mac'te, temiz bir kopyadan alınır. EAS hesabı ya da ücret gerekmez.
 - Sürüm onaylanınca kendiliğinden yayına çıkmaz; "Manually release this version" seçili.
-- İki abonelik ürünü aynı seviyede. İngilizce metin hem ABD hem Birleşik Krallık yerelinde var.
+- İki abonelik ürünü aynı seviyede.
 - Okuma ölçümü 37 kendi sorumuz ve 3 tuzak fotoğrafla yapıldı (`scripts/okuma-olc.sh`). İki iş de Haiku 5.5'te kaldı; Sonnet 5.6 az fark ediyor ve bu fiyatla 500 soruda zarar ettiriyor (`docs/OKUMA.md`).
 - Apple anahtarı panelde başlıksız kalmıştı; sunucu anahtarı gövdesinden kuruyor ve `/health` içinde durumunu bildiriyor.
 - İnceleme hesabı canlı denemeden sonra silinir; ücretsiz plandaki tek PDF hakkı inceleyiciye kalsın.
@@ -41,3 +41,9 @@ Geri alınabilir kararlar, en yenisi altta. Her satır: tarih, karar, neden.
 - App Store Connect anahtarı "Telafi Build" yalnızca App Manager yetkili. Bulutta imzalama için yetkisi büyütülmedi.
 - Claude anahtarı bir yıl geçerli olacak şekilde hazırlandı (29 Aralık 2027). Süresi dolmadan yenilenmezse okuma durur.
 - Destek ve inceleme adresleri Resend'in hazır alma adresinde (`kirmaba.resend.app`) önerildi. Domain ayarı değişmedi, kişisel mail herkese görünmüyor.
+- Uygulama yalnızca Türkçe (kullanıcının kararı). Diğer diller, dil seçimi ve sağdan sola düzen kaldırıldı. Sunucu, telefondaki ilk derlemenin gönderdiği dil alanını kabul edip yok sayar.
+- iOS'ta kamera için kendi modülümüz var (`apps/mobile/modules/question-camera`): expo-camera canlı görüntüdeki yazıyı vermiyor. Metin cihazda Vision ile bulunur, görüntü telefondan çıkmaz.
+- Soru numarası ya da son şık görünmüyorsa sarı çerçeve çıkmaz, elle çekilir.
+- Kadrajı düzeltmek için kesilmemiş fotoğraf yalnızca telefonda ve uygulama açıkken tutulur. Yeni kadraj aynı soruyu yeniden okur, haktan ikinci kez düşmez.
+- Okuma yanıtının alan sırası değişti: önce metin, sonra şıklar, sonra konu. Adımlar bu sırayla gelen gerçek yanıta bağlı.
+- Hatırlatma saati ilk açılışta 19.30. Bildirim, o gün tekrarı gelen gerçek konuları yazar.

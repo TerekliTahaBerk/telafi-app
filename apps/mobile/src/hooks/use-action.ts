@@ -1,11 +1,10 @@
 import { useCallback, useRef, useState } from 'react';
 import { failCode, type FailCode } from '@/data/api';
-import { useT } from '@/i18n';
+import { t } from '@/i18n';
 import { errorKey } from '@/lib/errors';
 
 /** Düğmeye bağlı bir istek: sürerken ikinci kez basılmaz, hata kullanıcının diliyle döner. */
 export function useAction() {
-  const { t } = useT();
   const [busy, setBusy] = useState(false);
   const [code, setCode] = useState<FailCode | null>(null);
   const running = useRef(false);

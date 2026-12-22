@@ -24,6 +24,7 @@ const store = createStore<State>({ server, pending, questions: applyAttempts(ser
 export const useNotebook = store.use;
 export const getNotebook = store.get;
 export const onNotebookChange = store.subscribe;
+export const findQuestion = (clientId: string) => store.get().server.find((q) => q.clientId === clientId);
 
 const show = (s: Partial<Pick<State, 'server' | 'pending'>>) => {
   const next = { ...store.get(), ...s };

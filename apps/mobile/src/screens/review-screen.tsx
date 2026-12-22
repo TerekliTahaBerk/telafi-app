@@ -14,14 +14,13 @@ import { Head, Txt } from '@/components/txt';
 import { api } from '@/data/api';
 import { getDraft, setDraft as saveDraft } from '@/data/drafts';
 import { useMe } from '@/data/session';
-import { type Key, useT } from '@/i18n';
+import { type Key, t } from '@/i18n';
 import { type Draft, draftOf, draftProblem, withExam } from '@/lib/options';
 import { C, EDGE } from '@/theme';
 
 /** Okunan soruyu denetleme, okunamayanı elle yazma ve defterdeki soruyu düzeltme aynı ekran. */
 export function ReviewScreen({ question, onRetake }: { question: Question; onRetake: () => Promise<void> }) {
   const router = useRouter();
-  const { t } = useT();
   const me = useMe();
   const saved = getDraft(question.id);
   const [draft, setDraft] = useState<Draft>(() => saved?.draft ?? draftOf(question, me?.exam ?? 'YKS'));
@@ -109,7 +108,7 @@ const styles = StyleSheet.create({
   photo: { marginTop: 16 },
   figure: { marginTop: 8 },
   text: { marginTop: 14, marginBottom: 6 },
-  option: { flexDirection: 'row', alignItems: 'center', gap: 10, direction: 'ltr' },
+  option: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   letter: { width: 18 },
   fill: { flex: 1 },
   meta: { marginTop: 10, borderTopWidth: 1, borderTopColor: C.line },

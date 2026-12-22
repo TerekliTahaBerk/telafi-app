@@ -5,7 +5,7 @@ import { storage } from './storage.ts';
 
 /** Kullanıcının bütün verisi. Fotoğraflar tek tek okunur; bellekte toplanmaz. */
 export async function exportZip(userId: string): Promise<ReadableStream<Uint8Array>> {
-  const user = await one(pool, 'select email, locale, time_zone, exam, track, birth_year, created_at from users where id = $1', [userId]);
+  const user = await one(pool, 'select email, time_zone, exam, track, birth_year, created_at from users where id = $1', [userId]);
   if (!user) throw new ApiFail('unauthorized');
   const all = (sql: string) => rows(pool, sql, [userId]);
   const [questions, attempts, guardians, consents, insights, pdfs, subscriptions, usage] = await Promise.all([
@@ -13,7 +13,7 @@ export async function exportZip(userId: string): Promise<ReadableStream<Uint8Arr
     all('select question_id, answer, correct, at from attempts where user_id = $1 order by at'),
     all('select guardian_email, text_version, requested_at, approved_at, revoked_at from guardian_consents where user_id = $1 order by requested_at'),
     all('select text_version, granted_at, revoked_at from ai_consents where user_id = $1 order by granted_at'),
-    all('select week_start, locale, sentence, subjects, created_at from insights where user_id = $1 order by week_start'),
+    all('select week_start, sentence, subjects, created_at from insights where user_id = $1 order by week_start'),
     all('select question_ids, status, created_at, emailed_at from pdf_jobs where user_id = $1 order by created_at'),
     all('select product_id, expires_at, revoked_at, auto_renew from subscriptions where user_id = $1'),
     all('select kind, at from usage_events where user_id = $1 order by at'),

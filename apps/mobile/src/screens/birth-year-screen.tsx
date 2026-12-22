@@ -4,21 +4,20 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BackLink, Button } from '@/components/buttons';
 import { ErrorText } from '@/components/field';
 import { ChoiceRow } from '@/components/rows';
-import { Head, Lead, Txt } from '@/components/txt';
+import { Head, Lead } from '@/components/txt';
 import { api } from '@/data/api';
 import { setMe, signOut, useMe } from '@/data/session';
 import { useAction } from '@/hooks/use-action';
-import { useT } from '@/i18n';
+import { t } from '@/i18n';
 import { C, EDGE } from '@/theme';
 
 const NOW = new Date().getFullYear();
-const YEARS = Array.from({ length: 63 }, (_, i) => NOW - 70 + i);
+const YEARS = Array.from({ length: 63 }, (_, i) => NOW - 8 - i);
 const ROW = 58;
-/** Liste, sınava girenlerin çoğunun doğum yılını gösterecek yerden açılır. */
-const FIRST_SHOWN = YEARS.indexOf(NOW - 20);
+/** Liste, LGS'ye girenlerin en küçüğünden başlar; daha küçükler yukarıda. */
+const FIRST_SHOWN = YEARS.indexOf(NOW - 13);
 
 export function BirthYearScreen({ onDone }: { onDone: () => void }) {
-  const { t } = useT();
   const me = useMe();
   const insets = useSafeAreaInsets();
   const [year, setYear] = useState(me?.birthYear ?? null);
@@ -39,7 +38,7 @@ export function BirthYearScreen({ onDone }: { onDone: () => void }) {
       <ScrollView style={styles.list} contentOffset={{ x: 0, y: ROW * FIRST_SHOWN }} accessibilityRole="radiogroup">
         {YEARS.map((y, i) => (
           <ChoiceRow key={y} index={i} height={ROW} dot={26} selected={y === year} onPress={() => setYear(y)} label={`${y}`}>
-            <Txt size={18} weight={600}>{y}</Txt>
+            <Head size={23} accessibilityRole="text">{y}</Head>
           </ChoiceRow>
         ))}
       </ScrollView>
@@ -56,6 +55,6 @@ const styles = StyleSheet.create({
   pad: { paddingHorizontal: EDGE },
   title: { marginTop: 4 },
   body: { marginTop: 14 },
-  list: { flex: 1, marginTop: 26, borderTopWidth: 1, borderBottomWidth: 1, borderColor: C.pinkLine },
+  list: { flex: 1, marginTop: 22, borderTopWidth: 1, borderBottomWidth: 1, borderColor: C.pinkLine },
   footer: { paddingTop: 20, gap: 10 },
 });

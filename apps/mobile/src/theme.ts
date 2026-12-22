@@ -11,7 +11,25 @@ export const C = {
   yellow: '#FFE55A',
   white: '#FFFFFF',
   photo: '#DAD7D0',
-  shade: 'rgba(16,22,48,0.55)',
+  shade: 'rgba(16,22,48,0.58)',
+  shadeDeep: 'rgba(16,22,48,0.62)',
+  /** Kameranın üstündeki düğmeler. */
+  glass: 'rgba(22,32,74,0.82)',
+  ring: '#4A5688',
+  /** Sorunun üstünde durduğu kâğıt. */
+  paper: '#F7F5F0',
+  paperLine: '#E2DDD0',
+  /** Yüklenirken yazıların yerini tutan çubuk. */
+  bone: '#E9ECF5',
+  off: '#E3E7F2',
+  tabOn: '#E6EBFD',
+  tabFill: '#C6D0FA',
+  /** Yanlış cevabın kartı ve seçili hafta. */
+  pinkDeep: '#FBDDE3',
+  /** Sırası gelmemiş yuvarlak. */
+  faint: '#A9B1CC',
+  halo: '#D5DDFB',
+  blueLine: '#5A72E6',
 } as const;
 
 /** Ekran kenar boşluğu. Pembe bantlar kenardan kenara uzansın diye eksi kenar boşluğu olarak da kullanılır. */

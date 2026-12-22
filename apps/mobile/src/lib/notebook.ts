@@ -50,3 +50,7 @@ export function subjectHint(subject: SubjectSummary): { topic: string; total: nu
   if (!first || first.n < 2 || first.n * 2 < top.open) return null;
   return { topic: top.path.topic.name, total: top.open, reason: first.reason, n: first.n };
 }
+
+/** İçgörü tablosundaki bir yuvarlağın soruları: dersi ve nedeni aynı olan açık sorular. */
+export const inCell = (questions: Question[], subjectId: string, reason: string) =>
+  activeOnes(questions).filter((q) => !q.filled && q.reason === reason && findTopic(q.topicId)?.subject.id === subjectId);

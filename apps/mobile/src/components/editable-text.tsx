@@ -1,7 +1,7 @@
 import { hasMath, type MathSvg } from '@telafi/shared';
 import { type ComponentRef, useRef, useState } from 'react';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
-import { useT } from '@/i18n';
+import { t } from '@/i18n';
 import { plain } from '@/lib/plain';
 import { C, FONT } from '@/theme';
 import { TextLink } from './buttons';
@@ -12,7 +12,6 @@ type Props = { label: string; value: string; math: Record<string, MathSvg>; size
 
 /** Çizilmiş metin; dokununca ham hali açılır. Bitince formüller yeniden çizilir. */
 export function EditableText({ label, value, math, size, placeholder, width, onChange, onDone }: Props) {
-  const { t } = useT();
   const [editing, setEditing] = useState(false);
   const input = useRef<ComponentRef<typeof TextInput>>(null);
   if (editing)

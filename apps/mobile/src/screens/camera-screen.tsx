@@ -1,147 +1,210 @@
-import { CameraView, useCameraPermissions } from 'expo-camera';
+import { useCameraPermissions } from 'expo-camera';
 import { Image } from 'expo-image';
 import { launchImageLibraryAsync } from 'expo-image-picker';
-import { useIsFocused, useRouter } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Linking, Pressable, StyleSheet, View } from 'react-native';
+import { useFocusEffect, useIsFocused, useRouter } from 'expo-router';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Button, LinkButton, RoundButton } from '@/components/buttons';
-import { CropFrame } from '@/components/crop-frame';
+import { RoundButton } from '@/components/buttons';
+import { CropFrame, FoundFrame } from '@/components/crop-frame';
+import { Cropper } from '@/components/cropper';
 import { Icon } from '@/components/icon';
-import { Head, Lead, Txt } from '@/components/txt';
-import { cropPhoto, discard } from '@/data/photos';
+import { LiveCamera, type LiveCameraRef } from '@/components/live-camera';
+import { buzz, Enter, useMotion, WaitDots } from '@/components/motion';
+import { Shutter } from '@/components/shutter';
+import { Txt } from '@/components/txt';
+import { kv } from '@/data/db';
 import { useNotebook } from '@/data/notebook';
-import { addPhoto, useQueue } from '@/data/queue';
-import { useT } from '@/i18n';
-import { type Rect, shownRect } from '@/lib/crop';
+import { cropPhoto, discard, keepFull } from '@/data/photos';
+import { addPhoto, queueFile, useQueue } from '@/data/queue';
+import { getMe } from '@/data/session';
+import { t } from '@/i18n';
+import type { Rect, Size } from '@/lib/crop';
+import { findQuestion, markTaken, start, step, type TextLine, toScreen, type Watch } from '@/lib/find-question';
 import { unfinished } from '@/lib/notebook';
 import { C, EDGE } from '@/theme';
+import { CameraDenied } from './camera-denied';
 
-type Size = { w: number; h: number };
 type Picked = Size & { uri: string };
 const INSET = 22;
-const TOP_BAR = 56;
+/** Bulunan yazının çevresinde bırakılan pay. */
+const AROUND = 12;
 
-/** Tasarımdaki çerçeve: genişliğin tamamı, ortanın biraz üstünde. */
-const startFrame = ({ w, h }: Size): Rect => {
-  const height = Math.min(206, h * 0.4);
-  return { x: INSET, y: h * 0.34, w: w - INSET * 2, h: height };
+/** Soru bulunamayınca duran beyaz çerçeve: genişliğin tamamı, ortanın biraz üstünde. */
+const startFrame = ({ w, h }: Size): Rect => ({ x: INSET, y: h * 0.34, w: w - INSET * 2, h: Math.min(206, h * 0.4) });
+const around = (r: Rect, { w, h }: Size): Rect => {
+  const [x, y] = [Math.max(6, r.x * w - AROUND), Math.max(6, r.y * h - AROUND)];
+  return { x, y, w: Math.min(w - 6, (r.x + r.w) * w + AROUND) - x, h: Math.min(h - 6, (r.y + r.h) * h + AROUND) - y };
 };
+/** LGS dört, diğer sınavlar beş şıklı. Son şık görünmeden soru bulunmuş sayılmaz. */
+const optionCount = () => (getMe()?.exam === 'LGS' ? 4 : 5);
 
 export function CameraScreen() {
   const router = useRouter();
-  const { t } = useT();
   const insets = useSafeAreaInsets();
   const focused = useIsFocused();
-  const camera = useRef<CameraView>(null);
+  const camera = useRef<LiveCameraRef>(null);
   const [permission, ask] = useCameraPermissions();
   const [area, setArea] = useState<Size | null>(null);
   const [frame, setFrame] = useState<Rect | null>(null);
   const [picked, setPicked] = useState<Picked | null>(null);
+  const [auto, setAuto] = useState(() => kv.get('autoShoot') ?? true);
   const [flash, setFlash] = useState(false);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
-  const waiting = useQueue().length + unfinished(useNotebook().questions).length;
+  const [shots, setShots] = useState(0);
+  const watch = useRef<Watch>(start);
+  const [seen, setSeen] = useState<Watch>(start);
+  const look = (next: Watch) => {
+    const old = watch.current;
+    watch.current = next;
+    if (old.since !== next.since || old.taken !== next.taken || old.found?.rect !== next.found?.rect) setSeen(next);
+  };
 
   useEffect(() => { if (permission && !permission.granted && permission.canAskAgain) void ask(); }, [permission, ask]);
-  const denied = !!permission && !permission.granted && !permission.canAskAgain && !picked;
+  // Ekrandan çıkınca bulunan soru unutulur; çekilmiş sorunun kendisi değil, yoksa dönünce bir daha çekilirdi.
+  useFocusEffect(useCallback(() => () => { watch.current = { ...start, shot: watch.current.shot }; setSeen(watch.current); }, []));
 
   const pick = async () => {
     const r = await launchImageLibraryAsync({ mediaTypes: ['images'], quality: 1, exif: false }).catch(() => null);
     const a = r?.assets?.[0];
     if (!a) return;
-    const p = { uri: a.uri, w: a.width, h: a.height };
-    setPicked(p);
     setFailed(false);
-    if (area) setFrame(shownRect(area, p, 'contain'));
+    setPicked({ uri: a.uri, w: a.width, h: a.height });
   };
-  const close = () => {
-    if (!picked) return router.back();
-    discard(picked.uri);
-    setPicked(null);
-    if (area) setFrame(startFrame(area));
-  };
-  const take = async () => {
-    if (busy || !area || !frame) return;
+  /** Fotoğrafı keser, sıraya koyar ve okunuşunu gösterir. Okuma sürerken geri dönüp sıradaki çekilebilir. */
+  const use = async (photo: () => Promise<string>, view: Size, rect: Rect, fit: 'cover' | 'contain') => {
+    if (busy) return;
     setBusy(true);
     setFailed(false);
     try {
-      const uri = picked ? picked.uri : (await camera.current!.takePictureAsync({ quality: 1, exif: false }))!.uri;
-      const id = await addPhoto(await cropPhoto(uri, area, frame, picked ? 'contain' : 'cover'));
+      const cut = await cropPhoto(await photo(), view, rect, fit);
+      const id = await addPhoto(cut.uri);
+      keepFull(id, cut.full);
       router.push({ pathname: '/capture/[id]', params: { id } });
       setPicked(null);
-      setFrame(startFrame(area));
+      setFrame(area && startFrame(area));
     } catch {
       setFailed(true);
     } finally {
       setBusy(false);
     }
   };
+  const shoot = () => {
+    if (!area || !frame || busy) return;
+    const rect = watch.current.found ? around(watch.current.found.rect, area) : frame;
+    look(markTaken(watch.current));
+    setShots(shots + 1);
+    buzz.light();
+    void use(() => camera.current!.take(), area, rect, 'cover');
+  };
+  const onLines = (lines: TextLine[], image: Size) => {
+    if (!area || busy) return;
+    const next = step(watch.current, findQuestion(toScreen(lines, image, area), optionCount()), Date.now(), auto);
+    // Çekilecek karede soru henüz çekilmiş sayılmaz; onu `shoot` yapar.
+    if (next.shoot) shoot();
+    else look(next);
+  };
+  const toggle = () => { kv.set('autoShoot', !auto); setAuto(!auto); };
 
-  if (denied)
+  if (picked)
     return (
-      <View style={[styles.denied, { paddingTop: insets.top + 5, paddingBottom: Math.max(insets.bottom, 20) + 4 }]}>
-        <RoundButton label={t('close')} onPress={() => router.back()}><Icon name="close" color={C.white} /></RoundButton>
-        <Head style={styles.deniedTitle}>{t('camera.denied.title')}</Head>
-        <Lead>{t('camera.denied.body')}</Lead>
-        <View style={styles.deniedActions}>
-          <Button label={t('camera.settings')} onPress={() => void Linking.openSettings()} />
-          <LinkButton label={t('camera.pick')} onPress={() => void pick()} />
-        </View>
-      </View>
+      <Cropper
+        uri={picked.uri} size={picked} busy={busy} error={failed ? t('camera.failed') : null} onBack={() => { discard(picked.uri); setPicked(null); }}
+        onUse={(view, rect) => void use(async () => picked.uri, view, rect, 'contain')}
+      />
     );
+  if (permission && !permission.granted && !permission.canAskAgain) return <CameraDenied onBack={() => router.back()} onPick={() => void pick()} />;
 
-  const bounds = area && (picked ? shownRect(area, picked, 'contain') : { x: 8, y: insets.top + 60, w: area.w - 16, h: area.h - insets.top - 120 });
+  const found = area && seen.found ? around(seen.found.rect, area) : null;
+  const shown = found ?? frame;
+  const status = failed ? 'camera.failed' : !found ? 'camera.hint' : seen.taken ? 'camera.found.taken' : auto ? 'camera.found.hold' : 'camera.found.press';
   return (
     <View style={styles.fill}>
-      <View
-        // Uzun fotoğrafta üst köşeler durum çubuğunun ve kapat düğmesinin altında kalmasın.
-        style={[styles.fill, !!picked && { marginTop: insets.top + TOP_BAR }]}
-        onLayout={({ nativeEvent: { layout } }) => {
-          const size = { w: layout.width, h: layout.height };
-          setArea(size);
-          setFrame(picked ? shownRect(size, picked, 'contain') : startFrame(size));
-        }}
-      >
-        {picked ? <Image source={{ uri: picked.uri }} style={StyleSheet.absoluteFill} contentFit="contain" accessibilityLabel={t('review.photo')} />
-          : permission?.granted && <CameraView ref={camera} style={StyleSheet.absoluteFill} facing="back" active={focused} flash={flash ? 'on' : 'off'} onMountError={() => setFailed(true)} />}
-        {frame && bounds && <CropFrame rect={frame} bounds={bounds} onChange={setFrame} />}
-        {frame && area && (
-          <View pointerEvents="none" style={[styles.hint, { top: Math.min(frame.y + frame.h + 18, area.h - 60) }]}>
-            <View style={styles.pill}><Txt weight={600} color={C.white} center>{failed ? t('camera.failed') : t(picked ? 'camera.hint.photo' : 'camera.hint')}</Txt></View>
+      <View style={styles.fill} onLayout={({ nativeEvent: { layout } }) => { const size = { w: layout.width, h: layout.height }; setArea(size); setFrame(startFrame(size)); }}>
+        {permission?.granted && <LiveCamera ref={camera} active={focused} reading={focused && !busy} flash={flash} onLines={onLines} onFail={() => setFailed(true)} />}
+        {found ? <FoundFrame rect={found} /> : frame && area && <CropFrame kind="guide" rect={frame} bounds={{ x: 8, y: insets.top + 60, w: area.w - 16, h: area.h - insets.top - 120 }} onChange={setFrame} />}
+        {shown && area && (
+          <View pointerEvents="none" accessibilityLiveRegion="polite" style={[styles.status, { top: Math.min(shown.y + shown.h + 24, area.h - 60) }]}>
+            <Enter key={found && !failed ? 'var' : 'yok'} y={10} duration={350} delay={found ? 450 : 0} style={[styles.pill, found && !failed ? styles.pillFound : styles.pillIdle]}>
+              <Txt weight={found && !failed ? 700 : 600} color={found && !failed ? C.ink : C.white} center>{t(status)}</Txt>
+            </Enter>
           </View>
         )}
-      </View>
-      <View style={[styles.top, { top: insets.top + 1 }]}>
-        <RoundButton label={t('close')} onPress={close}><Icon name="close" color={C.white} /></RoundButton>
-        {!picked && <RoundButton label={t(flash ? 'camera.flash.off' : 'camera.flash.on')} selected={flash} onPress={() => setFlash(!flash)}><Icon name="flash" color={flash ? C.yellow : C.white} /></RoundButton>}
-      </View>
-      <View style={[styles.bar, { paddingBottom: Math.max(insets.bottom, 16) }]}>
-        <View style={styles.side}><LinkButton label={t('camera.gallery')} color={C.white} onPress={() => void pick()} style={styles.sideButton} /></View>
-        <Pressable accessibilityRole="button" accessibilityLabel={t(picked ? 'camera.use' : 'camera.shoot')} accessibilityState={{ busy }} disabled={busy} onPress={() => void take()} style={({ pressed }) => [styles.shutter, pressed && styles.pressed]}>
-          <View style={styles.shutterFill}>{busy ? <ActivityIndicator color={C.ink} /> : picked ? <Icon name="check" size={36} width={3} /> : null}</View>
-        </Pressable>
-        <View style={[styles.side, styles.end]}>
-          {waiting > 0 && <LinkButton label={t('camera.queue', { n: waiting })} color={C.white} onPress={() => router.push('/queue')} style={styles.sideButton} />}
+        <View style={[styles.top, { top: insets.top + 3 }]}>
+          <RoundButton label={t('close')} onPress={() => router.back()}><Icon name="close" color={C.white} /></RoundButton>
+          <Pressable accessibilityRole="switch" accessibilityState={{ checked: auto }} accessibilityLabel={t('camera.auto.on')} onPress={toggle} style={({ pressed }) => [styles.auto, pressed && styles.pressed]}>
+            <View style={[styles.dot, auto && styles.dotOn]} />
+            <Txt size={15} weight={600} color={C.white} style={styles.shrink}>{t(auto ? 'camera.auto.on' : 'camera.auto.off')}</Txt>
+          </Pressable>
+          <RoundButton label={t(flash ? 'camera.flash.off' : 'camera.flash.on')} selected={flash} onPress={() => setFlash(!flash)}><Icon name="flash" color={flash ? C.yellow : C.white} /></RoundButton>
         </View>
       </View>
+      <View style={[styles.bar, { paddingBottom: Math.max(insets.bottom, 16) }]}>
+        <Pressable accessibilityRole="button" accessibilityLabel={t('camera.pick')} onPress={() => void pick()} style={({ pressed }) => [styles.side, styles.start, pressed && styles.pressed]}>
+          <Sheet />
+          <Txt size={14} weight={600} color={C.white} maxFontSizeMultiplier={1.3}>{t('camera.gallery')}</Txt>
+        </Pressable>
+        <Shutter label={t('camera.shoot')} busy={busy} filling={auto && !!found && !seen.taken && !busy} onPress={shoot}>{busy && <WaitDots color={C.ink} size={8} gap={5} />}</Shutter>
+        <Waiting onPress={() => router.push('/queue')} />
+      </View>
+      {shots > 0 && <Flash key={shots} />}
     </View>
   );
 }
 
+/** Kâğıt simgesi: birkaç yazı satırı. */
+const Sheet = () => <View style={styles.paper}>{[0, 1, 2, 3].map((i) => <View key={i} style={[styles.ink, i === 3 && styles.short]} />)}</View>;
+
+/** Çekilip deftere girmemiş sorular: en son çekilenin küçük resmi ve sayısı. */
+function Waiting({ onPress }: { onPress: () => void }) {
+  const queue = useQueue();
+  const open = unfinished(useNotebook().questions);
+  const n = queue.length + open.length;
+  if (!n) return <View style={styles.side} />;
+  const last = queue.at(-1);
+  const newest = open.reduce<(typeof open)[number] | undefined>((a, b) => (a && a.createdAt > b.createdAt ? a : b), undefined);
+  const image = last ? { uri: queueFile(last).uri } : newest?.photoUrl ? { uri: newest.photoUrl, cacheKey: `foto-${newest.id}` } : null;
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={t('camera.queue', { n })} onPress={onPress} style={({ pressed }) => [styles.side, styles.end, pressed && styles.pressed]}>
+      <View>
+        <View style={[styles.paper, styles.under]} />
+        {image ? <Image source={image} style={[styles.paper, styles.thumb]} contentFit="cover" cachePolicy="disk" /> : <Sheet />}
+        <View style={styles.count}><Txt size={14} weight={700} maxFontSizeMultiplier={1.2}>{n}</Txt></View>
+      </View>
+      <Txt size={14} weight={600} color={C.white} maxFontSizeMultiplier={1.3}>{t('camera.queue.short')}</Txt>
+    </Pressable>
+  );
+}
+
+const FADE = { '0%': { opacity: 1 }, '100%': { opacity: 0 } };
+function Flash() {
+  const motion = useMotion();
+  if (!motion) return null;
+  return <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: C.white, animationName: FADE, animationDuration: 450, animationTimingFunction: 'ease-out', animationFillMode: 'forwards' }]} />;
+}
+
 const styles = StyleSheet.create({
   fill: { flex: 1, backgroundColor: C.ink },
-  top: { position: 'absolute', left: EDGE, right: EDGE, flexDirection: 'row', justifyContent: 'space-between' },
-  hint: { position: 'absolute', left: EDGE, right: EDGE, alignItems: 'center' },
-  pill: { paddingHorizontal: 18, paddingVertical: 10, borderRadius: 22, backgroundColor: C.ink },
-  bar: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingTop: 20, paddingHorizontal: 16, backgroundColor: C.ink },
-  side: { flex: 1, alignItems: 'flex-start' },
+  top: { position: 'absolute', left: EDGE, right: EDGE, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
+  auto: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 46, flexShrink: 1, paddingStart: 14, paddingEnd: 18, borderRadius: 23, backgroundColor: C.glass },
+  dot: { width: 14, height: 14, borderRadius: 7, borderWidth: 2, borderColor: C.yellow },
+  dotOn: { backgroundColor: C.yellow },
+  shrink: { flexShrink: 1 },
+  status: { position: 'absolute', left: EDGE, right: EDGE, alignItems: 'center' },
+  pill: { paddingHorizontal: 18, paddingVertical: 11, borderRadius: 22 },
+  pillFound: { backgroundColor: C.yellow },
+  pillIdle: { backgroundColor: C.ink },
+  bar: { flexDirection: 'row', alignItems: 'flex-end', paddingTop: 36, paddingHorizontal: 28, backgroundColor: C.ink },
+  side: { flex: 1, gap: 8 },
+  start: { alignItems: 'flex-start' },
   end: { alignItems: 'flex-end' },
-  sideButton: { paddingHorizontal: 12 },
-  shutter: { width: 84, height: 84, borderRadius: 42, borderWidth: 5, borderColor: C.white, padding: 6 },
-  shutterFill: { flex: 1, borderRadius: 36, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center' },
+  paper: { width: 52, height: 52, justifyContent: 'center', gap: 4, padding: 8, borderRadius: 10, backgroundColor: C.paper },
+  ink: { height: 3, backgroundColor: '#6E6A61' },
+  short: { width: '60%' },
+  under: { position: 'absolute', opacity: 0.6, transform: [{ rotate: '9deg' }] },
+  thumb: { padding: 0 },
+  count: { position: 'absolute', end: -9, top: -9, minWidth: 24, height: 24, paddingHorizontal: 6, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: C.yellow },
   pressed: { opacity: 0.7 },
-  denied: { flex: 1, backgroundColor: C.white, paddingHorizontal: EDGE },
-  deniedTitle: { marginTop: 28, marginBottom: 14 },
-  deniedActions: { marginTop: 'auto', gap: 6 },
 });

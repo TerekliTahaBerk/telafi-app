@@ -42,7 +42,7 @@ export const RichText = memo(function RichText({ text, math, size = 20, leading 
 
   if (!hasSvg)
     return (
-      <View style={[styles.ltr, style]}>
+      <View style={style}>
         {marked && <MarkLines lines={lines} size={em} />}
         <Text maxFontSizeMultiplier={MAX_SCALE} style={font} onTextLayout={marked ? (e) => setLines(e.nativeEvent.lines) : undefined}>{withoutMarks(text)}</Text>
       </View>
@@ -60,7 +60,7 @@ export const RichText = memo(function RichText({ text, math, size = 20, leading 
     );
   };
   return (
-    <View accessible accessibilityRole="text" accessibilityLabel={plain(text)} style={[styles.ltr, styles.flow, { columnGap: em * 0.25, rowGap: em * 0.12 }, marked && styles.padded, style]}>
+    <View accessible accessibilityRole="text" accessibilityLabel={plain(text)} style={[styles.flow, { columnGap: em * 0.25, rowGap: em * 0.12 }, marked && styles.padded, style]}>
       {marked && <MarkLines lines={lines} />}
       {flow.map((x, i) => ('break' in x ? <View key={i} style={styles.break} /> : <View key={i} style={styles.word} onLayout={marked ? measure(i) : undefined}>{x.word.map(atom)}</View>))}
     </View>
@@ -72,11 +72,10 @@ const withoutMarks = (text: string) => text.split('\n').map(plain).join('\n');
 
 /** Liste satırında soru tek satıra iner. */
 export function QuestionLine({ text }: { text: string }) {
-  return <View style={styles.ltr}><Text numberOfLines={1} maxFontSizeMultiplier={MAX_SCALE} style={[styles.text, { fontFamily: FONT.question, fontSize: 17, color: C.ink }]}>{plain(text)}</Text></View>;
+  return <View><Text numberOfLines={1} maxFontSizeMultiplier={MAX_SCALE} style={[styles.text, { fontFamily: FONT.question, fontSize: 17, color: C.ink }]}>{plain(text)}</Text></View>;
 }
 
 const styles = StyleSheet.create({
-  ltr: { direction: 'ltr' },
   text: { textAlign: 'left', writingDirection: 'ltr' },
   flow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline' },
   word: { flexDirection: 'row', alignItems: 'baseline', flexShrink: 1 },

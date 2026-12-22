@@ -11,17 +11,14 @@ import { manageSubscription } from '@/data/purchases';
 import { useQueue } from '@/data/queue';
 import { useReminder } from '@/data/reminders';
 import { signOut, useMe } from '@/data/session';
-import { usePhrases } from '@/hooks/use-phrases';
-import { useT } from '@/i18n';
+import { phrases } from '@/i18n/phrases';
+import { t } from '@/i18n';
 import { clock } from '@/lib/dates';
-import { LANGUAGE_NAMES } from '@/lib/languages';
 import { C, EDGE } from '@/theme';
 
 export function AccountScreen() {
   const router = useRouter();
-  const { t, locale } = useT();
   const me = useMe();
-  const phrases = usePhrases();
   const reminder = useReminder();
   const unsent = useQueue().length + useNotebook().pending.length;
   const [leaving, setLeaving] = useState(false);
@@ -50,13 +47,12 @@ export function AccountScreen() {
       </Bleed>
       <View style={styles.rows}>
         <SettingRow label={t('account.exam')} value={phrases.exam(me)} onPress={() => router.push('/exam')} />
-        <SettingRow label={t('account.reminder')} value={reminder === 'off' ? t('account.off') : t('account.reminder.at', { time: clock(reminder.hour, reminder.minute, locale) })} onPress={() => router.push('/reminder')} />
+        <SettingRow label={t('account.reminder')} value={reminder === 'off' ? t('account.off') : t('account.reminder.at', { time: clock(reminder.hour, reminder.minute) })} onPress={() => router.push('/reminder')} />
         <SettingRow label={t('account.pdf')} value={me.email} />
         {guardian !== 'not_needed' && <SettingRow label={t('account.guardian')} value={t(`account.guardian.${guardian}`)} onPress={() => router.push('/guardian-status')} />}
         <SettingRow label={t('account.ai')} value={t(me.aiConsent ? 'account.on' : 'account.off')} onPress={() => router.push({ pathname: '/ai-consent', params: { from: 'account' } })} />
-        <SettingRow label={t('account.language')} value={LANGUAGE_NAMES[locale]} onPress={() => router.push('/language')} />
         <SettingRow label={t('account.data')} onPress={() => router.push('/data')} />
-        <SettingRow label={t('account.help')} onPress={() => void openBrowserAsync(pageUrl('support', locale))} />
+        <SettingRow label={t('account.help')} onPress={() => void openBrowserAsync(pageUrl('support'))} />
         <SettingRow label={t('account.signout')} onPress={leaving ? undefined : leave} />
         <SettingRow label={t('account.delete')} danger onPress={() => router.push('/delete-account')} />
       </View>

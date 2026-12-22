@@ -13,14 +13,14 @@ setEnqueue(async (name, data) => { jobs.push({ name, data }); });
 
 /** Modele giden her istek buraya düşer; testte gerçek model çağrılmaz. */
 export const asked: ModelRequest[] = [];
-export const model = { reply: (_: ModelRequest): Partial<ModelReply> => ({ output: goodRead }) };
+export const model: { reply: (r: ModelRequest) => Partial<ModelReply> | Promise<Partial<ModelReply>> } = { reply: () => ({ output: goodRead }) };
 setModel(async (r) => {
   asked.push(r);
-  return { stop: 'end_turn', output: undefined, usage: { input: 3000, output: 400, cacheRead: 0, cacheWrite: 0 }, ...model.reply(r) };
+  return { stop: 'end_turn', output: undefined, usage: { input: 3000, output: 400, cacheRead: 0, cacheWrite: 0 }, ...(await model.reply(r)) };
 });
 export const goodRead = {
   status: 'ok', topicId: 'tyt-matematik-problemler', text: 'Bir sayının $\\frac{3}{4}$ katı 12 ise bu sayı kaçtır?',
-  options: ['12', '14', '16', '18', '20'].map((text, i) => ({ letter: 'ABCDE'[i], text })), figure: null, confidence: 0.96,
+  options: ['12', '14', '16', '18', '20'].map((text, i) => ({ letter: 'ABCDE'[i], text })), figure: null, confidence: 0.96, missing: [] as string[], unsure: [] as string[],
 };
 export const goodConfirm = {
   exam: 'YKS', topicId: goodRead.topicId, text: goodRead.text, options: goodRead.options, yourAnswer: 'A', correctAnswer: 'C', reason: 'islem', note: '',
@@ -41,8 +41,8 @@ export const lastCode = (to: string) => mails.findLast((m) => m.to === to)!.text
 export const lastLink = (to: string) => new URL(mails.findLast((m) => m.to === to)!.text.match(/https?:\S+/)![0]).pathname;
 
 export async function signIn(email: string, patch?: Record<string, unknown>) {
-  await call('POST', '/v1/auth/code', { json: { email, locale: 'tr' } });
-  const r = await call('POST', '/v1/auth/verify', { json: { email, code: lastCode(email), locale: 'tr', timeZone: 'Europe/Istanbul' } });
+  await call('POST', '/v1/auth/code', { json: { email } });
+  const r = await call('POST', '/v1/auth/verify', { json: { email, code: lastCode(email), timeZone: 'Europe/Istanbul' } });
   if (patch) await call('PATCH', '/v1/me', { token: r.json.token, json: patch });
   return { token: r.json.token as string, id: r.json.me.id as string };
 }
@@ -60,6 +60,11 @@ export async function upload(token: string, clientId = crypto.randomUUID(), body
   f.set('clientId', clientId);
   f.set('photo', new File([new Uint8Array(body ?? (await photo()))], 'soru.jpg', { type: 'image/jpeg' }));
   return call('POST', '/v1/questions', { token, multipart: f });
+}
+export async function replacePhoto(token: string, id: string, body?: Buffer) {
+  const f = new FormData();
+  f.set('photo', new File([new Uint8Array(body ?? (await photo()))], 'soru.jpg', { type: 'image/jpeg' }));
+  return call('POST', `/v1/questions/${id}/photo`, { token, multipart: f });
 }
 /** Yükler, okur, onaylar: defterde duran bir soru. */
 export async function addQuestion(token: string, confirm: Record<string, unknown> = {}) {

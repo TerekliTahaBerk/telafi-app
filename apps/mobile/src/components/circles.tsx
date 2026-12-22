@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { useT } from '@/i18n';
+import { t } from '@/i18n';
 import { C } from '@/theme';
 import { Txt } from './txt';
 
@@ -14,7 +14,6 @@ export function Dot({ size, tone, border = 2 }: { size: number; tone: Tone; bord
 
 /** Bir yuvarlak bir soru: önce dolular, sonra açıklar. Çok uzun konularda kalan sayı yazılır. */
 export function Circles({ filled, open, size = 17, gap = 6, max = 30 }: { filled: number; open: number; size?: number; gap?: number; max?: number }) {
-  const { t } = useT();
   const total = filled + open;
   // Sınır aşılınca dolu ve açık oranı korunur.
   const shown = Math.min(total, max);

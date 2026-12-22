@@ -1,4 +1,4 @@
-import { AI_CONSENT_VERSION, GUARDIAN_VERSION, LIMITS, type Locale, type Me } from '@telafi/shared';
+import { AI_CONSENT_VERSION, GUARDIAN_VERSION, LIMITS, type Me } from '@telafi/shared';
 import { access } from './access.ts';
 import { hash, newToken } from './crypto.ts';
 import { type Db, lockUser, one, pool, tx } from './db.ts';
@@ -27,7 +27,7 @@ export async function me(db: Db, userId: string): Promise<Me> {
       to_char(date_trunc('month', now() at time zone 'Europe/Istanbul') + interval '1 month', 'YYYY-MM-DD') as resets
     from usage_events where user_id = $1 and at >= ${MONTH_START}`, [userId])];
   return {
-    id: u.id, email: u.email, locale: u.locale, exam: u.exam, track: u.track, birthYear: u.birth_year,
+    id: u.id, email: u.email, exam: u.exam, track: u.track, birthYear: u.birth_year,
     isMinor: a.minor, guardian: a.guardian, aiConsent: a.aiConsent,
     plan: p.plan, planUntil: p.until?.toISOString() ?? null, planAutoRenew: p.autoRenew, appAccountToken: u.app_account_token,
     usage: { questions: usage!.q, questionLimit: LIMITS[p.plan].questionsPerMonth, pdfs: usage!.p, pdfLimit: LIMITS[p.plan].pdfPerMonth, resetsOn: usage!.resets },
@@ -35,7 +35,7 @@ export async function me(db: Db, userId: string): Promise<Me> {
 }
 
 export async function requestGuardian(userId: string, email: string) {
-  const u = await one<{ email: string; locale: Locale }>(pool, 'select email, locale from users where id = $1', [userId]);
+  const u = await one<{ email: string }>(pool, 'select email from users where id = $1', [userId]);
   if (!u) throw new ApiFail('unauthorized');
   if (u.email === email) throw new ApiFail('guardian_same_email');
   const a = await access(pool, userId);
@@ -50,7 +50,7 @@ export async function requestGuardian(userId: string, email: string) {
     return r!.id as string;
   });
   try {
-    await sendMail(guardianMail(email, u.email, `${env.PUBLIC_URL}/veli/${token}`, u.locale));
+    await sendMail(guardianMail(email, u.email, `${env.PUBLIC_URL}/veli/${token}`));
   } catch (e) {
     await pool.query('delete from guardian_consents where id = $1', [id]);
     throw e;

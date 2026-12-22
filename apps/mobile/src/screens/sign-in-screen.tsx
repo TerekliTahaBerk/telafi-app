@@ -9,12 +9,11 @@ import { Screen } from '@/components/screen';
 import { Head, Lead, Txt } from '@/components/txt';
 import { api, pageUrl } from '@/data/api';
 import { useAction } from '@/hooks/use-action';
-import { useT } from '@/i18n';
+import { t } from '@/i18n';
 import { C } from '@/theme';
 
 export function SignInScreen() {
   const router = useRouter();
-  const { t, locale } = useT();
   const [email, setEmail] = useState('');
   const [invalid, setInvalid] = useState(false);
   const { run, busy, error } = useAction();
@@ -24,13 +23,13 @@ export function SignInScreen() {
     setInvalid(!parsed.success);
     if (!parsed.success) return;
     void run(async () => {
-      await api.sendCode(parsed.data, locale);
+      await api.sendCode(parsed.data);
       router.push({ pathname: '/code', params: { email: parsed.data } });
     });
   };
 
   const link = (page: 'terms' | 'notice') => (
-    <Text key={page} accessibilityRole="link" style={styles.link} onPress={() => void openBrowserAsync(pageUrl(page, locale))}>{t(`signin.legal.${page}`)}</Text>
+    <Text key={page} accessibilityRole="link" style={styles.link} onPress={() => void openBrowserAsync(pageUrl(page))}>{t(`signin.legal.${page}`)}</Text>
   );
   const legal = t('signin.legal').split(/(\{terms\}|\{notice\})/).map((p) => (p === '{terms}' ? link('terms') : p === '{notice}' ? link('notice') : p));
 

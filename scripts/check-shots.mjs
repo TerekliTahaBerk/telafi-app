@@ -6,7 +6,7 @@ const SIZES = { '6.3': [1206, 2622], '6.9': [1320, 2868] };
 const root = new URL('../store/screenshots/', import.meta.url).pathname;
 let bad = 0;
 const fail = (m) => { bad++; console.error(m); };
-for (const lang of ['tr', 'en', 'de', 'ar', 'ru'])
+for (const lang of ['tr'])
   for (const [size, [w, h]] of Object.entries(SIZES)) {
     const dir = `${root}${lang}/${size}`;
     const files = existsSync(dir) ? readdirSync(dir).filter((f) => /\.(png|jpe?g)$/.test(f)).sort() : [];

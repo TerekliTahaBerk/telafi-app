@@ -19,14 +19,9 @@ Metinler `store/` klasöründe. `node scripts/check-store.mjs` uzunlukları, ba�
 
 Destek adresi gerçek bir iletişim bilgisi içermek zorunda. `SUPPORT_EMAIL` boşken sayfada adres görünmez. 22 Aralık 2026'da `telafi@kirmaba.resend.app` girildi, canlı sayfalarda görünüyor.
 
-## Türkiye mağazasında hangi diller görünür
+## Dil
 
-Apple'ın [dil tablosunda](https://developer.apple.com/help/app-store-connect/reference/app-information/app-store-localizations) Türkiye için iki dil var: varsayılan İngilizce (Birleşik Krallık) ve ek olarak Türkçe. Almanca, Arapça ve Rusça tabloda yok.
-
-- Türkçe metin önce girilir ve birincil dil olur.
-- `en-US.json` metni App Store Connect'te hem English (U.S.) hem English (U.K.) olarak girilmeli. Apple, iki İngilizce arasında nasıl geçiş yaptığını yazmıyor.
-- Almanca, Arapça ve Rusça metinler hazır. Apple, gösterilen dilin cihaz ayarına göre değişebileceğini söylüyor, ama Türkiye mağazasında bu dillerin görüneceğini varsayma. Asıl işe yarayacakları yer, dağıtım başka ülkelere açıldığında.
-- Uygulamanın içi mağaza dilinden bağımsızdır, beş dilde de çalışır.
+Uygulama yalnızca Türkçe (kullanıcının kararı, 22 Aralık 2026). App Store Connect'te de yalnızca Türkçe metin, abonelik adı ve görüntü bulunur. Birincil dil Türkçe olduğu için telefonu başka dilde olan da Türkçe metni görür.
 
 ## Metin sınırları
 
@@ -124,7 +119,7 @@ Başlıklar ve sıra `store/screenshots.json` içinde. Apple 1-10 görüntü ist
 - [x] `REVIEW_EMAIL` ve `REVIEW_CODE` sunucuya girildi
 - [x] `REVIEW_EMAIL` ve `REVIEW_CODE` App Store Connect'e girildi (`store/review-notes.md`)
 - [x] İnceleme hesabıyla bir kez girildi; örnek soruları sunucu kendisi ekler
-- [x] Hukuki sayfalar yayında ve beş dilde açılıyor
+- [x] Hukuki sayfalar yayında
 - [x] Yaş sınıfı ve içerik hakları girildi
 - [x] Gizlilik etiketi tamamlandı ve yayınlandı
 - [ ] Şifreleme cevabı onaylandı (derlemede "muaf olmayan şifreleme yok" yazıyor)

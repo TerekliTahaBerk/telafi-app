@@ -5,7 +5,7 @@ import { Modal, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } f
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { api } from '@/data/api';
 import { putQuestions } from '@/data/notebook';
-import { useT } from '@/i18n';
+import { t } from '@/i18n';
 import { C, EDGE } from '@/theme';
 import { RoundButton } from './buttons';
 import { Icon } from './icon';
@@ -13,7 +13,6 @@ import { Txt } from './txt';
 
 /** Sorunun fotoğrafı; dokununca büyür. Adresi kısa ömürlü olduğu için açılmazsa bir kez yenilenir, resim telefonda soru numarasıyla saklanır. */
 export function QuestionPhoto({ question, height }: { question: Question; height: number }) {
-  const { t } = useT();
   const [open, setOpen] = useState(false);
   const [failed, setFailed] = useState(false);
   const renewed = useRef(false);

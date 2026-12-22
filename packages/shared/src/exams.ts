@@ -1,4 +1,3 @@
-/** Sınav adları her dilde aynı kalır, çevrilmez. */
 export const EXAMS = ['YKS', 'LGS', 'ALES', 'KPSS'] as const;
 export type Exam = (typeof EXAMS)[number];
 
@@ -20,15 +19,3 @@ export const isTrackOf = (exam: Exam, track: string) => (TRACKS[exam] as readonl
 /** Neden yapamadın? Sıra tasarımdaki sırayla aynı. */
 export const REASONS = ['bilgi', 'islem', 'dikkat', 'sure'] as const;
 export type Reason = (typeof REASONS)[number];
-
-export const LOCALES = ['tr', 'en', 'de', 'ar', 'ru'] as const;
-export type Locale = (typeof LOCALES)[number];
-export const isRtl = (l: Locale) => l === 'ar';
-/** "de-AT" gibi bir etiketi desteklenen dile çevirir; tanımıyorsa İngilizce. */
-export function pickLocale(tags: readonly (string | null | undefined)[]): Locale {
-  for (const tag of tags) {
-    const base = tag?.toLowerCase().split(/[-_]/)[0];
-    if (base && (LOCALES as readonly string[]).includes(base)) return base as Locale;
-  }
-  return 'en';
-}

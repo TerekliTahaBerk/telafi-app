@@ -2,7 +2,7 @@ import { addDays } from '@telafi/shared';
 import { describe, expect, it } from 'vitest';
 import { deviceDay } from './dates';
 import { planReminders } from './reminder-plan';
-import { question } from './test-data';
+import { OTHER_TOPIC, question, TOPIC } from './test-data';
 
 const now = new Date(2026, 11, 22, 12, 0);
 const time = { hour: 19, minute: 0 };
@@ -15,7 +15,7 @@ describe('hatırlatma planı', () => {
   });
   it('ilk bildirim sorunun gününde, seçilen saatte', () => {
     const [first] = planReminders([question({ dueOn: '2026-12-25' }), question({ dueOn: '2026-12-26' })], time, now);
-    expect(first).toEqual({ at: new Date(2026, 11, 25, 19, 0), count: 1 });
+    expect(first).toEqual({ at: new Date(2026, 11, 25, 19, 0), count: 1, topics: [{ id: TOPIC, n: 1 }] });
   });
   it('bugünün saati geçtiyse yarından başlar', () => {
     const plan = planReminders([question({ dueOn: '2026-12-22' })], time, new Date(2026, 11, 22, 20, 0));
@@ -25,5 +25,9 @@ describe('hatırlatma planı', () => {
     const list = Array.from({ length: 60 }, (_, i) => question({ dueOn: addDays('2026-12-22', i) }));
     expect(planReminders(list, time, now).length).toBeLessThanOrEqual(40);
     expect(planReminders([question({ dueOn: '2026-12-22' })], time, now)).toHaveLength(14);
+  });
+  it('bildirimde o gün zamanı gelen konular, çok sorudan aza yazılır', () => {
+    const list = [question({ topicId: OTHER_TOPIC, dueOn: '2026-12-23' }), question({ dueOn: '2026-12-23' }), question({ dueOn: '2026-12-23' }), question({ topicId: OTHER_TOPIC, dueOn: '2026-12-30' })];
+    expect(planReminders(list, time, now)[0]!.topics).toEqual([{ id: TOPIC, n: 2 }, { id: OTHER_TOPIC, n: 1 }]);
   });
 });

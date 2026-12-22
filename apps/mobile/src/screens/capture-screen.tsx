@@ -14,14 +14,13 @@ import { useOnline } from '@/data/network';
 import { dropQuestion, putQuestions, sync, useNotebook } from '@/data/notebook';
 import { queueFile, removeFromQueue, useQueue } from '@/data/queue';
 import { useAction } from '@/hooks/use-action';
-import { type Key, useT } from '@/i18n';
+import { type Key, t } from '@/i18n';
 import { C } from '@/theme';
 import { ReviewScreen } from './review-screen';
 
 /** Çekilen fotoğrafın yüklenmesinden onaya kadar olan her hali. `id`, telefonda verilen numara ya da soru numarasıdır. */
 export function CaptureScreen() {
   const router = useRouter();
-  const { t } = useT();
   const { id } = useLocalSearchParams<{ id: string }>();
   const item = useQueue().find((i) => i.clientId === id);
   const { questions, loaded, syncing } = useNotebook();
@@ -54,7 +53,6 @@ function Photo({ source }: { source: { uri: string; cacheKey?: string } | null |
 
 function Waiting({ title, body, image }: { title: Key; body?: string; image: { uri: string; cacheKey?: string } | null | '' }) {
   const router = useRouter();
-  const { t } = useT();
   return (
     <Screen>
       <BackLink label={t('to.notebook')} onPress={() => router.dismissTo('/')} />
@@ -66,7 +64,6 @@ function Waiting({ title, body, image }: { title: Key; body?: string; image: { u
 
 function Upload({ item, onAgain }: { item: QueueItem; onAgain: () => void }) {
   const router = useRouter();
-  const { t } = useT();
   const online = useOnline();
   const image = { uri: queueFile(item).uri };
   if (item.state === 'waiting')
@@ -94,7 +91,6 @@ function Upload({ item, onAgain }: { item: QueueItem; onAgain: () => void }) {
 
 function Failed({ question, onManual, onAgain }: { question: Question; onManual: () => void; onAgain: () => void }) {
   const router = useRouter();
-  const { t } = useT();
   const { run, busy, error } = useAction();
   const why = question.failure ?? 'temporary';
   const retake = { label: t('read.again'), busy, onPress: () => void run(async () => { await discard(question); onAgain(); }) };

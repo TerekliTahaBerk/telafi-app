@@ -1,8 +1,8 @@
 import { readFile } from 'node:fs/promises';
-import { findTopic, type Locale, type MathSvg, type Option, splitMath, subjectLabel } from '@telafi/shared';
+import { findTopic, type MathSvg, type Option, splitMath, subjectLabel } from '@telafi/shared';
 import puppeteer from 'puppeteer-core';
 import { env, isProd } from './env.ts';
-import { attrs, esc } from './html.ts';
+import { esc } from './html.ts';
 import { t } from './texts.ts';
 
 export type BookletQuestion = {
@@ -10,7 +10,7 @@ export type BookletQuestion = {
   /** text: dizilmiş metin. figure: metin ve kırpılmış şekil. photo: yalnızca temizlenmiş fotoğraf. */
   mode: 'text' | 'figure' | 'photo'; image: Buffer | null;
 };
-export type Booklet = { locale: Locale; questions: BookletQuestion[]; answerKey: boolean; workSpace: boolean };
+export type Booklet = { questions: BookletQuestion[]; answerKey: boolean; workSpace: boolean };
 
 const FONTS = [
   ['Bricolage Grotesque', 700, 'BricolageGrotesque_700Bold'], ['Figtree', 400, 'Figtree_400Regular'], ['Figtree', 600, 'Figtree_600SemiBold'],
@@ -49,7 +49,6 @@ footer{display:flex;justify-content:space-between;font-size:14px;color:#5A648A}
 #pool{position:absolute;left:0;top:0;width:327px;visibility:hidden}`;
 
 export async function bookletHtml(b: Booklet) {
-  const l = b.locale;
   const groups = new Map<string, { q: BookletQuestion; n: number }[]>();
   // Aynı dersin konuları yan yana gelsin; konu içinde sıra korunur.
   const order = [...new Set(b.questions.map((q) => q.topicId))].sort((x, y) => {
@@ -61,20 +60,20 @@ export async function bookletHtml(b: Booklet) {
   const labels = [...new Set(order.map((id) => { const p = findTopic(id); return p ? subjectLabel(p) : ''; }).filter(Boolean))];
   const exams = [...new Set(order.map((id) => findTopic(id)?.exam ?? '').filter(Boolean))];
   const about = `${labels.length <= 2 ? labels.join(', ') : exams.join(', ')}`;
-  const topic = (id: string) => `<h2><bdi lang="tr">${esc(findTopic(id)?.topic.name ?? '')}</bdi></h2>`;
+  const topic = (id: string) => `<h2>${esc(findTopic(id)?.topic.name ?? '')}</h2>`;
   const question = ({ q, n: no }: { q: BookletQuestion; n: number }) => {
     const img = q.image ? `<img alt="" src="data:image/png;base64,${q.image.toString('base64')}">` : '';
-    if (q.mode === 'photo' && img) return `<div class="q photo" lang="tr"><b>${no}.</b>${img}</div>`;
-    return `<div class="q" lang="tr"><p><b>${no}.</b> ${rich(q.text, q.math)}</p>${img}<div class="opts">${q.options.map((o) => `<span><i>${o.letter}</i><span>${rich(o.text, q.math)}</span></span>`).join('')}</div></div>`;
+    if (q.mode === 'photo' && img) return `<div class="q photo"><b>${no}.</b>${img}</div>`;
+    return `<div class="q"><p><b>${no}.</b> ${rich(q.text, q.math)}</p>${img}<div class="opts">${q.options.map((o) => `<span><i>${o.letter}</i><span>${rich(o.text, q.math)}</span></span>`).join('')}</div></div>`;
   };
   const list = [...groups];
-  return `<!doctype html><html ${attrs(l)}><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:">
-<title>${esc(t(l, 'booklet.title'))}</title><style>${await fonts()}\n${CSS}</style></head><body class="${b.workSpace ? 'space' : ''}">
-<template id="shell"><section class="page"><header><h1>${esc(t(l, 'booklet.title'))}</h1><span><bdi lang="tr">${esc(about)}</bdi>, ${esc(t(l, 'pdf.count', { n: b.questions.length }))}</span></header>
+  return `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:">
+<title>${esc(t('booklet.title'))}</title><style>${await fonts()}\n${CSS}</style></head><body class="${b.workSpace ? 'space' : ''}">
+<template id="shell"><section class="page"><header><h1>${esc(t('booklet.title'))}</h1><span>${esc(about)}, ${esc(t('pdf.count', { n: b.questions.length }))}</span></header>
 <div class="cols"><div></div><div></div></div>
-<footer><span>${b.answerKey ? esc(t(l, 'booklet.last')) : ''}</span><span class="no">${esc(t(l, 'booklet.page', { n: '{n}' }))}</span></footer></section></template>
+<footer><span>${b.answerKey ? esc(t('booklet.last')) : ''}</span><span class="no">${esc(t('booklet.page', { n: '{n}' }))}</span></footer></section></template>
 <div id="pages"></div><div id="pool">${list.map(([id, qs]) => `<div class="group">${topic(id)}${qs.map(question).join('')}</div>`).join('')}
-${b.answerKey ? list.map(([id, qs], i) => `<div class="answers">${i ? topic(id) : `<div>${`<h2 style="background:none;border:0;padding:0 0 14px;font-size:20px">${esc(t(l, 'booklet.answers'))}</h2>`}${topic(id)}</div>`}<div class="a">${qs.map(({ q, n: no }) => `<span><b>${no}.</b> ${esc(q.correct)}</span>`).join('')}</div></div>`).join('') : ''}</div></body></html>`;
+${b.answerKey ? list.map(([id, qs], i) => `<div class="answers">${i ? topic(id) : `<div>${`<h2 style="background:none;border:0;padding:0 0 14px;font-size:20px">${esc(t('booklet.answers'))}</h2>`}${topic(id)}</div>`}<div class="a">${qs.map(({ q, n: no }) => `<span><b>${no}.</b> ${esc(q.correct)}</span>`).join('')}</div></div>`).join('') : ''}</div></body></html>`;
 }
 
 let script: Promise<string> | undefined;

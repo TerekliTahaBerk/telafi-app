@@ -1,13 +1,7 @@
 {
   "group": {
     "referenceName": "Telafi Plus",
-    "displayName": {
-      "tr": "Telafi Plus",
-      "en-US": "Telafi Plus",
-      "de-DE": "Telafi Plus",
-      "ar-SA": "Telafi Plus",
-      "ru": "Telafi Plus"
-    }
+    "displayName": "Telafi Plus"
   },
   "products": [
     {
@@ -15,20 +9,8 @@
       "referenceName": "Plus Yearly",
       "duration": "1 year",
       "level": 1,
-      "displayName": {
-        "tr": "Yıllık Plus",
-        "en-US": "Plus Yearly",
-        "de-DE": "Plus Jahresabo",
-        "ar-SA": "Plus السنوي",
-        "ru": "Plus на год"
-      },
-      "description": {
-        "tr": "Ayda 500 soru, ders ders içgörü, PDF",
-        "en-US": "500 questions a month, insights, PDFs",
-        "de-DE": "500 Aufgaben im Monat, Auswertung, PDFs",
-        "ar-SA": "500 سؤال في الشهر وتحليل لكل مادة وPDF",
-        "ru": "500 заданий в месяц, разбор и PDF"
-      },
+      "displayName": "Yıllık Plus",
+      "description": "Ayda 500 soru, ders ders içgörü, PDF",
       "price": {
         "territory": "TUR",
         "currency": "TRY",
@@ -41,20 +23,8 @@
       "referenceName": "Plus Monthly",
       "duration": "1 month",
       "level": 1,
-      "displayName": {
-        "tr": "Aylık Plus",
-        "en-US": "Plus Monthly",
-        "de-DE": "Plus Monatsabo",
-        "ar-SA": "Plus الشهري",
-        "ru": "Plus на месяц"
-      },
-      "description": {
-        "tr": "Ayda 500 soru, ders ders içgörü, PDF",
-        "en-US": "500 questions a month, insights, PDFs",
-        "de-DE": "500 Aufgaben im Monat, Auswertung, PDFs",
-        "ar-SA": "500 سؤال في الشهر وتحليل لكل مادة وPDF",
-        "ru": "500 заданий в месяц, разбор и PDF"
-      },
+      "displayName": "Aylık Plus",
+      "description": "Ayda 500 soru, ders ders içgörü, PDF",
       "price": {
         "territory": "TUR",
         "currency": "TRY",
