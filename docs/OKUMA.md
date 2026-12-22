@@ -1,17 +1,19 @@
 # Fotoğraf okuma: doğruluk ve maliyet
 
-**Durum (22 Aralık 2026): gerçek modelle ölçüldü, toplam 0,67 dolar.** Kendi yazdığımız 37 soruyla. Gerçek telefon fotoğrafıyla henüz denenmedi.
+**Durum (22 Aralık 2026): gerçek modelle ölçüldü, toplam 0,93 dolar.** Kendi yazdığımız sorularla: önce 37, okuma yönergesi değişince 57. Gerçek telefon fotoğrafıyla henüz denenmedi.
 
 ## Sonuç
 
-| | Haiku 5.5, 1. ölçüm | Haiku 5.5, 2. ölçüm | Sonnet 5.6 |
-|---|---|---|---|
-| Metin ve şıklar birebir | 34/37 | 35/37 | 36/37 |
-| Şıklar birebir | 37/37 | 37/37 | 37/37 |
-| Konu beklenenle aynı | 34/37 | 37/37 | 36/37 |
-| Modelin kendi çözümü doğru | 37/37 | 36/37 | 36/37 |
-| Soru olmayan fotoğrafa soru uydurma | 0/3 | 0/3 | 0/3 |
-| Okuma süresi (ortanca) | 1,3 sn | 1,4 sn | 1,6 sn |
+| | Haiku 5.5, 1. ölçüm | Haiku 5.5, 2. ölçüm | Sonnet 5.6 | Haiku 5.5, bugünkü yönerge |
+|---|---|---|---|---|
+| Metin ve şıklar birebir | 34/37 | 35/37 | 36/37 | 56/57 |
+| Şıklar birebir | 37/37 | 37/37 | 37/37 | 57/57 |
+| Konu beklenenle aynı | 34/37 | 37/37 | 36/37 | 48/57 |
+| Modelin kendi çözümü doğru | 37/37 | 36/37 | 36/37 | 56/57 |
+| Soru olmayan fotoğrafa soru uydurma | 0/3 | 0/3 | 0/3 | 0/3 |
+| Okuma süresi (ortanca) | 1,3 sn | 1,4 sn | 1,6 sn | 1,5 sn |
+
+**Konu her altı sorudan birinde beklenenden farklı.** Model konuyu eskiden metinden önce, şimdi sonra yazıyor. Nedeni bu sanıldı, ama aynı 57 fotoğrafta ikişer kez denenen dört düzenin hepsi 47-49 arasında kaldı; eski kodun kendisi de 48 ve 49 verdi. Önceki 37/37 şanslı bir ölçümdü. Farkların çoğu yakın konular: mol kavramı yerine kimyasal hesaplamalar, tek cümlelik soruda paragraf yerine cümlede anlam. Öğrenci konuyu kontrol ekranında değiştirebilir. Aynı denemede metin ve şıklar yeni yönergeyle 57, 57 ve 56; eskisiyle 55 ve 56 kez birebir çıktı.
 
 - Haiku'nun 5 metin farkından 4'ünde sorunun baskı numarası metne karışmış, soru doğru. Birinde model sütun grafiğinin değerlerini metne kendisi eklemiş. Sayı ya da işaret hatası çıkmadı.
 - Birinci ölçümden sonra, numaranın ardından rakam ya da formül geliyorsa numara siliniyor. Harf geliyorsa silinmiyor, çünkü "1. Dünya Savaşı" gibi başlayan sorular bozulurdu. Öğrenci metni kontrol ekranında düzeltebilir.
@@ -24,7 +26,7 @@
 bash scripts/okuma-olc.sh
 ```
 
-- Haiku 5.5 ve Sonnet 5.6 ile okur, açıklama da yazdırır. Soruların hepsini biz yazdık: 22 YKS, 7 LGS, 4 ALES, 4 KPSS. Beşi şekilli, biri tablolu.
+- Haiku 5.5 ve Sonnet 5.6 ile okur, açıklama da yazdırır. Soruların hepsini biz yazdık: 42 YKS, 7 LGS, 4 ALES, 4 KPSS. Beşi şekilli, biri tablolu.
 - Sorular kâğıt gibi basılıp gölge, eğim, bulanıklık ve kalem işareti eklenerek fotoğrafa çevrilir. Gerçek fotoğrafta sonuç daha düşük çıkabilir.
 - Üç de tuzak var: çok bulanık fotoğraf, alışveriş listesi, tek karede üç soru.
 - 5 dolara varınca durur. Sonuç `apps/api/tmp/okuma/sonuc.md` dosyasına yazılır.

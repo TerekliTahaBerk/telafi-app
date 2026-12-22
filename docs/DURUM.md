@@ -8,7 +8,7 @@ Son güncelleme: 2026-12-22, 10:30
 | --- | --- |
 | 1. İskelet, CI, API yayını | Bitti. API `https://telafi.digiones.com` adresinde çalışıyor; veritabanı, depolama, mail, yapay zekâ ve Apple anahtarı hazır (`/health`). |
 | 2. Giriş, yaş, veli, izin | Bitti. Kayıt, veli onayı, geri alma, veli eliyle silme, hesap silme ve oturum düşmesi simülatörde denendi. Resend ile gerçek bir deneme maili ulaştı. Canlı sunucu giriş kodu mailini gönderiyor. |
-| 3. Fotoğraf okuma | Bitti. Simülatörde sahte modelle uçtan uca denendi. Gerçek model 37 kendi sorumuzla ölçüldü (`docs/OKUMA.md`). Canlı sunucuda iki yapay fotoğraf okundu, biri açıklandı. Gerçek telefon fotoğrafı denenmedi. |
+| 3. Fotoğraf okuma | Bitti. Simülatörde sahte modelle uçtan uca denendi. Gerçek model 57 kendi sorumuzla ölçüldü (`docs/OKUMA.md`). Canlı sunucuda iki yapay fotoğraf okundu, biri açıklandı. Gerçek telefon fotoğrafı denenmedi. |
 | 4. Defter, tekrar | Bitti. Çevrimiçi ve çevrimdışı tekrar, hatırlatmalar ve hesap değişimi simülatörde denendi. |
 | 5. İçgörü | Bitti. Canlı sunucuda gerçek modelle bir cümle üretildi. |
 | 6. PDF ve mail | PDF yerelde beş dilde basıldı. CI aynı imajın içindeki Chromium ile her push'ta basıyor. Canlı sunucuda inceleme hesabıyla 9 soruluk kitapçık basıldı, indirildi, maili gitti. Telefondan da bir kitapçık istendi, maili teslim edildi. |
