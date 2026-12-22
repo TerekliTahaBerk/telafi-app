@@ -5,8 +5,7 @@
     "version": "1.0.0",
     "scheme": "telafi",
     "orientation": "portrait",
-    "userInterfaceStyle": "light",
-    "backgroundColor": "#FFFFFF",
+    "userInterfaceStyle": "automatic",
     "primaryColor": "#2743D6",
     "icon": "./assets/icon.png",
     "locales": { "tr": "./languages/tr.json" },
@@ -57,7 +56,7 @@
       ["expo-camera", { "cameraPermission": "Defterine ekleyeceğin soruyu çekmek için kamerayı kullanırız.", "microphonePermission": "Telafi mikrofonu kullanmaz ve ses kaydetmez.", "recordAudioAndroid": false, "barcodeScannerEnabled": false }],
       ["expo-image-picker", { "photosPermission": "Defterine ekleyeceğin soruyu galerinden seçebilmen için.", "cameraPermission": "Defterine ekleyeceğin soruyu çekmek için kamerayı kullanırız.", "microphonePermission": "Telafi mikrofonu kullanmaz ve ses kaydetmez." }],
       ["expo-notifications", { "enableRemoteNotifications": false, "icon": "./assets/android-monochrome.png", "color": "#2743D6" }],
-      ["expo-splash-screen", { "backgroundColor": "#2743D6", "ios": { "image": "./assets/splash-ios.png", "imageWidth": 262, "backgroundColor": "#2743D6" }, "android": { "image": "./assets/splash.png", "imageWidth": 160, "backgroundColor": "#2743D6" } }]
+      ["expo-splash-screen", { "backgroundColor": "#2743D6", "ios": { "image": "./assets/splash-ios.png", "imageWidth": 350, "backgroundColor": "#2743D6", "dark": { "image": "./assets/splash-ios-dark.png", "backgroundColor": "#0B0D13" } }, "android": { "image": "./assets/splash.png", "imageWidth": 160, "backgroundColor": "#2743D6" } }]
     ]
   }
 }

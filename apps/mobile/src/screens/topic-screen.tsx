@@ -3,9 +3,11 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useMemo } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { BackLink, Button } from '@/components/buttons';
+import { Card, Rows } from '@/components/card';
 import { Circles } from '@/components/circles';
+import { Grow } from '@/components/motion';
 import { QuestionLine } from '@/components/rich-text';
-import { Bleed, Screen } from '@/components/screen';
+import { Screen } from '@/components/screen';
 import { Head, Lead, Txt } from '@/components/txt';
 import { useNotebook } from '@/data/notebook';
 import { phrases } from '@/i18n/phrases';
@@ -29,53 +31,59 @@ export function TopicScreen() {
       <Button label={topic.open ? t('topic.solve', { n: topic.open }) : t('topic.solve.all')} onPress={() => router.push({ pathname: '/practice', params: { topic: id } })} />
     )}>
       <BackLink label={path?.subject.name} onPress={() => router.back()} />
-      <Head style={styles.title}>{path?.topic.name}</Head>
       {topic ? (
         <>
-          <Bleed style={styles.band}>
-            <Circles filled={topic.filled} open={topic.open} size={22} gap={7} max={60} />
-            <Txt weight={600}>{t('topic.count', { open: topic.open, filled: topic.filled })}</Txt>
-          </Bleed>
+          <Card style={styles.sum}>
+            <Circles filled={topic.filled} open={topic.open} size={18} gap={10} columns={13} max={65} />
+            <Head size={34} leading={1} style={styles.title}>{path?.topic.name}</Head>
+            <Txt color={C.soft} style={styles.count}>{t('topic.count', { open: topic.open, filled: topic.filled })}</Txt>
+          </Card>
           {reasons.length > 0 && (
-            <>
-              <Txt size={17} weight={700} accessibilityRole="header" style={styles.heading}>{t('topic.why')}</Txt>
-              <View style={styles.bars}>
-                {reasons.map(({ reason, n }) => (
-                  <View key={reason} accessible accessibilityLabel={`${t(`reason.${reason}`)}: ${n}`} style={styles.bar}>
-                    <Txt size={15} weight={600} style={styles.barLabel}>{t(`reason.${reason}`)}</Txt>
-                    <View style={styles.track}><View style={[styles.fill, { width: `${(n / most) * 100}%` }]} /></View>
-                    <Txt size={15} weight={600} style={styles.barCount}>{n}</Txt>
-                  </View>
-                ))}
-              </View>
-            </>
+            <Card style={styles.why}>
+              <Txt weight={700} accessibilityRole="header" style={styles.heading}>{t('topic.why')}</Txt>
+              {reasons.map(({ reason, n }, i) => (
+                <View key={reason} accessible accessibilityLabel={`${t(`reason.${reason}`)}: ${n}`} style={styles.bar}>
+                  <Txt size={15} weight={600} style={styles.barLabel}>{t(`reason.${reason}`)}</Txt>
+                  <View style={styles.track}><Grow axis="x" duration={600} style={[styles.fill, i > 0 && styles.rest, { width: `${(n / most) * 100}%` }]} /></View>
+                  <Txt size={15} weight={600} color={C.soft} style={styles.barCount}>{n}</Txt>
+                </View>
+              ))}
+            </Card>
           )}
-          <View style={styles.list}>
+          <Rows style={styles.list}>
             {list.map((q) => (
               <Pressable key={q.id} accessibilityRole="button" onPress={() => router.push({ pathname: '/question/[id]', params: { id: q.id } })} style={({ pressed }) => [styles.item, pressed && styles.pressed]}>
                 <QuestionLine text={q.text} />
-                <Txt size={14} color={C.muted}>{phrases.added(q)}</Txt>
+                <Txt size={14} color={C.soft}>{phrases.added(q)}</Txt>
               </Pressable>
             ))}
-          </View>
+          </Rows>
         </>
-      ) : <Lead style={styles.empty}>{t('topic.empty')}</Lead>}
+      ) : (
+        <>
+          <Head size={34} style={styles.alone}>{path?.topic.name}</Head>
+          <Lead style={styles.empty}>{t('topic.empty')}</Lead>
+        </>
+      )}
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  title: { marginTop: 4 },
-  band: { marginTop: 16, paddingVertical: 16, paddingHorizontal: 20, gap: 12, backgroundColor: C.pink, borderTopWidth: 1, borderBottomWidth: 1, borderColor: C.pinkLine },
-  heading: { marginTop: 20, marginBottom: 12 },
-  bars: { gap: 10 },
-  bar: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  barLabel: { width: 100 },
-  barCount: { minWidth: 20, textAlign: 'right' },
+  sum: { marginTop: 4, paddingTop: 22, paddingHorizontal: 20, paddingBottom: 18 },
+  title: { marginTop: 20 },
+  count: { marginTop: 8 },
+  why: { marginTop: 12, paddingTop: 16, paddingHorizontal: 20, paddingBottom: 12 },
+  heading: { marginBottom: 6 },
+  bar: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 28 },
+  barLabel: { width: 98 },
+  barCount: { minWidth: 18, textAlign: 'right' },
   track: { flex: 1 },
-  fill: { height: 14, borderRadius: 7, backgroundColor: C.red },
-  list: { marginTop: 16, borderTopWidth: 1, borderTopColor: C.line },
-  item: { minHeight: 70, justifyContent: 'center', gap: 4, paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: C.line },
+  fill: { height: 12, borderRadius: 6, backgroundColor: C.bar },
+  rest: { backgroundColor: C.barRest },
+  list: { marginTop: 12 },
+  item: { minHeight: 60, justifyContent: 'center', gap: 3, paddingVertical: 8 },
+  alone: { marginTop: 4 },
   empty: { marginTop: 14 },
   pressed: { opacity: 0.7 },
 });

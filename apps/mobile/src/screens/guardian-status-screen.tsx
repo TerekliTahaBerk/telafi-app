@@ -56,7 +56,7 @@ export function GuardianStatusScreen() {
   return (
     <Screen>
       <BackLink onPress={() => router.back()} />
-      {status === 'approved' || status === 'not_needed' ? <StateView tone="filled" title={t('guardian.ok.title')} body={t('guardian.ok.body')} main={{ label: t('tab.camera'), onPress: capture }} /> : (
+      {status === 'approved' || status === 'not_needed' ? <StateView tone="made" title={t('guardian.ok.title')} body={t('guardian.ok.body')} main={{ label: t('tab.camera'), onPress: capture }} /> : (
         <StateView
           title={t(status === 'revoked' ? 'guardian.revoked.title' : 'guardian.missing.title')} body={t(status === 'revoked' ? 'guardian.revoked.body' : 'guardian.missing.body')}
           main={{ label: t('guardian.send'), onPress: () => router.push('/guardian') }}

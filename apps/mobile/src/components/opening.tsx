@@ -25,15 +25,15 @@ export function Opening({ onDone }: { onDone: () => void }) {
   if (!on) return null;
   return (
     <Animated.View exiting={FadeOut.duration(220)} style={styles.fill} accessible accessibilityRole="progressbar" accessibilityLabel="Telafi">
-      <LogoDots size={SIZE} step={STEP} color={C.white} last={C.yellow} play="once" />
+      <LogoDots size={SIZE} step={STEP} color={C.splashText} last={C.splashLast} glow="last" play="once" />
       <Enter y={10} duration={400} delay={950}>
-        <View style={styles.name}><Head size={44} color={C.white} accessibilityRole="text" maxFontSizeMultiplier={1}>Telafi</Head></View>
+        <View style={styles.name}><Head size={44} color={C.splashText} accessibilityRole="text" maxFontSizeMultiplier={1}>Telafi</Head></View>
       </Enter>
     </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
-  fill: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center', gap: 34, backgroundColor: C.blue },
+  fill: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center', gap: 34, backgroundColor: C.splash },
   name: { height: LETTERS, justifyContent: 'center' },
 });

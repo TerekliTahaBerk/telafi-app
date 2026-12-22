@@ -1,7 +1,8 @@
 import type { MathSvg } from '@telafi/shared';
 import { memo, useMemo, useRef, useState } from 'react';
-import { type LayoutChangeEvent, StyleSheet, Text, useWindowDimensions, View, type ViewStyle } from 'react-native';
+import { type ColorValue, type LayoutChangeEvent, StyleSheet, Text, useWindowDimensions, View, type ViewStyle } from 'react-native';
 import { SvgXml } from 'react-native-svg';
+import { useDark } from '@/data/appearance';
 import { type Line, linesOf, MARK_PAD } from '@/lib/mark-lines';
 import { type Atom, mathFlow, runs } from '@/lib/math-flow';
 import { plain } from '@/lib/plain';
@@ -13,7 +14,7 @@ type Props = {
   math: Record<string, MathSvg>;
   size?: number;
   leading?: number;
-  color?: string;
+  color?: ColorValue;
   /** Açıklama gibi arayüz diliyle yazılan metinler Figtree ile. */
   ui?: boolean;
   marked?: boolean;
@@ -30,8 +31,9 @@ type Props = {
 const MAX_SCALE = 2;
 
 /** Soru metni ve formülleri. */
-export const RichText = memo(function RichText({ text, math, size = 20, leading = 1.45, color = C.ink, ui, marked, grow, unsure, onLines, width, style }: Props) {
+export const RichText = memo(function RichText({ text, math, size = 20, leading = 1.45, color = C.text, ui, marked, grow, unsure, onLines, width, style }: Props) {
   const { width: screen, fontScale } = useWindowDimensions();
+  const dark = useDark();
   const flow = useMemo(() => mathFlow(text, math, unsure), [text, math, unsure]);
   const em = size * Math.min(fontScale, MAX_SCALE);
   const max = width ?? screen - EDGE * 2;
@@ -63,8 +65,8 @@ export const RichText = memo(function RichText({ text, math, size = 20, leading 
     const depth = a.svg.depth * k;
     // Kutunun altı taban çizgisidir; formülün altta kalan kısmına alt boşluk yer açar. Çizim akışta olsaydı taban çizgisi onun altından alınırdı.
     return (
-      <View key={i} style={[{ width: a.svg.width * k, height: a.svg.height * k - depth, marginBottom: depth }, a.unsure && styles.unsure]}>
-        <SvgXml xml={a.svg.svg} width={a.svg.width * k} height={a.svg.height * k} color={color} style={styles.svg} />
+      <View key={i} style={[{ width: a.svg.width * k, height: a.svg.height * k - depth, marginBottom: depth }, a.unsure && styles.unsureBox]}>
+        <SvgXml key={dark ? 'karanlik' : 'acik'} xml={a.svg.svg} width={a.svg.width * k} height={a.svg.height * k} color={a.unsure ? C.doubtText : color} style={styles.svg} />
       </View>
     );
   };
@@ -81,7 +83,7 @@ const withoutMarks = (text: string) => text.split('\n').map(plain).join('\n');
 
 /** Liste satırında soru tek satıra iner. */
 export function QuestionLine({ text }: { text: string }) {
-  return <View><Text numberOfLines={1} maxFontSizeMultiplier={MAX_SCALE} style={[styles.text, { fontFamily: FONT.question, fontSize: 17, color: C.ink }]}>{plain(text)}</Text></View>;
+  return <View><Text numberOfLines={1} maxFontSizeMultiplier={MAX_SCALE} style={[styles.text, { fontFamily: FONT.question, fontSize: 17, color: C.text }]}>{plain(text)}</Text></View>;
 }
 
 const styles = StyleSheet.create({
@@ -90,7 +92,8 @@ const styles = StyleSheet.create({
   word: { flexDirection: 'row', alignItems: 'baseline', flexShrink: 1 },
   svg: { position: 'absolute', top: 0, left: 0 },
   break: { width: '100%', height: 0 },
-  unsure: { backgroundColor: C.yellow },
+  unsure: { backgroundColor: C.doubt, color: C.doubtText },
+  unsureBox: { backgroundColor: C.doubt, borderRadius: 4 },
   inset: { marginHorizontal: MARK_PAD },
   padded: { paddingHorizontal: MARK_PAD },
 });

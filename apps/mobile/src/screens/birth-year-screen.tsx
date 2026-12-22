@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BackLink, Button } from '@/components/buttons';
 import { ErrorText } from '@/components/field';
-import { ChoiceRow } from '@/components/rows';
+import { Fade } from '@/components/fade';
 import { Head, Lead } from '@/components/txt';
 import { api } from '@/data/api';
 import { setMe, signOut, useMe } from '@/data/session';
@@ -35,13 +35,20 @@ export function BirthYearScreen({ onDone }: { onDone: () => void }) {
         <Head style={styles.title}>{t('age.title')}</Head>
         <Lead style={styles.body}>{t('age.body')}</Lead>
       </View>
-      <ScrollView style={styles.list} contentOffset={{ x: 0, y: ROW * FIRST_SHOWN }} accessibilityRole="radiogroup">
-        {YEARS.map((y, i) => (
-          <ChoiceRow key={y} index={i} height={ROW} dot={26} selected={y === year} onPress={() => setYear(y)} label={`${y}`}>
-            <Head size={23} accessibilityRole="text">{y}</Head>
-          </ChoiceRow>
-        ))}
-      </ScrollView>
+      <View style={styles.list}>
+        <ScrollView contentOffset={{ x: 0, y: ROW * FIRST_SHOWN }} showsVerticalScrollIndicator={false} contentContainerStyle={styles.years} accessibilityRole="radiogroup">
+          {YEARS.map((y) => {
+            const on = y === year;
+            return (
+              <Pressable key={y} accessibilityRole="radio" accessibilityState={{ selected: on }} accessibilityLabel={`${y}`} onPress={() => setYear(y)} style={({ pressed }) => [styles.year, on && styles.yearOn, pressed && styles.pressed]}>
+                <Head size={on ? 30 : 23} color={on ? C.text : C.soft} center accessibilityRole="text" maxFontSizeMultiplier={1.2}>{y}</Head>
+              </Pressable>
+            );
+          })}
+        </ScrollView>
+        <Fade edge="top" size={52} />
+        <Fade edge="bottom" size={70} />
+      </View>
       <View style={[styles.pad, styles.footer]}>
         <ErrorText text={code === 'not_editable' ? t('age.locked') : error} />
         <Button label={t('continue')} onPress={save} busy={busy} disabled={year === null} />
@@ -51,10 +58,14 @@ export function BirthYearScreen({ onDone }: { onDone: () => void }) {
 }
 
 const styles = StyleSheet.create({
-  fill: { flex: 1, backgroundColor: C.white },
+  fill: { flex: 1, backgroundColor: C.ground },
   pad: { paddingHorizontal: EDGE },
   title: { marginTop: 4 },
   body: { marginTop: 14 },
-  list: { flex: 1, marginTop: 22, borderTopWidth: 1, borderBottomWidth: 1, borderColor: C.pinkLine },
+  list: { flex: 1, marginTop: 18 },
+  years: { paddingVertical: 30, paddingHorizontal: EDGE, gap: 4 },
+  year: { height: ROW - 4, borderRadius: 27, alignItems: 'center', justifyContent: 'center' },
+  yearOn: { backgroundColor: C.chosen },
+  pressed: { opacity: 0.7 },
   footer: { paddingTop: 20, gap: 10 },
 });

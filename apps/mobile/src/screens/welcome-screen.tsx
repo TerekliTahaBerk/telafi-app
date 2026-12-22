@@ -1,23 +1,24 @@
 import { useRouter } from 'expo-router';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button, LinkButton } from '@/components/buttons';
-import { Dot, FILLED, OPEN } from '@/components/circles';
+import { Dot, Spread } from '@/components/circles';
+import { Fade } from '@/components/fade';
 import { Bleed, Screen } from '@/components/screen';
 import { Head, Lead } from '@/components/txt';
 import { t } from '@/i18n';
-import { C } from '@/theme';
+import { lightDelay } from '@/lib/motion';
 
 /** Tasarımdaki dizilim: dolu yuvarlaklar telafi edilen sorular. */
-const PATTERN = '..X.........X....X...........X.....X..........X...X.........X...........';
-const COLUMNS = 8;
-const ROW = 45;
+const PATTERN = '...........X....X....X.X....X....X.X...X...X.X...X......X...X.X.X...X......X..............';
+const COLUMNS = 9;
+const SIZE = 24;
+const GAP = 21;
 
 export function WelcomeScreen() {
   const router = useRouter();
   const { height } = useWindowDimensions();
-  const insets = useSafeAreaInsets();
-  const rows = Math.max(4, Math.min(PATTERN.length / COLUMNS, Math.floor((height * 0.55 - insets.top) / ROW)));
+  const area = Math.min(462, Math.floor(height * 0.52));
+  let lit = 0;
   return (
     <Screen
       bleed
@@ -26,14 +27,14 @@ export function WelcomeScreen() {
         <LinkButton label={t('welcome.have')} onPress={() => router.push('/sign-in')} />
       </>}
     >
-      <Bleed style={[styles.header, { paddingTop: insets.top }]}>
+      <Bleed style={[styles.header, { height: area }]}>
         <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-          {Array.from({ length: rows }, (_, r) => (
-            <View key={r} style={[styles.row, r % 2 ? styles.white : null]}>
-              {[...PATTERN.slice(r * COLUMNS, (r + 1) * COLUMNS)].map((c, i) => <Dot key={i} size={34} border={2.5} tone={c === 'X' ? FILLED : OPEN} />)}
-            </View>
-          ))}
+          <Spread columns={COLUMNS} size={SIZE} gap={GAP}>
+            {[...PATTERN].map((c, i) => (c === 'X' ? <Dot key={i} size={SIZE} tone="made" light={lightDelay(lit++)} /> : <Dot key={i} size={SIZE} tone="open" />))}
+          </Spread>
         </View>
+        <Fade edge="top" size={area * 0.26} />
+        <Fade edge="bottom" size={area * 0.26} />
       </Bleed>
       <Head size={38} style={styles.title}>{t('welcome.title')}</Head>
       <Lead style={styles.body}>{t('welcome.body')}</Lead>
@@ -42,9 +43,7 @@ export function WelcomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  header: { backgroundColor: C.pink, borderBottomWidth: 1, borderBottomColor: C.pinkLine },
-  row: { height: ROW, paddingHorizontal: 20, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  white: { backgroundColor: C.white },
-  title: { marginTop: 28 },
+  header: { paddingTop: 8, paddingHorizontal: 24, overflow: 'hidden' },
+  title: { marginTop: 14 },
   body: { marginTop: 12 },
 });

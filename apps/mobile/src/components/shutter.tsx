@@ -1,9 +1,10 @@
 import { type ReactNode, useEffect } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { Easing, useAnimatedProps, useSharedValue, withTiming } from 'react-native-reanimated';
-import Svg, { Circle } from 'react-native-svg';
+import { Circle } from 'react-native-svg';
 import { HOLD } from '@/lib/find-question';
 import { C } from '@/theme';
+import { Drawing } from './icon';
 import { useMotion } from './motion';
 
 const SIZE = 104;
@@ -21,10 +22,10 @@ export function Shutter({ label, busy, filling, onPress, children }: { label: st
   const ring = useAnimatedProps(() => ({ strokeDashoffset: AROUND * (1 - part.get()), strokeOpacity: part.get() > 0 ? 1 : 0 }));
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ busy }} disabled={busy} onPress={onPress} style={({ pressed }) => [styles.button, pressed && styles.pressed]}>
-      <Svg width={SIZE} height={SIZE} style={styles.ring}>
+      <Drawing width={SIZE} height={SIZE} style={styles.ring}>
         <Circle cx={SIZE / 2} cy={SIZE / 2} r={R} fill="none" stroke={C.ring} strokeWidth={5} />
-        <Ring animatedProps={ring} cx={SIZE / 2} cy={SIZE / 2} r={R} fill="none" stroke={C.yellow} strokeWidth={5} strokeLinecap="round" strokeDasharray={AROUND} />
-      </Svg>
+        <Ring animatedProps={ring} cx={SIZE / 2} cy={SIZE / 2} r={R} fill="none" stroke={C.marker} strokeWidth={5} strokeLinecap="round" strokeDasharray={AROUND} />
+      </Drawing>
       <View style={styles.fill}>{children}</View>
     </Pressable>
   );
@@ -33,6 +34,6 @@ export function Shutter({ label, busy, filling, onPress, children }: { label: st
 const styles = StyleSheet.create({
   button: { width: SIZE, height: SIZE },
   ring: { position: 'absolute', transform: [{ rotate: '-90deg' }] },
-  fill: { position: 'absolute', left: 14, right: 14, top: 14, bottom: 14, borderRadius: SIZE, alignItems: 'center', justifyContent: 'center', backgroundColor: C.white },
+  fill: { position: 'absolute', left: 14, right: 14, top: 14, bottom: 14, borderRadius: SIZE, alignItems: 'center', justifyContent: 'center', backgroundColor: C.shutter },
   pressed: { opacity: 0.7 },
 });

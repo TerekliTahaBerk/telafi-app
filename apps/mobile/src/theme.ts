@@ -1,43 +1,22 @@
-export const C = {
-  ink: '#16204A',
-  muted: '#5A648A',
-  blue: '#2743D6',
-  red: '#D3284A',
-  redText: '#B51F3D',
-  pink: '#FDF1F3',
-  pinkLine: '#EFB6C1',
-  line: '#D5DBEA',
-  border: '#7C86A8',
-  yellow: '#FFE55A',
-  white: '#FFFFFF',
-  photo: '#DAD7D0',
-  shade: 'rgba(16,22,48,0.58)',
-  shadeDeep: 'rgba(16,22,48,0.62)',
-  /** Kameranın üstündeki düğmeler. */
-  glass: 'rgba(22,32,74,0.82)',
-  ring: '#4A5688',
-  /** Sorunun üstünde durduğu kâğıt. */
-  paper: '#F7F5F0',
-  paperLine: '#E2DDD0',
-  /** Yüklenirken yazıların yerini tutan çubuk. */
-  bone: '#E9ECF5',
-  off: '#E3E7F2',
-  tabOn: '#E6EBFD',
-  tabFill: '#C6D0FA',
-  /** Yanlış cevabın kartı ve seçili hafta. */
-  pinkDeep: '#FBDDE3',
-  /** Sırası gelmemiş yuvarlak. */
-  faint: '#A9B1CC',
-  halo: '#D5DDFB',
-  /** Çalışılan gün: azdan çoğa. */
-  days: ['#FFFFFF', '#C3CBEF', '#7388E8', '#2743D6'],
-  /** Seçili hafta ve telafi edilmemiş pay. */
-  weekOn: '#FBE3E8',
-  rest: '#F6D5DB',
-  blueLine: '#5A72E6',
-} as const;
+import { type ColorValue, DynamicColorIOS, Platform } from 'react-native';
+import { type ColorName, PALETTE } from './lib/palette';
 
-/** Ekran kenar boşluğu. Pembe bantlar kenardan kenara uzansın diye eksi kenar boşluğu olarak da kullanılır. */
+/** Renkler. iOS'ta her biri iki temanın değerini birlikte taşır; tema değişince ekran yeniden çizilmeden değişir. */
+export const C = Object.fromEntries(
+  Object.entries(PALETTE).map(([name, c]) => [name, Platform.OS === 'ios' ? DynamicColorIOS(c) : c.light]),
+) as Record<ColorName, ColorValue>;
+
+type Layer = { x?: number; y?: number; blur?: number; spread?: number; inset?: boolean };
+/** Gölge ve ışık katmanı. */
+export const layer = (color: ColorValue, { x = 0, y = 0, blur = 0, spread = 0, inset }: Layer) => ({ offsetX: x, offsetY: y, blurRadius: blur, spreadDistance: spread, color, inset });
+export const SHADE = {
+  card: [layer(C.cardEdge, { y: 1, inset: true })],
+  button: [layer(C.accentEdge, { y: 1, inset: true })],
+  sheet: [layer(C.sheetEdge, { spread: 1 }), layer(C.shadow, { y: 14, blur: 34 })],
+  paper: [layer(C.paperShadow, { y: 14, blur: 40 })],
+};
+
+/** Ekran kenar boşluğu. */
 export const EDGE = 20;
 
 export const FONT = {

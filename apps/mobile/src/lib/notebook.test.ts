@@ -11,6 +11,7 @@ describe('defter özeti', () => {
     expect(topics.map((k) => [k.path.topic.id, k.open, k.filled])).toEqual([[OTHER_TOPIC, 2, 0], [TOPIC, 1, 1]]);
     expect(topics[1]!.questions[0]!.filled).toBe(true);
     expect(subjectSummaries(list).reduce((n, s) => n + s.open, 0)).toBe(3);
+    expect(subjectSummaries(list).reduce((n, s) => n + s.filled, 0)).toBe(1);
     expect(unfinished(list)).toHaveLength(1);
   });
   it('günü gelenleri eskiden yeniye sıralar', () => {

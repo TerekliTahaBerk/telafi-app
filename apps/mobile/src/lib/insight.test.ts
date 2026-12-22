@@ -1,6 +1,6 @@
 import type { Question, Reason } from '@telafi/shared';
 import { describe, expect, it } from 'vitest';
-import { axisTop, calendar, calendarSummary, circleSize, columns, matrixHead, matrixOf, matrixSummary, memoryLine, memorySummary, topicRates, topicsHead, weekHead, weekName, weeksSummary } from './insight';
+import { barHeight, calendar, calendarSummary, circleSize, columns, matrixHead, matrixOf, matrixSummary, memoryLine, memorySummary, topicRates, topicsHead, weekHead, weekName, weeksSummary } from './insight';
 import { question } from './test-data';
 
 const P = 'tyt-matematik-problemler', K = 'tyt-matematik-koklu-sayilar', F = 'tyt-fizik-hareket';
@@ -8,8 +8,9 @@ const many = (n: number, over: Partial<Question>) => Array.from({ length: n }, (
 const weeks = (added: number[], filled: number[]) => added.map((a, i) => ({ start: `2026-11-0${i + 1}`, added: a, filled: filled[i]! }));
 
 describe('gidişat', () => {
-  it('eksen en yüksek sütunun üstündeki yuvarlak sayıda biter', () => {
-    expect([0, 3, 10, 11, 20, 27, 90, 260].map(axisTop)).toEqual([10, 10, 10, 20, 20, 40, 100, 300]);
+  it('en yüksek sütun grafiğin boyunu doldurur, az soruda sütunlar şişmez', () => {
+    expect([0, 5, 21].map((n) => barHeight(n, 21, 146))).toEqual([0, 35, 146]);
+    expect(barHeight(1, 1, 146)).toBe(15);
   });
   it('başlık bu haftanın telafisini, yoksa gerçekte olanı söyler', () => {
     const quiet = [0, 0, 0, 0, 0, 0];

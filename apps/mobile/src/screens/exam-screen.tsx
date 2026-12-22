@@ -1,11 +1,11 @@
 import { EXAMS, type Exam, TRACKS } from '@telafi/shared';
 import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { BackLink, Button } from '@/components/buttons';
 import { ErrorText } from '@/components/field';
-import { ChoiceRow } from '@/components/rows';
-import { Bleed, Screen } from '@/components/screen';
-import { Head, Txt } from '@/components/txt';
+import { Chip, Choice } from '@/components/rows';
+import { Screen } from '@/components/screen';
+import { Head, Title, Txt } from '@/components/txt';
 import { api } from '@/data/api';
 import { setMe, useMe } from '@/data/session';
 import { useAction } from '@/hooks/use-action';
@@ -28,28 +28,19 @@ export function ExamScreen({ onDone, onBack }: { onDone?: () => void; onBack: ()
     <Screen footer={<><ErrorText text={error} /><Button label={t('continue')} onPress={save} busy={busy} disabled={!exam || !track} /></>}>
       <BackLink onPress={onBack} />
       <Head size={34} style={styles.title}>{t('exam.title')}</Head>
-      <Bleed style={styles.list}>
-        <View accessibilityRole="radiogroup">
-          {EXAMS.map((e, i) => (
-            <ChoiceRow key={e} index={i} height={84} selected={e === exam} onPress={() => choose(e)} label={`${e}, ${t(`exam.${e}`)}`}>
-              <Head size={28} accessibilityRole="text" style={styles.name}>{e}</Head>
-              <Txt color={C.muted} style={styles.shrink}>{t(`exam.${e}`)}</Txt>
-            </ChoiceRow>
-          ))}
-        </View>
-      </Bleed>
+      <View style={styles.list} accessibilityRole="radiogroup">
+        {EXAMS.map((e) => (
+          <Choice key={e} height={74} selected={e === exam} onPress={() => choose(e)} label={`${e}, ${t(`exam.${e}`)}`}>
+            <Head size={27} accessibilityRole="text" style={styles.name}>{e}</Head>
+            <Txt color={C.soft} style={styles.shrink}>{t(`exam.${e}`)}</Txt>
+          </Choice>
+        ))}
+      </View>
       {exam && (
         <>
-          <Txt size={17} weight={700} accessibilityRole="header" style={styles.heading}>{t(`track.of.${exam}`)}</Txt>
+          <Title style={styles.heading}>{t(`track.of.${exam}`)}</Title>
           <View style={styles.chips} accessibilityRole="radiogroup">
-            {TRACKS[exam].map((k) => {
-              const on = k === track;
-              return (
-                <Pressable key={k} accessibilityRole="radio" accessibilityState={{ selected: on }} onPress={() => setTrack(k)} style={[styles.chip, on && styles.chipOn]}>
-                  <Txt weight={600} color={on ? C.white : C.ink}>{t(`track.${k}`)}</Txt>
-                </Pressable>
-              );
-            })}
+            {TRACKS[exam].map((k) => <Chip key={k} label={t(`track.${k}`)} on={k === track} onPress={() => setTrack(k)} />)}
           </View>
         </>
       )}
@@ -59,11 +50,9 @@ export function ExamScreen({ onDone, onBack }: { onDone?: () => void; onBack: ()
 
 const styles = StyleSheet.create({
   title: { marginTop: 4 },
-  list: { marginTop: 22, borderTopWidth: 1, borderTopColor: C.pinkLine },
+  list: { marginTop: 24, gap: 8 },
   name: { minWidth: 82 },
   shrink: { flexShrink: 1 },
-  heading: { marginTop: 24, marginBottom: 10 },
+  heading: { marginHorizontal: 4, marginBottom: 12 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 16, borderWidth: 2, borderColor: C.border, borderRadius: 22 },
-  chipOn: { borderColor: C.ink, backgroundColor: C.ink },
 });

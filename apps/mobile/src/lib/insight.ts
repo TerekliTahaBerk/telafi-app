@@ -10,8 +10,8 @@ type Week = InsightCharts['weeks'][number];
 
 // Gidişat
 
-const TOPS = [10, 20, 40, 60, 100, 200, 300, 400, 600, 1000];
-export const axisTop = (max: number) => TOPS.find((n) => n >= max) ?? Math.ceil(max / 1000) * 1000;
+/** Grafiğin tepesi en yüksek sütundur; on sorudan az haftada tek soru bütün boyu doldurmaz. */
+export const barHeight = (n: number, most: number, height: number) => Math.round((n / Math.max(10, most)) * height);
 export const weekName = (i: number, count: number) => t((['insight.this', 'insight.previous'] as const)[count - 1 - i] ?? 'insight.ago', { n: count - 1 - i });
 
 export function weekHead(weeks: Week[]): { key: Key; n: number } {

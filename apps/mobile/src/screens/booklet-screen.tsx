@@ -3,9 +3,8 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button, LinkButton } from '@/components/buttons';
-import { Dot, OPEN } from '@/components/circles';
+import { Fade } from '@/components/fade';
 import { ErrorText } from '@/components/field';
 import { Grow, LogoDots, useMotion } from '@/components/motion';
 import { Bleed, Screen } from '@/components/screen';
@@ -17,7 +16,7 @@ import { useMe } from '@/data/session';
 import { useAction } from '@/hooks/use-action';
 import { t } from '@/i18n';
 import { phrases } from '@/i18n/phrases';
-import { C } from '@/theme';
+import { C, SHADE } from '@/theme';
 
 export function BookletScreen() {
   const router = useRouter();
@@ -73,7 +72,7 @@ export function BookletScreen() {
           <Animated.View style={[styles.bar, { width: `${(ready / (count + 1)) * 100}%` }, motion && { transitionProperty: 'width', transitionDuration: 400, transitionTimingFunction: 'ease-out' }]} />
         </View>
         <Txt weight={600} style={styles.progress}>{ready ? t('booklet.progress', { n: count, part: phrases.part(ready) }) : t('booklet.progress.start', { n: count })}</Txt>
-        <Txt leading={1.45} color={C.muted} style={styles.close}>{t('booklet.preparing.body', { email })}</Txt>
+        <Txt leading={1.45} color={C.soft} style={styles.close}>{t('booklet.preparing.body', { email })}</Txt>
       </Screen>
     );
   return (
@@ -92,41 +91,42 @@ export function BookletScreen() {
 const BLOCKS = 6;
 /** Kitapçığın ilk sayfasının çizimi. Dizilen soru kadar satır yazılır, kalanı soluk durur. */
 function Paper({ done }: { done: number }) {
-  const insets = useSafeAreaInsets();
   return (
-    <Bleed style={[styles.top, { paddingTop: insets.top + 24 }]}>
+    <Bleed style={styles.top}>
       <View style={styles.paper} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-        <Head size={19} leading={1.2} maxFontSizeMultiplier={1.2}>{t('booklet.name')}</Head>
+        <Head size={19} leading={1.2} color={C.paperHead} maxFontSizeMultiplier={1.2}>{t('booklet.name')}</Head>
         <View style={styles.blocks}>
           {Array.from({ length: BLOCKS }, (_, i) => (
             <View key={i} style={styles.block}>
               {[0, 1, 2].map((k) => (i < done
                 ? <Grow key={`${k}-dizildi`} axis="x" delay={k * 90} style={[styles.line, k === 2 && styles.short, styles.ink]} />
                 : <View key={k} style={[styles.line, k === 2 && styles.short]} />))}
-              {i < done && <View style={styles.dots}>{Array.from({ length: 5 }, (_, k) => <Dot key={k} size={12} border={2} tone={OPEN} />)}</View>}
+              {i < done && <View style={styles.dots}>{Array.from({ length: 5 }, (_, k) => <View key={k} style={styles.ring} />)}</View>}
             </View>
           ))}
         </View>
       </View>
+      <Fade edge="bottom" size={96} />
     </Bleed>
   );
 }
 
 const styles = StyleSheet.create({
-  top: { alignItems: 'center', justifyContent: 'flex-end', backgroundColor: C.pink, borderBottomWidth: 1, borderBottomColor: C.pinkLine },
-  paper: { width: 264, height: 340, paddingVertical: 22, paddingHorizontal: 22, backgroundColor: C.white, borderWidth: 1, borderBottomWidth: 0, borderColor: C.pinkLine, boxShadow: '0 -6px 34px rgba(22,32,74,0.1)' },
+  top: { height: 430, alignItems: 'center', justifyContent: 'flex-end', overflow: 'hidden' },
+  paper: { width: 264, height: 350, paddingVertical: 24, paddingHorizontal: 22, borderTopLeftRadius: 14, borderTopRightRadius: 14, backgroundColor: C.paper, boxShadow: SHADE.paper },
   blocks: { marginTop: 18, flexDirection: 'row', flexWrap: 'wrap', columnGap: 20, rowGap: 30 },
   block: { width: 98, minHeight: 53, gap: 6 },
-  line: { height: 6, borderRadius: 3, backgroundColor: C.bone },
-  ink: { backgroundColor: C.ink, opacity: 0.72 },
+  line: { height: 6, borderRadius: 3, backgroundColor: C.paperLine },
+  ink: { backgroundColor: C.paperHead, opacity: 0.72 },
   short: { width: '64%' as const },
   dots: { flexDirection: 'row', gap: 6, marginTop: 5 },
+  ring: { width: 12, height: 12, borderRadius: 6, borderWidth: 2, borderColor: C.paperRing, backgroundColor: C.paper },
   fill: { flex: 1 },
   head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 16, marginTop: 28 },
-  track: { marginTop: 18, height: 12, borderRadius: 6, backgroundColor: C.tabOn, overflow: 'hidden' },
-  bar: { height: 12, borderRadius: 6, backgroundColor: C.blue },
+  track: { marginTop: 18, height: 12, borderRadius: 6, backgroundColor: C.later, overflow: 'hidden' },
+  bar: { height: 12, borderRadius: 6, backgroundColor: C.progress },
   progress: { marginTop: 10 },
   close: { marginTop: 6 },
-  title: { marginTop: 32 },
+  title: { marginTop: 24 },
   body: { marginTop: 14 },
 });

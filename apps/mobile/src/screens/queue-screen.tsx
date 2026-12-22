@@ -3,11 +3,11 @@ import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { BackLink, Button } from '@/components/buttons';
+import { Rows } from '@/components/card';
 import { Icon } from '@/components/icon';
 import { Navbar } from '@/components/navbar';
-import { OfflineBand } from '@/components/offline-band';
-import { Bleed, Screen } from '@/components/screen';
-import { striped } from '@/components/rows';
+import { OfflinePill } from '@/components/offline-pill';
+import { Screen } from '@/components/screen';
 import { Head, Lead, Txt } from '@/components/txt';
 import type { QueueItem } from '@/data/db';
 import { useOnline } from '@/data/network';
@@ -18,7 +18,7 @@ import { type Key, t } from '@/i18n';
 import { clock, deviceDay, takenAgo } from '@/lib/dates';
 import { dueQuestions, unfinished } from '@/lib/notebook';
 import { photoSource } from '@/lib/reading';
-import { C, EDGE } from '@/theme';
+import { C } from '@/theme';
 
 type Entry = { id: string; at: string; image: { uri: string; cacheKey?: string } | null; status: Key; ready: boolean; stored: boolean };
 
@@ -45,7 +45,7 @@ export function QueueScreen() {
   const away = !online && stored.length > 0;
   const due = dueQuestions(questions, deviceDay()).length;
 
-  const row = (e: Entry, i: number) => {
+  const row = (e: Entry) => {
     const at = new Date(e.at);
     const photo = away ? stored.indexOf(e) + 1 : 0;
     const title = photo ? t('queue.photo', { n: photo }) : t('queue.item', { time: clock(at.getHours(), at.getMinutes()) });
@@ -54,26 +54,26 @@ export function QueueScreen() {
     return (
       <Pressable
         key={e.id} accessibilityRole="button" accessibilityLabel={`${title}, ${status}`} onPress={() => router.push({ pathname: '/capture/[id]', params: { id: e.id } })}
-        style={({ pressed }) => [styles.row, striped(i), pressed && styles.pressed]}
+        style={({ pressed }) => [styles.row, pressed && styles.pressed]}
       >
         <Image source={e.image} style={styles.image} contentFit="cover" cachePolicy="disk" />
         <View style={styles.text}>
           <Txt size={17} weight={600}>{title}</Txt>
-          <Txt size={15} weight={e.ready ? 600 : 400} color={e.ready ? C.blue : C.muted}>{status}</Txt>
+          <Txt size={15} weight={e.ready ? 600 : 400} color={e.ready ? C.link : C.soft}>{status}</Txt>
         </View>
-        {!e.ready && <Icon name="clock" size={22} color={C.muted} />}
+        {!e.ready && <Icon name="clock" size={22} color={C.soft} />}
       </Pressable>
     );
   };
 
   return (
     <View style={styles.fill}>
-      <Screen tabs={away} band={away ? <OfflineBand /> : undefined}>
-        {!away && <BackLink onPress={() => router.back()} />}
-        <Head size={34} style={away ? styles.awayTitle : styles.title}>{away ? t('queue.offline.title', { n: stored.length }) : t('queue.title')}</Head>
+      <Screen tabs={away}>
+        {away ? <OfflinePill /> : <BackLink onPress={() => router.back()} />}
+        <Head style={away ? styles.awayTitle : styles.title}>{away ? t('queue.offline.title', { n: stored.length }) : t('queue.title')}</Head>
         {away && <Lead style={styles.awayBody}>{t('queue.offline.body')}</Lead>}
         {!list.length && <Lead>{t('queue.empty')}</Lead>}
-        <Bleed style={list.length ? styles.list : undefined}>{list.map(row)}</Bleed>
+        {list.length > 0 && <Rows>{list.map(row)}</Rows>}
         {away && due > 0 && <Button label={t('main.solve', { n: due })} onPress={() => router.push({ pathname: '/practice', params: { due: '1' } })} style={styles.solve} />}
       </Screen>
       {away && <Navbar active="index" onTab={(name) => router.dismissTo(name === 'index' ? '/' : `/${name}`)} />}
@@ -84,12 +84,11 @@ export function QueueScreen() {
 const styles = StyleSheet.create({
   fill: { flex: 1 },
   title: { marginTop: 4, marginBottom: 20 },
-  awayTitle: { marginTop: 21 },
-  awayBody: { marginTop: 14, marginBottom: 24 },
-  solve: { marginTop: 24 },
-  list: { borderTopWidth: 1, borderTopColor: C.pinkLine },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 84, paddingVertical: 10, paddingHorizontal: EDGE, borderBottomWidth: 1, borderBottomColor: C.pinkLine },
-  image: { width: 56, height: 56, borderRadius: 10, borderWidth: 1, borderColor: C.pinkLine, backgroundColor: C.photo },
-  text: { flex: 1, gap: 3 },
+  awayTitle: { marginTop: 22 },
+  awayBody: { marginTop: 12, marginBottom: 22 },
+  solve: { marginTop: 12 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 80, paddingVertical: 10 },
+  image: { width: 52, height: 52, borderRadius: 14, backgroundColor: C.photo },
+  text: { flex: 1, gap: 4 },
   pressed: { opacity: 0.7 },
 });

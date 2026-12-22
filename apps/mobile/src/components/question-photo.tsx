@@ -26,7 +26,7 @@ export function QuestionPhoto({ question, height }: { question: Question; height
     renewed.current = true;
     api.question(question.id).then((q) => putQuestions([q]), () => setFailed(true));
   };
-  if (!source || failed) return <View style={[styles.box, { height }]}><Txt size={15} color={C.ink} center>{t('question.photo.missing')}</Txt></View>;
+  if (!source || failed) return <View style={[styles.box, { height }]}><Txt size={15} color={C.onPhoto} center>{t('question.photo.missing')}</Txt></View>;
   return (
     <>
       <Pressable accessibilityRole="imagebutton" accessibilityLabel={t('review.photo')} accessibilityHint={t('review.photo.open')} onPress={() => setOpen(true)} style={[styles.box, { height }]}>
@@ -37,7 +37,7 @@ export function QuestionPhoto({ question, height }: { question: Question; height
           <ScrollView maximumZoomScale={5} minimumZoomScale={1} centerContent contentContainerStyle={styles.zoom}>
             <Image source={source} style={{ width: window.width, height: window.height }} contentFit="contain" cachePolicy="disk" accessibilityLabel={t('review.photo')} />
           </ScrollView>
-          <View style={[styles.close, { top: insets.top + 1 }]}><RoundButton label={t('close')} onPress={() => setOpen(false)}><Icon name="close" color={C.white} /></RoundButton></View>
+          <View style={[styles.close, { top: insets.top + 1 }]}><RoundButton label={t('close')} onPress={() => setOpen(false)}><Icon name="close" color={C.onCamera} /></RoundButton></View>
         </View>
       </Modal>
     </>
@@ -45,9 +45,9 @@ export function QuestionPhoto({ question, height }: { question: Question; height
 }
 
 const styles = StyleSheet.create({
-  box: { backgroundColor: C.photo, alignItems: 'center', justifyContent: 'center', padding: 8 },
+  box: { backgroundColor: C.photo, borderRadius: 24, alignItems: 'center', justifyContent: 'center', padding: 8, overflow: 'hidden' },
   image: { width: '100%', height: '100%' },
-  full: { flex: 1, backgroundColor: C.ink },
+  full: { flex: 1, backgroundColor: C.camera },
   zoom: { flexGrow: 1, alignItems: 'center', justifyContent: 'center' },
   close: { position: 'absolute', left: EDGE },
 });

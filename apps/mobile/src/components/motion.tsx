@@ -1,11 +1,12 @@
 import * as Haptics from 'expo-haptics';
 import { type ReactNode, useEffect } from 'react';
-import { AccessibilityInfo, StyleSheet, View, type ViewStyle } from 'react-native';
+import { AccessibilityInfo, type ColorValue, type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native';
 import Animated, { cubicBezier, Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withSequence, withTiming } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 import { createStore } from '@/data/store';
 import { scatterOf, SPOTS, TIME, waveDelay } from '@/lib/motion';
 import { C } from '@/theme';
+import { Glow } from './glow';
 
 /** Hareketi Azalt ayarı uygulama açıkken de değişebilir. */
 const setting = createStore<{ reduced: boolean | null }>({ reduced: null });
@@ -29,7 +30,7 @@ export const EASE = { out: cubicBezier(0.2, 0.9, 0.3, 1), loop: cubicBezier(0.6,
 
 type Play = 'loop' | 'once' | 'still';
 /** Beş yuvarlak. `loop`: dağılır, T olur, yine dağılır. `once`: sıradan T'ye bir kez geçer. */
-export function LogoDots({ size = 29, step = 34, color = C.ink, last = C.blue, play = 'loop', duration = 1000 }: { size?: number; step?: number; color?: string; last?: string; play?: Play; duration?: number }) {
+export function LogoDots({ size = 29, step = 34, color = C.logo, last = C.logoLast, play = 'loop', duration = 1000, glow }: { size?: number; step?: number; color?: ColorValue; last?: ColorValue; play?: Play; duration?: number; /** Karanlıkta çevresine ışık vuran yuvarlaklar. */ glow?: 'last' | 'all' }) {
   const motion = useMotion();
   return (
     <View style={{ width: step * 4 + size, height: step * 2 + size }}>
@@ -41,12 +42,15 @@ export function LogoDots({ size = 29, step = 34, color = C.ink, last = C.blue, p
         return (
           <Animated.View
             key={i}
-            style={[styles.spot, { left: (x + 1) * step, top: y * step, width: size, height: size, borderRadius: size / 2, backgroundColor: i === 4 ? last : color }, motion && play !== 'still' && {
+            style={[styles.spot, { left: (x + 1) * step, top: y * step, width: size, height: size }, motion && play !== 'still' && {
               animationName: loop ? { '0%': apart, '12%': apart, '42%': home, '70%': home, '100%': apart } : { '0%': apart, '25%': apart, '100%': home },
               animationDuration: loop ? TIME.loader : duration, animationIterationCount: loop ? 'infinite' : 1, animationTimingFunction: loop ? EASE.loop : EASE.assemble,
               animationDelay: i * TIME.loaderStep, animationFillMode: 'backwards',
             }]}
-          />
+          >
+            {(glow === 'all' || (glow && i === 4)) && <Glow size={size} />}
+            <View style={[StyleSheet.absoluteFill, { borderRadius: size / 2, backgroundColor: i === 4 ? last : color }]} />
+          </Animated.View>
         );
       })}
     </View>
@@ -55,7 +59,7 @@ export function LogoDots({ size = 29, step = 34, color = C.ink, last = C.blue, p
 
 const HOP = { '0%': { transform: [{ translateY: 0 }] }, '35%': { transform: [{ translateY: -8 }] }, '100%': { transform: [{ translateY: 0 }] } };
 /** Düğmenin yazısının yerine geçen beş şık. */
-export function WaitDots({ color = C.white, size = 11, gap = 9 }: { color?: string; size?: number; gap?: number }) {
+export function WaitDots({ color = C.onAccent, size = 11, gap = 9 }: { color?: ColorValue; size?: number; gap?: number }) {
   const motion = useMotion();
   return (
     <View style={[styles.row, { gap }]}>
@@ -69,17 +73,16 @@ export function WaitDots({ color = C.white, size = 11, gap = 9 }: { color?: stri
   );
 }
 
-const WAVE = { '0%': { backgroundColor: C.white }, '45%': { backgroundColor: C.pinkLine }, '100%': { backgroundColor: C.white } };
-/** Gelecek soruların yerini tutan boş yuvarlaklar; üstlerinden pembe bir dalga geçer. */
-export function WaveDots({ count, row, size = 17, gap = 6 }: { count: number; row: number; size?: number; gap?: number }) {
+const WAVE = { '0%': { opacity: 0 }, '45%': { opacity: 1 }, '100%': { opacity: 0 } };
+/** Gelecek soruların yerini tutan yuvarlaklar; üstlerinden bir dalga geçer. */
+export function WaveDots({ count, row, size = 10, gap = 4, spread }: { count: number; row: number; size?: number; gap?: number; spread?: boolean }) {
   const motion = useMotion();
   return (
-    <View style={[styles.row, { gap }]}>
+    <View style={[styles.row, spread ? styles.spread : { gap }]}>
       {Array.from({ length: count }, (_, i) => (
-        <Animated.View
-          key={i}
-          style={[styles.empty, { width: size, height: size, borderRadius: size / 2 }, motion && { animationName: WAVE, animationDuration: TIME.wave, animationDelay: waveDelay(row, i), animationIterationCount: 'infinite', animationTimingFunction: 'ease-in-out' }]}
-        />
+        <View key={i} style={[styles.empty, { width: size, height: size, borderRadius: size / 2 }]}>
+          {motion && <Animated.View style={[styles.wave, { borderRadius: size / 2, animationName: WAVE, animationDuration: TIME.wave, animationDelay: waveDelay(row, i), animationIterationCount: 'infinite', animationTimingFunction: 'ease-in-out' }]} />}
+        </View>
       ))}
     </View>
   );
@@ -111,12 +114,11 @@ export function Pop({ on = true, duration = 280, delay = 0, children, style }: {
   return <Animated.View style={[style, on && motion && { animationName: POP, animationDuration: duration, animationDelay: delay, animationTimingFunction: EASE.out, animationFillMode: 'backwards' }]}>{children}</Animated.View>;
 }
 
-const HALO = { '0%': { opacity: 1, transform: [{ scale: 0.6 }] }, '100%': { opacity: 0, transform: [{ scale: 1.9 }] } };
-/** Yuvarlağın çevresinde bir kez açılıp sönen halka. */
-export function Halo({ size, color = '#E0B800', delay = 0 }: { size: number; color?: string; delay?: number }) {
+const LIGHT = { '0%': { opacity: 0 }, '100%': { opacity: 1 } };
+/** Telafi edilen sorunun yanması: altındaki açık yuvarlağın üstüne dolusu gelir. */
+export function Light({ delay = 0, children, style }: { delay?: number; children: ReactNode; style?: StyleProp<ViewStyle> }) {
   const motion = useMotion();
-  if (!motion) return null;
-  return <Animated.View pointerEvents="none" style={[styles.halo, { width: size, height: size, borderRadius: size / 2, borderColor: color, animationName: HALO, animationDuration: 700, animationDelay: delay, animationTimingFunction: 'ease-out', animationFillMode: 'both' }]} />;
+  return <Animated.View style={[style, motion && { animationName: LIGHT, animationDuration: TIME.light, animationDelay: delay, animationTimingFunction: 'ease-out', animationFillMode: 'backwards' }]}>{children}</Animated.View>;
 }
 
 type EnterProps = { children: ReactNode; style?: ViewStyle | (ViewStyle | false | null | undefined)[]; y?: number; x?: number; scale?: number; rotate?: number; fade?: boolean; duration?: number; delay?: number };
@@ -137,14 +139,15 @@ export function Grow({ axis, style, duration = 500, delay = 0, linear }: { axis:
 
 const TURN = { '0%': { transform: [{ rotate: '0deg' }] }, '100%': { transform: [{ rotate: '360deg' }] } };
 /** Süren adımın halkası. Hareketi Azalt açıkken yarısı dolu durur. */
-export function Spinner({ size = 24, color = C.red, track = C.pinkLine }: { size?: number; color?: string; track?: string }) {
+export function Spinner({ size = 24 }: { size?: number }) {
   const motion = useMotion();
-  return <Animated.View style={[{ width: size, height: size, borderRadius: size / 2, borderWidth: 3, borderColor: track, borderTopColor: color }, motion && { animationName: TURN, animationDuration: 900, animationIterationCount: 'infinite', animationTimingFunction: 'linear' }]} />;
+  return <Animated.View style={[{ width: size, height: size, borderRadius: size / 2, borderWidth: 3, borderColor: C.spinTrack, borderTopColor: C.spin }, motion && { animationName: TURN, animationDuration: 900, animationIterationCount: 'infinite', animationTimingFunction: 'linear' }]} />;
 }
 
 const styles = StyleSheet.create({
   spot: { position: 'absolute' },
   row: { flexDirection: 'row', alignItems: 'center' },
-  empty: { borderWidth: 2, borderColor: C.pinkLine, backgroundColor: C.white },
-  halo: { position: 'absolute', borderWidth: 4 },
+  spread: { justifyContent: 'space-between' },
+  empty: { backgroundColor: C.bone },
+  wave: { flex: 1, opacity: 0, backgroundColor: C.wave },
 });

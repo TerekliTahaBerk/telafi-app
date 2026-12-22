@@ -23,9 +23,9 @@ const VALUES: Record<string, string | number> = {
   pdfDay: LIMITS.plus.pdfPerDay, pdfMonth: LIMITS.plus.pdfPerMonth, linkDays: PDF_LINK_DAYS, codeMinutes: CODE_MINUTES, backupDays: BACKUP_DAYS,
 };
 
-const CSS = `main{max-width:680px;overflow-wrap:break-word}h1,h2{hyphens:auto}h1{font-size:clamp(26px,8.5vw,34px)}h2{font-size:21px;line-height:1.25;margin:36px 0 12px}main ul{margin:0 0 16px;padding:0 20px;list-style:disc;border:0}main li{padding:4px 0;border:0}
+const CSS = `main{max-width:680px;overflow-wrap:break-word}h1,h2{hyphens:auto}h1{font-size:clamp(26px,8.5vw,34px)}h2{font-size:21px;line-height:1.25;margin:36px 0 12px}main ul{margin:0 0 16px;padding:0 20px;list-style:disc;background:none;border-radius:0}main li{padding:4px 0;border:0}
 nav{display:flex;flex-wrap:wrap;gap:0 20px;margin:0 0 24px;font-size:15px}nav a{display:inline-flex;align-items:center;min-height:44px}
-footer{margin-top:40px;padding-top:16px;border-top:1px solid #D5DBEA}footer nav{margin:0}`;
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line)}footer nav{margin:0}`;
 
 /** Önce değerler yerleşir, sonra kaçış, en son [metin](adres) bağlantıları. Adres yalnızca https ya da kendi sayfamız olabilir. */
 function text(s: string) {

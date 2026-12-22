@@ -5,7 +5,8 @@ import Animated from 'react-native-reanimated';
 import { t } from '@/i18n';
 import { TIME } from '@/lib/motion';
 import { plain } from '@/lib/plain';
-import { C } from '@/theme';
+import { C, SHADE } from '@/theme';
+import { Rows } from './card';
 import { Icon } from './icon';
 import { Enter, Pop, Spinner, useMotion } from './motion';
 import { RichText } from './rich-text';
@@ -26,12 +27,12 @@ function Letters({ letters, options, read }: { letters: readonly Letter[]; optio
         return (
           <View key={l} style={styles.option}>
             <View style={[styles.circle, styles.empty]}>
-              <Txt size={12} weight={700} color={C.redText} maxFontSizeMultiplier={1.2}>{l}</Txt>
+              <Txt size={12} weight={700} color={C.paperRingText} maxFontSizeMultiplier={1.2}>{l}</Txt>
               <Animated.View style={[styles.circle, styles.full, { opacity: full ? 1 : 0 }, motion && { transitionProperty: 'opacity', transitionDuration: 200, transitionDelay: i * TIME.option }]}>
-                <Txt size={12} weight={700} color={C.white} maxFontSizeMultiplier={1.2}>{l}</Txt>
+                <Txt size={12} weight={700} color={C.paperOpen} maxFontSizeMultiplier={1.2}>{l}</Txt>
               </Animated.View>
             </View>
-            {short && <Txt size={15} maxFontSizeMultiplier={1.2}>{texts[i]}</Txt>}
+            {short && <Txt size={15} color={C.ink} maxFontSizeMultiplier={1.2}>{texts[i]}</Txt>}
           </View>
         );
       })}
@@ -47,7 +48,7 @@ export function Paper({ image, text, math, options, letters, grow, onLines }: {
     <Enter y={70} rotate={-1.5} fade={false} duration={550} style={styles.paper}>
       <View style={styles.window}>
         {text
-          ? <RichText text={text} math={math} size={16.5} leading={1.6} marked grow={grow} onLines={onLines} width={300} />
+          ? <RichText text={text} math={math} size={16.5} leading={1.6} color={C.ink} marked grow={grow} onLines={onLines} width={300} />
           : image && <Image source={image} style={styles.photo} contentFit="contain" cachePolicy="disk" accessibilityLabel={t('review.photo')} />}
       </View>
       <Letters letters={letters} options={options} read={options.length > 0} />
@@ -69,31 +70,31 @@ export function stepsOf(done: number, running: boolean, q: Question | undefined,
 
 export function Steps({ steps }: { steps: Step[] }) {
   return (
-    <View style={styles.steps}>
+    <Rows style={styles.steps}>
       {steps.map((s, i) => (
         <View key={i} accessible accessibilityLabel={[s.label, s.note].filter(Boolean).join(', ')} accessibilityState={{ busy: s.state === 'active' }} style={styles.step}>
-          {s.state === 'done' ? <Pop duration={350} style={styles.check}><Icon name="check" size={14} color={C.white} width={3.4} /></Pop> : s.state === 'active' ? <Spinner /> : <View style={[styles.circle, styles.later]} />}
-          <Txt size={17} weight={600} color={s.state === 'waiting' ? C.muted : C.ink} style={styles.fill}>{s.label}</Txt>
-          {!!s.note && <Txt size={15} color={C.muted} style={styles.note}>{s.note}</Txt>}
+          {s.state === 'done' ? <Pop duration={350} style={styles.check}><Icon name="check" size={14} color={C.onText} width={3.4} /></Pop> : s.state === 'active' ? <Spinner /> : <View style={[styles.circle, styles.later]} />}
+          <Txt size={17} weight={600} color={s.state === 'waiting' ? C.soft : C.text} style={styles.fill}>{s.label}</Txt>
+          {!!s.note && <Txt size={15} color={C.soft} style={styles.note}>{s.note}</Txt>}
         </View>
       ))}
-    </View>
+    </Rows>
   );
 }
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
-  paper: { marginTop: 22, paddingTop: 22, paddingHorizontal: 18, paddingBottom: 20, backgroundColor: C.paper, borderWidth: 1, borderColor: C.paperLine, borderRadius: 4, boxShadow: '0 16px 34px rgba(22,32,74,0.14)' },
+  paper: { marginTop: 22, paddingTop: 22, paddingHorizontal: 18, paddingBottom: 20, backgroundColor: C.paper, borderRadius: 24, boxShadow: SHADE.paper },
   window: { minHeight: 106, maxHeight: 214, overflow: 'hidden' },
-  photo: { height: 150 },
+  photo: { height: 150, borderRadius: 12 },
   letters: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 6, marginTop: 14 },
   option: { flexDirection: 'row', alignItems: 'center', gap: 5 },
   circle: { width: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
-  empty: { borderWidth: 2, borderColor: C.red, backgroundColor: C.white },
-  full: { position: 'absolute', left: -2, top: -2, backgroundColor: C.ink },
-  steps: { marginTop: 22, borderTopWidth: 1, borderTopColor: C.line },
-  step: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 50, borderBottomWidth: 1, borderBottomColor: C.line },
-  check: { width: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: C.ink },
-  later: { borderWidth: 2, borderColor: C.pinkLine },
+  empty: { borderWidth: 2, borderColor: C.paperRing, backgroundColor: C.paperOpen },
+  full: { position: 'absolute', left: -2, top: -2, backgroundColor: C.paperHead },
+  steps: { marginTop: 16 },
+  step: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 48 },
+  check: { width: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: C.text },
+  later: { backgroundColor: C.later },
   note: { flexShrink: 1, textAlign: 'right' },
 });

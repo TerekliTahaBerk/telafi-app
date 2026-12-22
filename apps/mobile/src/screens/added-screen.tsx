@@ -2,12 +2,12 @@ import { INTERVALS } from '@telafi/shared';
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button, LinkButton } from '@/components/buttons';
-import { Dot, FILLED, OPEN } from '@/components/circles';
-import { Drop, Enter, Halo } from '@/components/motion';
+import { Card } from '@/components/card';
+import { Dot } from '@/components/circles';
+import { Drop, Enter } from '@/components/motion';
 import { RichText } from '@/components/rich-text';
-import { Bleed, Screen } from '@/components/screen';
+import { Screen } from '@/components/screen';
 import { Head, Lead, Txt } from '@/components/txt';
 import { useNotebook } from '@/data/notebook';
 import { canAskReminder } from '@/data/reminders';
@@ -16,16 +16,13 @@ import { useCapture } from '@/hooks/use-capture';
 import { phrases } from '@/i18n/phrases';
 import { t } from '@/i18n';
 import { topicSummaries } from '@/lib/notebook';
-import { C, EDGE } from '@/theme';
+import { C, layer, SHADE } from '@/theme';
 
-/** Bir satıra sığan 22'lik yuvarlak. Yeni sorununki hep görünsün diye fazlası sayıyla yazılır. */
+/** Bir satıra sığan yuvarlak. Yeni sorununki hep görünsün diye fazlası sayıyla yazılır. */
 const ROW = 12;
-const NEW = { line: C.red, fill: C.yellow };
-const LATER = { line: C.faint, fill: C.white };
 
 export function AddedScreen() {
   const router = useRouter();
-  const insets = useSafeAreaInsets();
   const me = useMe();
   const { id } = useLocalSearchParams<{ id: string }>();
   const { questions } = useNotebook();
@@ -43,42 +40,36 @@ export function AddedScreen() {
   const open = Math.min(topic.open - 1, ROW - filled);
   const hidden = old - filled - open;
   return (
-    <Screen bleed footer={<>
-      <Txt size={15} color={C.muted} center style={styles.usage}>{t(me.plan === 'plus' ? 'added.usage.plus' : 'added.usage.free', { limit, used: phrases.partObject(used) })}</Txt>
+    <Screen footer={<>
+      <Txt size={15} color={C.soft} center style={styles.usage}>{t(me.plan === 'plus' ? 'added.usage.plus' : 'added.usage.free', { limit, used: phrases.partObject(used) })}</Txt>
       <Button label={t('read.next')} onPress={capture} />
       <LinkButton label={t('added.enough')} onPress={enough} />
     </>}>
-      <Bleed style={[styles.header, { paddingTop: insets.top + 16 }]}>
-        <Enter y={-40} scale={1.25} style={styles.card}>
-          <View style={styles.clip}><RichText text={question.text} math={question.math} size={13.5} leading={1.45} width={202} /></View>
-          <View style={styles.letters}>
-            {question.options.map((o) => <Dot key={o.letter} size={15} tone={o.letter === question.correctAnswer ? FILLED : o.letter === question.yourAnswer ? OPEN : { line: C.muted, fill: C.white }} />)}
-          </View>
+      <View style={styles.area} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+        <Enter y={-30} scale={1.2} fade={false} style={styles.paper}>
+          <View style={styles.clip}><RichText text={question.text} math={question.math} size={13.5} leading={1.45} color={C.ink} width={200} /></View>
         </Enter>
-        <View>
-          <View style={styles.row}>
-            <Txt size={18} weight={700} style={styles.shrink}>{topic.path.topic.name}</Txt>
-            <Txt size={18} weight={700} color={C.redText}>{t('main.open', { n: topic.open })}</Txt>
-          </View>
-          <View accessible accessibilityLabel={t('circles.label', { filled: topic.filled, open: topic.open })} style={styles.dots}>
-            {hidden > 0 && <Txt size={14} weight={600} color={C.muted}>{hidden}+</Txt>}
-            {Array.from({ length: filled }, (_, i) => <Dot key={`f${i}`} size={22} tone={FILLED} />)}
-            {Array.from({ length: open }, (_, i) => <Dot key={`o${i}`} size={22} tone={OPEN} />)}
-            <View>
-              <Drop from={150} delay={250}><Dot size={22} tone={NEW} /></Drop>
-              <Halo size={22} color={C.red} delay={850} />
-            </View>
-          </View>
+      </View>
+      <Card style={styles.card}>
+        <View style={styles.row}>
+          <Txt size={18} weight={700} style={styles.shrink}>{topic.path.topic.name}</Txt>
+          <Txt size={18} weight={700} color={C.soft}>{t('main.open', { n: topic.open })}</Txt>
         </View>
-      </Bleed>
+        <View accessible accessibilityLabel={t('circles.label', { filled: topic.filled, open: topic.open })} style={[styles.dots, filled + open + 1 > 8 && styles.spread]}>
+          {hidden > 0 && <Txt size={14} weight={600} color={C.soft}>{hidden}+</Txt>}
+          {Array.from({ length: filled }, (_, i) => <Dot key={`f${i}`} size={19} tone="made" />)}
+          {Array.from({ length: open }, (_, i) => <Dot key={`o${i}`} size={19} tone="open" />)}
+          <Drop from={120} delay={250}><Dot size={19} tone="fresh" /></Drop>
+        </View>
+      </Card>
       <Head size={38} style={styles.title}>{t('added.title')}</Head>
       <Lead style={styles.body}>{t('added.body')}</Lead>
       <View style={styles.plan}>
         {INTERVALS.map((day, i) => (
           <View key={day} style={styles.step}>
             {i < INTERVALS.length - 1 && <View style={styles.line} />}
-            <Dot size={26} tone={i ? LATER : NEW} />
-            <Txt size={14} weight={i ? 500 : 700} color={i ? C.muted : C.ink} center>{i ? t('added.day', { n: day }) : phrases.inDays(1, true)}</Txt>
+            <View style={!i && styles.now}><Dot size={24} tone={i ? 'later' : 'text'} /></View>
+            <Txt size={14} weight={i ? 500 : 700} color={i ? C.soft : C.text} center>{i ? t('added.day', { n: day }) : phrases.inDays(1, true)}</Txt>
           </View>
         ))}
       </View>
@@ -87,17 +78,19 @@ export function AddedScreen() {
 }
 
 const styles = StyleSheet.create({
-  header: { minHeight: 336, paddingHorizontal: EDGE, paddingBottom: 26, justifyContent: 'flex-end', gap: 26, backgroundColor: C.pink, borderBottomWidth: 1, borderBottomColor: C.pinkLine },
-  card: { alignSelf: 'center', width: 236, paddingHorizontal: 16, paddingTop: 16, paddingBottom: 14, backgroundColor: C.white, borderWidth: 1, borderColor: C.pinkLine, borderRadius: 4, boxShadow: '0 14px 30px rgba(22,32,74,0.12)' },
-  clip: { maxHeight: 100, overflow: 'hidden' },
-  letters: { flexDirection: 'row', gap: 7, marginTop: 10 },
-  row: { flexDirection: 'row', justifyContent: 'space-between', gap: 12, marginBottom: 14 },
-  dots: { flexDirection: 'row', alignItems: 'center', gap: 5 },
+  area: { height: 206, alignItems: 'center', justifyContent: 'center' },
+  paper: { width: 236, paddingTop: 18, paddingHorizontal: 18, paddingBottom: 16, backgroundColor: C.paper, borderRadius: 22, boxShadow: SHADE.paper },
+  clip: { maxHeight: 120, overflow: 'hidden' },
+  card: { paddingTop: 18, paddingHorizontal: 20, paddingBottom: 22 },
+  row: { flexDirection: 'row', justifyContent: 'space-between', gap: 12, marginBottom: 16 },
+  dots: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  spread: { gap: 0, justifyContent: 'space-between' },
+  now: { borderRadius: 12, boxShadow: [layer(C.halo, { spread: 5 })] },
   shrink: { flexShrink: 1 },
-  title: { marginTop: 26 },
+  title: { marginTop: 28 },
   body: { marginTop: 10 },
   plan: { flexDirection: 'row', marginTop: 26, marginHorizontal: -14 },
-  step: { flex: 1, alignItems: 'center', gap: 8 },
-  line: { position: 'absolute', start: '50%', end: '-50%', top: 12, height: 2, backgroundColor: C.line },
+  step: { flex: 1, alignItems: 'center', gap: 10 },
+  line: { position: 'absolute', start: '50%', end: '-50%', top: 11, height: 2, backgroundColor: C.step },
   usage: { marginBottom: 10 },
 });

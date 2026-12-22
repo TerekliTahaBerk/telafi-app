@@ -43,7 +43,7 @@ export function SignInScreen() {
         error={invalid ? t('signin.invalid') : null} keyboardType="email-address" textContentType="emailAddress" autoComplete="email" autoCapitalize="none" autoCorrect={false}
         returnKeyType="send" onSubmitEditing={send} autoFocus
       />
-      <Txt size={14} leading={1.5} color={C.muted} style={styles.legal}>{legal}</Txt>
+      <Txt size={15} leading={1.5} color={C.soft} style={styles.legal}>{legal}</Txt>
       <ErrorText text={error} />
     </Screen>
   );
@@ -52,6 +52,6 @@ export function SignInScreen() {
 const styles = StyleSheet.create({
   title: { marginTop: 4 },
   body: { marginTop: 14, marginBottom: 28 },
-  legal: { marginTop: 16, marginBottom: 12 },
-  link: { textDecorationLine: 'underline', color: C.blue },
+  legal: { marginTop: 18, marginHorizontal: 4, marginBottom: 12 },
+  link: { textDecorationLine: 'underline', color: C.link },
 });

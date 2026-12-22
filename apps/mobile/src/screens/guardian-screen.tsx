@@ -1,10 +1,11 @@
 import { zEmail } from '@telafi/shared';
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { BackLink, Button } from '@/components/buttons';
+import { Rows } from '@/components/card';
 import { Field } from '@/components/field';
 import { Screen } from '@/components/screen';
-import { Head, Lead, Txt } from '@/components/txt';
+import { Head, Lead, Title, Txt } from '@/components/txt';
 import { api } from '@/data/api';
 import { setMe, useMe } from '@/data/session';
 import { useAction } from '@/hooks/use-action';
@@ -38,8 +39,8 @@ export function GuardianScreen({ onDone, onBack }: { onDone: () => void; onBack:
         label={t('guardian.label')} placeholder={t('guardian.placeholder')} value={email} onChangeText={(v) => { setEmail(v); setInvalid(false); }}
         error={invalid ? t('signin.invalid') : error} keyboardType="email-address" autoCapitalize="none" autoCorrect={false} autoComplete="off" returnKeyType="send" onSubmitEditing={send}
       />
-      <Txt size={17} weight={700} accessibilityRole="header" style={styles.heading}>{t('guardian.sees')}</Txt>
-      {SEES.map((k) => <View key={k} style={styles.item}><Txt leading={1.45}>{t(k)}</Txt></View>)}
+      <Title>{t('guardian.sees')}</Title>
+      <Rows>{SEES.map((k) => <Txt key={k} leading={1.45} color={C.body} style={styles.item}>{t(k)}</Txt>)}</Rows>
     </Screen>
   );
 }
@@ -47,6 +48,5 @@ export function GuardianScreen({ onDone, onBack }: { onDone: () => void; onBack:
 const styles = StyleSheet.create({
   title: { marginTop: 4 },
   body: { marginTop: 14, marginBottom: 28 },
-  heading: { marginTop: 32, marginBottom: 4 },
-  item: { paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: C.line },
+  item: { paddingVertical: 14 },
 });

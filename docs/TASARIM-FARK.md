@@ -52,6 +52,31 @@
 | Veli bekleniyor (yeni) | Üç adımlı çizgi, "Sınavımı seç", "Maili tekrar gönder". | Uygulanır. | Yazıldı |
 | Veli onayı (değişti) | Gönderince bekleme ekranına gider. | Uygulanır. | Yazıldı |
 
+## Karanlık tema ve yeni yerleşim (22 Aralık)
+
+Tasarım ikinci kez değişti. Yalnızca karanlık tema gelmedi: açık temada da kenardan kenara pembe bantlar yerine 28 köşeli kartlar var.
+
+| Ekran | Tasarımda | Uygulamada şimdi | Durum |
+|---|---|---|---|
+| Renkler | Açık soru açıkta kırmızı halka, karanlıkta koyu nokta. Telafi açıkta lacivert, karanlıkta ışık veren sarı. Kart, seçili satır, düğme ve metin iki temada ayrı. | Tek tema, 60 dosyada `C.*`. Navbar ve ışık halkasında sabit renk kodu. | Bekliyor |
+| Görünüm (yeni) | Otomatik, Açık, Karanlık; üç küçük önizleme, PDF notu. | Yok. | Bekliyor |
+| Sistem | Durum çubuğu, klavye, açılış ve pencereler temaya uyar. | Hep açık. | Bekliyor |
+| Navbar | Karanlıkta koyu cam, seçili zemin #363F58, yazı beyaz. | Yalnız açık. | Bekliyor |
+| Düğmeler | 54 yüksek, 27 köşe. Pasif düğme seçili zemininde. | 56 yüksek, gri pasif. | Bekliyor |
+| Defter | Hap biçiminde ders sekmeleri; üstte bütün soruların yuvarlakları, "29 soru bekliyor" ve ipucu tek kartta; konular ikinci kartta tek satır. | Altı çizgili sekme, büyük başlık, bantlı konu satırları, sarı ipucu. | Bekliyor |
+| Konu | Özet kartı, "Neden yapamadın?" çubukları, soru kartı. | Bantlı liste. | Bekliyor |
+| Soru | "Temiz metin / Fotoğraf" anahtarı, "Ne oldu?" kartı. | Metin ve fotoğraf alt alta. | Bekliyor |
+| Tekrar çöz | Üstte küçük yuvarlaklar ortada, şıklar hap, sonuç yüzen kart. | Pembe bant ilerleme, düz şıklar, alt kart. | Bekliyor |
+| Tekrar bitti | Büyük yuvarlaklar, "Sıradaki tekrarlar" kartı. | Bant. | Bekliyor |
+| Boş defter, yükleniyor, hata, bağlantı yok | Kart içinde; hata ekranında düşen yuvarlak; bağlantı yok küçük hap. | Bantlar, üstte lacivert şerit. | Bekliyor |
+| İçgörü (4 ekran) | Hap sekmeler, başlık fosforsuz, grafikler kartta, büyük sayılar; seçili neden mavi; günlerin sağında "28 günün 21'i". | Altı çizgili sekme, sarı başlık, kenardan kenara. | Bekliyor |
+| İzin ekranları, hatırlatma | Soru cevap kartı; büyük saat ve bildirim kartı; hap saatler. | Bantlar. | Bekliyor |
+| Okunuyor, kadraj, onay, neden, eklendi | Kâğıt 28 köşe, adımlar kartta, alanlar kartta, nedenler ayrı haplar, aralık çizgisi. | Bantlar ve düz satırlar. | Bekliyor |
+| PDF (3 ekran) | Konular ve anahtarlar iki kartta; kâğıt aşağı doğru erir, gönderildi ekranında aynı kâğıt. | Bantlar. | Bekliyor |
+| Karşılama, giriş, kod, yaş, veli, sınav | Solan yuvarlak alanı; hap giriş kutusu; tekerlek gibi yıl seçimi; sınavlar ayrı haplar. | Köşeli kutu, liste, bantlar. | Bekliyor |
+| Hesap, Plus, Plus açıldı, sınır, silme | Dört kart; 20 noktalı kullanım; Plus açıldı artık temaya uyar (mavi ekran kalktı). | Düz liste, bantlar, mavi ekran. | Bekliyor |
+| Hareket | Telafi 600 ms dolar, büyüme ve halka kalktı. Dalga 1,6 sn. Açılışta yıldız yok. | 450 ms büyüme, halka, 1,5 sn. | Bekliyor |
+
 ## Bilerek ayrılan yerler
 
 - **PDF "Sınırsız" yazılmıyor.** Gerçek sınır günde 10, ayda 100. Satın alma ekranında yanlış söz olur.

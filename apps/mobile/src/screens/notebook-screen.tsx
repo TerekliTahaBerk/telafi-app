@@ -1,12 +1,12 @@
 import { useRouter } from 'expo-router';
-import { useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { type ReactNode, useMemo, useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Button, TextLink } from '@/components/buttons';
+import { Card } from '@/components/card';
 import { Circles } from '@/components/circles';
 import { LogoMark } from '@/components/icon';
-import { Marked } from '@/components/marked';
-import { OfflineBand } from '@/components/offline-band';
-import { NoticeRow, striped } from '@/components/rows';
+import { OfflinePill } from '@/components/offline-pill';
+import { NoticeRow } from '@/components/rows';
 import { Bleed, Screen } from '@/components/screen';
 import { Head, Txt } from '@/components/txt';
 import { useInsight } from '@/data/insight';
@@ -41,60 +41,71 @@ export function NotebookScreen() {
     </>
   );
   return (
-    <Screen tabs band={online ? undefined : <OfflineBand />}>
+    <Screen tabs>
+      {!online && <OfflinePill />}
       <View style={styles.top}>
         <View style={styles.logo} accessible accessibilityLabel="Telafi">
           <LogoMark />
           <Head size={20} accessibilityRole="text" style={styles.brand}>Telafi</Head>
         </View>
-        {me?.exam && <TextLink label={phrases.exam(me)} onPress={() => router.push('/exam')} />}
+        {me?.exam && <TextLink label={phrases.exam(me)} color={C.soft} onPress={() => router.push('/exam')} />}
       </View>
-      {subject ? <Subject subject={subject} subjects={subjects} onChoose={setChosen} due={due} notices={notices} /> : <NotebookEmpty notices={notices} />}
+      {subject ? <Subject subject={subject} subjects={subjects} first={chosen === null} onChoose={setChosen} due={due} notices={notices} /> : <NotebookEmpty notices={notices} />}
     </Screen>
   );
 }
 
-function Subject({ subject, subjects, onChoose, due, notices }: { subject: SubjectSummary; subjects: SubjectSummary[]; onChoose: (id: string) => void; due: number; notices: React.ReactNode }) {
+const COLUMNS = 13;
+const NAME = 118;
+const DOT = 10;
+const GAP = 4;
+
+type SubjectProps = { subject: SubjectSummary; subjects: SubjectSummary[]; /** Ekran yeni açıldı; yuvarlaklar yalnızca o zaman sırayla yanar. */ first: boolean; onChoose: (id: string) => void; due: number; notices: ReactNode };
+function Subject({ subject, subjects, first, onChoose, due, notices }: SubjectProps) {
   const router = useRouter();
-  const { part } = phrases;
+  const { width } = useWindowDimensions();
   const saved = useInsight();
   const written = saved?.subjects.find((s) => s.subjectId === subject.id)?.sentence;
   const hint = written ? null : subjectHint(subject);
-  const sentence = written ?? (hint && t(`main.hint.${hint.reason}`, { topic: hint.topic, total: hint.total, part: part(hint.n) }));
+  const sentence = written ?? (hint && t(`main.hint.${hint.reason}`, { topic: hint.topic, total: hint.total, part: phrases.part(hint.n) }));
+  const title = subject.open ? t('main.waiting', { n: subject.open }) : t('main.none');
+  // Satıra sığan yuvarlak; sığmayanın yerine kalan sayı yazılır.
+  const room = Math.floor((width - EDGE * 4 - NAME - 24 + GAP) / (DOT + GAP));
   return (
     <>
-      <Head size={34} leading={1.05} style={styles.title}>{subject.open ? t('main.waiting', { subject: subject.label, n: subject.open }) : t('main.none', { subject: subject.label })}</Head>
       <Bleed>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabs} accessibilityRole="tablist">
           {subjects.map((s) => {
             const on = s.id === subject.id;
             return (
               <Pressable key={s.id} accessibilityRole="tab" accessibilityState={{ selected: on }} onPress={() => onChoose(s.id)} style={[styles.tab, on && styles.tabOn]}>
-                <Txt weight={600} color={on ? C.ink : C.muted}>{s.label}</Txt>
+                <Txt weight={600} color={on ? C.text : C.soft}>{s.label}</Txt>
               </Pressable>
             );
           })}
         </ScrollView>
       </Bleed>
-      <Bleed style={styles.topics}>
-        {subject.topics.map((k, i) => (
+      <Card style={styles.sum}>
+        <Circles filled={subject.filled} open={subject.open} size={18} gap={10} columns={COLUMNS} max={COLUMNS * 4} light={first} />
+        <Head leading={1} accessibilityLabel={`${subject.label}: ${title}`} style={styles.title}>{title}</Head>
+        {sentence ? (
+          <Pressable accessibilityRole="button" onPress={() => router.navigate({ pathname: '/insight', params: { part: 'reasons' } })} style={({ pressed }) => [styles.hint, pressed && styles.pressed]}>
+            <Txt leading={1.45} color={C.soft}>{sentence}</Txt>
+          </Pressable>
+        ) : null}
+      </Card>
+      <Card style={styles.topics}>
+        {subject.topics.map((k) => (
           <Pressable
             key={k.path.topic.id} accessibilityRole="button" accessibilityLabel={`${k.path.topic.name}. ${t('circles.label', { filled: k.filled, open: k.open })}`}
-            onPress={() => router.push({ pathname: '/topic/[id]', params: { id: k.path.topic.id } })} style={({ pressed }) => [styles.topic, striped(i), pressed && styles.pressed]}
+            onPress={() => router.push({ pathname: '/topic/[id]', params: { id: k.path.topic.id } })} style={({ pressed }) => [styles.topic, pressed && styles.pressed]}
           >
-            <View style={styles.topicTop}>
-              <Txt weight={600} style={styles.shrink}>{k.path.topic.name}</Txt>
-              <Txt weight={600} color={k.open ? C.redText : C.muted}>{t('main.open', { n: k.open })}</Txt>
-            </View>
-            <Circles filled={k.filled} open={k.open} />
+            <Txt weight={600} style={styles.name}>{k.path.topic.name}</Txt>
+            <View style={styles.dots}><Circles filled={k.filled} open={k.open} size={DOT} gap={GAP} max={k.filled + k.open > room ? room - 2 : room} light={first} /></View>
+            <Txt weight={600} color={C.soft} style={styles.count}>{k.open}</Txt>
           </Pressable>
         ))}
-      </Bleed>
-      {sentence ? (
-        <Pressable accessibilityRole="button" onPress={() => router.navigate({ pathname: '/insight', params: { part: 'reasons' } })} style={styles.hint}>
-          <Marked size={16} leading={1.5} weight={600}>{sentence}</Marked>
-        </Pressable>
-      ) : null}
+      </Card>
       {due > 0 && <Button label={t('main.solve', { n: due })} onPress={() => router.push({ pathname: '/practice', params: { due: '1' } })} style={styles.solve} />}
       <View style={styles.notices}>{notices}</View>
     </>
@@ -105,16 +116,18 @@ const styles = StyleSheet.create({
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, minHeight: 44 },
   logo: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   brand: { lineHeight: 26 },
-  title: { marginTop: 8 },
-  tabs: { gap: 22, paddingHorizontal: EDGE, paddingTop: 10 },
-  tab: { minHeight: 44, justifyContent: 'center', borderBottomWidth: 3, borderBottomColor: 'transparent' },
-  tabOn: { borderBottomColor: C.ink },
-  topics: { borderTopWidth: 1, borderBottomWidth: 1, borderColor: C.pinkLine },
-  topic: { justifyContent: 'center', gap: 8, minHeight: 66, paddingHorizontal: EDGE, paddingVertical: 10 },
-  topicTop: { flexDirection: 'row', justifyContent: 'space-between', gap: 12 },
-  shrink: { flexShrink: 1 },
-  hint: { marginTop: 16 },
-  solve: { marginTop: 14, minHeight: 52 },
-  notices: { marginTop: 12 },
+  tabs: { gap: 4, paddingHorizontal: EDGE - 6, paddingTop: 6, paddingBottom: 14 },
+  tab: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 15, borderRadius: 22 },
+  tabOn: { backgroundColor: C.chosen },
+  sum: { paddingTop: 24, paddingHorizontal: 20, paddingBottom: 20 },
+  title: { marginTop: 22 },
+  hint: { marginTop: 10 },
+  topics: { marginTop: 12, paddingVertical: 6, paddingHorizontal: 20 },
+  topic: { flexDirection: 'row', alignItems: 'center', minHeight: 47, paddingVertical: 4 },
+  name: { width: NAME, paddingEnd: 6 },
+  dots: { flex: 1 },
+  count: { fontVariant: ['tabular-nums'] },
+  solve: { marginTop: 12 },
+  notices: { marginTop: 8 },
   pressed: { opacity: 0.7 },
 });

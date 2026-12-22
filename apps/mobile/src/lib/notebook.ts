@@ -2,7 +2,7 @@ import { findTopic, type Question, REASONS, type Reason, subjectLabel, type Topi
 import { groupBy } from './group';
 
 export type TopicSummary = { path: TopicPath; questions: Question[]; open: number; filled: number };
-export type SubjectSummary = { id: string; label: string; topics: TopicSummary[]; open: number };
+export type SubjectSummary = { id: string; label: string; topics: TopicSummary[]; open: number; filled: number };
 
 export const activeOnes = (questions: Question[]) => questions.filter((q) => q.status === 'active');
 /** Dolu yuvarlaklar önce gelir. */
@@ -23,7 +23,7 @@ export function topicSummaries(questions: Question[]): TopicSummary[] {
 /** Ders sekmeleri: açık sorusu çok olan önce. Aynı adda iki ders varsa bölüm adı eklenir (TYT Matematik, AYT Matematik). */
 export function subjectSummaries(questions: Question[]): SubjectSummary[] {
   const groups = groupBy(topicSummaries(questions), (t) => t.path.subject.id);
-  const list = [...groups].map(([id, topics]) => ({ id, topics, open: topics.reduce((n, t) => n + t.open, 0) }));
+  const list = [...groups].map(([id, topics]) => ({ id, topics, open: topics.reduce((n, t) => n + t.open, 0), filled: topics.reduce((n, t) => n + t.filled, 0) }));
   const names = list.map((s) => s.topics[0]!.path.subject.name);
   return list
     .map((s, i) => ({ ...s, label: names.filter((n) => n === names[i]).length > 1 ? subjectLabel(s.topics[0]!.path) : names[i]! }))

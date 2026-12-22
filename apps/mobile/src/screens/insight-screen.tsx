@@ -1,15 +1,17 @@
 import { type Insight, INSIGHT_MIN_QUESTIONS } from '@telafi/shared';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
-import { Dot, FILLED, OPEN } from '@/components/circles';
+import { StyleSheet, View } from 'react-native';
+import { Card } from '@/components/card';
+import { Dot } from '@/components/circles';
 import { Locked } from '@/components/insight-locked';
 import { Reasons } from '@/components/insight-reasons';
 import { Topics } from '@/components/insight-topics';
 import { Trend } from '@/components/insight-trend';
-import { Bleed, Screen } from '@/components/screen';
+import { Segments } from '@/components/rows';
+import { Screen } from '@/components/screen';
 import { Loading, StateView } from '@/components/state-view';
-import { Head, Lead, Txt } from '@/components/txt';
+import { Head, Lead } from '@/components/txt';
 import { api, failCode, type FailCode } from '@/data/api';
 import { putInsight, useInsight } from '@/data/insight';
 import { useNotebook } from '@/data/notebook';
@@ -17,7 +19,6 @@ import { getMe, useMe } from '@/data/session';
 import { t } from '@/i18n';
 import { errorKey } from '@/lib/errors';
 import { activeOnes } from '@/lib/notebook';
-import { C, EDGE } from '@/theme';
 
 /** Cümle ilk istekten sonra yazılır; hazır değilse şablon gösterilir ve birkaç kez daha sorulur. */
 const ASK_AGAIN = [4000, 8000];
@@ -54,22 +55,10 @@ export function InsightScreen() {
 
   const locked = part !== 'trend' && me?.plan !== 'plus';
   const active = activeOnes(questions);
-  const note = locked ? t('insight.locked') : part === 'trend' ? t('insight.weeks') : part === 'reasons' ? t('insight.open', { n: active.filter((q) => !q.filled).length }) : t('insight.total', { n: active.length });
   return (
     <Screen tabs>
-      <View style={styles.top}>
-        <Head size={22} leading={1.2} style={styles.shrink}>{t('tab.insight')}</Head>
-        <Txt size={15} color={C.muted}>{note}</Txt>
-      </View>
-      <Bleed style={styles.tabs}>
-        <View accessibilityRole="tablist" style={styles.tabRow}>
-          {PARTS.map((p) => (
-            <Pressable key={p} accessibilityRole="tab" accessibilityState={{ selected: p === part }} onPress={() => router.setParams({ part: p })} style={[styles.tab, p === part && styles.tabOn]}>
-              <Txt weight={600} color={p === part ? C.ink : C.muted} maxFontSizeMultiplier={1.4}>{t(`insight.${p}`)}</Txt>
-            </Pressable>
-          ))}
-        </View>
-      </Bleed>
+      <Head size={24} leading={1.2} style={styles.top}>{t('tab.insight')}</Head>
+      <Segments items={PARTS.map((id) => ({ id, label: t(`insight.${id}`) }))} value={part} onChange={(p) => router.setParams({ part: p })} />
       {locked ? <Locked />
         : part === 'trend' ? <TrendPart insight={insight} failed={failed} onRetry={() => void load()} />
         : !loaded ? <Loading />
@@ -89,24 +78,19 @@ function TrendPart({ insight, failed, onRetry }: { insight: Insight | null; fail
 const Few = ({ have }: { have: number }) => (
   <>
     <Head size={30} style={styles.fewTitle}>{t('insight.few.title')}</Head>
-    <Bleed style={styles.few}>
+    <Card style={styles.few}>
       <View style={styles.dots} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-        {Array.from({ length: INSIGHT_MIN_QUESTIONS }, (_, i) => <Dot key={i} size={44} border={2.5} tone={i < have ? FILLED : OPEN} />)}
+        {Array.from({ length: INSIGHT_MIN_QUESTIONS }, (_, i) => <Dot key={i} size={30} tone={i < have ? 'used' : 'later'} />)}
       </View>
-    </Bleed>
+    </Card>
     <Lead style={styles.fewBody}>{t('insight.few.body', { n: INSIGHT_MIN_QUESTIONS - have })}</Lead>
   </>
 );
 
 const styles = StyleSheet.create({
-  top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, minHeight: 44 },
-  shrink: { flexShrink: 1 },
-  tabs: { marginTop: 2, borderBottomWidth: 1, borderBottomColor: C.line },
-  tabRow: { flexDirection: 'row', gap: 24, paddingHorizontal: EDGE, marginBottom: -1 },
-  tab: { minHeight: 44, justifyContent: 'center', borderBottomWidth: 3, borderBottomColor: 'transparent' },
-  tabOn: { borderBottomColor: C.ink },
+  top: { minHeight: 44, paddingTop: 8, marginBottom: 6 },
   fewTitle: { marginTop: 20 },
-  few: { marginTop: 24, padding: 20, backgroundColor: C.pink, borderTopWidth: 1, borderBottomWidth: 1, borderColor: C.pinkLine },
-  dots: { flexDirection: 'row', flexWrap: 'wrap', gap: 5 },
+  few: { marginTop: 24, padding: 20 },
+  dots: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 5 },
   fewBody: { marginTop: 18 },
 });

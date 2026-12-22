@@ -1,7 +1,8 @@
 import { useRouter } from 'expo-router';
 import { openBrowserAsync } from 'expo-web-browser';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 import { BackLink, Button } from '@/components/buttons';
+import { Rows } from '@/components/card';
 import { ErrorText } from '@/components/field';
 import { SettingRow } from '@/components/rows';
 import { Screen } from '@/components/screen';
@@ -17,16 +18,16 @@ export function DataScreen() {
   const { run, busy, error } = useAction();
   return (
     <Screen footer={<>
-      <Txt size={15} leading={1.4} color={C.muted} style={styles.note}>{t(busy ? 'data.export.busy' : 'data.export.body')}</Txt>
+      <Txt size={15} leading={1.4} color={C.soft} style={styles.note}>{t(busy ? 'data.export.busy' : 'data.export.body')}</Txt>
       <ErrorText text={error} />
       <Button label={t('data.export')} busy={busy} onPress={() => void run(exportMyData)} />
     </>}>
       <BackLink onPress={() => router.back()} />
       <Head size={32} style={styles.title}>{t('data.title')}</Head>
-      <View style={styles.rows}>
+      <Rows style={styles.rows}>
         {(['notice', 'privacy', 'terms'] as const).map((p) => <SettingRow key={p} label={t(`data.${p}`)} onPress={() => void openBrowserAsync(pageUrl(p))} />)}
         <SettingRow label={t('account.delete')} danger onPress={() => router.push('/delete-account')} />
-      </View>
+      </Rows>
     </Screen>
   );
 }

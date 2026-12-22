@@ -10,6 +10,7 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useCallback, useEffect, useState } from 'react';
 import { Opening } from '@/components/opening';
+import { useDark } from '@/data/appearance';
 import { useMe } from '@/data/session';
 import { useAppServices } from '@/hooks/use-app-services';
 import { nextStep } from '@/lib/access';
@@ -22,6 +23,7 @@ export default function RootLayout() {
     BricolageGrotesque_700Bold, Figtree_400Regular, Figtree_500Medium, Figtree_600SemiBold, Figtree_700Bold, STIXTwoText_400Regular, STIXTwoText_700Bold,
   });
   const me = useMe();
+  const dark = useDark();
   const ready = !!me && nextStep(me) === null;
   /** Oturum ya da kayıt durumu değişince kapanan ekranların yerine açılacak ekran. */
   const start = ready ? '(tabs)' : me ? 'onboarding' : 'welcome';
@@ -34,13 +36,13 @@ export default function RootLayout() {
 
   return (
     <>
-      <Stack screenOptions={{ headerShown: false, statusBarStyle: opening ? 'light' : 'dark', contentStyle: { backgroundColor: C.white } }}>
+      <Stack screenOptions={{ headerShown: false, statusBarStyle: opening || dark ? 'light' : 'dark', contentStyle: { backgroundColor: C.ground } }}>
         <Stack.Protected guard={ready} redirectTo={start}>
           <Stack.Screen name="(tabs)" />
-          <Stack.Screen name="camera" options={{ gestureEnabled: false, animation: 'fade', statusBarStyle: 'light', contentStyle: { backgroundColor: C.ink } }} />
+          <Stack.Screen name="camera" options={{ gestureEnabled: false, animation: 'fade', statusBarStyle: 'light', contentStyle: { backgroundColor: C.camera } }} />
           <Stack.Screen name="added/[id]" options={{ gestureEnabled: false }} />
           <Stack.Screen name="plus" options={{ presentation: 'modal' }} />
-          {['ai-consent', 'guardian-status', 'guardian', 'exam', 'queue', 'capture/[id]', 'reason/[id]', 'topic/[id]', 'question/[id]', 'practice', 'booklet/[id]', 'limit', 'reminder', 'data', 'delete-account']
+          {['ai-consent', 'guardian-status', 'guardian', 'exam', 'queue', 'capture/[id]', 'reason/[id]', 'topic/[id]', 'question/[id]', 'practice', 'booklet/[id]', 'limit', 'reminder', 'appearance', 'data', 'delete-account']
             .map((name) => <Stack.Screen key={name} name={name} />)}
         </Stack.Protected>
         <Stack.Protected guard={!!me && !ready} redirectTo={start}>

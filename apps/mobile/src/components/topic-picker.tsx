@@ -6,7 +6,6 @@ import { t } from '@/i18n';
 import { C, EDGE } from '@/theme';
 import { TextLink } from './buttons';
 import { Field } from './field';
-import { striped } from './rows';
 import { Head, Txt } from './txt';
 
 export type Level = 'exam' | 'subject' | 'topic';
@@ -54,11 +53,11 @@ function Picker({ level: start, exam, topicId, onExam, onTopic, onClose }: Props
       </View>
       <FlatList
         data={items} keyExtractor={(i) => i.id} keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: insets.bottom + 20 }} style={styles.list}
-        ListEmptyComponent={<Txt color={C.muted} style={styles.empty}>{t('pick.empty', { q: query.trim() })}</Txt>}
-        renderItem={({ item, index }) => (
-          <Pressable accessibilityRole="button" accessibilityState={{ selected: item.id === current }} onPress={item.go} style={({ pressed }) => [styles.row, striped(index), pressed && styles.pressed]}>
+        ListEmptyComponent={<Txt color={C.soft} style={styles.empty}>{t('pick.empty', { q: query.trim() })}</Txt>}
+        renderItem={({ item }) => (
+          <Pressable accessibilityRole="button" accessibilityState={{ selected: item.id === current }} onPress={item.go} style={({ pressed }) => [styles.row, item.id === current && styles.on, pressed && styles.pressed]}>
             <Txt size={17} weight={item.id === current ? 700 : 500}>{item.name}</Txt>
-            {item.detail ? <Txt size={14} color={C.muted}>{item.detail}</Txt> : null}
+            {item.detail ? <Txt size={14} color={C.soft}>{item.detail}</Txt> : null}
           </Pressable>
         )}
       />
@@ -67,11 +66,12 @@ function Picker({ level: start, exam, topicId, onExam, onTopic, onClose }: Props
 }
 
 const styles = StyleSheet.create({
-  fill: { flex: 1, backgroundColor: C.white },
+  fill: { flex: 1, backgroundColor: C.ground },
   head: { paddingHorizontal: EDGE, paddingTop: 8, paddingBottom: 16, gap: 10 },
   links: { flexDirection: 'row', justifyContent: 'space-between' },
-  list: { borderTopWidth: 1, borderTopColor: C.pinkLine },
-  row: { minHeight: 54, justifyContent: 'center', gap: 2, paddingHorizontal: EDGE, paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: C.pinkLine },
+  list: { borderTopWidth: 1, borderTopColor: C.line },
+  row: { minHeight: 54, justifyContent: 'center', gap: 2, paddingHorizontal: EDGE, paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: C.line },
+  on: { backgroundColor: C.chosen },
   empty: { padding: EDGE },
   pressed: { opacity: 0.7 },
 });

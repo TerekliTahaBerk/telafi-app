@@ -47,7 +47,7 @@ export function CodeScreen() {
       <Lead style={styles.body}>{t('code.body', { email, n: CODE_MINUTES })}</Lead>
       <CodeInput label={t('code.label')} value={code} onChange={setCode} error={verify.error} />
       {wait > 0
-        ? <Txt size={15} color={C.muted} center style={styles.wait}>{resent ? `${t('code.resent')} ` : ''}{t('code.wait', { n: wait })}</Txt>
+        ? <Txt size={15} color={C.soft} center style={styles.wait}>{resent ? `${t('code.resent')} ` : ''}{t('code.wait', { n: wait })}</Txt>
         : <LinkButton label={t('code.resend')} onPress={again} disabled={resend.busy} style={styles.resend} />}
       <ErrorText text={resend.error} />
     </Screen>

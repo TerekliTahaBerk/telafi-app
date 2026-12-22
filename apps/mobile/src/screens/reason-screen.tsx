@@ -4,8 +4,8 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { BackLink, Button } from '@/components/buttons';
 import { ErrorText, Field } from '@/components/field';
-import { ChoiceRow } from '@/components/rows';
-import { Bleed, Screen } from '@/components/screen';
+import { Choice } from '@/components/rows';
+import { Screen } from '@/components/screen';
 import { Head, Txt } from '@/components/txt';
 import { api } from '@/data/api';
 import { dropDraft, getDraft, setDraft } from '@/data/drafts';
@@ -44,20 +44,18 @@ export function ReasonScreen() {
     <Screen footer={<><ErrorText text={missing ? t('reason.problem') : error} /><Button label={t(saved.wasActive ? 'reason.save' : 'reason.add')} onPress={save} busy={busy} /></>}>
       <BackLink onPress={back} />
       <Head style={styles.title}>{t('reason.title')}</Head>
-      <Bleed style={styles.list}>
-        <View accessibilityRole="radiogroup">
-          {REASONS.map((r, i) => (
-            <ChoiceRow key={r} index={i} height={88} selected={r === reason} onPress={() => { setReason(r); setMissing(false); }} label={`${t(`reason.${r}`)}. ${t(`reason.${r}.body`)}`}>
-              <View style={styles.text}>
-                <Txt size={19} weight={700}>{t(`reason.${r}`)}</Txt>
-                <Txt size={15} color={C.muted}>{t(`reason.${r}.body`)}</Txt>
-              </View>
-            </ChoiceRow>
-          ))}
-        </View>
-      </Bleed>
+      <View style={styles.list} accessibilityRole="radiogroup">
+        {REASONS.map((r) => (
+          <Choice key={r} height={78} selected={r === reason} onPress={() => { setReason(r); setMissing(false); }} label={`${t(`reason.${r}`)}. ${t(`reason.${r}.body`)}`}>
+            <View style={styles.text}>
+              <Txt size={18} weight={700}>{t(`reason.${r}`)}</Txt>
+              <Txt size={15} color={C.soft}>{t(`reason.${r}.body`)}</Txt>
+            </View>
+          </Choice>
+        ))}
+      </View>
       <View style={styles.note}>
-        <Field label={t('reason.note')} placeholder={t('reason.note.placeholder')} value={note} onChangeText={setNote} height={52} maxLength={500} returnKeyType="done" />
+        <Field label={t('reason.note')} placeholder={t('reason.note.placeholder')} value={note} onChangeText={setNote} maxLength={500} returnKeyType="done" />
       </View>
     </Screen>
   );
@@ -65,7 +63,7 @@ export function ReasonScreen() {
 
 const styles = StyleSheet.create({
   title: { marginTop: 4 },
-  list: { marginTop: 24, borderTopWidth: 1, borderTopColor: C.pinkLine },
+  list: { marginTop: 26, gap: 8 },
   text: { flex: 1, gap: 3 },
   note: { marginTop: 24 },
 });

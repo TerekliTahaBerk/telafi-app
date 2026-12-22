@@ -50,3 +50,8 @@ Geri alınabilir kararlar, en yenisi altta. Her satır: tarih, karar, neden.
 - İçgörünün neden ve konu tabloları telefondaki defterden, haftalar, günler ve hatırlama çizgisi sunucudaki cevap geçmişinden hesaplanır. Böylece "3 soruyu çöz" düğmesi tablodaki soruların aynısını açar.
 - İçgörü sınırları: tablo için 5 açık soru, konu oranı için konuda 3 soru, çizginin her noktası için 5 cevap. Azsa çizilmez, kaç tane daha gerektiği yazar.
 - İnceleme hesabının örnek soruları 13'ten 33'e çıktı ve sekiz haftaya yayıldı; grafikler inceleyende de dolu görünür. Sorular bizim, sınavdan ya da kitaptan alınmadı. Eski hesapta eksik olanlar bir sonraki girişte eklenir.
+- Renkler `apps/mobile/src/lib/palette.ts` içinde, her biri açık ve karanlık değeriyle ve ne işe yaradığını söyleyen Türkçe açıklamayla durur. Adlar kodun geri kalanı gibi İngilizce (`ground`, `card`, `chosen`, `text`, `soft`, `open`, `made`, `accent`). Bir test, başka dosyada renk kodu kalmasına ve kontrastın 4,5'in altına düşmesine izin vermez.
+- Tema iOS'un kendi değişken renkleriyle uygulanır: tema değişince ekranlar yeniden çizilmez. Seçim UserDefaults'ta durur, çünkü küçük bir yerel modül (`modules/look`) onu JavaScript yüklenmeden okuyup pencereye uygular. Çıkış yapınca silinmez.
+- iOS'un açılış görüntüsü telefonun temasını izler, uygulamadaki seçimi izleyemez. Telefon açık, uygulama karanlık seçiliyse uygulamanın kendi ilk karesinden önce mavi açılış görünür.
+- Karanlıktaki ışık, yuvarlak başına gölge yerine hazır görseldir (`assets/glow.png`). Yalnızca grafik çubuklarında gölge kullanılır.
+- Mailler ve veli onay sayfası da telefonun temasına uyar. PDF kitapçığı bundan etkilenmez, hep açık renktedir.

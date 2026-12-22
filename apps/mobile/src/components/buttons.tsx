@@ -1,40 +1,39 @@
-import { Pressable, type PressableProps, StyleSheet, View, type ViewStyle } from 'react-native';
+import { type ColorValue, Pressable, type PressableProps, StyleSheet, View, type ViewStyle } from 'react-native';
 import { t } from '@/i18n';
-import { C } from '@/theme';
+import { C, SHADE } from '@/theme';
 import { Icon } from './icon';
 import { WaitDots } from './motion';
 import { Txt } from './txt';
 
 type ButtonProps = { label: string; onPress: () => void; busy?: boolean; disabled?: boolean; style?: ViewStyle; hint?: string };
 const KINDS = {
-  blue: { back: C.blue, text: C.white, line: C.blue },
-  red: { back: C.redText, text: C.white, line: C.redText },
-  white: { back: C.white, text: C.blue, line: C.white },
-  outline: { back: C.white, text: C.blue, line: C.blue },
+  main: { box: { backgroundColor: C.accent, boxShadow: SHADE.button }, text: C.onAccent },
+  danger: { box: { backgroundColor: C.danger, boxShadow: SHADE.button }, text: C.onAccent },
+  quiet: { box: { backgroundColor: C.chosen }, text: C.text },
 };
 
 /** Beklerken düğme yerinde kalır, yazının yerini beş şık alır. */
-export function Button({ label, onPress, busy, disabled, style, hint, kind = 'blue' }: ButtonProps & { kind?: keyof typeof KINDS }) {
+export function Button({ label, onPress, busy, disabled, style, hint, kind = 'main' }: ButtonProps & { kind?: keyof typeof KINDS }) {
   const off = busy || disabled;
   const k = KINDS[kind];
   return (
     <Pressable
       accessibilityRole="button" accessibilityLabel={label} accessibilityHint={hint} accessibilityState={{ disabled: !!off, busy: !!busy }}
       disabled={off} onPress={onPress}
-      style={({ pressed }) => [styles.primary, { backgroundColor: k.back, borderColor: k.line }, pressed && styles.pressed, disabled && !busy && styles.disabled, style]}
+      style={({ pressed }) => [styles.primary, disabled && !busy ? styles.disabled : k.box, pressed && styles.pressed, style]}
     >
-      {busy ? <WaitDots color={k.text} /> : <Txt size={17} weight={700} color={disabled ? C.muted : k.text} center>{label}</Txt>}
+      {busy ? <WaitDots color={k.text} /> : <Txt size={17} weight={700} color={disabled ? C.soft : k.text} center>{label}</Txt>}
     </Pressable>
   );
 }
 
-export function LinkButton({ label, onPress, disabled, style, color = C.blue }: ButtonProps & { color?: string }) {
+export function LinkButton({ label, onPress, disabled, style, color = C.link }: ButtonProps & { color?: ColorValue }) {
   return (
     <Pressable
       accessibilityRole="button" accessibilityState={{ disabled: !!disabled }} disabled={disabled} onPress={onPress}
       style={({ pressed }) => [styles.link, pressed && styles.pressed, style]}
     >
-      <Txt weight={600} color={disabled ? C.muted : color} center>{label}</Txt>
+      <Txt weight={600} color={disabled ? C.soft : color} center>{label}</Txt>
     </Pressable>
   );
 }
@@ -42,13 +41,13 @@ export function LinkButton({ label, onPress, disabled, style, color = C.blue }: 
 export function BackLink({ label, onPress }: { label?: string; onPress: () => void }) {
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={label ?? t('back')} onPress={onPress} hitSlop={8} style={({ pressed }) => [styles.back, pressed && styles.pressed]}>
-      <Icon name="back" size={22} color={C.muted} />
-      <Txt weight={600} color={C.muted} style={styles.shrink}>{label ?? t('back')}</Txt>
+      <Icon name="back" size={22} color={C.soft} />
+      <Txt weight={600} color={C.soft} style={styles.shrink}>{label ?? t('back')}</Txt>
     </Pressable>
   );
 }
 
-export function TextLink({ label, onPress, size = 15, color = C.blue, about }: { label: string; onPress: () => void; size?: number; color?: string; about?: string }) {
+export function TextLink({ label, onPress, size = 15, color = C.link, about }: { label: string; onPress: () => void; size?: number; color?: ColorValue; about?: string }) {
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={about ? `${about}: ${label}` : label} onPress={onPress} hitSlop={6} style={({ pressed }) => [styles.textLink, pressed && styles.pressed]}>
       <Txt size={size} weight={600} color={color}>{label}</Txt>
@@ -65,9 +64,9 @@ export function RoundButton({ label, onPress, children, selected }: { label: str
 }
 
 const styles = StyleSheet.create({
-  primary: { minHeight: 56, borderRadius: 28, borderWidth: 2, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 20, paddingVertical: 10 },
+  primary: { minHeight: 54, borderRadius: 27, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 20, paddingVertical: 10 },
   pressed: { opacity: 0.7 },
-  disabled: { backgroundColor: C.off, borderColor: C.off },
+  disabled: { backgroundColor: C.chosen },
   link: { minHeight: 48, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12, paddingVertical: 8 },
   back: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 44, marginStart: -6, alignSelf: 'flex-start', maxWidth: '100%' },
   shrink: { flexShrink: 1 },

@@ -3,17 +3,17 @@ import { Image, type ImageSource } from 'expo-image';
 import { useLocalSearchParams, useNavigation, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { AccessibilityInfo, Alert, StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BackLink, Button, LinkButton, TextLink } from '@/components/buttons';
 import { Cropper } from '@/components/cropper';
 import { ErrorText } from '@/components/field';
 import { Enter } from '@/components/motion';
 import { Paper, Steps, stepsOf } from '@/components/reading';
-import { Bleed, Screen } from '@/components/screen';
+import { Screen } from '@/components/screen';
 import { StateView } from '@/components/state-view';
 import { Head, Lead, Txt } from '@/components/txt';
 import { api } from '@/data/api';
 import type { QueueItem } from '@/data/db';
+import { useDark } from '@/data/appearance';
 import { dropDraft } from '@/data/drafts';
 import { useOnline } from '@/data/network';
 import { putQuestions, sync, useNotebook } from '@/data/notebook';
@@ -46,8 +46,9 @@ export function CaptureScreen() {
   const [watching, setWatching] = useState(false);
   const { run, busy, error } = useAction();
   const navigation = useNavigation();
+  const dark = useDark();
   // Kadraj koyu zeminde açılır; köşesi sürüklenirken ekran geri kaymasın.
-  useEffect(() => navigation.setOptions({ statusBarStyle: cropping ? 'light' : 'dark', gestureEnabled: !cropping }), [navigation, cropping]);
+  useEffect(() => navigation.setOptions({ statusBarStyle: cropping || dark ? 'light' : 'dark', gestureEnabled: !cropping }), [navigation, cropping, dark]);
   const running = !!item || pending(question);
   if (running && !watching) setWatching(true);
 
@@ -92,8 +93,8 @@ export function CaptureScreen() {
   if (watching && (item || (question && question.status !== 'failed')))
     return <Reading key={clientId} item={item} question={question} fix={fix} onNext={camera} onHome={home} onCheck={() => setWatching(false)} />;
   if (question) return <ReviewScreen key={question.id} question={question} onRetake={retake} />;
-  if (!loaded || syncing) return <Screen><StateView title={t('loading')} tone="faint" main={{ label: t('to.notebook'), onPress: home }} /></Screen>;
-  return <Screen><StateView title={t('read.gone.title')} body={t('read.gone.body')} tone="faint" main={{ label: t('to.notebook'), onPress: home }} /></Screen>;
+  if (!loaded || syncing) return <Screen><StateView title={t('loading')} tone="later" main={{ label: t('to.notebook'), onPress: home }} /></Screen>;
+  return <Screen><StateView title={t('read.gone.title')} body={t('read.gone.body')} tone="later" main={{ label: t('to.notebook'), onPress: home }} /></Screen>;
 }
 
 type Fix = { label: string; onPress: () => void } | undefined;
@@ -124,13 +125,13 @@ function Reading({ item, question, fix, onNext, onHome, onCheck }: { item?: Queu
     <Screen footer={ready
       ? <Enter key="hazir" y={10} duration={300}><Button label={t('read.check')} onPress={onCheck} /></Enter>
       : <>
-          <Txt size={15} leading={1.4} color={C.muted} center style={styles.wait}>{t(offline ? 'read.offline.body' : 'read.background')}</Txt>
-          <Button kind="outline" label={t('read.next')} onPress={onNext} />
+          <Txt size={15} leading={1.4} color={C.soft} center style={styles.wait}>{t(offline ? 'read.offline.body' : 'read.background')}</Txt>
+          <Button kind="quiet" label={t('read.next')} onPress={onNext} />
         </>}
     >
       <View style={styles.top}>
-        <TextLink size={16} color={C.muted} label={t('read.leave')} onPress={leave} />
-        {fix && <TextLink size={16} color={C.ink} label={fix.label} onPress={fix.onPress} />}
+        <TextLink size={16} color={C.soft} label={t('read.leave')} onPress={leave} />
+        {fix && <TextLink size={16} color={C.link} label={fix.label} onPress={fix.onPress} />}
       </View>
       <Head size={34} style={styles.title}>{t(ready ? 'read.ready' : offline ? 'read.offline.title' : 'read.wait.title')}</Head>
       <Paper image={image} text={question?.text ?? ''} math={question?.math ?? {}} options={question?.options ?? []} letters={letters} grow={!(early && ready)} onLines={setLines} />
@@ -165,25 +166,24 @@ type FailedProps = { question: Question; fix: Fix; onManual: () => void; onRetak
 /** Şıkların bir kısmı fotoğrafta yok; okunan kısım elle yazma ekranında dolu gelir. */
 function CutOff({ question, fix, onManual, onRetake }: FailedProps) {
   const router = useRouter();
-  const insets = useSafeAreaInsets();
   const letters = lettersFor(question.exam ?? 'YKS');
   const missing = letterList(question.missing);
   return (
-    <Screen bleed footer={<>
+    <Screen footer={<>
       <Button label={t('read.again')} onPress={onRetake} />
       {fix && <LinkButton label={fix.label} onPress={fix.onPress} />}
       <LinkButton label={t('read.missing.manual')} onPress={onManual} />
     </>}>
-      <Bleed style={[styles.pink, { paddingTop: insets.top + 8 }]}>
-        <View style={styles.back}><BackLink label={t('to.notebook')} onPress={() => router.dismissTo('/')} /></View>
+      <BackLink label={t('to.notebook')} onPress={() => router.dismissTo('/')} />
+      <View style={styles.cut}>
         <View style={styles.shot}><Image source={photoSource(question)} style={styles.image} contentFit="contain" cachePolicy="disk" accessibilityLabel={t('review.photo')} /></View>
         <View style={styles.letters} accessible accessibilityLabel={t('read.missing.seen', { letters: missing })}>
           {letters.map((l) => {
             const gone = question.missing.includes(l);
-            return <View key={l} style={[styles.letter, gone && styles.gone]}><Txt size={14} weight={700} color={gone ? C.redText : C.white} maxFontSizeMultiplier={1.2}>{l}</Txt></View>;
+            return <View key={l} style={[styles.letter, gone && styles.gone]}><Txt size={14} weight={700} color={gone ? C.wrong : C.onText} maxFontSizeMultiplier={1.2}>{l}</Txt></View>;
           })}
         </View>
-      </Bleed>
+      </View>
       <Head style={styles.cutTitle}>{t('read.missing.title')}</Head>
       <Lead style={styles.cutBody}>{t('read.missing.body', { letters: missing })}</Lead>
       <Txt weight={600} style={styles.cutBody}>{t('read.free')}</Txt>
@@ -211,7 +211,7 @@ function Failed({ question, fix, onManual, onRetake }: FailedProps) {
         main={why === 'temporary' ? retry : retake}
         others={why === 'temporary' ? [retake, manual, discard] : why === 'not_question' ? [...(fix ? [fix] : []), discard] : [again, manual, discard]}
       >
-        <Txt size={15} color={C.muted}>{t('read.free')}</Txt>
+        <Txt size={15} color={C.soft}>{t('read.free')}</Txt>
         <ErrorText text={error} />
       </StateView>
     </Screen>
@@ -219,20 +219,19 @@ function Failed({ question, fix, onManual, onRetake }: FailedProps) {
 }
 
 const Photo = ({ source }: { source: ImageSource | null }) =>
-  source && <Bleed style={styles.photo}><Image source={source} style={styles.image} contentFit="contain" cachePolicy="disk" accessibilityElementsHidden /></Bleed>;
+  source && <View style={styles.photo}><Image source={source} style={styles.image} contentFit="contain" cachePolicy="disk" accessibilityElementsHidden /></View>;
 
 const styles = StyleSheet.create({
-  photo: { marginTop: 8, height: 180, padding: 8, backgroundColor: C.photo },
+  photo: { marginTop: 8, height: 176, padding: 8, borderRadius: 24, overflow: 'hidden', backgroundColor: C.photo },
   image: { flex: 1 },
   top: { flexDirection: 'row', justifyContent: 'space-between', gap: 16 },
   title: { marginTop: 6 },
   wait: { marginBottom: 6 },
-  back: { alignSelf: 'stretch', paddingHorizontal: 20, marginBottom: -6 },
-  pink: { alignItems: 'center', paddingBottom: 24, gap: 18, backgroundColor: C.pink, borderBottomWidth: 1, borderBottomColor: C.pinkLine },
-  shot: { width: 300, height: 190, borderRadius: 6, overflow: 'hidden', backgroundColor: C.photo },
+  cut: { alignItems: 'center', gap: 18, marginTop: 16 },
+  shot: { width: 300, height: 176, borderRadius: 24, overflow: 'hidden', backgroundColor: C.photo },
   letters: { flexDirection: 'row', gap: 12 },
-  letter: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: C.ink, backgroundColor: C.ink },
-  gone: { borderColor: C.red, borderStyle: 'dashed', backgroundColor: C.white },
-  cutTitle: { marginTop: 30 },
+  letter: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: C.text, backgroundColor: C.text },
+  gone: { borderColor: C.wrongLine, borderStyle: 'dashed', backgroundColor: C.ground },
+  cutTitle: { marginTop: 28 },
   cutBody: { marginTop: 14 },
 });

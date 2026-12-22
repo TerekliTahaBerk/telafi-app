@@ -3,11 +3,12 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { BackLink, Button, TextLink } from '@/components/buttons';
+import { Rows } from '@/components/card';
 import { EditableText } from '@/components/editable-text';
 import { ErrorText } from '@/components/field';
 import { LetterRow } from '@/components/letter-row';
 import { QuestionPhoto } from '@/components/question-photo';
-import { Bleed, Screen } from '@/components/screen';
+import { Screen } from '@/components/screen';
 import { type Level, TopicPicker } from '@/components/topic-picker';
 import { Marked } from '@/components/marked';
 import { Head, Txt } from '@/components/txt';
@@ -59,17 +60,17 @@ export function ReviewScreen({ question, onRetake }: { question: Question; onRet
       <BackLink label={t(active ? 'back' : 'read.again')} onPress={() => (active ? router.back() : onRetake())} />
       <Head size={30} style={styles.title}>{t(active ? 'review.title.edit' : question.status !== 'failed' ? 'review.title' : question.missing?.length ? 'review.title.missing' : 'review.title.manual')}</Head>
       {/* Baştan elle yazarken okunmuş bir metin yok, denetlenecek rakam da. */}
-      {!!question.text && <Txt leading={1.45} color={C.muted} style={styles.body}>{t(doubt ? 'review.unsure' : 'review.body')}</Txt>}
+      {!!question.text && <Txt leading={1.45} color={C.soft} style={styles.body}>{t(doubt ? 'review.unsure' : 'review.body')}</Txt>}
       {!active && !doubt && question.confidence !== null && question.confidence < LOW_CONFIDENCE && <Marked size={16} leading={1.6} weight={600} style={styles.body}>{t('review.low')}</Marked>}
-      {question.photoUrl && <Bleed style={styles.photo}><QuestionPhoto question={question} height={150} /></Bleed>}
-      {question.photoUrl && question.hasFigure && <Txt size={14} color={C.muted} style={styles.figure}>{t('review.figure')}</Txt>}
+      {question.photoUrl && <View style={styles.photo}><QuestionPhoto question={question} height={132} /></View>}
+      {question.photoUrl && question.hasFigure && <Txt size={14} color={C.soft} style={styles.figure}>{t('review.figure')}</Txt>}
 
       <View style={styles.text}>
         <EditableText label={t('review.text')} placeholder={t('review.text')} value={draft.text} math={math} size={18} unsure={unsure} onChange={(text) => change({ text })} onDone={() => void redraw()} />
       </View>
       {draft.options.map((o, i) => (
         <View key={o.letter} style={styles.option}>
-          <Txt weight={700} color={C.muted} style={styles.letter}>{o.letter}</Txt>
+          <Txt weight={700} color={C.soft} style={styles.letter}>{o.letter}</Txt>
           <View style={styles.fill}>
             <EditableText
               label={t('review.option', { letter: o.letter })} placeholder={t('review.option.empty')} value={o.text} math={math} size={17} width={280} unsure={unsure}
@@ -79,19 +80,19 @@ export function ReviewScreen({ question, onRetake }: { question: Question; onRet
         </View>
       ))}
 
-      <View style={styles.meta}>
+      <Rows style={styles.meta}>
         {meta.map((m) => (
           <View key={m.level} style={styles.metaRow}>
-            <Txt color={C.muted} style={styles.metaLabel}>{t(m.label)}</Txt>
-            <Txt weight={600} style={styles.fill} color={m.value === t('review.none') ? C.redText : C.ink}>{m.value}</Txt>
+            <Txt color={C.soft} style={styles.metaLabel}>{t(m.label)}</Txt>
+            <Txt weight={600} style={styles.fill} color={m.value === t('review.none') ? C.wrong : C.text}>{m.value}</Txt>
             <TextLink label={t(m.value === t('review.none') ? 'review.choose' : 'change')} about={t(m.label)} onPress={() => setPicking(m.level)} />
           </View>
         ))}
-      </View>
+      </Rows>
       <View style={styles.letters}>
-        <LetterRow label={t('review.you')} letters={letters} value={draft.yourAnswer} color={C.red} onChange={(yourAnswer) => change({ yourAnswer })} />
-        <LetterRow label={t('review.right')} letters={letters} value={draft.correctAnswer} color={C.ink} onChange={(correctAnswer) => change({ correctAnswer })} />
-        <Txt size={14} color={C.muted}>{t('review.blank')}</Txt>
+        <LetterRow label={t('review.you')} letters={letters} value={draft.yourAnswer} tone="wrong" onChange={(yourAnswer) => change({ yourAnswer })} />
+        <LetterRow label={t('review.right')} letters={letters} value={draft.correctAnswer} tone="right" onChange={(correctAnswer) => change({ correctAnswer })} />
+        <Txt size={14} color={C.soft}>{t('review.blank')}</Txt>
       </View>
 
       {picking && (
@@ -108,14 +109,14 @@ export function ReviewScreen({ question, onRetake }: { question: Question; onRet
 const styles = StyleSheet.create({
   title: { marginTop: 2 },
   body: { marginTop: 8 },
-  photo: { marginTop: 16 },
+  photo: { marginTop: 14 },
   figure: { marginTop: 8 },
   text: { marginTop: 14, marginBottom: 6 },
   option: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   letter: { width: 18 },
   fill: { flex: 1 },
-  meta: { marginTop: 10, borderTopWidth: 1, borderTopColor: C.line },
-  metaRow: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 48, borderBottomWidth: 1, borderBottomColor: C.line },
-  metaLabel: { minWidth: 54 },
-  letters: { marginTop: 8, marginHorizontal: 0, paddingBottom: EDGE / 2 },
+  meta: { marginTop: 12 },
+  metaRow: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 46 },
+  metaLabel: { minWidth: 48 },
+  letters: { marginTop: 6, marginHorizontal: 4, paddingBottom: EDGE / 2 },
 });
