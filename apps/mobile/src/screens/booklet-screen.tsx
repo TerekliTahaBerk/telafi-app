@@ -1,11 +1,13 @@
 import type { PdfJob } from '@telafi/shared';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button, LinkButton } from '@/components/buttons';
 import { Dot, OPEN } from '@/components/circles';
 import { ErrorText } from '@/components/field';
+import { Grow, LogoDots, useMotion } from '@/components/motion';
 import { Bleed, Screen } from '@/components/screen';
 import { StateView } from '@/components/state-view';
 import { Head, Lead, Txt } from '@/components/txt';
@@ -14,6 +16,7 @@ import { openPdf } from '@/data/files';
 import { useMe } from '@/data/session';
 import { useAction } from '@/hooks/use-action';
 import { t } from '@/i18n';
+import { phrases } from '@/i18n/phrases';
 import { C } from '@/theme';
 
 export function BookletScreen() {
@@ -21,19 +24,24 @@ export function BookletScreen() {
   const me = useMe();
   const { id, n } = useLocalSearchParams<{ id: string; n: string }>();
   const [job, setJob] = useState<PdfJob | null>(null);
+  /** Kitapçık hazır ama mail bir süredir gitmiyor. */
+  const [late, setLate] = useState(false);
   const { run, busy, error } = useAction();
+  const motion = useMotion();
 
   useEffect(() => {
     let stopped = false;
     let timer: ReturnType<typeof setTimeout>;
     let tries = 0;
+    let mailTries = 0;
     const look = async () => {
       const next = await api.pdf(id).catch(() => null);
       if (stopped) return;
       if (next) setJob(next);
       // Kitapçık hazır olduktan sonra mailin gittiğini görmek için birkaç kez daha bakılır.
-      const waiting = !next || next.status === 'queued' || (next.status === 'done' && !next.emailedAt && tries < 20);
-      if (waiting && tries++ < 90) timer = setTimeout(() => void look(), 2000);
+      const waiting = !next || next.status === 'queued' || (!next.emailedAt && next.status === 'done' && mailTries++ < 15);
+      if (waiting && tries++ < 260) timer = setTimeout(() => void look(), next?.status === 'queued' ? 700 : 2000);
+      else if (next?.status === 'done' && !next.emailedAt) setLate(true);
     };
     void look();
     return () => { stopped = true; clearTimeout(timer); };
@@ -51,31 +59,51 @@ export function BookletScreen() {
     setJob(fresh);
     if (fresh.url) await openPdf(fresh.url);
   });
+  const ready = job?.ready ?? 0;
+  if (state === 'preparing')
+    return (
+      <Screen bleed footer={<LinkButton label={t('to.notebook')} onPress={home} />}>
+        <Paper done={Math.floor((ready / Math.max(1, count)) * BLOCKS)} />
+        <View style={styles.head}>
+          <Head size={34} style={styles.fill}>{t('booklet.preparing')}</Head>
+          <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants"><LogoDots size={13} step={15} /></View>
+        </View>
+        {/* Son adım PDF'in basılması: bütün sorular dizilse de çubuk dolmaz. */}
+        <View accessible accessibilityRole="progressbar" accessibilityLabel={t('booklet.progress.label')} accessibilityValue={{ min: 0, max: count, now: ready }} style={styles.track}>
+          <Animated.View style={[styles.bar, { width: `${(ready / (count + 1)) * 100}%` }, motion && { transitionProperty: 'width', transitionDuration: 400, transitionTimingFunction: 'ease-out' }]} />
+        </View>
+        <Txt weight={600} style={styles.progress}>{ready ? t('booklet.progress', { n: count, part: phrases.part(ready) }) : t('booklet.progress.start', { n: count })}</Txt>
+        <Txt leading={1.45} color={C.muted} style={styles.close}>{t('booklet.preparing.body', { email })}</Txt>
+      </Screen>
+    );
   return (
     <Screen bleed footer={<>
       <ErrorText text={error} />
-      {state === 'preparing' ? <ActivityIndicator color={C.ink} style={styles.busy} accessibilityLabel={t('loading')} /> : <Button label={t('booklet.open')} onPress={open} busy={busy} />}
+      <Button label={t('booklet.open')} onPress={open} busy={busy} />
       <LinkButton label={t('to.notebook')} onPress={home} />
     </>}>
-      <Paper />
+      <Paper done={BLOCKS} />
       <Head style={styles.title} accessibilityLiveRegion="polite">{t(`booklet.${state}`, { n: count })}</Head>
-      <Lead style={styles.body}>{t(`booklet.${state}.body`, { email })}</Lead>
+      <Lead style={styles.body}>{t(state === 'ready' && late ? 'booklet.late.body' : `booklet.${state}.body`, { email })}</Lead>
     </Screen>
   );
 }
 
-/** Kitapçığın ilk sayfasının çizimi. */
-function Paper() {
+const BLOCKS = 6;
+/** Kitapçığın ilk sayfasının çizimi. Dizilen soru kadar satır yazılır, kalanı soluk durur. */
+function Paper({ done }: { done: number }) {
   const insets = useSafeAreaInsets();
   return (
     <Bleed style={[styles.top, { paddingTop: insets.top + 24 }]}>
       <View style={styles.paper} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-        <Txt size={17} weight={700} maxFontSizeMultiplier={1.2}>{t('booklet.name')}</Txt>
+        <Head size={19} leading={1.2} maxFontSizeMultiplier={1.2}>{t('booklet.name')}</Head>
         <View style={styles.blocks}>
-          {Array.from({ length: 6 }, (_, i) => (
+          {Array.from({ length: BLOCKS }, (_, i) => (
             <View key={i} style={styles.block}>
-              <View style={styles.line} /><View style={styles.line} /><View style={[styles.line, styles.short]} />
-              <View style={styles.dots}>{Array.from({ length: 5 }, (_, k) => <Dot key={k} size={10} border={1.5} tone={OPEN} />)}</View>
+              {[0, 1, 2].map((k) => (i < done
+                ? <Grow key={`${k}-dizildi`} axis="x" delay={k * 90} style={[styles.line, k === 2 && styles.short, styles.ink]} />
+                : <View key={k} style={[styles.line, k === 2 && styles.short]} />))}
+              {i < done && <View style={styles.dots}>{Array.from({ length: 5 }, (_, k) => <Dot key={k} size={12} border={2} tone={OPEN} />)}</View>}
             </View>
           ))}
         </View>
@@ -86,13 +114,19 @@ function Paper() {
 
 const styles = StyleSheet.create({
   top: { alignItems: 'center', justifyContent: 'flex-end', backgroundColor: C.pink, borderBottomWidth: 1, borderBottomColor: C.pinkLine },
-  paper: { width: 236, height: 300, paddingVertical: 22, paddingHorizontal: 20, backgroundColor: C.white, borderWidth: 1, borderBottomWidth: 0, borderColor: C.pinkLine, overflow: 'hidden' },
-  blocks: { marginTop: 16, flexDirection: 'row', flexWrap: 'wrap', columnGap: 18, rowGap: 24 },
-  block: { width: 88, gap: 5 },
-  line: { height: 5, backgroundColor: C.ink, opacity: 0.7 },
-  short: { width: '70%' },
-  dots: { flexDirection: 'row', gap: 5, marginTop: 4 },
+  paper: { width: 264, height: 340, paddingVertical: 22, paddingHorizontal: 22, backgroundColor: C.white, borderWidth: 1, borderBottomWidth: 0, borderColor: C.pinkLine, boxShadow: '0 -6px 34px rgba(22,32,74,0.1)' },
+  blocks: { marginTop: 18, flexDirection: 'row', flexWrap: 'wrap', columnGap: 20, rowGap: 30 },
+  block: { width: 98, minHeight: 53, gap: 6 },
+  line: { height: 6, borderRadius: 3, backgroundColor: C.bone },
+  ink: { backgroundColor: C.ink, opacity: 0.72 },
+  short: { width: '64%' as const },
+  dots: { flexDirection: 'row', gap: 6, marginTop: 5 },
+  fill: { flex: 1 },
+  head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 16, marginTop: 28 },
+  track: { marginTop: 18, height: 12, borderRadius: 6, backgroundColor: C.tabOn, overflow: 'hidden' },
+  bar: { height: 12, borderRadius: 6, backgroundColor: C.blue },
+  progress: { marginTop: 10 },
+  close: { marginTop: 6 },
   title: { marginTop: 32 },
   body: { marginTop: 14 },
-  busy: { minHeight: 56 },
 });

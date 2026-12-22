@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { captureRoute, keepsPhoneData, nextStep, queueStateFor, retryDelay } from './access';
 import { cropRect, dragCorner, MIN_FRAME, shownRect, photoPart, viewPart } from './crop';
 import { linesOf, markRects } from './mark-lines';
-import { mathFlow } from './math-flow';
+import { mathFlow, runs } from './math-flow';
 import { draftOf, draftProblem, toConfirm, withExam } from './options';
 import { plain } from './plain';
-import { stepsDone } from './reading';
+import { letterList, photoSource, stepsDone } from './reading';
 import { me, question } from './test-data';
 
 describe('telefondaki veri kimin', () => {
@@ -93,6 +93,9 @@ describe('soru metni akışı', () => {
   it('metinde kalmayan yer işaretlenmez', () => {
     expect(mathFlow('önce %25', {}, ['%20', ''])).toEqual([{ word: [{ text: 'önce' }] }, { word: [{ text: '%25' }] }]);
   });
+  it('formülsüz metin tek yazı olarak akar; yan yana iki şüpheli sözcüğün arası da işaretlidir', () => {
+    expect(runs(mathFlow('sayının 3 katından\n5 eksik.', {}, ['3 katından']))).toEqual([{ text: 'sayının ', unsure: false }, { text: '3 katından', unsure: true }, { text: '\n5 eksik.', unsure: false }]);
+  });
   it('ayrı satırdaki formül kendi anahtarıyla bulunur', () => {
     const flow = mathFlow('Bul:\n$$x^2$$ kaçtır?', { '$$x^2': svg });
     expect(flow.map((x) => ('break' in x ? '|' : 'svg' in x.word[0]! ? 'F' : x.word[0]!.text))).toEqual(['Bul:', '|', 'F', '|', 'kaçtır?']);
@@ -147,5 +150,14 @@ describe('okuma adımları', () => {
       stepsDone(question({ status: 'reading', text: 'x kaçtır?', options })),
       stepsDone(question({ status: 'review', options })),
     ]).toEqual([0, 1, 2, 3, 4]);
+  });
+  it('fotoğraf değişince telefondaki eski kopyası gösterilmez, yalnızca imzası yenilenince gösterilir', () => {
+    const at = (photoUrl: string | null) => photoSource(question({ photoUrl }))?.cacheKey;
+    expect(at('https://x.test/dosya/a?e=1&s=2')).toBe(at('https://x.test/dosya/a?e=9&s=8'));
+    expect(at('https://x.test/dosya/a?e=1&s=2')).not.toBe(at('https://x.test/dosya/b?e=1&s=2'));
+    expect(at(null)).toBeUndefined();
+  });
+  it('görünmeyen şıkları sayar', () => {
+    expect([letterList(['E']), letterList(['D', 'E']), letterList(['C', 'D', 'E'])]).toEqual(['E', 'D ve E', 'C, D ve E']);
   });
 });

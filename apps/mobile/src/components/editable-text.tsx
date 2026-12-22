@@ -8,12 +8,13 @@ import { TextLink } from './buttons';
 import { RichText } from './rich-text';
 import { Txt } from './txt';
 
-type Props = { label: string; value: string; math: Record<string, MathSvg>; size: number; placeholder: string; width?: number; onChange: (v: string) => void; onDone: () => void };
+type Props = { label: string; value: string; math: Record<string, MathSvg>; size: number; placeholder: string; width?: number; unsure?: string[]; onChange: (v: string) => void; onDone: () => void };
 
 /** Çizilmiş metin; dokununca ham hali açılır. Bitince formüller yeniden çizilir. */
-export function EditableText({ label, value, math, size, placeholder, width, onChange, onDone }: Props) {
+export function EditableText({ label, value, math, size, placeholder, width, unsure, onChange, onDone }: Props) {
   const [editing, setEditing] = useState(false);
   const input = useRef<ComponentRef<typeof TextInput>>(null);
+  const doubts = unsure?.filter((u) => value.includes(u)) ?? [];
   if (editing)
     return (
       <View style={styles.box}>
@@ -29,9 +30,9 @@ export function EditableText({ label, value, math, size, placeholder, width, onC
       </View>
     );
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={`${label}. ${plain(value) || placeholder}`} accessibilityHint={t('review.text.hint')} onPress={() => setEditing(true)} style={styles.shown}>
+    <Pressable accessibilityRole="button" accessibilityLabel={[label, plain(value) || placeholder, ...doubts.map((u) => t('review.unsure.label', { text: plain(u) }))].join('. ')} accessibilityHint={t('review.text.hint')} onPress={() => setEditing(true)} style={styles.shown}>
       <View pointerEvents="none">
-        {value.trim() ? <RichText text={value} math={math} size={size} leading={1.42} width={width} /> : <Txt size={size} color={C.redText}>{placeholder}</Txt>}
+        {value.trim() ? <RichText text={value} math={math} size={size} leading={1.42} width={width} unsure={unsure} /> : <Txt size={size} color={C.redText}>{placeholder}</Txt>}
       </View>
     </Pressable>
   );

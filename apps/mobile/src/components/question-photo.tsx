@@ -6,19 +6,20 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { api } from '@/data/api';
 import { putQuestions } from '@/data/notebook';
 import { t } from '@/i18n';
+import { photoSource } from '@/lib/reading';
 import { C, EDGE } from '@/theme';
 import { RoundButton } from './buttons';
 import { Icon } from './icon';
 import { Txt } from './txt';
 
-/** Sorunun fotoğrafı; dokununca büyür. Adresi kısa ömürlü olduğu için açılmazsa bir kez yenilenir, resim telefonda soru numarasıyla saklanır. */
+/** Sorunun fotoğrafı; dokununca büyür. Adresi kısa ömürlü olduğu için açılmazsa bir kez yenilenir, resim telefonda imzasız adresiyle saklanır. */
 export function QuestionPhoto({ question, height }: { question: Question; height: number }) {
   const [open, setOpen] = useState(false);
   const [failed, setFailed] = useState(false);
   const renewed = useRef(false);
   const window = useWindowDimensions();
   const insets = useSafeAreaInsets();
-  const source = question.photoUrl ? { uri: question.photoUrl, cacheKey: `foto-${question.id}` } : null;
+  const source = photoSource(question);
 
   const renew = () => {
     if (renewed.current) return setFailed(true);

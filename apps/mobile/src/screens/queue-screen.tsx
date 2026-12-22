@@ -17,6 +17,7 @@ import { useNow } from '@/hooks/use-now';
 import { type Key, t } from '@/i18n';
 import { clock, deviceDay, takenAgo } from '@/lib/dates';
 import { dueQuestions, unfinished } from '@/lib/notebook';
+import { photoSource } from '@/lib/reading';
 import { C, EDGE } from '@/theme';
 
 type Entry = { id: string; at: string; image: { uri: string; cacheKey?: string } | null; status: Key; ready: boolean; stored: boolean };
@@ -28,7 +29,7 @@ function fromQueue(i: QueueItem, online: boolean): Entry {
   return { id: i.clientId, at: i.createdAt, image: { uri: queueFile(i).uri }, status, ready: i.state !== 'waiting', stored: true };
 }
 const fromQuestion = (q: Question): Entry => ({
-  id: q.clientId, at: q.createdAt, image: q.photoUrl ? { uri: q.photoUrl, cacheKey: `foto-${q.id}` } : null,
+  id: q.clientId, at: q.createdAt, image: photoSource(q),
   status: q.status === 'review' ? 'queue.review' : q.status === 'failed' ? 'queue.failed' : 'queue.reading', ready: q.status === 'review' || q.status === 'failed', stored: false,
 });
 

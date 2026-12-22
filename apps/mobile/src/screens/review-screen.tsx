@@ -19,7 +19,7 @@ import { type Draft, draftOf, draftProblem, withExam } from '@/lib/options';
 import { C, EDGE } from '@/theme';
 
 /** Okunan soruyu denetleme, okunamayanı elle yazma ve defterdeki soruyu düzeltme aynı ekran. */
-export function ReviewScreen({ question, onRetake }: { question: Question; onRetake: () => Promise<void> }) {
+export function ReviewScreen({ question, onRetake }: { question: Question; onRetake: () => void }) {
   const router = useRouter();
   const me = useMe();
   const saved = getDraft(question.id);
@@ -28,6 +28,9 @@ export function ReviewScreen({ question, onRetake }: { question: Question; onRet
   const [picking, setPicking] = useState<Level | null>(null);
   const [problem, setProblem] = useState<Key | null>(null);
   const active = question.status === 'active';
+  const unsure = question.unsure ?? [];
+  /** Düzeltilen yer metinden çıkınca uyarısı da kalkar. */
+  const doubt = unsure.some((u) => [draft.text, ...draft.options.map((o) => o.text)].some((x) => x.includes(u)));
   const path = findTopic(draft.topicId);
   const letters = lettersFor(draft.exam);
 
@@ -53,23 +56,23 @@ export function ReviewScreen({ question, onRetake }: { question: Question; onRet
 
   return (
     <Screen footer={<><ErrorText text={problem && t(problem)} /><Button label={t('continue')} onPress={next} /></>}>
-      <BackLink label={t(active ? 'back' : 'read.again')} onPress={() => (active ? router.back() : void onRetake())} />
-      <Head size={30} style={styles.title}>{t(active ? 'review.title.edit' : question.status === 'failed' ? 'review.title.manual' : 'review.title')}</Head>
-      {/* Elle yazarken okunmuş bir metin yok, denetlenecek rakam da. */}
-      {question.status !== 'failed' && <Txt leading={1.45} color={C.muted} style={styles.body}>{t('review.body')}</Txt>}
-      {!active && question.confidence !== null && question.confidence < LOW_CONFIDENCE && <Marked size={16} leading={1.6} weight={600} style={styles.body}>{t('review.low')}</Marked>}
+      <BackLink label={t(active ? 'back' : 'read.again')} onPress={() => (active ? router.back() : onRetake())} />
+      <Head size={30} style={styles.title}>{t(active ? 'review.title.edit' : question.status !== 'failed' ? 'review.title' : question.missing?.length ? 'review.title.missing' : 'review.title.manual')}</Head>
+      {/* Baştan elle yazarken okunmuş bir metin yok, denetlenecek rakam da. */}
+      {!!question.text && <Txt leading={1.45} color={C.muted} style={styles.body}>{t(doubt ? 'review.unsure' : 'review.body')}</Txt>}
+      {!active && !doubt && question.confidence !== null && question.confidence < LOW_CONFIDENCE && <Marked size={16} leading={1.6} weight={600} style={styles.body}>{t('review.low')}</Marked>}
       {question.photoUrl && <Bleed style={styles.photo}><QuestionPhoto question={question} height={150} /></Bleed>}
       {question.photoUrl && question.hasFigure && <Txt size={14} color={C.muted} style={styles.figure}>{t('review.figure')}</Txt>}
 
       <View style={styles.text}>
-        <EditableText label={t('review.text')} placeholder={t('review.text')} value={draft.text} math={math} size={18} onChange={(text) => change({ text })} onDone={() => void redraw()} />
+        <EditableText label={t('review.text')} placeholder={t('review.text')} value={draft.text} math={math} size={18} unsure={unsure} onChange={(text) => change({ text })} onDone={() => void redraw()} />
       </View>
       {draft.options.map((o, i) => (
         <View key={o.letter} style={styles.option}>
           <Txt weight={700} color={C.muted} style={styles.letter}>{o.letter}</Txt>
           <View style={styles.fill}>
             <EditableText
-              label={t('review.option', { letter: o.letter })} placeholder={t('review.option.empty')} value={o.text} math={math} size={17} width={280}
+              label={t('review.option', { letter: o.letter })} placeholder={t('review.option.empty')} value={o.text} math={math} size={17} width={280} unsure={unsure}
               onChange={(text) => change({ options: draft.options.map((x, k) => (k === i ? { ...x, text } : x)) })} onDone={() => void redraw()}
             />
           </View>

@@ -1,13 +1,15 @@
 import { useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { type Line, MARK_PAD, markRects } from '@/lib/mark-lines';
+import { TIME } from '@/lib/motion';
 import { C } from '@/theme';
+import { Grow } from './motion';
 import { Head, Txt, type TxtProps } from './txt';
 
-/** Sarı fosforlu kalem: her satırın arkası yalnızca o satırın genişliği kadar boyanır. `size` ekrandaki yazı boyudur; verilmezse satırın tam yüksekliği boyanır. */
-export const MarkLines = ({ lines, size }: { lines: Line[]; size?: number }) => (
+/** Sarı fosforlu kalem: her satırın arkası yalnızca o satırın genişliği kadar boyanır. `size` ekrandaki yazı boyudur; verilmezse satırın tam yüksekliği boyanır. `grow`: kalem satırları sırayla çizer. */
+export const MarkLines = ({ lines, size, grow }: { lines: Line[]; size?: number; grow?: boolean }) => (
   <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-    {markRects(lines, size).map((r, i) => <View key={i} style={[styles.mark, r]} />)}
+    {markRects(lines, size).map((r, i) => (grow ? <Grow key={i} axis="x" linear duration={TIME.line} delay={i * TIME.line} style={[styles.mark, r]} /> : <View key={i} style={[styles.mark, r]} />))}
   </View>
 );
 

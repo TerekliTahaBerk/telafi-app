@@ -1,7 +1,7 @@
 import { useCameraPermissions } from 'expo-camera';
 import { Image } from 'expo-image';
 import { launchImageLibraryAsync } from 'expo-image-picker';
-import { useFocusEffect, useIsFocused, useRouter } from 'expo-router';
+import { useFocusEffect, useIsFocused, useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
@@ -23,6 +23,7 @@ import { t } from '@/i18n';
 import type { Rect, Size } from '@/lib/crop';
 import { findQuestion, markTaken, start, step, type TextLine, toScreen, type Watch } from '@/lib/find-question';
 import { unfinished } from '@/lib/notebook';
+import { photoSource } from '@/lib/reading';
 import { C, EDGE } from '@/theme';
 import { CameraDenied } from './camera-denied';
 
@@ -44,6 +45,7 @@ export function CameraScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const focused = useIsFocused();
+  const { again } = useLocalSearchParams<{ again?: string }>();
   const camera = useRef<LiveCameraRef>(null);
   const [permission, ask] = useCameraPermissions();
   const [area, setArea] = useState<Size | null>(null);
@@ -65,6 +67,8 @@ export function CameraScreen() {
   useEffect(() => { if (permission && !permission.granted && permission.canAskAgain) void ask(); }, [permission, ask]);
   // Ekrandan çıkınca bulunan soru unutulur; çekilmiş sorunun kendisi değil, yoksa dönünce bir daha çekilirdi.
   useFocusEffect(useCallback(() => () => { watch.current = { ...start, shot: watch.current.shot }; setSeen(watch.current); }, []));
+  // Yeniden çekmek için dönüldüyse aynı soru bir daha çekilebilir.
+  useEffect(() => { if (again) { watch.current = start; setSeen(start); } }, [again]);
 
   const pick = async () => {
     const r = await launchImageLibraryAsync({ mediaTypes: ['images'], quality: 1, exif: false }).catch(() => null);
@@ -125,7 +129,7 @@ export function CameraScreen() {
       <View style={styles.fill} onLayout={({ nativeEvent: { layout } }) => { const size = { w: layout.width, h: layout.height }; setArea(size); setFrame(startFrame(size)); }}>
         {permission?.granted && <LiveCamera ref={camera} active={focused} reading={focused && !busy} flash={flash} onLines={onLines} onFail={() => setFailed(true)} />}
         {found ? <FoundFrame rect={found} /> : frame && area && <CropFrame kind="guide" rect={frame} bounds={{ x: 8, y: insets.top + 60, w: area.w - 16, h: area.h - insets.top - 120 }} onChange={setFrame} />}
-        {shown && area && (
+        {shown && area && !busy && (
           <View pointerEvents="none" accessibilityLiveRegion="polite" style={[styles.status, { top: Math.min(shown.y + shown.h + 24, area.h - 60) }]}>
             <Enter key={found && !failed ? 'var' : 'yok'} y={10} duration={350} delay={found ? 450 : 0} style={[styles.pill, found && !failed ? styles.pillFound : styles.pillIdle]}>
               <Txt weight={found && !failed ? 700 : 600} color={found && !failed ? C.ink : C.white} center>{t(status)}</Txt>
@@ -165,7 +169,7 @@ function Waiting({ onPress }: { onPress: () => void }) {
   if (!n) return <View style={styles.side} />;
   const last = queue.at(-1);
   const newest = open.reduce<(typeof open)[number] | undefined>((a, b) => (a && a.createdAt > b.createdAt ? a : b), undefined);
-  const image = last ? { uri: queueFile(last).uri } : newest?.photoUrl ? { uri: newest.photoUrl, cacheKey: `foto-${newest.id}` } : null;
+  const image = last ? { uri: queueFile(last).uri } : newest ? photoSource(newest) : null;
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={t('camera.queue', { n })} onPress={onPress} style={({ pressed }) => [styles.side, styles.end, pressed && styles.pressed]}>
       <View>

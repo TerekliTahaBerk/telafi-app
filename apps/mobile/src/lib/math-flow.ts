@@ -63,3 +63,20 @@ export function mathFlow(text: string, math: Record<string, MathSvg>, unsure: st
   end();
   return out.filter((x, i) => !('break' in x) || (i > 0 && i < out.length - 1 && !('break' in out[i - 1]!)));
 }
+
+/** Formülsüz akış, tek yazı olarak dizilsin diye birleştirilir; iki emin olunmayan sözcüğün arası da işaretli kalır. */
+export function runs(flow: Flow): { text: string; unsure: boolean }[] {
+  const out: { text: string; unsure: boolean }[] = [];
+  const add = (text: string, unsure: boolean) => {
+    const last = out.at(-1);
+    if (last?.unsure === unsure) last.text += text;
+    else out.push({ text, unsure });
+  };
+  flow.forEach((x, i) => {
+    if ('break' in x) return add('\n', false);
+    const before = flow[i - 1];
+    if (before && 'word' in before) add(' ', !!before.word.at(-1)?.unsure && !!x.word[0]?.unsure);
+    for (const a of x.word) if ('text' in a) add(a.text, !!a.unsure);
+  });
+  return out;
+}

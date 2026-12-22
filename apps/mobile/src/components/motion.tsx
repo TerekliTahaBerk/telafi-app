@@ -119,20 +119,20 @@ export function Halo({ size, color = '#E0B800', delay = 0 }: { size: number; col
   return <Animated.View pointerEvents="none" style={[styles.halo, { width: size, height: size, borderRadius: size / 2, borderColor: color, animationName: HALO, animationDuration: 700, animationDelay: delay, animationTimingFunction: 'ease-out', animationFillMode: 'both' }]} />;
 }
 
-type EnterProps = { children: ReactNode; style?: ViewStyle | (ViewStyle | false | null | undefined)[]; y?: number; x?: number; scale?: number; fade?: boolean; duration?: number; delay?: number };
+type EnterProps = { children: ReactNode; style?: ViewStyle | (ViewStyle | false | null | undefined)[]; y?: number; x?: number; scale?: number; rotate?: number; fade?: boolean; duration?: number; delay?: number };
 /** Yerine kayarak gelen kart ya da yazı. */
-export function Enter({ children, style, y = 0, x = 0, scale = 1, fade = true, duration = 500, delay = 0 }: EnterProps) {
+export function Enter({ children, style, y = 0, x = 0, scale = 1, rotate = 0, fade = true, duration = 500, delay = 0 }: EnterProps) {
   const motion = useMotion();
-  const from = { opacity: fade ? 0 : 1, transform: [{ translateX: x }, { translateY: y }, { scale }] };
-  const to = { opacity: 1, transform: [{ translateX: 0 }, { translateY: 0 }, { scale: 1 }] };
+  const from = { opacity: fade ? 0 : 1, transform: [{ translateX: x }, { translateY: y }, { scale }, { rotate: `${rotate}deg` }] };
+  const to = { opacity: 1, transform: [{ translateX: 0 }, { translateY: 0 }, { scale: 1 }, { rotate: '0deg' }] };
   return <Animated.View style={[style, motion && { animationName: { '0%': from, '100%': to }, animationDuration: duration, animationDelay: delay, animationTimingFunction: EASE.out, animationFillMode: 'backwards' }]}>{children}</Animated.View>;
 }
 
 /** Tabanından büyüyen çubuk ya da soldan dolan çizgi. İçi boş olmalı: ölçek köşeleri de esnetir. */
-export function Grow({ axis, style, duration = 500, delay = 0 }: { axis: 'x' | 'y'; style: ViewStyle | (ViewStyle | false)[]; duration?: number; delay?: number }) {
+export function Grow({ axis, style, duration = 500, delay = 0, linear }: { axis: 'x' | 'y'; style: ViewStyle | (ViewStyle | false)[]; duration?: number; delay?: number; linear?: boolean }) {
   const motion = useMotion();
   const at = (n: number) => ({ transform: axis === 'x' ? [{ scaleX: n }] : [{ scaleY: n }] });
-  return <Animated.View style={[{ transformOrigin: axis === 'x' ? 'left' : 'bottom' }, style, motion && { animationName: { '0%': at(0), '100%': at(1) }, animationDuration: duration, animationDelay: delay, animationTimingFunction: EASE.out, animationFillMode: 'backwards' }]} />;
+  return <Animated.View style={[{ transformOrigin: axis === 'x' ? 'left' : 'bottom' }, style, motion && { animationName: { '0%': at(0), '100%': at(1) }, animationDuration: duration, animationDelay: delay, animationTimingFunction: linear ? 'linear' : EASE.out, animationFillMode: 'backwards' }]} />;
 }
 
 const TURN = { '0%': { transform: [{ rotate: '0deg' }] }, '100%': { transform: [{ rotate: '360deg' }] } };
