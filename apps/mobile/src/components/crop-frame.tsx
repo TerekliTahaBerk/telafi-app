@@ -11,7 +11,8 @@ const CORNERS: Corner[] = ['tl', 'tr', 'bl', 'br'];
 export function CropFrame({ rect, bounds, onChange }: { rect: Rect; bounds: Rect; onChange: (r: Rect) => void }) {
   const { x, y, w, h } = rect;
   return (
-    <View style={StyleSheet.absoluteFill} pointerEvents="box-none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+    // Fotoğraf dile göre dönmez: Arapçada da sol köşe soldadır.
+    <View style={[StyleSheet.absoluteFill, styles.ltr]} pointerEvents="box-none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
       <View pointerEvents="none" style={[styles.shade, { top: 0, left: 0, right: 0, height: y }]} />
       <View pointerEvents="none" style={[styles.shade, { top: y + h, left: 0, right: 0, bottom: 0 }]} />
       <View pointerEvents="none" style={[styles.shade, { top: y, left: 0, width: x, height: h }]} />
@@ -42,6 +43,7 @@ function Handle({ corner, rect, bounds, onChange }: { corner: Corner; rect: Rect
 }
 
 const styles = StyleSheet.create({
+  ltr: { direction: 'ltr' },
   shade: { position: 'absolute', backgroundColor: C.shade },
   touch: { position: 'absolute', width: TOUCH, height: TOUCH },
   arm: { width: ARM, height: ARM, borderColor: C.yellow },
