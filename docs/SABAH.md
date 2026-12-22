@@ -1,6 +1,6 @@
 # Durum raporu, 22 Aralık 2026
 
-**App Store Connect'teki alanlar dolu, derleme 1.0.0 sürümüne bağlı, sunucu çalışıyor. Göndermek artık sana kaldı.** İncelemeye hiçbir şey gönderilmedi. Uygulama TestFlight ile telefonuna kuruldu, "hepsi çalıştı" dedin. Sunucu kayıtlarında telefondan PDF ya da satın alma görünmüyor (10:18); ikisi doğrulanmış sayılmaz.
+**App Store Connect'teki alanlar dolu, derleme 1.0.0 sürümüne bağlı, sunucu çalışıyor. Göndermek artık sana kaldı.** İncelemeye hiçbir şey gönderilmedi. Uygulama TestFlight ile telefonuna kuruldu, "hepsi çalıştı" dedin. Telefondan giriş, bir soru ve bir PDF (maili de) sunucuda doğrulandı. Satın alma doğrulanmadı.
 
 ## Bitti
 - Sunucu `https://telafi.digiones.com` adresinde çalışıyor. Coolify'da yalnızca yula.co içindeki kendi uygulamama dokundum.
@@ -15,11 +15,10 @@
 
 ## Bitmedi ya da denenmedi
 - Gerçek telefonla çekilmiş soru fotoğrafının ne kadar doğru okunduğu ölçülmedi.
-- Tamamlanan satın alma: Apple'ın sandbox bildirim geçmişi boş. Bildirim yolu sağlam, Apple'ın deneme bildirimi sunucuya ulaştı.
-- Telefondan istenen PDF: sunucu kaydında yok.
+- Tamamlanan satın alma: Apple'ın sandbox geçmişi de sunucunun abonelik tablosu da boş. Bildirim yolu sağlam, Apple'ın deneme bildirimi sunucuya ulaştı.
 
 ## Senin yapacakların
-1. Derleme TestFlight'ta sana açık ("İç test" grubu, içinde yalnızca sen varsın). Telefonunda Plus satın almayı ve bir PDF oluşturmayı tamamla.
+1. Derleme TestFlight'ta sana açık ("İç test" grubu, içinde yalnızca sen varsın). Telefonunda Plus satın almayı tamamla.
 2. Yıllık fiyatı, satıcı adını ve şifreleme beyanını ("muaf olmayan şifreleme yok") onayla.
 3. Abonelik grubunu ve sürümü "Add for Review" ile aynı gönderime ekle, gönder.
 

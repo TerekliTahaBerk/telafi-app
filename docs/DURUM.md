@@ -2,7 +2,7 @@
 
 Bağlam sıfırlanırsa önce `docs/GOREV.md` (yalnızca bu Mac'te), sonra bu dosya, sonra `docs/KARARLAR.md` okunur.
 
-Son güncelleme: 2026-12-22, 10:18
+Son güncelleme: 2026-12-22, 10:23
 
 | Aşama | Durum |
 | --- | --- |
@@ -11,7 +11,7 @@ Son güncelleme: 2026-12-22, 10:18
 | 3. Fotoğraf okuma | Bitti. Simülatörde sahte modelle uçtan uca denendi. Gerçek model 37 kendi sorumuzla ölçüldü (`docs/OKUMA.md`). Canlı sunucuda iki yapay fotoğraf okundu, biri açıklandı. Gerçek telefon fotoğrafı denenmedi. |
 | 4. Defter, tekrar | Bitti. Çevrimiçi ve çevrimdışı tekrar, hatırlatmalar ve hesap değişimi simülatörde denendi. |
 | 5. İçgörü | Bitti. Canlı sunucuda gerçek modelle bir cümle üretildi. |
-| 6. PDF ve mail | PDF yerelde beş dilde basıldı. CI aynı imajın içindeki Chromium ile her push'ta basıyor. Canlı sunucuda inceleme hesabıyla 9 soruluk kitapçık basıldı, indirildi, maili gitti. |
+| 6. PDF ve mail | PDF yerelde beş dilde basıldı. CI aynı imajın içindeki Chromium ile her push'ta basıyor. Canlı sunucuda inceleme hesabıyla 9 soruluk kitapçık basıldı, indirildi, maili gitti. Telefondan da bir kitapçık istendi, maili teslim edildi. |
 | 7. Abonelik | StoreKit ve sunucu doğrulaması yazıldı, imza denetimi testli. Satın alma düğmesi Apple giriş penceresini açıyor, iptalden sonra eski hâline dönüyor. Apple'ın deneme bildirimi canlı sunucuya ulaştı. Gerçek ya da sandbox satın alma henüz görülmedi. |
 | 8. Hukuki sayfalar, mağaza | Sayfalar 5 dilde yayında. App Store Connect'te metinler, abonelikler, adresler ve beş dilde ekran görüntüleri var. Derleme bağlı. Gizlilik etiketi yayınlandı; yaş sınıfı (4+), içerik hakları ve destek adresi girildi. İnceleme iletişim bilgisi, güncel not ve inceleme hesabının adresi girildi, geri okunup doğrulandı. Giriş şifresi de girildi, sunucudaki kodla aynı. |
 | 9. Derleme ve yükleme | `9c69919` imzalandı, yüklendi (202612220044) ve 1.0.0 sürümüne bağlandı. TestFlight'ta "İç test" grubunda, yalnızca hesap sahibine açık. İncelemeye gönderilmedi. |
@@ -32,4 +32,4 @@ Son güncelleme: 2026-12-22, 10:18
 - `yedek` servisi günde bir yedek alır ve geçici bir Postgres'e geri yükleyerek dener. Yedek aynı sunucuda durur.
 
 ## Kullanıcıyı bekleyenler
-Telefonda satın alma ve PDF denemesi, açık kararlar ve gönderim. Tam liste `docs/SABAH.md` içinde. İnceleme hesabı canlı denemeden sonra silindi; ilk girişte sunucu örnek sorularla yeniden kurar.
+Telefonda satın alma denemesi, açık kararlar ve gönderim. Tam liste `docs/SABAH.md` içinde. İnceleme hesabı canlı denemeden sonra silindi; ilk girişte sunucu örnek sorularla yeniden kurar.
