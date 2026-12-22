@@ -100,10 +100,20 @@ export type InsightStats = {
   topics: { topicId: string; open: number; filled: number; total: number }[];
   recovered: { topicId: string; filled: number; total: number } | null;
 };
+export type InsightCharts = {
+  /** Son 8 hafta, eskiden yeniye; sonuncusu bu hafta. */
+  weeks: { start: string; added: number; filled: number }[];
+  /** Son 28 günde eklenen soru ve verilen cevap sayısı; boş günler yoktur. */
+  days: { day: string; n: number }[];
+  /** Soru son görüldükten en az `days` gün sonra verilen cevaplar. Plus'a ait, ücretsizde null. */
+  memory: { days: number; asked: number; right: number }[] | null;
+};
 export type Insight = {
   weekStart: string;
   enough: boolean;
   stats: InsightStats;
+  /** Telefonda saklanan eski yanıtta bulunmayabilir. */
+  charts?: InsightCharts;
   /** Haftanın tek cümlesi. Sayılar koddan, cümle modelden; model yoksa null ve uygulama şablon gösterir. */
   sentence: string | null;
   /** Plus: ders ders ipucu. Ücretsizde boş. */

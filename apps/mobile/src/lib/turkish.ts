@@ -18,6 +18,12 @@ export const ofThemObject = (n: number) => {
   return `${n}’${suffix}n${suffix.at(-1)}`;
 };
 
+/** "21’inde çalıştın" */
+export const inThem = (n: number) => {
+  const suffix = possessive(n);
+  return `${n}’${suffix}nd${'ıu'.includes(suffix.at(-1)!) ? 'a' : 'e'}`;
+};
+
 const MONTHS_LOCATIVE = [
   'Ocak’ta', 'Şubat’ta', 'Mart’ta', 'Nisan’da', 'Mayıs’ta', 'Haziran’da',
   'Temmuz’da', 'Ağustos’ta', 'Eylül’de', 'Ekim’de', 'Kasım’da', 'Aralık’ta',

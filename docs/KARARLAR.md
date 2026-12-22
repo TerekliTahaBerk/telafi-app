@@ -47,3 +47,6 @@ Geri alınabilir kararlar, en yenisi altta. Her satır: tarih, karar, neden.
 - Kadrajı düzeltmek için kesilmemiş fotoğraf yalnızca telefonda ve uygulama açıkken tutulur. Yeni kadraj aynı soruyu yeniden okur, haktan ikinci kez düşmez.
 - Okuma yanıtının alan sırası değişti: önce metin, sonra şıklar, sonra konu. Adımlar bu sırayla gelen gerçek yanıta bağlı.
 - Hatırlatma saati ilk açılışta 19.30. Bildirim, o gün tekrarı gelen gerçek konuları yazar.
+- İçgörünün neden ve konu tabloları telefondaki defterden, haftalar, günler ve hatırlama çizgisi sunucudaki cevap geçmişinden hesaplanır. Böylece "3 soruyu çöz" düğmesi tablodaki soruların aynısını açar.
+- İçgörü sınırları: tablo için 5 açık soru, konu oranı için konuda 3 soru, çizginin her noktası için 5 cevap. Azsa çizilmez, kaç tane daha gerektiği yazar.
+- İnceleme hesabının örnek soruları 13'ten 33'e çıktı ve sekiz haftaya yayıldı; grafikler inceleyende de dolu görünür. Sorular bizim, sınavdan ya da kitaptan alınmadı. Eski hesapta eksik olanlar bir sonraki girişte eklenir.

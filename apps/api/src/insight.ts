@@ -4,6 +4,7 @@ import {
 import { z } from 'zod';
 import { assertAiAllowed } from './access.ts';
 import { askModel } from './ai.ts';
+import { chartsOf } from './charts.ts';
 import { type Db, one, pool, rows } from './db.ts';
 import { env } from './env.ts';
 import { ApiFail } from './errors.ts';
@@ -41,6 +42,18 @@ async function weekStats(db: Db, userId: string) {
   return { weekStart, cur, stats };
 }
 
+async function charts(userId: string) {
+  const u = await one<{ time_zone: string; today: string; monday: string }>(pool, `select time_zone, to_char(now() at time zone time_zone, 'YYYY-MM-DD') as today,
+    to_char(date_trunc('week', now() at time zone time_zone), 'YYYY-MM-DD') as monday from users where id = $1`, [userId]);
+  if (!u) throw new ApiFail('unauthorized');
+  const [questions, answers] = await Promise.all([
+    rows<{ id: string; day: string }>(pool, "select id, to_char(confirmed_at at time zone $2, 'YYYY-MM-DD') as day from questions where user_id = $1 and status = 'active' and confirmed_at is not null", [userId, u.time_zone]),
+    rows<{ id: string; day: string; correct: boolean }>(pool, `select a.question_id as id, to_char(a.at at time zone $2, 'YYYY-MM-DD') as day, a.correct
+      from attempts a join questions q on q.id = a.question_id where a.user_id = $1 and q.user_id = $1 and q.status = 'active' order by a.at, a.id`, [userId, u.time_zone]),
+  ]);
+  return chartsOf(questions, answers, u.today, u.monday);
+}
+
 type Subject = { id: string; label: string; total: number; reasons: Record<Reason, number>; topics: Map<string, number> };
 function bySubject(cur: Week[]) {
   const out = new Map<string, Subject>();
@@ -63,11 +76,11 @@ const hashOf = (cur: Week[], stats: InsightStats, plus: boolean) => {
 };
 
 export async function getInsight(userId: string): Promise<Insight> {
-  const [{ weekStart, cur, stats }, p] = [await weekStats(pool, userId), await plan(pool, userId)];
+  const [{ weekStart, cur, stats }, p, drawn] = await Promise.all([weekStats(pool, userId), plan(pool, userId), charts(userId)]);
   const enough = stats.total >= INSIGHT_MIN_QUESTIONS;
-  const empty: Insight = { weekStart, enough, stats, sentence: null, subjects: [] };
-  if (!enough) return empty;
   const plus = p.plan === 'plus';
+  const empty: Insight = { weekStart, enough, stats, charts: { ...drawn, memory: plus ? drawn.memory : null }, sentence: null, subjects: [] };
+  if (!enough) return empty;
   const hash = hashOf(cur, stats, plus);
   // Satırı alan istek işi kuyruğa koyar; aynı anda gelen ikinci istek yeniden koymaz.
   const claimed = await assertAiAllowed(pool, userId).then(() => true, () => false) && await one(pool, `

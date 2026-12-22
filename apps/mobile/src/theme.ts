@@ -29,6 +29,11 @@ export const C = {
   /** Sırası gelmemiş yuvarlak. */
   faint: '#A9B1CC',
   halo: '#D5DDFB',
+  /** Çalışılan gün: azdan çoğa. */
+  days: ['#FFFFFF', '#C3CBEF', '#7388E8', '#2743D6'],
+  /** Seçili hafta ve telafi edilmemiş pay. */
+  weekOn: '#FBE3E8',
+  rest: '#F6D5DB',
   blueLine: '#5A72E6',
 } as const;
 

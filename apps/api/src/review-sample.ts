@@ -1,6 +1,6 @@
 import type { Letter, Reason } from '@telafi/shared';
 import type { PoolClient } from 'pg';
-import { one } from './db.ts';
+import { one, rows } from './db.ts';
 import { renderMath } from './latex.ts';
 import { replay } from './questions.ts';
 
@@ -92,13 +92,134 @@ export const SAMPLES: Sample[] = [
     options: ['2', '3', '4', '5', '27'],
     say: ['4, üssün tamamı olan $x+1$ ifadesinin değeri. $x$ bundan bir eksiktir.', '81 sayısını 3’ün kuvveti olarak yaz.'],
   },
+  {
+    day: 10, topicId: 'tyt-matematik-problemler', reason: 'dikkat', correct: 'C', yours: 'E',
+    text: 'Bir sınıftaki öğrencilerin %40’ı gözlüklüdür. Gözlüksüz öğrenci sayısı 18 olduğuna göre sınıfta kaç öğrenci vardır?',
+    options: ['24', '27', '30', '36', '45'],
+    say: ['45, 18 öğrenciyi sınıfın %40’ı sayınca çıkar. Oysa 18 kişi gözlüksüzlerdir, yani sınıfın %60’ı.', '18 öğrenci sınıfın yüzde kaçı?'],
+  },
+  {
+    day: 12, tries: [[1, 'C'], [4, 'C']], topicId: 'tyt-matematik-problemler', reason: 'islem', correct: 'C', yours: 'B',
+    text: 'Saatte 80 km sabit hızla giden bir araç 280 km yolu kaç saatte alır?',
+    options: ['2,5', '3', '3,5', '4', '4,5'],
+    say: ['3 saatte 240 km gidilir, 40 km daha kalır. O da yarım saat sürer.', '3 saatte kaç kilometre gider?'],
+  },
+  {
+    day: 15, topicId: 'tyt-turkce-paragraf', reason: 'sure', correct: 'B', yours: null,
+    text: '“Kitaplar bana yeni dünyalar açmadı, kendi dünyamı daha iyi görmemi sağladı.” diyen biri kitaplarla ilgili neyi vurgulamaktadır?',
+    options: ['İyi seçilmeleri gerektiğini', 'Kendi yaşamını anlamasına yardım ettiklerini', 'Gezmenin yerini tuttuklarını', 'Boş zamanı değerlendirdiklerini', 'Hayal gücünü geliştirdiklerini'],
+    say: ['Cümlenin ağırlığı ikinci yarıda: “kendi dünyamı daha iyi görmemi sağladı.”', 'Cümlede “açmadı” dedikten sonra ne söylüyor?'],
+  },
+  {
+    day: 16, topicId: 'tyt-turkce-paragraf', reason: 'sure', correct: 'B', yours: null,
+    text: '“Bir şehri tanımak için müzelerine değil, sabah erkenden fırınlarına bakarım.” sözüyle anlatılmak istenen aşağıdakilerden hangisidir?',
+    options: ['Müzeler gereksizdir.', 'Şehir, gündelik hayatıyla tanınır.', 'Erken kalkan çok yer gezer.', 'Şehirlerin yemekleri birbirine benzer.', 'Gezmeden önce plan yapılmalıdır.'],
+    say: ['Fırın burada gündelik hayatın örneği. Müzelerin gereksiz olduğu söylenmiyor.', 'Fırın neyin örneği olabilir?'],
+  },
+  {
+    day: 17, topicId: 'tyt-fizik-elektrik-akimi-ve-devreler', reason: 'bilgi', correct: 'B', yours: 'E',
+    text: '6 ohm ve 3 ohm’luk iki direnç paralel bağlanıyor. Eşdeğer direnç kaç ohm’dur?',
+    options: ['1', '2', '3', '4,5', '9'],
+    say: ['9, dirençler seri bağlansaydı doğru olurdu. Paralelde terslerinin toplamı alınır: $\\frac{1}{6}+\\frac{1}{3}=\\frac{1}{2}$.', 'Paralel bağlamada hangi değerler toplanır?'],
+  },
+  {
+    day: 19, tries: [[1, 'B'], [4, 'B'], [11, 'B']], topicId: 'tyt-turkce-paragraf', reason: 'dikkat', correct: 'B', yours: 'C',
+    text: '“Yağmur dinince sokağa ilk çıkan çocuklar olurdu.” cümlesinden aşağıdakilerden hangisi kesin olarak çıkarılabilir?',
+    options: ['Çocuklar yağmuru sever.', 'Yağmur bir süre sonra dinerdi.', 'Büyükler sokağa çıkmazdı.', 'Sokak her zaman kalabalıktı.', 'Yağmur her gün yağardı.'],
+    say: ['“İlk çıkan” denince arkadan başkalarının da çıktığı anlaşılır. Kesin olan yağmurun dindiğidir.', 'Cümlede açıkça söylenen ne var?'],
+  },
+  {
+    day: 20, tries: [[1, 'B'], [4, 'B'], [11, 'B']], topicId: 'tyt-fizik-elektrik-akimi-ve-devreler', reason: 'bilgi', correct: 'B', yours: 'E',
+    text: 'Uçları arasındaki gerilim 12 volt olan 4 ohm’luk bir dirençten kaç amper akım geçer?',
+    options: ['0,3', '3', '8', '16', '48'],
+    say: ['Gerilim ile direnç çarpılmaz, gerilim dirence bölünür: $\\frac{12}{4}=3$.', 'Gerilim, akım ve direnç arasındaki bağıntıyı yaz.'],
+  },
+  {
+    day: 22, tries: [[1, 'C'], [4, 'C'], [11, 'C']], topicId: 'tyt-kimya-asitler-bazlar-ve-tuzlar', reason: 'bilgi', correct: 'C', yours: 'A',
+    text: 'Oda sıcaklığında pH değeri 2 olan bir çözelti için aşağıdakilerden hangisi doğrudur?',
+    options: ['Baziktir.', 'Nötrdür.', 'Asidiktir.', 'Kırmızı turnusolu maviye çevirir.', 'Tadı acıdır.'],
+    say: ['pH 7’nin altındaysa çözelti asidik, üstündeyse baziktir.', 'pH 7 hangi çözeltiye aittir?'],
+  },
+  {
+    day: 25, tries: [[1, 'C'], [4, 'C'], [11, 'B'], [12, 'C']], topicId: 'tyt-kimya-mol-kavrami', reason: 'islem', correct: 'C', yours: 'B',
+    text: '2 mol su kaç gramdır? (H: 1 g/mol, O: 16 g/mol)',
+    options: ['18', '34', '36', '38', '72'],
+    say: ['34, bir su molekülünde tek hidrojen varmış gibi hesaplanınca çıkar. 1 mol su $2\\cdot 1+16=18$ gramdır.', 'Bir su molekülünde kaç hidrojen var?'],
+  },
+  {
+    day: 28, tries: [[1, 'B'], [4, 'B'], [11, 'B'], [26, 'B']], topicId: 'tyt-matematik-koklu-sayilar', reason: 'islem', correct: 'B', yours: 'D',
+    text: '$\\sqrt{50}-\\sqrt{18}$ işleminin sonucu kaçtır?',
+    options: ['$\\sqrt{2}$', '$2\\sqrt{2}$', '$3\\sqrt{2}$', '$4\\sqrt{2}$', '8'],
+    say: ['Kök içindeki sayılar birbirinden çıkarılmaz. Önce sadeleştir: $5\\sqrt{2}-3\\sqrt{2}$.', '50 ve 18 sayılarında hangi tam kareler var?'],
+  },
+  {
+    day: 29, tries: [[1, 'B'], [4, 'B'], [11, 'B'], [26, 'B']], topicId: 'tyt-kimya-mol-kavrami', reason: 'islem', correct: 'B', yours: 'E',
+    text: '0,25 mol helyum gazı kaç gramdır? (He: 4 g/mol)',
+    options: ['0,25', '1', '2', '4', '16'],
+    say: ['16, 4 sayısı 0,25’e bölününce çıkar. Kütle için mol sayısı ile mol kütlesi çarpılır.', '1 molü 4 gramsa çeyrek molü kaç gramdır?'],
+  },
+  {
+    day: 31, tries: [[1, 'C'], [2, 'B'], [5, 'B'], [12, 'B'], [27, 'B']], topicId: 'tyt-matematik-problemler', reason: 'bilgi', correct: 'B', yours: 'C',
+    text: 'Fiyatı 200 TL olan bir ürüne önce %10 zam, sonra %10 indirim yapılıyor. Ürünün son fiyatı kaç TL olur?',
+    options: ['196', '198', '200', '202', '220'],
+    say: ['Zam 200’ün, indirim 220’nin %10’u. İkisi eşit olmadığı için fiyat 200’e dönmez.', 'İndirim hangi fiyat üzerinden yapılıyor?'],
+  },
+  {
+    day: 33, tries: [[1, 'D'], [4, 'D'], [11, 'D'], [26, 'D']], topicId: 'tyt-fizik-elektrik-akimi-ve-devreler', reason: 'bilgi', correct: 'D', yours: 'C',
+    text: '4 ohm ve 8 ohm’luk iki direnç seri bağlanıyor. Eşdeğer direnç kaç ohm’dur?',
+    options: ['2', '3', '4', '12', '32'],
+    say: ['Seri bağlı dirençler çıkarılmaz, toplanır: $4+8=12$.', 'Seri bağlamada akım her iki dirençten de geçer mi?'],
+  },
+  {
+    day: 34, tries: [[1, 'C'], [4, 'C'], [11, 'C'], [26, 'C']], topicId: 'tyt-turkce-noktalama-isaretleri', reason: 'bilgi', correct: 'C', yours: 'A',
+    text: 'Aşağıdakilerden hangisinin sonuna soru işareti konmalıdır?',
+    options: ['Neden geldiğini bilmiyorum', 'Kime sorduğunu söylemedi', 'Bugün hangi filme gidiyoruz', 'Nereye gittiğini anlattı', 'Ne güzel bir gün'],
+    say: ['İçinde soru sözcüğü geçen her cümle soru değildir. İlk seçenek bir bilgi veriyor.', 'Hangi cümle senden cevap bekliyor?'],
+  },
+  {
+    day: 36, tries: [[1, 'C'], [4, 'C'], [11, 'C'], [26, 'C']], topicId: 'tyt-matematik-uslu-sayilar', reason: 'islem', correct: 'C', yours: 'E',
+    text: '$4^{3}\\cdot 2^{2}$ ifadesi aşağıdakilerden hangisine eşittir?',
+    options: ['$2^{5}$', '$2^{6}$', '$2^{8}$', '$2^{10}$', '$8^{5}$'],
+    say: ['Tabanlar farklıyken üsler toplanmaz. Önce $4^{3}=2^{6}$ yaz.', '4 sayısını 2’nin kuvveti olarak yaz.'],
+  },
+  {
+    day: 37, tries: [[1, 'D'], [4, 'D'], [11, 'D'], [26, 'D']], topicId: 'tyt-cografya-cografi-konum-ve-yerel-saat', reason: 'dikkat', correct: 'D', yours: 'A',
+    text: '30° doğu meridyeninde yerel saat 12.00 iken 45° doğu meridyeninde yerel saat kaçtır?',
+    options: ['11.00', '11.30', '12.30', '13.00', '13.30'],
+    say: ['Fark 60 dakika, ama doğudaki yer Güneş’i daha önce görür. Bu yüzden saat ileridir.', 'Doğuya gidince yerel saat ileri mi geri mi olur?'],
+  },
+  {
+    day: 40, tries: [[1, 'B'], [4, 'B'], [11, 'B'], [26, 'B']], topicId: 'tyt-tarih-milli-mucadele', reason: 'bilgi', correct: 'B', yours: 'A',
+    text: 'Türkiye Büyük Millet Meclisi hangi tarihte açıldı?',
+    options: ['19 Mayıs 1919', '23 Nisan 1920', '30 Ağustos 1922', '29 Ekim 1923', '3 Mart 1924'],
+    say: ['19 Mayıs 1919, Mustafa Kemal’in Samsun’a çıktığı gündür.', 'Bu gün bugün hangi bayram olarak kutlanıyor?'],
+  },
+  {
+    day: 44, tries: [[1, 'C'], [4, 'C'], [11, 'C'], [26, 'C']], topicId: 'tyt-matematik-ebob-ve-ekok', reason: 'dikkat', correct: 'C', yours: 'A',
+    text: '12 ile 18 sayılarının en küçük ortak katı kaçtır?',
+    options: ['6', '24', '36', '72', '216'],
+    say: ['6, bu sayıların en büyük ortak böleni. Ortak kat her iki sayıdan da küçük olamaz.', 'Aradığın sayı 18’den küçük olabilir mi?'],
+  },
+  {
+    day: 47, tries: [[1, 'D'], [4, 'C'], [5, 'D'], [8, 'D'], [15, 'D'], [30, 'D']], topicId: 'tyt-fizik-is-guc-ve-enerji', reason: 'bilgi', correct: 'D', yours: 'C',
+    text: 'Yatay düzlemdeki bir cisim, 10 newtonluk yatay kuvvetle kuvvet yönünde 4 metre çekiliyor. Bu kuvvetin yaptığı iş kaç jouledür?',
+    options: ['2,5', '6', '14', '40', '400'],
+    say: ['İş için kuvvet ile yol toplanmaz, çarpılır: $10\\cdot 4=40$.', 'İşin tanımında kuvvet ile yol arasında hangi işlem var?'],
+  },
+  {
+    day: 49, tries: [[1, 'D'], [4, 'D'], [11, 'D'], [26, 'D']], topicId: 'tyt-biyoloji-mitoz-ve-eseysiz-ureme', reason: 'bilgi', correct: 'D', yours: 'B',
+    text: '46 kromozomlu bir hücre mitoz geçiriyor. Oluşan her hücrede kaç kromozom bulunur?',
+    options: ['22', '23', '44', '46', '92'],
+    say: ['Kromozom sayısı mayozda yarıya iner. Mitozda değişmez.', 'Mitozun amacı kromozom sayısını azaltmak mı?'],
+  },
 ];
 
-/** Boş inceleme hesabını doldurur. Yapay zekâ izni bilerek verilmez: inceleyen o ekranı kendisi görsün. */
+/** İnceleme hesabında eksik olan örnekleri ekler. Yapay zekâ izni bilerek verilmez: inceleyen o ekranı kendisi görsün. */
 export async function fillReviewAccount(c: PoolClient, userId: string) {
-  if (await one(c, 'select 1 from questions where user_id = $1 limit 1', [userId])) return;
-  await c.query("update users set birth_year = coalesce(birth_year, 2000), exam = 'YKS', track = 'sayisal' where id = $1", [userId]);
+  const have = new Set((await rows<{ text: string }>(c, 'select text from questions where user_id = $1', [userId])).map((q) => q.text));
+  if (!have.size) await c.query("update users set birth_year = coalesce(birth_year, 2000), exam = 'YKS', track = 'sayisal' where id = $1", [userId]);
   for (const s of SAMPLES) {
+    if (have.has(s.text)) continue;
     const [explanation, hint] = s.say;
     const options = s.options.map((text, i) => ({ letter: 'ABCDE'[i], text }));
     const math = renderMath([s.text, ...s.options, explanation, hint]);

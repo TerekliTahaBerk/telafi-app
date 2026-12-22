@@ -1,27 +1,36 @@
-import { addDays, findTopic, type Insight, INSIGHT_MIN_QUESTIONS, REASONS, subjectLabel, subjectsOf, EXAMS } from '@telafi/shared';
-import { useFocusEffect, useRouter } from 'expo-router';
-import { useCallback, useMemo, useState } from 'react';
+import { type Insight, INSIGHT_MIN_QUESTIONS } from '@telafi/shared';
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Dot, FILLED, OPEN } from '@/components/circles';
-import { NoticeRow, striped } from '@/components/rows';
+import { Locked } from '@/components/insight-locked';
+import { Reasons } from '@/components/insight-reasons';
+import { Topics } from '@/components/insight-topics';
+import { Trend } from '@/components/insight-trend';
 import { Bleed, Screen } from '@/components/screen';
 import { Loading, StateView } from '@/components/state-view';
-import { Marked } from '@/components/marked';
 import { Head, Lead, Txt } from '@/components/txt';
 import { api, failCode, type FailCode } from '@/data/api';
 import { putInsight, useInsight } from '@/data/insight';
+import { useNotebook } from '@/data/notebook';
 import { getMe, useMe } from '@/data/session';
-import { phrases } from '@/i18n/phrases';
 import { t } from '@/i18n';
-import { deviceDay } from '@/lib/dates';
 import { errorKey } from '@/lib/errors';
-import { C } from '@/theme';
+import { activeOnes } from '@/lib/notebook';
+import { C, EDGE } from '@/theme';
 
 /** Cümle ilk istekten sonra yazılır; hazır değilse şablon gösterilir ve birkaç kez daha sorulur. */
 const ASK_AGAIN = [4000, 8000];
+const PARTS = ['trend', 'reasons', 'topics'] as const;
+type Part = (typeof PARTS)[number];
 
 export function InsightScreen() {
+  const router = useRouter();
+  const params = useLocalSearchParams<{ part?: string }>();
+  const part: Part = PARTS.find((p) => p === params.part) ?? 'trend';
+  const me = useMe();
   const insight = useInsight();
+  const { questions, loaded } = useNotebook();
   const [failed, setFailed] = useState<FailCode | null>(null);
 
   const load = useCallback(() => {
@@ -43,122 +52,61 @@ export function InsightScreen() {
   }, []);
   useFocusEffect(load);
 
+  const locked = part !== 'trend' && me?.plan !== 'plus';
+  const active = activeOnes(questions);
+  const note = locked ? t('insight.locked') : part === 'trend' ? t('insight.weeks') : part === 'reasons' ? t('insight.open', { n: active.filter((q) => !q.filled).length }) : t('insight.total', { n: active.length });
   return (
     <Screen tabs>
-      {insight ? (insight.enough ? <Week insight={insight} /> : <Few insight={insight} />)
-        : failed ? <StateView title={t('insight.failed')} body={t(errorKey(failed))} main={{ label: t('retry'), onPress: () => void load() }} />
-        : <Loading />}
+      <View style={styles.top}>
+        <Head size={22} leading={1.2} style={styles.shrink}>{t('tab.insight')}</Head>
+        <Txt size={15} color={C.muted}>{note}</Txt>
+      </View>
+      <Bleed style={styles.tabs}>
+        <View accessibilityRole="tablist" style={styles.tabRow}>
+          {PARTS.map((p) => (
+            <Pressable key={p} accessibilityRole="tab" accessibilityState={{ selected: p === part }} onPress={() => router.setParams({ part: p })} style={[styles.tab, p === part && styles.tabOn]}>
+              <Txt weight={600} color={p === part ? C.ink : C.muted} maxFontSizeMultiplier={1.4}>{t(`insight.${p}`)}</Txt>
+            </Pressable>
+          ))}
+        </View>
+      </Bleed>
+      {locked ? <Locked />
+        : part === 'trend' ? <TrendPart insight={insight} failed={failed} onRetry={() => void load()} />
+        : !loaded ? <Loading />
+        : part === 'reasons' ? <Reasons questions={active} insight={insight} />
+        : <Topics questions={active} memory={insight?.charts?.memory ?? null} />}
     </Screen>
   );
 }
 
-/** Bu haftanın pazartesisi. */
-function thisMonday() {
-  const today = deviceDay();
-  const day = new Date(`${today}T00:00:00Z`).getUTCDay();
-  return addDays(today, -((day + 6) % 7));
+function TrendPart({ insight, failed, onRetry }: { insight: Insight | null; failed: FailCode | null; onRetry: () => void }) {
+  const charts = insight?.charts;
+  if (!insight || !charts) return failed ? <StateView title={t('insight.failed')} body={t(errorKey(failed))} main={{ label: t('retry'), onPress: onRetry }} /> : <Loading />;
+  const have = charts.weeks.reduce((n, w) => n + w.added, 0);
+  return have < INSIGHT_MIN_QUESTIONS ? <Few have={have} /> : <Trend insight={insight} charts={charts} />;
 }
 
-function Week({ insight }: { insight: Insight }) {
-  const router = useRouter();
-  const me = useMe();
-  const { part } = phrases;
-  const { stats } = insight;
-  const reasons = [...REASONS].sort((a, b) => stats.reasons[b] - stats.reasons[a]);
-  const top = reasons[0]!;
-  const sentence = insight.sentence ?? t(`insight.${top}`, { total: stats.total, part: part(stats.reasons[top]) });
-  return (
-    <>
-      <View style={styles.week}><Txt weight={600} color={C.muted}>{t(insight.weekStart < thisMonday() ? 'insight.lastWeek' : 'insight.week', { n: stats.total })}</Txt></View>
-      <Marked head size={29} leading={1.32} style={styles.sentence}>{sentence}</Marked>
-      <Bleed style={styles.reasons}>
-        {reasons.map((r, i) => (
-          <View key={r} accessible accessibilityLabel={`${t(`reason.${r}`)}: ${stats.reasons[r]}`} style={[styles.reason, striped(i)]}>
-            <Txt weight={600} style={styles.reasonName}>{t(`reason.${r}`)}</Txt>
-            <View style={styles.dots}>{Array.from({ length: Math.min(stats.reasons[r], 20) }, (_, k) => <Dot key={k} size={16} tone={OPEN} />)}</View>
-            <Txt weight={600}>{stats.reasons[r]}</Txt>
-          </View>
-        ))}
-      </Bleed>
-      <First insight={insight} />
-      {stats.recovered && findTopic(stats.recovered.topicId) && (
-        <Txt leading={1.45} style={styles.recovered}>
-          <Txt weight={700}>{t('insight.recovered', { topic: findTopic(stats.recovered.topicId)!.topic.name })} </Txt>
-          {t('insight.recovered.body', { total: stats.recovered.total, part: part(stats.recovered.filled) })}
-        </Txt>
-      )}
-      <Subjects insight={insight} />
-      {me?.plan === 'free' && <View style={styles.plus}><NoticeRow text={t('plus.insight.plus')} action={t('limit.see')} onPress={() => router.push('/plus')} /></View>}
-    </>
-  );
-}
-
-function First({ insight }: { insight: Insight }) {
-  const router = useRouter();
-  const topics = insight.stats.topics.filter((k) => k.open > 0 && findTopic(k.topicId)).slice(0, 3);
-  if (!topics.length) return null;
-  return (
-    <>
-      <Txt size={19} weight={700} accessibilityRole="header" style={styles.heading}>{t('insight.first')}</Txt>
-      {topics.map((k, i) => (
-        <Pressable key={k.topicId} accessibilityRole="button" onPress={() => router.push({ pathname: '/topic/[id]', params: { id: k.topicId } })} style={({ pressed }) => [styles.topic, pressed && styles.pressed]}>
-          <Head size={20} leading={1.3} accessibilityRole="text" color={C.blue} style={styles.number}>{i + 1}</Head>
-          <Txt size={17} weight={600} style={styles.fill}>{findTopic(k.topicId)!.topic.name}</Txt>
-          <Txt size={15} color={C.muted}>{t('insight.open', { n: k.open })}</Txt>
-        </Pressable>
-      ))}
-    </>
-  );
-}
-
-function Subjects({ insight }: { insight: Insight }) {
-  const names = useMemo(() => new Map(EXAMS.flatMap((exam) => subjectsOf(exam).map((s) => [s.subject.id, subjectLabel({ exam, ...s })] as const))), []);
-  if (!insight.subjects.length) return null;
-  return (
-    <>
-      <Txt size={19} weight={700} accessibilityRole="header" style={styles.heading}>{t('insight.subjects')}</Txt>
-      {insight.subjects.map((s) => (
-        <View key={s.subjectId} style={styles.subject}>
-          <Txt weight={700}>{names.get(s.subjectId)}</Txt>
-          <Txt leading={1.45}>{s.sentence}</Txt>
-        </View>
-      ))}
-    </>
-  );
-}
-
-function Few({ insight }: { insight: Insight }) {
-  const have = Math.min(insight.stats.total, INSIGHT_MIN_QUESTIONS);
-  return (
-    <>
-      <View style={styles.week}><Txt weight={600} color={C.muted}>{t('insight.week', { n: insight.stats.total })}</Txt></View>
-      <Head size={32} style={styles.sentence}>{t('insight.few.title')}</Head>
-      <Bleed style={styles.few}>
-        <View style={styles.dots} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-          {Array.from({ length: INSIGHT_MIN_QUESTIONS }, (_, i) => <Dot key={i} size={44} border={2.5} tone={i < have ? FILLED : OPEN} />)}
-        </View>
-      </Bleed>
-      <Lead style={styles.recovered}>{t('insight.few.body', { n: INSIGHT_MIN_QUESTIONS - have })}</Lead>
-      <First insight={insight} />
-    </>
-  );
-}
+const Few = ({ have }: { have: number }) => (
+  <>
+    <Head size={30} style={styles.fewTitle}>{t('insight.few.title')}</Head>
+    <Bleed style={styles.few}>
+      <View style={styles.dots} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+        {Array.from({ length: INSIGHT_MIN_QUESTIONS }, (_, i) => <Dot key={i} size={44} border={2.5} tone={i < have ? FILLED : OPEN} />)}
+      </View>
+    </Bleed>
+    <Lead style={styles.fewBody}>{t('insight.few.body', { n: INSIGHT_MIN_QUESTIONS - have })}</Lead>
+  </>
+);
 
 const styles = StyleSheet.create({
-  week: { minHeight: 44, justifyContent: 'center' },
-  sentence: { marginTop: 4 },
-  reasons: { marginTop: 22, borderTopWidth: 1, borderBottomWidth: 1, borderColor: C.pinkLine },
-  reason: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 46, paddingVertical: 8, paddingHorizontal: 20 },
-  // En uzun tek sözcük (Almanca "Aufmerksamkeit") ortadan bölünmeden sığar.
-  reasonName: { width: 132 },
-  dots: { flex: 1, flexDirection: 'row', flexWrap: 'wrap', gap: 5 },
-  heading: { marginTop: 24, marginBottom: 4 },
-  topic: { flexDirection: 'row', alignItems: 'center', minHeight: 58, gap: 6, borderBottomWidth: 1, borderBottomColor: C.line },
-  number: { width: 20 },
-  fill: { flex: 1 },
-  recovered: { marginTop: 18 },
-  subject: { gap: 4, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: C.line },
-  plus: { marginTop: 12 },
+  top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, minHeight: 44 },
+  shrink: { flexShrink: 1 },
+  tabs: { marginTop: 2, borderBottomWidth: 1, borderBottomColor: C.line },
+  tabRow: { flexDirection: 'row', gap: 24, paddingHorizontal: EDGE, marginBottom: -1 },
+  tab: { minHeight: 44, justifyContent: 'center', borderBottomWidth: 3, borderBottomColor: 'transparent' },
+  tabOn: { borderBottomColor: C.ink },
+  fewTitle: { marginTop: 20 },
   few: { marginTop: 24, padding: 20, backgroundColor: C.pink, borderTopWidth: 1, borderBottomWidth: 1, borderColor: C.pinkLine },
-  pressed: { opacity: 0.7 },
+  dots: { flexDirection: 'row', flexWrap: 'wrap', gap: 5 },
+  fewBody: { marginTop: 18 },
 });

@@ -38,10 +38,10 @@
 | Çözüm (değişti) | Sonuç alttan açılan sarı ya da pembe kartta. | Uygulanır. | Yazıldı |
 | Tekrar bitti (yeni) | Büyük yuvarlaklar, "9 sorunun 6'sını telafi ettin", sıradaki tekrarlar, "3 yanlışı şimdi çöz". | Uygulanır. | Yazıldı |
 | Soru (değişti) | Tekrar günü gelmişse "günü bugün" der. | Uygulanır. | Yazıldı |
-| İçgörü, Gidişat (yeni içerik) | 8 haftalık eklenen ve telafi çubukları, çalışılan günler. | Sunucu haftaları ve günleri cevap geçmişinden sayar. | Bekliyor |
-| İçgörü, Nedenler (yeni) | Ders ve neden tablosu, yuvarlağın büyüklüğü soru sayısı. "15 soruyu çöz". | Açık sorulardan çizilir, çözme düğmesi o hücrenin sorularını açar. | Bekliyor |
-| İçgörü, Konular (yeni) | Konu başına telafi oranı, 1–30. gün doğru oranı çizgisi. | Uygulanır. | Bekliyor |
-| İçgörü, kilitli (yeni) | Ücretsiz planda soluk örnek tablo ve "Plus'ı incele". | Nedenler ve Konular için. Gidişat herkese açık. | Bekliyor |
+| İçgörü, Gidişat (yeni içerik) | 8 haftalık eklenen ve telafi çubukları, çalışılan günler. | Sunucu haftaları ve günleri cevap geçmişinden sayar. | Yazıldı |
+| İçgörü, Nedenler (yeni) | Ders ve neden tablosu, yuvarlağın büyüklüğü soru sayısı. "15 soruyu çöz". | Açık sorulardan çizilir, çözme düğmesi o hücrenin sorularını açar. | Yazıldı |
+| İçgörü, Konular (yeni) | Konu başına telafi oranı, 1–30. gün doğru oranı çizgisi. | Uygulanır. | Yazıldı |
+| İçgörü, kilitli (yeni) | Ücretsiz planda soluk örnek tablo ve "Plus'ı incele". | Nedenler ve Konular için. Gidişat herkese açık. | Yazıldı |
 | PDF seç (değişti) | Navbar yeni, düğme hazırlanıyor ekranına gidiyor. | Uygulanır. | Yazıldı |
 | PDF hazırlanıyor (yeni) | "22 sorunun 14'ü hazır" ve çubuk. | Sunucu dizilen soruyu sayar, çubuk onu gösterir. | Yazıldı |
 | Hesap (değişti) | Navbar yeni, hatırlatma ve silme yeni ekranlara gidiyor. | Uygulanır. | Yazıldı |
@@ -65,3 +65,6 @@
 - **Az veriyle grafik çizilmez.** Yerine kaç soru ya da tekrar daha gerektiği yazar.
 - **Veli satırı Hesap ekranında kalır.** Tasarımda yok, uygulamada çalışıyor.
 - **Dil seçimi kalktı.** Uygulama yalnızca Türkçe; Arapça düzen denetimi de bu yüzden yapılmadı.
+- **Hatırlama çizgisi "eklenmesinden" değil, soruyu son gördüğünden beri geçen güne göre çizilir.** Tekrar aralıkları da böyle sayılır. Altında yazar.
+- **Haftanın notu Gidişat'ın altında kalır.** Tasarımda yok, uygulamada çalışan bir özellik. "Ders ders" cümleleri de Nedenler'in altında.
+- **Telafi, o hafta açıkken doğru çözülen sorudur.** Aynı hafta yeniden yanlış yapılan sayılmaz.
