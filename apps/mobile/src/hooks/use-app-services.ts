@@ -2,8 +2,11 @@ import { clearLastNotificationResponse, useLastNotificationResponse } from 'expo
 import { useRouter } from 'expo-router';
 import { useEffect, useMemo } from 'react';
 import { AppState } from 'react-native';
-import '@/data/files'; // çıkışta indirilenleri silen işi kaydeder
-import '@/data/photos'; // çıkışta fotoğraf önbelleğini silen işi kaydeder
+// Ekranlar ilk açıldıklarında yüklenir; çıkışı ya da defteri dinleyen dosyalar onları beklemesin diye burada yüklenir.
+import '@/data/drafts';
+import '@/data/files';
+import '@/data/photos';
+import '@/data/reminders';
 import { onReconnect } from '@/data/network';
 import { sync, useNotebook } from '@/data/notebook';
 import { startPurchases } from '@/data/purchases';
