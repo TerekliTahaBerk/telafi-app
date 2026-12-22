@@ -5,7 +5,6 @@ import { ErrorText } from '@/components/field';
 import { Screen } from '@/components/screen';
 import { Head, Txt } from '@/components/txt';
 import { api } from '@/data/api';
-import { runQueue } from '@/data/queue';
 import { setMe, useMe } from '@/data/session';
 import { useAction } from '@/hooks/use-action';
 import { useT } from '@/i18n';
@@ -23,7 +22,6 @@ export function AiConsentScreen() {
   const set = (value: boolean) => void run(async () => {
     const next = await api.aiConsent(value);
     setMe(next);
-    if (value) void runQueue(true);
     if (from === 'account' || !value) router.back();
     else router.replace(captureRoute(next, 0));
   });

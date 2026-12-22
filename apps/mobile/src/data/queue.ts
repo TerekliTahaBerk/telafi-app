@@ -1,11 +1,11 @@
 import type { ErrorCode } from '@telafi/shared';
 import { randomUUID } from 'expo-crypto';
 import { Directory, File, Paths } from 'expo-file-system';
-import { queueStateFor, retryDelay } from '@/lib/access';
+import { opensUploads, queueStateFor, retryDelay } from '@/lib/access';
 import { api, failCode } from './api';
 import { local, type QueueItem } from './db';
 import { putQuestions } from './notebook';
-import { getMe, onSignOut, refreshMe } from './session';
+import { getMe, onSessionChange, onSignOut, refreshMe } from './session';
 import { createStore } from './store';
 
 /** Fotoğraflar yüklenene kadar burada durur. Yol her açılışta yeniden kurulur: iOS uygulama klasörünün adını değiştirir. */
@@ -49,7 +49,7 @@ export async function runQueue(retryBlocked = false) {
   if (running || !getMe()) return;
   running = true;
   clearTimeout(timer);
-  let uploaded = false;
+  let stale = false;
   try {
     for (;;) {
       const item = store.get().items.find((i) => i.state === 'waiting');
@@ -59,12 +59,14 @@ export async function runQueue(retryBlocked = false) {
       try {
         putQuestions([await api.upload(item.clientId, file)]);
         removeFromQueue(item.clientId);
-        uploaded = true;
+        stale = true;
       } catch (e) {
         if (!getMe()) break;
         const code = failCode(e);
         const state = queueStateFor(code as ErrorCode | 'offline');
         save({ ...item, state, reason: code, tries: item.tries + 1 });
+        // Sunucu izin yok dediyse telefondaki hesap bilgisi eskidir; ekranlar "onay var" demeyi sürdürmesin.
+        if (state === 'blocked') stale = true;
         if (state === 'waiting') {
           timer = setTimeout(() => void runQueue(), retryDelay(item.tries));
           break;
@@ -74,8 +76,16 @@ export async function runQueue(retryBlocked = false) {
   } finally {
     running = false;
   }
-  if (uploaded) void refreshMe().catch(() => {});
+  if (stale) void refreshMe().catch(() => {});
 }
+
+let known = getMe();
+/** İzin ya da hak hangi yoldan açılırsa açılsın, bekleyen fotoğraflar kendiliğinden yüklenir. */
+onSessionChange(() => {
+  const before = known;
+  known = getMe();
+  if (before && known && opensUploads(before, known)) void runQueue(true);
+});
 
 onSignOut(() => {
   clearTimeout(timer);

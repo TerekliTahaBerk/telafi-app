@@ -6,7 +6,6 @@ import { Screen } from '@/components/screen';
 import { StateView } from '@/components/state-view';
 import { Txt } from '@/components/txt';
 import { api } from '@/data/api';
-import { runQueue } from '@/data/queue';
 import { setMe, useMe } from '@/data/session';
 import { useAction } from '@/hooks/use-action';
 import { useCapture } from '@/hooks/use-capture';
@@ -25,9 +24,9 @@ export function GuardianStatusScreen() {
   const status = me?.guardian.status;
   const email = me?.guardian.email ?? '';
 
-  // Veli onayı bu ekran açıkken verirse kendiliğinden görünür.
+  // Veli bu ekran açıkken onay verirse kendiliğinden görünür; geri aldığı onayı da aynı bağlantıdan yeniden verebilir.
   useFocusEffect(useCallback(() => {
-    if (status !== 'pending') return;
+    if (status !== 'pending' && status !== 'revoked') return;
     const id = setInterval(() => void api.me().then(setMe, () => {}), CHECK_EVERY);
     return () => clearInterval(id);
   }, [status]));
@@ -36,7 +35,6 @@ export function GuardianStatusScreen() {
     const next = await api.me();
     setMe(next);
     setSaid(next.guardian.status === 'approved' ? null : 'guardian.still');
-    if (next.guardian.status === 'approved') void runQueue(true);
   });
   const resend = () => void run(async () => {
     setMe(await api.guardian(email));

@@ -1,0 +1,62 @@
+import type { ErrorCode, Me } from '@telafi/shared';
+import { beforeEach, expect, it, vi } from 'vitest';
+import { me } from '@/lib/test-data';
+import type { QueueItem } from './db';
+
+const fake = vi.hoisted(() => ({
+  me: null as unknown, listeners: [] as (() => void)[], refusal: null as string | null,
+  refreshMe: vi.fn(async () => {}), upload: vi.fn(), rows: [] as unknown[],
+}));
+vi.mock('expo-crypto', () => ({ randomUUID: () => 'yeni' }));
+vi.mock('expo-file-system', () => ({
+  Paths: { document: '' },
+  Directory: class { exists = true; create() {} delete() {} },
+  File: class { exists = true; uri = ''; async move() {} delete() {} },
+}));
+vi.mock('./db', () => ({ local: { queue: () => fake.rows, saveQueueItem() {}, removeQueueItem() {} } }));
+vi.mock('./notebook', () => ({ putQuestions() {} }));
+vi.mock('./session', () => ({
+  getMe: () => fake.me, onSignOut() {}, refreshMe: fake.refreshMe, onSessionChange: (fn: () => void) => void fake.listeners.push(fn),
+}));
+vi.mock('./api', () => ({ api: { upload: fake.upload }, failCode: (e: Error) => e.message }));
+
+const student = (guardian: Me['guardian']['status'], more: Partial<Me> = {}) =>
+  me({ isMinor: true, guardian: { status: guardian, email: 'veli@ornek.com' }, ...more });
+const photo = (state: QueueItem['state'], reason: ErrorCode | null): QueueItem => ({ clientId: 'foto', file: 'foto.jpg', createdAt: '2026-12-22', state, reason, tries: 0 });
+const become = (next: Me) => { fake.me = next; for (const fn of fake.listeners) fn(); };
+const start = async (now: Me, item: QueueItem) => {
+  fake.me = now;
+  fake.rows = [item];
+  return import('./queue');
+};
+
+beforeEach(() => {
+  vi.resetModules();
+  fake.listeners.length = 0;
+  fake.refreshMe.mockClear();
+  fake.upload.mockReset().mockResolvedValue({ id: 'soru' });
+});
+
+it('sunucu izin yok derse hesap bilgisi yenilenir: ekranlar eski onayı göstermesin', async () => {
+  const { runQueue } = await start(student('approved'), photo('waiting', null));
+  fake.upload.mockRejectedValue(new Error('guardian_required'));
+  await runQueue();
+  expect(fake.refreshMe).toHaveBeenCalledTimes(1);
+});
+
+it.each([
+  ['veli onayı', student('pending'), student('approved'), 'guardian_required'],
+  ['yapay zekâ izni', student('approved', { aiConsent: false }), student('approved'), 'ai_consent_required'],
+  ['Plus hakkı', student('approved'), student('approved', { usage: { ...me().usage, questionLimit: 500 } }), 'quota_questions'],
+] as const)('%s gelince bekleyen fotoğraf kendiliğinden yüklenir', async (_, before, after, reason) => {
+  await start(before, photo('blocked', reason));
+  become(after);
+  await vi.waitFor(() => expect(fake.upload).toHaveBeenCalledTimes(1));
+});
+
+it('izin değişmeden gelen hesap bilgisi yüklemeyi yeniden denemez', async () => {
+  await start(student('revoked'), photo('blocked', 'guardian_required'));
+  become(student('revoked'));
+  await new Promise((r) => setTimeout(r, 20));
+  expect(fake.upload).not.toHaveBeenCalled();
+});

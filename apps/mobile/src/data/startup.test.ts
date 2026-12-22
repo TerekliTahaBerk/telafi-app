@@ -28,7 +28,7 @@ it('çıkışı ya da defteri dinleyen her veri dosyası uygulama açılırken y
   }
   const listeners = readdirSync(data)
     .filter((f) => f.endsWith('.ts') && !f.endsWith('.test.ts'))
-    .filter((f) => /^on(SignOut|NotebookChange)\(/m.test(readFileSync(join(data, f), 'utf8')));
+    .filter((f) => /^on(SignOut|NotebookChange|SessionChange)\(/m.test(readFileSync(join(data, f), 'utf8')));
   expect(listeners.length).toBeGreaterThan(4);
   expect(listeners.filter((f) => !loaded.has(join(data, f)))).toEqual([]);
 });

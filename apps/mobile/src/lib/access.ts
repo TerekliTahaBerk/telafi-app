@@ -22,6 +22,10 @@ export function captureRoute(me: Me, waiting: number): '/guardian-status' | '/ai
   return '/camera';
 }
 
+/** Yeni hesap bilgisi fotoğraf yüklemenin önündeki bir engeli kaldırdı mı: veli onayı, yapay zekâ izni ya da aylık hak. */
+export const opensUploads = (before: Me, after: Me) =>
+  (guardianBlocks(before) && !guardianBlocks(after)) || (!before.aiConsent && after.aiConsent) || after.usage.questionLimit > before.usage.questionLimit;
+
 export type QueueState = 'waiting' | 'blocked' | 'rejected';
 /** Yüklenemeyen fotoğrafa ne olacak: bekle ve dene, izin ya da hak aç, yeniden çek. */
 export function queueStateFor(code: ErrorCode | 'offline'): QueueState {
