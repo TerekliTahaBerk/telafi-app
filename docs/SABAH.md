@@ -1,8 +1,6 @@
 # Durum raporu, 22 Aralık 2026
 
-**Yeni tasarım ve karanlık tema bitti. Mağaza yalnızca Türkçe, yeni görüntüler yüklü. Yeni derleme ise yüklenemedi: Mac'in diski dolu, derleme üç kez yarıda kaldı.** İncelemeye hiçbir şey gönderilmedi.
-
-**Şu an gönderme.** 1.0.0 sürümüne hâlâ eski tasarımlı derleme (202612220044) bağlı, ekran görüntüleri ise yeni tasarımdan.
+**Yeni tasarım ve karanlık tema bitti. Mağaza yalnızca Türkçe, yeni görüntüler yüklü. Yeni derleme (202612221440) 1.0.0 sürümüne ve TestFlight'a bağlı, bütün alanlar dolu.** İncelemeye henüz gönderilmedi; sen "gönder" dedin, sırada o var.
 
 ## Nerede denendi
 | | Ne |
@@ -11,15 +9,14 @@
 | Yalnızca simülatörde | Yeni ekranların tamamı iki temada, tema seçimi ve açılış, navbar, animasyonlar, Reduce Motion, otomatik çekim (kamera yerine örnek sayfa), okuma adımları, içgörü grafikleri, VoiceOver metinleri, karanlıktayken istenen PDF'in açık çıkması |
 | Hiç denenmedi | **Yeni tasarım gerçek telefonda.** 60 fps, karanlıktaki ışıklarla kaydırma, titreşimler, gerçek kamerayla soruyu bulma, telefonla çekilmiş fotoğrafın okunma doğruluğu. Yıllık Plus, yenilenme, iptal ve iade gerçek Apple bildirimiyle |
 
-## Yeni derleme gelince telefonunda bakman iyi olur
+## TestFlight'taki yeni sürümde telefonunda bakman iyi olur
 1. Kitaptan bir soru çek: çerçeve soruya oturuyor mu, kendiliğinden çekiyor mu?
 2. Karanlık temada defteri hızlıca kaydır: takılıyor mu?
 3. Hesap > Görünüm'den temayı değiştir, uygulamayı kapatıp aç.
 
 ## Senin yapacakların
-1. Diskte en az 6 GB yer aç ya da npm ve CocoaPods önbelleklerini silmeme izin ver. Sonra `AZ_YER=1 bash scripts/ios-release.sh` yeterli; derlemeyi sürüme ben bağlarım.
-2. Yıllık fiyatı, satıcı adını ve şifreleme beyanını ("muaf olmayan şifreleme yok") onayla.
-3. Yeni derleme bağlandıktan sonra abonelik grubunu ve sürümü "Add for Review" ile aynı gönderime ekle, gönder. Onaydan sonra kendiliğinden yayına çıkmaz.
+1. Yıllık fiyatı, satıcı adını ve şifreleme beyanını ("muaf olmayan şifreleme yok") onayla.
+2. Apple onaylayınca yayınlama düğmesine sen basarsın; kendiliğinden yayına çıkmaz.
 
 ## Bilmen gerekenler
 - **Yalnızca Türkçe.** Görevdeki "5 dil" ve "Arapça" satırlarını, sonradan "sadece Türkçe olsun" dediğin için uygulamadım. App Store Connect'teki öteki beş dili kaldırdım.
