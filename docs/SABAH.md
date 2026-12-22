@@ -9,7 +9,7 @@
 - Resend anahtarı alındı, gerçek bir deneme maili senin adresine ulaştı.
 - Simülatörde uçtan uca, yerel sunucu ve sahte modelle: kayıt, veli onayı, soru, tekrar, PDF, sınırlar, hesap silme.
 - Gerçek okuma ölçüldü (0,67 dolar): Haiku 5.5 iki ölçümde 37 sorunun 34 ve 35'ini birebir, şıkların hepsini doğru okudu. Sorular bizim, fotoğraflar yapay.
-- Canlı sunucuda inceleme hesabıyla denendi: giriş, 13 örnek soru, izinsizken okumanın kapalı olması, gerçek okuma (yaklaşık 2 sn), açıklama, içgörü, PDF, PDF maili ve hesap silme. Giriş kodu maili senin adresine gönderildi.
+- Canlı sunucuda inceleme hesabıyla denendi: giriş, 13 örnek soru, izinsizken okumanın kapalı olması, gerçek okuma (yaklaşık 2 sn), açıklama, içgörü, PDF, PDF maili ve hesap silme. Giriş kodu maili senin adresine teslim edildi.
 - Gerçek bir iPhone sunucuya bağlanabilir: sertifika ve Apple'ın bağlantı kuralları GitHub'daki bir Mac'te denetlendi, geçti (`gh workflow run canli`).
 - Bir kullanıcı başkasının verisine ulaşamıyor, izinsiz kullanıcı için modele istek gitmiyor (ikisi de testli).
 
@@ -18,7 +18,7 @@
 - Tamamlanan satın alma, gerçek telefon, canlı kamera, uygulamanın içinden canlıda giriş sonrası (simülatörde canlıya karşı giriş ekranı, kod isteme ve yanlış kod denendi; gerisi betikle).
 
 ## Senin yapacakların
-1. TestFlight ile kendi telefonunda dene: kamera, bir sorunun okunması, sandbox satın alma.
+1. Derleme TestFlight'ta sana açık ("İç test" grubu, içinde yalnızca sen varsın). Telefonunda dene: kamera, bir sorunun okunması, sandbox satın alma, PDF.
 2. Yıllık fiyatı, satıcı adını ve şifreleme beyanını ("muaf olmayan şifreleme yok") onayla.
 3. Abonelik grubunu ve sürümü "Add for Review" ile aynı gönderime ekle, gönder.
 
