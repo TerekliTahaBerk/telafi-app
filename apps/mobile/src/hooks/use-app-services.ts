@@ -5,6 +5,7 @@ import { AppState } from 'react-native';
 // Ekranlar ilk açıldıklarında yüklenir; çıkışı ya da defteri dinleyen dosyalar onları beklemesin diye burada yüklenir.
 import '@/data/drafts';
 import '@/data/files';
+import '@/data/insight';
 import '@/data/photos';
 import '@/data/reminders';
 import { onReconnect } from '@/data/network';

@@ -9,7 +9,7 @@ import { Loading, StateView } from '@/components/state-view';
 import { Marked } from '@/components/marked';
 import { Head, Lead, Txt } from '@/components/txt';
 import { api, failCode, type FailCode } from '@/data/api';
-import { kv } from '@/data/db';
+import { putInsight, useInsight } from '@/data/insight';
 import { getMe, useMe } from '@/data/session';
 import { usePhrases } from '@/hooks/use-phrases';
 import { useT } from '@/i18n';
@@ -22,7 +22,7 @@ const ASK_AGAIN = [4000, 8000];
 
 export function InsightScreen() {
   const { t } = useT();
-  const [insight, setInsight] = useState<Insight | null>(() => kv.get('insight'));
+  const insight = useInsight();
   const [failed, setFailed] = useState<FailCode | null>(null);
 
   const load = useCallback(() => {
@@ -32,8 +32,7 @@ export function InsightScreen() {
       try {
         const r = await api.insight();
         if (stopped || !getMe()) return;
-        kv.set('insight', r);
-        setInsight(r);
+        putInsight(r);
         setFailed(null);
         if (r.enough && !r.sentence && ASK_AGAIN[i]) timer = setTimeout(() => void ask(i + 1), ASK_AGAIN[i]);
       } catch (e) {

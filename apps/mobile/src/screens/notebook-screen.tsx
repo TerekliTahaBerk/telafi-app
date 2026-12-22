@@ -1,4 +1,3 @@
-import type { Insight } from '@telafi/shared';
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
@@ -10,7 +9,7 @@ import { Bleed, Screen } from '@/components/screen';
 import { Loading, StateView } from '@/components/state-view';
 import { Marked } from '@/components/marked';
 import { Head, Lead, Txt } from '@/components/txt';
-import { kv } from '@/data/db';
+import { useInsight } from '@/data/insight';
 import { useOnline } from '@/data/network';
 import { sync, useNotebook } from '@/data/notebook';
 import { useQueue } from '@/data/queue';
@@ -65,7 +64,7 @@ function Subject({ subject, subjects, onChoose, notices }: { subject: SubjectSum
   const router = useRouter();
   const { t } = useT();
   const { part } = usePhrases();
-  const saved = useMemo(() => kv.get('insight') as Insight | null, []);
+  const saved = useInsight();
   const written = saved?.subjects.find((s) => s.subjectId === subject.id)?.sentence;
   const hint = written ? null : subjectHint(subject);
   const sentence = written ?? (hint && t(`main.hint.${hint.reason}`, { topic: hint.topic, total: hint.total, part: part(hint.n) }));
