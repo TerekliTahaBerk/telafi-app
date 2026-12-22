@@ -33,3 +33,4 @@ Geri alınabilir kararlar, en yenisi altta. Her satır: tarih, karar, neden.
 - İki abonelik ürünü aynı seviyede. İngilizce metin hem ABD hem Birleşik Krallık yerelinde var.
 - Okuma ölçümü 37 kendi sorumuz ve 3 tuzak fotoğrafla hazır (`scripts/okuma-olc.sh`), 5 dolarda durur. Ölçülene kadar iki iş de Haiku 5.5'te; Sonnet 5.6 bu fiyatla 500 soruda zarar ettirir (`docs/OKUMA.md`).
 - 6,3 inç mağaza görüntüleri 6,9 inç setinden küçültülür; "Telafi 17 Pro" simülatörü için izin verilirse oradan yeniden çekilir.
+- App Store Connect'teki sürüm numarası derlemeyle aynı olsun diye 1.0.0 yazıldı.
