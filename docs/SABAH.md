@@ -1,6 +1,6 @@
 # Durum raporu, 22 Aralık 2026
 
-**App Store Connect'teki alanlar dolu, derleme 1.0.0 sürümüne bağlı, sunucu çalışıyor. Göndermek artık sana kaldı.** İncelemeye hiçbir şey gönderilmedi. Uygulama TestFlight ile telefonuna kuruldu, "hepsi çalıştı" dedin. Telefondan giriş, bir soru ve bir PDF (maili de) sunucuda doğrulandı. Satın alma doğrulanmadı.
+**App Store Connect'teki alanlar dolu, derleme 1.0.0 sürümüne bağlı, sunucu çalışıyor. Göndermek artık sana kaldı.** İncelemeye hiçbir şey gönderilmedi. Uygulama TestFlight ile telefonuna kuruldu, telefondan giriş, bir soru, bir PDF (maili de) ve aylık Plus satın alma sunucuda doğrulandı.
 
 ## Bitti
 - Sunucu `https://telafi.digiones.com` adresinde çalışıyor. Coolify'da yalnızca yula.co içindeki kendi uygulamama dokundum.
@@ -15,12 +15,11 @@
 
 ## Bitmedi ya da denenmedi
 - Gerçek telefonla çekilmiş soru fotoğrafının ne kadar doğru okunduğu ölçülmedi.
-- Tamamlanan satın alma: Apple'ın sandbox geçmişi de sunucunun abonelik tablosu da boş. Bildirim yolu sağlam, Apple'ın deneme bildirimi sunucuya ulaştı.
+- Yıllık Plus satın alma, yenilenme, iptal ve iade gerçek Apple bildirimiyle görülmedi; kuralları testli. Aylık deneme satın alması (TestFlight, para çekilmedi) sunucuya ulaştı.
 
 ## Senin yapacakların
-1. Derleme TestFlight'ta sana açık ("İç test" grubu, içinde yalnızca sen varsın). Telefonunda Plus satın almayı tamamla.
-2. Yıllık fiyatı, satıcı adını ve şifreleme beyanını ("muaf olmayan şifreleme yok") onayla.
-3. Abonelik grubunu ve sürümü "Add for Review" ile aynı gönderime ekle, gönder.
+1. Yıllık fiyatı, satıcı adını ve şifreleme beyanını ("muaf olmayan şifreleme yok") onayla.
+2. Abonelik grubunu ve sürümü "Add for Review" ile aynı gönderime ekle, gönder.
 
 ## Maliyet
 Ölçülen token sayılarıyla, Haiku 5.5 ile 500 soru ayda 19–64 TL. Elimize geçen aylık abonede 55 TL, yıllıkta ayda 28 TL. Hakkını her ay dolduran yıllık abone zarar ettirebilir. Fiyat ya da soru hakkı senin kararın. Ayrıntı: `docs/OKUMA.md`.
