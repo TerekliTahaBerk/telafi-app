@@ -32,6 +32,7 @@ Sonra ben: sunucuyu yeniden yayına alır, inceleme hesabını canlıda denerim.
 - `~/.config/telafi` klasörünü yedekle. İçinde Apple'ın yalnızca bir kez indirttiği iki anahtar ve Telafi'nin imza sertifikası var.
 - Destek adresi `telafi@kirmaba.resend.app`. Gelen mail Resend'de "Receiving" altında görünür, sana ayrıca bildirim gelmez.
 - Yalnızca Türkiye'de satışta. Avrupa Birliği için satıcı (DSA) beyanı gerekir.
+- Yayından önce sunucunun ürettiği sırlar (veritabanı, uygulama, depolama) yenilenmeli.
 - Yedekler aynı sunucuda duruyor. Her yayında 20–30 saniye kesinti olur.
 - ALES, KPSS Türkçe/Matematik/Güncel ve YDT konu adları resmî listeden değil, çıkarım.
 - Kararlarım: `docs/KARARLAR.md`.
