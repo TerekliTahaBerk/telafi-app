@@ -3,6 +3,7 @@
 #
 #   bash scripts/ios-release.sh          arşivle, imzala, yükle (.env.local içinde ASC_* gerekir)
 #   bash scripts/ios-release.sh --arsiv  yalnızca imzasız arşiv; anahtar gerekmez, hiçbir yere bir şey gitmez
+#   bash scripts/ios-release.sh --yukle  var olan arşivi yeniden derlemeden imzala ve yükle
 #
 # Son commit'in temiz bir kopyasından derler; çalışma klasöründeki apps/mobile/ios'a dokunmaz.
 set -euo pipefail
@@ -15,7 +16,13 @@ TEAM=G2FJ8944LT
 BUNDLE=com.digiones.telafi
 API_URL=https://telafi.digiones.com
 ONLY_ARCHIVE=0
-[ "${1:-}" = "--arsiv" ] && ONLY_ARCHIVE=1
+ONLY_UPLOAD=0
+case "${1:-}" in
+  "") ;;
+  --arsiv) ONLY_ARCHIVE=1 ;;
+  --yukle) ONLY_UPLOAD=1 ;;
+  *) echo "Bilinmeyen seçenek: $1" >&2; exit 1 ;;
+esac
 
 fail() { echo "HATA: $*" >&2; exit 1; }
 
@@ -29,6 +36,14 @@ if [ $ONLY_ARCHIVE -eq 0 ]; then
   [ -f "$KEY_PATH" ] || fail "ASC_KEY_PATH bir dosyayı göstermiyor."
   curl -fsS --max-time 15 "$API_URL/health" >/dev/null || fail "$API_URL yanıt vermiyor; yüklemeden önce API çalışmalı."
 fi
+
+APP=$ARCHIVE/Products/Applications/Telafi.app
+
+if [ $ONLY_UPLOAD -eq 1 ]; then
+[ -d "$APP" ] || fail "yüklenecek arşiv yok: $ARCHIVE"
+BUILD=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP/Info.plist")
+echo "Var olan arşiv kullanılıyor, derleme numarası $BUILD"
+else
 
 if [ -n "$(git status --porcelain -- apps/mobile packages package.json package-lock.json)" ]; then
   echo "Uyarı: commit edilmemiş değişiklikler bu derlemeye girmez."
@@ -60,9 +75,9 @@ xcodebuild archive \
   CURRENT_PROJECT_VERSION="$BUILD" DEVELOPMENT_TEAM="$TEAM" CODE_SIGNING_ALLOWED=NO \
   >"$OUT/3-archive.log" 2>&1 || fail "arşiv başarısız: $OUT/3-archive.log"
 
-APP=$ARCHIVE/Products/Applications/Telafi.app
 /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $BUILD" "$APP/Info.plist"
 /usr/libexec/PlistBuddy -c "Set :ApplicationProperties:CFBundleVersion $BUILD" "$ARCHIVE/Info.plist"
+fi
 
 # Yüklemeden önce son bakış: doğru kimlik, doğru sunucu, geliştirme adresi yok.
 [ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist")" = "$BUNDLE" ] || fail "bundle kimliği yanlış"
@@ -74,6 +89,21 @@ echo "Arşiv hazır: $ARCHIVE ($(du -sh "$APP" | cut -f1))"
 if [ $ONLY_ARCHIVE -eq 1 ]; then echo "İmzalanmadı, yüklenmedi."; exit 0; fi
 
 echo "4/4 İmzalanıp App Store Connect'e yükleniyor"
+# Anahtarın yetkisi App Manager; bulutta imzalayamaz. Telafi'nin kendi anahtarlığındaki sertifikayla imzalanır.
+SIGNING=$(ASC_KEY_ID=$KEY_ID ASC_ISSUER_ID=$ISSUER ASC_KEY_PATH=$KEY_PATH node "$ROOT/scripts/asc-profile.mjs") || fail "imza sertifikası ya da profil hazırlanamadı"
+CERT=${SIGNING%%$'\t'*}; PROFILE=${SIGNING#*$'\t'}
+
+# codesign sertifikayı yalnızca arama listesindeki anahtarlıklarda bulur. Listeye eklenir, çıkarken geri alınır.
+KEYCHAIN=$HOME/.config/telafi/telafi-build.keychain-db
+set_keychains() { # $1: ekle | cikar
+  local list=() k
+  while IFS= read -r k; do [ -n "$k" ] && [ "$k" != "$KEYCHAIN" ] && list+=("$k"); done \
+    < <(security list-keychains -d user | sed -e 's/^ *"//' -e 's/"$//')
+  [ "$1" = ekle ] && list+=("$KEYCHAIN")
+  security list-keychains -d user -s "${list[@]}"
+}
+trap 'set_keychains cikar' EXIT
+set_keychains ekle
 cat >"$OUT/export.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -81,13 +111,15 @@ cat >"$OUT/export.plist" <<PLIST
   <key>method</key><string>app-store-connect</string>
   <key>destination</key><string>upload</string>
   <key>teamID</key><string>$TEAM</string>
-  <key>signingStyle</key><string>automatic</string>
+  <key>signingStyle</key><string>manual</string>
+  <key>signingCertificate</key><string>$CERT</string>
+  <key>provisioningProfiles</key><dict><key>$BUNDLE</key><string>$PROFILE</string></dict>
   <key>manageAppVersionAndBuildNumber</key><false/>
   <key>uploadSymbols</key><true/>
 </dict></plist>
 PLIST
 xcodebuild -exportArchive -archivePath "$ARCHIVE" -exportPath "$OUT/export" -exportOptionsPlist "$OUT/export.plist" \
-  -allowProvisioningUpdates -authenticationKeyPath "$KEY_PATH" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER" \
+  -authenticationKeyPath "$KEY_PATH" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER" \
   >"$OUT/4-upload.log" 2>&1 || fail "imza ya da yükleme başarısız: $OUT/4-upload.log"
 
 echo "Yüklendi: 1.0.0 ($BUILD). App Store Connect işlemeyi bitirince sürüm sayfasında Build bölümünden seç."
