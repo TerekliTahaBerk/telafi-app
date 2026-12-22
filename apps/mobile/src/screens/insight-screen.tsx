@@ -155,7 +155,8 @@ const styles = StyleSheet.create({
   sentence: { marginTop: 4 },
   reasons: { marginTop: 22, borderTopWidth: 1, borderBottomWidth: 1, borderColor: C.pinkLine },
   reason: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 46, paddingVertical: 8, paddingHorizontal: 20 },
-  reasonName: { width: 104 },
+  // En uzun tek sözcük (Almanca "Aufmerksamkeit") ortadan bölünmeden sığar.
+  reasonName: { width: 132 },
   dots: { flex: 1, flexDirection: 'row', flexWrap: 'wrap', gap: 5 },
   heading: { marginTop: 24, marginBottom: 4 },
   topic: { flexDirection: 'row', alignItems: 'center', minHeight: 58, gap: 6, borderBottomWidth: 1, borderBottomColor: C.line },
