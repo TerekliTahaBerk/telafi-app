@@ -20,6 +20,7 @@ import { C, EDGE } from '@/theme';
 type Size = { w: number; h: number };
 type Picked = Size & { uri: string };
 const INSET = 22;
+const TOP_BAR = 56;
 
 /** Tasarımdaki çerçeve: genişliğin tamamı, ortanın biraz üstünde. */
 const startFrame = ({ w, h }: Size): Rect => {
@@ -93,7 +94,8 @@ export function CameraScreen() {
   return (
     <View style={styles.fill}>
       <View
-        style={styles.fill}
+        // Uzun fotoğrafta üst köşeler durum çubuğunun ve kapat düğmesinin altında kalmasın.
+        style={[styles.fill, !!picked && { marginTop: insets.top + TOP_BAR }]}
         onLayout={({ nativeEvent: { layout } }) => {
           const size = { w: layout.width, h: layout.height };
           setArea(size);
@@ -108,10 +110,10 @@ export function CameraScreen() {
             <View style={styles.pill}><Txt weight={600} color={C.white} center>{failed ? t('camera.failed') : t(picked ? 'camera.hint.photo' : 'camera.hint')}</Txt></View>
           </View>
         )}
-        <View style={[styles.top, { top: insets.top + 1 }]}>
-          <RoundButton label={t('close')} onPress={close}><Icon name="close" color={C.white} /></RoundButton>
-          {!picked && <RoundButton label={t(flash ? 'camera.flash.off' : 'camera.flash.on')} selected={flash} onPress={() => setFlash(!flash)}><Icon name="flash" color={flash ? C.yellow : C.white} /></RoundButton>}
-        </View>
+      </View>
+      <View style={[styles.top, { top: insets.top + 1 }]}>
+        <RoundButton label={t('close')} onPress={close}><Icon name="close" color={C.white} /></RoundButton>
+        {!picked && <RoundButton label={t(flash ? 'camera.flash.off' : 'camera.flash.on')} selected={flash} onPress={() => setFlash(!flash)}><Icon name="flash" color={flash ? C.yellow : C.white} /></RoundButton>}
       </View>
       <View style={[styles.bar, { paddingBottom: Math.max(insets.bottom, 16) }]}>
         <View style={styles.side}><LinkButton label={t('camera.gallery')} color={C.white} onPress={() => void pick()} style={styles.sideButton} /></View>
