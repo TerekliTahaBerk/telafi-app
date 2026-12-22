@@ -50,7 +50,7 @@ Grup: Telafi Plus. Yıllık ve aylık ürün aynı düzeyde (level 1), çünkü 
 | `com.digiones.telafi.plus.aylik` | 1 ay | 99,99 TL |
 | `com.digiones.telafi.plus.yillik` | 1 yıl | 599,99 TL |
 
-Açıklamada "sınırsız PDF" demiyoruz, çünkü sınır var: günde 10, ayda 100. İçgörü için de "ders ders" diyoruz, çünkü Plus her ders için ayrı bir cümle yazıyor, her konu için değil.
+Açıklamada "sınırsız PDF" demiyoruz, çünkü sınır var: günde 10, ayda 100. İçgörünün Gidişat sekmesi ücretsiz, Nedenler ve Konular Plus'ta; açıklama da böyle ayırıyor.
 
 ## Gizlilik etiketi (22 Aralık 2026'da onaylandı ve yayınlandı)
 

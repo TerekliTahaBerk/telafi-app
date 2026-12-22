@@ -5,20 +5,24 @@ Paste only the text between the two lines into App Store Connect → App Review 
 <!-- paste:start -->
 Telafi is a mistake notebook for students preparing for four Turkish exams (YKS, LGS, ALES, KPSS). The student photographs a multiple-choice question they got wrong. The app turns it into text, files it under a topic and asks it again on later days.
 
-SIGN IN
-There are no passwords. The app normally emails a 6-digit code. For the review account, no email is sent: tap "Hesabım var" / "I have an account", enter the user name from Sign-In Information, continue, and enter the password from Sign-In Information as the code.
+LANGUAGE
+The app is in Turkish only, because the exams are. Labels you will need: Defterimi aç = open my notebook, Kodu gönder = send code, Devam et = continue, Soru çek = photograph a question, Otomatik = automatic capture, Defter = notebook, İçgörü = insight, Hesap = account, Görünüm = appearance, Çıkış yap = sign out, Hesabımı sil = delete my account.
 
-The review account opens as an adult student preparing for YKS, with 13 sample questions we wrote ourselves. Permission for AI processing is left off so that you can see the request. If you delete the account and sign in again, it is filled again.
+SIGN IN
+There are no passwords. The app normally emails a 6-digit code. For the review account, no email is sent: tap "Hesabım var" (I have an account), enter the user name from Sign-In Information, continue, and enter the password from Sign-In Information as the code.
+
+The review account opens as an adult student preparing for YKS, with 33 sample questions we wrote ourselves, spread over eight weeks. Permission for AI processing is left off so that you can see the request. If you delete the account and sign in again, it is filled again.
 
 New accounts are asked for a birth year. For anyone who may be under 18, the app emails a parent or guardian and keeps the camera locked until they approve, so a minor account cannot be used fully without that second mailbox. A birth year that makes the user a minor cannot later be changed to an adult one inside the app.
 
 MAIN FLOW
 1. Tap the camera button. Before the first photo, the app asks for permission to send photos to our AI provider, Anthropic. It states what is sent, to whom and why. Nothing is uploaded without this permission, and it can be withdrawn in the Account tab.
-2. Photograph one printed multiple-choice question with its options, or choose a photo from the library. Turkish exam questions work best, because topics come from the Turkish curriculum.
+2. Hold the phone over one printed multiple-choice question. The app looks for the question on the device; when it finds one and the phone is still, it takes the photo by itself. This can be switched off, the shutter button always works, and a photo can be chosen from the library. Turkish exam questions work best, because topics come from the Turkish curriculum.
 3. Check the text that was read, mark the correct option (and your own, if you like), choose a reason and add it to the notebook.
 4. Open the question to see a short AI-written explanation and to solve it again. If the AI does not reach the answer you marked, the app shows a notice instead of an explanation.
 5. The PDF tab creates a booklet from the chosen topics and emails it to the account address. The booklet can also be opened in the app.
-6. The Insight tab shows a summary once five questions have been added in a week.
+6. The Insight tab draws charts from the student's own answers. With too little data it says how many more questions are needed. The Reasons and Topics tabs (Nedenler, Konular) are part of Plus and show an example on the free plan.
+7. Account > Görünüm switches between automatic, light and dark.
 
 SUBSCRIPTION
 Telafi Plus is one auto-renewable subscription group with a monthly and a yearly product. Open it from the Account tab. The screen shows the price from the App Store, the renewal terms, Restore Purchases, and links to the terms and privacy policy. The free plan stays usable without a purchase: 20 questions and 1 PDF a month. Purchases are verified on our server.
