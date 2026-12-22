@@ -1,11 +1,11 @@
 # Durum raporu, 22 Aralık 2026
 
-**Derleme App Store Connect'te ve 1.0.0 sürümüne bağlı. Uygulama yine de "Submit for Review" için hazır değil:** App Review giriş şifresi boş. İncelemeye hiçbir şey gönderilmedi.
+**App Store Connect'teki alanlar dolu, derleme 1.0.0 sürümüne bağlı, sunucu çalışıyor. Göndermek artık sana kaldı.** İncelemeye hiçbir şey gönderilmedi. Uygulama gerçek bir telefonda hiç açılmadı; göndermeden önce TestFlight ile kendi telefonunda dene.
 
 ## Bitti
 - Sunucu `https://telafi.digiones.com` adresinde çalışıyor. Coolify'da yalnızca yula.co içindeki kendi uygulamama dokundum.
 - App Store Connect: kayıt, iki abonelik, 5 dilde metinler ve ekran görüntüleri, imzalı derleme (202612220044, Apple işledi). Onaydan sonra kendiliğinden yayına çıkmaz.
-- Onayınla girildi: App Review iletişim bilgisi, güncel inceleme notu, inceleme hesabının adresi, gizlilik etiketi (yayınlandı), yaş sınıfı (sonuç 4+), içerik hakları ve destek adresi. Adres canlı sayfalarda görünüyor.
+- Onayınla girildi: App Review iletişim bilgisi, güncel inceleme notu, inceleme hesabının adresi ve şifresi (şifreyi sen yapıştırdın, doğru olduğu denetlendi), gizlilik etiketi (yayınlandı), yaş sınıfı (sonuç 4+), içerik hakları ve destek adresi. Adres canlı sayfalarda görünüyor.
 - Resend anahtarı alındı, gerçek bir deneme maili senin adresine ulaştı.
 - Simülatörde uçtan uca, yerel sunucu ve sahte modelle: kayıt, veli onayı, soru, tekrar, PDF, sınırlar, hesap silme.
 - Gerçek okuma ölçüldü (0,67 dolar): Haiku 5.5 iki ölçümde 37 sorunun 34 ve 35'ini birebir, şıkların hepsini doğru okudu. Sorular bizim, fotoğraflar yapay.
@@ -18,8 +18,9 @@
 - Tamamlanan satın alma, gerçek telefon, canlı kamera, uygulamanın içinden canlıda giriş sonrası (simülatörde canlıya karşı giriş ekranı, kod isteme ve yanlış kod denendi; gerisi betikle).
 
 ## Senin yapacakların
-1. App Store Connect, 1.0.0 sürümü, App Review Information, Sign-In Information: "Password" alanına `.env.local` içindeki `REVIEW_CODE` değerini yapıştır, kaydet. Geri kalan alanları ben doldurdum.
-2. Abonelik grubunu ve sürümü "Add for Review" ile aynı gönderime ekle, gönder.
+1. TestFlight ile kendi telefonunda dene: kamera, bir sorunun okunması, sandbox satın alma.
+2. Yıllık fiyatı, satıcı adını ve şifreleme beyanını ("muaf olmayan şifreleme yok") onayla.
+3. Abonelik grubunu ve sürümü "Add for Review" ile aynı gönderime ekle, gönder.
 
 ## Maliyet
 Ölçülen token sayılarıyla, Haiku 5.5 ile 500 soru ayda 19–64 TL. Elimize geçen aylık abonede 55 TL, yıllıkta ayda 28 TL. Hakkını her ay dolduran yıllık abone zarar ettirebilir. Fiyat ya da soru hakkı senin kararın. Ayrıntı: `docs/OKUMA.md`.
