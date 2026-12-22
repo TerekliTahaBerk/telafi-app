@@ -60,3 +60,4 @@ Geri alınabilir kararlar, en yenisi altta. Her satır: tarih, karar, neden.
 - Uzun tekrar turunda üstteki yuvarlaklar küçülür. Kod alanı en çok 12 yuvarlak gösterir; App Review kodu altı haneden uzun.
 - Yazı boyu 1,3 katı geçince defterde yuvarlaklar konu adının altına iner.
 - İstek gitmediğinde telefon bağlıysa "Bağlantı yok" yerine "Şu an ulaşamıyoruz" yazar.
+- Kamera, sayfada birden çok soru varsa ekranın ortasındakini değil çerçevenin içindekini seçer. Çerçevede iki soru başlıyorsa seçmez, kullanıcı elle çeker.

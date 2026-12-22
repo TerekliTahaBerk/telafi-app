@@ -3,7 +3,7 @@
   "screens": [
     {
       "id": "kamera",
-      "screen": "Kamera, çerçevede tek soru",
+      "screen": "Fotoğrafta tek soruyu seçme",
       "caption": "Yanlışını çek"
     },
     {
@@ -23,13 +23,18 @@
     },
     {
       "id": "icgoru",
-      "screen": "Haftalık içgörü",
-      "caption": "Neyi kaçırdığını gör"
+      "screen": "İçgörü, Gidişat sekmesi (ücretsiz planda da var)",
+      "caption": "Haftadan haftaya gidişatını gör"
     },
     {
       "id": "pdf",
       "screen": "PDF için konu seçimi ya da kitapçık sayfası",
       "caption": "PDF olarak al, yazdır"
+    },
+    {
+      "id": "karanlik",
+      "screen": "Ana ekran, karanlık tema",
+      "caption": "Gece çalışana karanlık tema"
     }
   ]
 }

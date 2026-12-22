@@ -46,6 +46,22 @@ describe('soru alanını bulma', () => {
     expect(findQuestion(read('40'), 5)!.rect.y).toBeCloseTo(0.397, 1);
     expect(findQuestion([...short(4, 0.1, 0.03), ...short(5, 0.1, 0.62)], 5)).toBeNull();
   });
+  it('ekrandaki çerçevenin içindeki soruyu seçer: çerçeve ekranın ortasından yukarıdadır', () => {
+    const guide = { x: 0.05, y: 0.34, w: 0.9, h: 0.26 };
+    const page = toScreen(read('uc-soru'), { w: 1320, h: 2451 }, { w: 440, h: 782 });
+    const q = findQuestion(page, 5, guide)!;
+    expect(q.words).toContain('kumag');
+    expect(q.rect.y).toBeGreaterThan(guide.y);
+    expect(q.rect.y + q.rect.h).toBeLessThan(guide.y + guide.h);
+    // Çerçeve alttaki soruya çekilirse o seçilir.
+    expect(findQuestion(page, 5, { ...guide, y: 0.6 })!.words).toContain('siniftaki');
+  });
+  it('çerçevede okunamayan bir soru daha varsa komşusunu seçmez', () => {
+    const guide = { x: 0.05, y: 0.34, w: 0.9, h: 0.26 };
+    const tiny = (no: number, y: number, letters: string) => [line(`${no}. Kaç eder?`, 0.1, y), ...[...letters].map((l, i) => line(`${l}) ${i}`, 0.1 + 0.15 * i, y + 0.04, 0.08))];
+    expect(findQuestion([...tiny(4, 0.36, 'ABCDE'), ...tiny(5, 0.7, 'ABCDE')], 5, guide)).not.toBeNull();
+    expect(findQuestion([...tiny(4, 0.36, 'ABCDE'), ...tiny(5, 0.48, 'ABC')], 5, guide)).toBeNull();
+  });
   it('iki sütunlu sayfada yandaki soruyu karıştırmaz', () => {
     const page = [...short(4, 0.05, 0.3), ...short(9, 0.55, 0.3)];
     expect(findQuestion(page, 5)).toBeNull();

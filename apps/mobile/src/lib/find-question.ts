@@ -16,6 +16,7 @@ const LABELS = /(?:^|\s)\(?([A-E])\s*[.)]/g;
 const MARGIN = 0.012;
 /** Kısa satırlı soru tam ortaya gelmeyebilir. */
 const SLACK = 0.15;
+const CENTER: Rect = { x: 0.5, y: 0.5, w: 0, h: 0 };
 const right = (l: TextLine) => l.x + l.w;
 const bottom = (l: TextLine) => l.y + l.h;
 const middle = (l: TextLine) => l.y + l.h / 2;
@@ -27,14 +28,21 @@ const labelsOf = (l: TextLine) => [...l.text.matchAll(LABELS)].map((m) => m[1]!)
 /**
  * Numarası, metni ve son şıkkı görünen soruyu bulur. Emin değilse null döner: yanlış çerçeve, hiç çerçeve olmamasından kötüdür.
  * `options` sınavın şık sayısı. Son şık okunamadıysa çerçeve onu kesebilir, o yüzden bulunmuş sayılmaz.
+ * `guide` ekranda duran çerçeve: kullanıcı ona göre nişan alır, ekranın ortasına göre değil.
  */
-export function findQuestion(lines: TextLine[], options: 4 | 5): Seen | null {
+export function findQuestion(lines: TextLine[], options: 4 | 5, guide: Rect = CENTER): Seen | null {
   const starts = lines.filter((l) => NUMBER.test(l.text) && labelsOf(l).length === 0);
-  const found = starts.flatMap((s) => questionAt(s, starts, lines, options) ?? []);
-  // Görüntüde başka soru yoksa ortada durması şart değil; varsa kameranın ortasındaki seçilir.
-  if (starts.length === 1) return found[0] ?? null;
-  const aimed = found.filter(({ rect: r }) => r.x <= 0.5 + SLACK && r.x + r.w >= 0.5 - SLACK && r.y <= 0.5 && r.y + r.h >= 0.5);
-  return aimed.length === 1 ? aimed[0]! : null;
+  const found = starts.flatMap((s) => { const q = questionAt(s, starts, lines, options); return q ? [{ s, q }] : []; });
+  // Görüntüde başka soru yoksa çerçevede durması şart değil; varsa çerçevedeki seçilir.
+  if (starts.length === 1) return found[0]?.q ?? null;
+  const [cx, cy] = [guide.x + guide.w / 2, guide.y + guide.h / 2];
+  const near = found.filter(({ q: { rect: r } }) => r.x <= cx + SLACK && r.x + r.w >= cx - SLACK);
+  const across = near.filter(({ q: { rect: r } }) => r.y <= cy && r.y + r.h >= cy);
+  if (across.length) return across.length === 1 ? across[0]!.q : null;
+  // Kısa soru çerçevenin orta çizgisine değmeyebilir. Çerçevede başka bir soru daha başlıyorsa hangisi istendiği belli değildir.
+  const within = (y: number) => y >= guide.y && y <= guide.y + guide.h;
+  const inside = near.filter(({ q: { rect: r } }) => within(r.y + r.h / 2));
+  return inside.length === 1 && starts.every((o) => o === inside[0]!.s || !within(middle(o))) ? inside[0]!.q : null;
 }
 
 function questionAt(s: TextLine, starts: TextLine[], lines: TextLine[], options: number): Seen | null {

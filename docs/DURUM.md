@@ -10,14 +10,15 @@ Son güncelleme: 2026-12-22, 10:30
 | 2. Giriş, yaş, veli, izin | Bitti. Kayıt, veli onayı, geri alma, veli eliyle silme, hesap silme ve oturum düşmesi simülatörde denendi. Resend ile gerçek bir deneme maili ulaştı. Canlı sunucu giriş kodu mailini gönderiyor. |
 | 3. Fotoğraf okuma | Bitti. Simülatörde sahte modelle uçtan uca denendi. Gerçek model 57 kendi sorumuzla ölçüldü (`docs/OKUMA.md`). Canlı sunucuda iki yapay fotoğraf okundu, biri açıklandı. Gerçek telefon fotoğrafı denenmedi. |
 | 4. Defter, tekrar | Bitti. Çevrimiçi ve çevrimdışı tekrar, hatırlatmalar ve hesap değişimi simülatörde denendi. |
-| 5. İçgörü | Bitti. Canlı sunucuda gerçek modelle bir cümle üretildi. |
-| 6. PDF ve mail | PDF yerelde beş dilde basıldı. CI aynı imajın içindeki Chromium ile her push'ta basıyor. Canlı sunucuda inceleme hesabıyla 9 soruluk kitapçık basıldı, indirildi, maili gitti. Telefondan da bir kitapçık istendi, maili teslim edildi. |
+| 5. İçgörü | Bitti. Gidişat, Nedenler ve Konular grafikleri kullanıcının kendi cevaplarından çiziliyor. Canlı sunucuda gerçek modelle bir cümle üretildi. |
+| 5b. Yeni tasarım, karanlık tema | Bitti. Her ekran iki temada simülatörde tasarımla yan yana kondu (`docs/TASARIM-FARK.md`). Gerçek telefonda akıcılık ve kameranın soruyu bulması ölçülmedi. |
+| 6. PDF ve mail | PDF yerelde basıldı; uygulama karanlık temadayken istenen kitapçık da açık renkte çıktı. CI aynı imajın içindeki Chromium ile her push'ta basıyor. Canlı sunucuda inceleme hesabıyla 9 soruluk kitapçık basıldı, indirildi, maili gitti. Telefondan da bir kitapçık istendi, maili teslim edildi. |
 | 7. Abonelik | StoreKit ve sunucu doğrulaması yazıldı, imza denetimi testli. Satın alma düğmesi Apple giriş penceresini açıyor, iptalden sonra eski hâline dönüyor. Apple'ın deneme bildirimi canlı sunucuya ulaştı. TestFlight'taki derlemeden aylık Plus alındı: Apple'ın `SUBSCRIBED / INITIAL_BUY` bildirimi geldi, abonelik kaydı oluştu. Yıllık alım, yenilenme, iptal ve iade gerçek bildirimle görülmedi. |
-| 8. Hukuki sayfalar, mağaza | Sayfalar 5 dilde yayında. App Store Connect'te metinler, abonelikler, adresler ve beş dilde ekran görüntüleri var. Derleme bağlı. Gizlilik etiketi yayınlandı; yaş sınıfı (4+), içerik hakları ve destek adresi girildi. İnceleme iletişim bilgisi, güncel not ve inceleme hesabının adresi girildi, geri okunup doğrulandı. Giriş şifresi de girildi, sunucudaki kodla aynı. |
+| 8. Hukuki sayfalar, mağaza | Uygulama, sayfalar ve mağaza yalnızca Türkçe. App Store Connect'teki öteki beş dil 22 Aralık'ta kaldırıldı; Türkçe metin ve inceleme notu yeni ekranlara göre yenilendi. Derleme bağlı. Gizlilik etiketi yayınlandı; yaş sınıfı (4+), içerik hakları ve destek adresi girildi. İnceleme iletişim bilgisi, güncel not ve inceleme hesabının adresi girildi, geri okunup doğrulandı. Giriş şifresi de girildi, sunucudaki kodla aynı. |
 | 9. Derleme ve yükleme | `9c69919` imzalandı, yüklendi (202612220044) ve 1.0.0 sürümüne bağlandı. TestFlight'ta "İç test" grubunda, yalnızca hesap sahibine açık. İncelemeye gönderilmedi. |
 
 ## Testler
-`bash scripts/check.sh`: tip denetimi, ortak kod 12, API 105, mobil 50 test, anahtar taraması. CI her push'ta aynısını çalıştırır.
+`bash scripts/check.sh`: tip denetimi, ortak kod 9, API 90, mobil 118 test, anahtar taraması. CI her push'ta aynısını çalıştırır.
 
 ## Yerelde çalıştırma
 - `npm run db:local` bu projeye ait Postgres'i 5544 portunda açar (veriler `tmp/pg`).

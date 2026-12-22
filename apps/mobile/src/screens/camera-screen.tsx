@@ -111,7 +111,7 @@ export function CameraScreen() {
   };
   const onLines = (lines: TextLine[], image: Size) => {
     if (!area || busy) return;
-    const next = step(watch.current, findQuestion(toScreen(lines, image, area), optionCount()), Date.now(), auto);
+    const next = step(watch.current, findQuestion(toScreen(lines, image, area), optionCount(), frame ? { x: frame.x / area.w, y: frame.y / area.h, w: frame.w / area.w, h: frame.h / area.h } : undefined), Date.now(), auto);
     // Çekilecek karede soru henüz çekilmiş sayılmaz; onu `shoot` yapar.
     if (next.shoot) shoot();
     else look(next);
