@@ -56,7 +56,8 @@ export function ReviewScreen({ question, onRetake }: { question: Question; onRet
     <Screen footer={<><ErrorText text={problem && t(problem)} /><Button label={t('continue')} onPress={next} /></>}>
       <BackLink label={t(active ? 'back' : 'read.again')} onPress={() => (active ? router.back() : void onRetake())} />
       <Head size={30} style={styles.title}>{t(active ? 'review.title.edit' : question.status === 'failed' ? 'review.title.manual' : 'review.title')}</Head>
-      <Txt leading={1.45} color={C.muted} style={styles.body}>{t('review.body')}</Txt>
+      {/* Elle yazarken okunmuş bir metin yok, denetlenecek rakam da. */}
+      {question.status !== 'failed' && <Txt leading={1.45} color={C.muted} style={styles.body}>{t('review.body')}</Txt>}
       {!active && question.confidence !== null && question.confidence < LOW_CONFIDENCE && <Marked size={16} leading={1.6} weight={600} style={styles.body}>{t('review.low')}</Marked>}
       {question.photoUrl && <Bleed style={styles.photo}><QuestionPhoto question={question} height={150} /></Bleed>}
       {question.photoUrl && question.hasFigure && <Txt size={14} color={C.muted} style={styles.figure}>{t('review.figure')}</Txt>}

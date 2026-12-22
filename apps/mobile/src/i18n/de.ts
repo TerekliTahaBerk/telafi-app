@@ -377,6 +377,7 @@ export const de: Translation = {
   'limit.pdf.day.title': 'Deine PDFs für heute sind aufgebraucht',
   'limit.pdf.day.body': 'Wir erstellen höchstens {n} PDF-Hefte am Tag. Morgen kannst du wieder eines anfordern.',
   'limit.offer': 'Plus: {n} Aufgaben im Monat, {price}',
+  'limit.pdf.offer': 'Plus: {n} PDFs im Monat, {price}',
   'limit.see': 'Plus ansehen',
 
   'plus.title': 'Alle deine Fehler an einem Ort, bis zur Prüfung',

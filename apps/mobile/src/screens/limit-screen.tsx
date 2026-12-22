@@ -35,7 +35,7 @@ export function LimitScreen() {
   const size = height < 700 ? 32 : 44;
   return (
     <Screen bleed footer={plus ? <Button label={t('to.notebook')} onPress={home} /> : <>
-      {offers && <Txt weight={600} center style={styles.offer}>{t('limit.offer', { n: LIMITS.plus.questionsPerMonth, price: offers.monthly.displayPrice })}</Txt>}
+      {offers && <Txt weight={600} center style={styles.offer}>{t(pdf ? 'limit.pdf.offer' : 'limit.offer', { n: pdf ? LIMITS.plus.pdfPerMonth : LIMITS.plus.questionsPerMonth, price: offers.monthly.displayPrice })}</Txt>}
       <Button label={t('limit.see')} onPress={() => router.push('/plus')} />
       <LinkButton label={t('to.notebook')} onPress={home} />
     </>}>

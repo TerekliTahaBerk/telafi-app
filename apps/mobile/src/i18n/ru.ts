@@ -377,6 +377,7 @@ export const ru: Translation = {
   'limit.pdf.day.title': 'PDF на сегодня закончились',
   'limit.pdf.day.body': 'Сборников в день не больше {n}. Завтра можно запросить ещё.',
   'limit.offer': 'Plus: {n} заданий в месяц, {price}',
+  'limit.pdf.offer': 'Plus: {n} PDF в месяц, {price}',
   'limit.see': 'Посмотреть Plus',
 
   'plus.title': 'Все ошибки в одном месте до самого экзамена',

@@ -376,6 +376,7 @@ export const tr = {
   'limit.pdf.day.title': 'Bugünkü PDF hakkın doldu',
   'limit.pdf.day.body': 'Bir günde en çok {n} kitapçık hazırlıyoruz. Yarın yeniden isteyebilirsin.',
   'limit.offer': 'Plus ile ayda {n} soru, {price}',
+  'limit.pdf.offer': 'Plus ile ayda {n} PDF, {price}',
   'limit.see': 'Plus’ı incele',
 
   'plus.title': 'Sınava kadar bütün yanlışların tek yerde',

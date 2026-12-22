@@ -377,6 +377,7 @@ export const en: Translation = {
   'limit.pdf.day.title': 'You’ve used today’s PDFs',
   'limit.pdf.day.body': 'We make at most {n} booklets a day. You can ask for another one tomorrow.',
   'limit.offer': 'Plus: {n} questions a month, {price}',
+  'limit.pdf.offer': 'Plus: {n} PDFs a month, {price}',
   'limit.see': 'See Plus',
 
   'plus.title': 'All your mistakes in one place until the exam',

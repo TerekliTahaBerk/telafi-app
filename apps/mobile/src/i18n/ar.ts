@@ -377,6 +377,7 @@ export const ar: Translation = {
   'limit.pdf.day.title': 'انتهى رصيد PDF لهذا اليوم',
   'limit.pdf.day.body': 'الحد الأقصى للكتيّبات في اليوم هو {n}. يمكنك طلب كتيّب آخر غدًا.',
   'limit.offer': 'Plus: عدد الأسئلة في الشهر {n}، السعر {price}',
+  'limit.pdf.offer': 'Plus: عدد ملفات PDF في الشهر {n}، السعر {price}',
   'limit.see': 'اطّلع على Plus',
 
   'plus.title': 'كل أخطائك في مكان واحد حتى الامتحان',
