@@ -57,7 +57,7 @@ Grup: Telafi Plus. Yıllık ve aylık ürün aynı düzeyde (level 1), çünkü 
 
 Açıklamada "sınırsız PDF" demiyoruz, çünkü sınır var: günde 10, ayda 100. İçgörü için de "ders ders" diyoruz, çünkü Plus her ders için ayrı bir cümle yazıyor, her konu için değil.
 
-## Gizlilik etiketi (22 Aralık 2026'da onaylandı, girişi yarım)
+## Gizlilik etiketi (22 Aralık 2026'da onaylandı ve yayınlandı)
 
 Tanımlar: [App privacy details](https://developer.apple.com/app-store/app-privacy-details/). İzleme (tracking): hayır. Aşağıdakilerin hepsi "kullanıcıyla ilişkili".
 
@@ -125,6 +125,6 @@ Başlıklar ve sıra `store/screenshots.json` içinde. Apple 1-10 görüntü ist
 - [ ] İnceleme hesabıyla bir kez girildi; örnek soruları sunucu kendisi ekler
 - [ ] Hukuki sayfalar yayında ve beş dilde açılıyor
 - [x] Yaş sınıfı ve içerik hakları girildi
-- [ ] Gizlilik etiketi tamamlandı ve yayınlandı
+- [x] Gizlilik etiketi tamamlandı ve yayınlandı
 - [ ] Şifreleme cevabı onaylandı (derlemede "muaf olmayan şifreleme yok" yazıyor)
 - [ ] Hetzner, Anthropic ve Resend ile veri işleme sözleşmeleri ve KVKK m. 9'daki yurt dışı aktarım yükümlülüğü bir avukatla konuşuldu

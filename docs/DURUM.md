@@ -2,7 +2,7 @@
 
 Bağlam sıfırlanırsa önce `docs/GOREV.md` (yalnızca bu Mac'te), sonra bu dosya, sonra `docs/KARARLAR.md` okunur.
 
-Son güncelleme: 2026-12-22, 09:10
+Son güncelleme: 2026-12-22, 09:20
 
 | Aşama | Durum |
 | --- | --- |
@@ -13,7 +13,7 @@ Son güncelleme: 2026-12-22, 09:10
 | 5. İçgörü | Bitti. Cümleler gerçek modelle denenmedi. |
 | 6. PDF ve mail | PDF yerelde beş dilde basıldı. CI aynı imajın içindeki Chromium ile her push'ta basıyor. Canlı sunucuda bir kullanıcı akışıyla denenmedi. |
 | 7. Abonelik | StoreKit ve sunucu doğrulaması yazıldı, imza denetimi testli. Satın alma düğmesi Apple giriş penceresini açıyor, iptalden sonra eski hâline dönüyor. Gerçek satın alma yapılmadı. |
-| 8. Hukuki sayfalar, mağaza | Sayfalar 5 dilde yayında. App Store Connect'te metinler, abonelikler, adresler ve beş dilde ekran görüntüleri var. Derleme bağlı. Yaş sınıfı (4+), içerik hakları ve destek adresi girildi. Gizlilik etiketi yarım ve yayınlanmadı (Apple oturumu kapandı). İnceleme iletişim bilgisi eksik. |
+| 8. Hukuki sayfalar, mağaza | Sayfalar 5 dilde yayında. App Store Connect'te metinler, abonelikler, adresler ve beş dilde ekran görüntüleri var. Derleme bağlı. Gizlilik etiketi yayınlandı; yaş sınıfı (4+), içerik hakları, destek adresi ve inceleme notu girildi. İnceleme iletişim ve giriş bilgisi eksik. |
 | 9. Derleme ve yükleme | `9c69919` imzalandı, yüklendi (202612220044) ve 1.0.0 sürümüne bağlandı. İncelemeye gönderilmedi. |
 
 ## Testler
@@ -30,4 +30,4 @@ Son güncelleme: 2026-12-22, 09:10
 - `yedek` servisi günde bir yedek alır ve geçici bir Postgres'e geri yükleyerek dener. Yedek aynı sunucuda durur.
 
 ## Kullanıcıyı bekleyenler
-App Store Connect'te oturum açılması. `.env.local` içinde `ANTHROPIC_API_KEY` boş. Sunucuya girilecekler `scripts/anahtar-tamamla.sh` ile panoya alınıyor. Tam liste `docs/SABAH.md` içinde.
+`.env.local` içinde `ANTHROPIC_API_KEY` boş. Sunucuya girilecekler `scripts/anahtar-tamamla.sh` ile panoya alınıyor. Tam liste `docs/SABAH.md` içinde.
