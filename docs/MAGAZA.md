@@ -121,8 +121,9 @@ Başlıklar ve sıra `store/screenshots.json` içinde. Apple 1-10 görüntü ist
 
 - [x] `SUPPORT_EMAIL` onaylandı, sunucuya girildi
 - [ ] `SELLER_NAME` onaylandı
-- [ ] `REVIEW_EMAIL` ve `REVIEW_CODE` sunucuya ve App Store Connect'e girildi (`store/review-notes.md`)
-- [ ] İnceleme hesabıyla bir kez girildi; örnek soruları sunucu kendisi ekler
+- [x] `REVIEW_EMAIL` ve `REVIEW_CODE` sunucuya girildi
+- [ ] `REVIEW_EMAIL` ve `REVIEW_CODE` App Store Connect'e girildi (`store/review-notes.md`)
+- [x] İnceleme hesabıyla bir kez girildi; örnek soruları sunucu kendisi ekler
 - [ ] Hukuki sayfalar yayında ve beş dilde açılıyor
 - [x] Yaş sınıfı ve içerik hakları girildi
 - [x] Gizlilik etiketi tamamlandı ve yayınlandı

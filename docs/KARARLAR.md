@@ -32,6 +32,8 @@ Geri alınabilir kararlar, en yenisi altta. Her satır: tarih, karar, neden.
 - Sürüm onaylanınca kendiliğinden yayına çıkmaz; "Manually release this version" seçili.
 - İki abonelik ürünü aynı seviyede. İngilizce metin hem ABD hem Birleşik Krallık yerelinde var.
 - Okuma ölçümü 37 kendi sorumuz ve 3 tuzak fotoğrafla yapıldı (`scripts/okuma-olc.sh`). İki iş de Haiku 5.5'te kaldı; Sonnet 5.6 az fark ediyor ve bu fiyatla 500 soruda zarar ettiriyor (`docs/OKUMA.md`).
+- Apple anahtarı panelde başlıksız kalmıştı; sunucu anahtarı gövdesinden kuruyor ve `/health` içinde durumunu bildiriyor.
+- İnceleme hesabı canlı denemeden sonra silinir; ücretsiz plandaki tek PDF hakkı inceleyiciye kalsın.
 - Metne karışan soru numarası yalnızca ardından rakam ya da formül gelince silinir; "1. Dünya Savaşı" gibi başlayan sorular bozulmasın.
 - 6,3 inç mağaza görüntüleri 6,9 inç setinden küçültülür; "Telafi 17 Pro" simülatörü için izin verilirse oradan yeniden çekilir.
 - App Store Connect'teki sürüm numarası derlemeyle aynı olsun diye 1.0.0 yazıldı.
