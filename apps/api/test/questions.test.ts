@@ -1,9 +1,9 @@
 import sharp from 'sharp';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { AI_CALLS_PER_MONTH } from '../src/ai.ts';
+import { AI_CALLS_PER_MONTH, costUsd } from '../src/ai.ts';
 import { signedFileUrl } from '../src/crypto.ts';
 import { cleanPhoto } from '../src/photo.ts';
-import { finishedFields, readSystem, shapeRead } from '../src/reading.ts';
+import { finishedFields, keepListsWarm, readSystem, shapeRead } from '../src/reading.ts';
 import { storage } from '../src/storage.ts';
 import { HANDLERS } from '../src/worker.ts';
 import { addQuestion, asked, call, explainJob, goodConfirm, goodRead, jobs, lastLink, model, photo, pool, readJob, ready, replacePhoto, signIn, upload } from './helpers.ts';
@@ -176,6 +176,56 @@ describe('okuma', () => {
     expect(stem('10. $3(x - 2) = 2x + 5$ ise $x$ kaçtır?')).toBe('$3(x - 2) = 2x + 5$ ise $x$ kaçtır?');
     expect(stem('7) 0,5 mol gaz kaç gramdır?')).toBe('0,5 mol gaz kaç gramdır?');
     for (const kept of ['1. Dünya Savaşı ne zaman başladı?', '19. yüzyılda ne oldu?', '3,5 kg elma', '12 $x$ kaçtır?']) expect(stem(kept)).toBe(kept);
+  });
+});
+
+describe('konu listesinin önbelleği', () => {
+  const reads = () => asked.filter((r) => r.system.includes('transcribe one photographed'));
+  const HOUR = 3600e3;
+  it('okuma listeyi bir saat saklatır, açıklama saklatmaz', async () => {
+    const u = await ready('onbellek@telafi.test');
+    const q = await addQuestion(u.token);
+    model.reply = () => ({ output: { solved: 'C', explanation: 'Dört üçte bir.', hint: 'Önce 3’e böl.' } });
+    await explainJob(q.id);
+    expect(asked.map((r) => Boolean(r.keepHour))).toEqual([true, false]);
+  });
+  it('bir saatlik yazma iki kat girdi fiyatından sayılır', () => {
+    const u = { input: 0, output: 0, cacheRead: 0, cacheWrite: 1e6 };
+    expect(costUsd('claude-haiku-5-5', u)).toBeCloseTo(0.125);
+    expect(costUsd('claude-haiku-5-5', { ...u, cacheWriteHour: 1e6 })).toBeCloseTo(0.2);
+    expect(costUsd('claude-haiku-5-5', { ...u, cacheWriteHour: 4e5 })).toBeCloseTo(0.6 * 0.125 + 0.4 * 0.2);
+  });
+  it('yalnızca son saatlerde okunan sınavın listesine, süresi dolmadan ve bir tokenle dokunur', async () => {
+    await pool.query("update questions set created_at = now() - interval '3 days'");
+    const u = await ready('sicak@telafi.test');
+    await readJob((await upload(u.token)).json.id);
+    const real = reads()[0]!;
+    asked.length = 0;
+    await keepListsWarm(Date.now() + 0.5 * HOUR);
+    expect(asked.length).toBe(0);
+    model.reply = () => ({ stop: 'max_tokens', output: undefined, usage: { input: 5, output: 1, cacheRead: 7000, cacheWrite: 0 } });
+    await keepListsWarm(Date.now() + HOUR);
+    expect(asked.length).toBe(1);
+    expect(asked[0]).toMatchObject({ system: real.system, effort: real.effort, model: real.model, keepHour: true, maxTokens: 1 });
+    expect(asked[0]!.schema).toBe(real.schema);
+    expect(JSON.stringify(asked[0]!.content)).not.toMatch(/image|base64/);
+    await keepListsWarm(Date.now() + 1.5 * HOUR);
+    expect(asked.length).toBe(1);
+    const row = (await pool.query("select user_id, cache_read_tokens, cost_usd::float8 as cost, ok from ai_calls where kind = 'warm'")).rows;
+    expect(row).toEqual([{ user_id: null, cache_read_tokens: 7000, cost: expect.closeTo(0.000071, 6), ok: true }]);
+    await pool.query("update questions set created_at = now() - interval '17 hours'");
+    await keepListsWarm(Date.now() + 9 * HOUR);
+    expect(asked.length).toBe(1);
+  });
+  it('dokunma başarısız olursa iş çökmez, sonraki turda yeniden denenir', async () => {
+    const u = await ready('soguk@telafi.test');
+    await readJob((await upload(u.token)).json.id);
+    asked.length = 0;
+    model.reply = () => { throw new Error('ağ yok'); };
+    await HANDLERS.warm({});
+    await keepListsWarm(Date.now() + 20 * HOUR);
+    await keepListsWarm(Date.now() + 20 * HOUR);
+    expect(asked.length).toBe(2);
   });
 });
 

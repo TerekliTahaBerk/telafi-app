@@ -21,8 +21,8 @@
 ## Bilmen gerekenler
 - **Yalnızca Türkçe.** Görevdeki "5 dil" ve "Arapça" satırlarını, sonradan "sadece Türkçe olsun" dediğin için uygulamadım. App Store Connect'teki öteki beş dili kaldırdım.
 - Telefonun kendi açılış ekranı iOS'un ayarını izler, uygulamadaki seçimi bilemez. Uygulamanın kendi ilk karesinden itibaren tema doğru.
-- Yapay zekâ 57 örnek sorunun 56'sını birebir okudu, 48'inde konuyu doğru buldu. Konu onay ekranında değiştirilebilir. Ayrıntı: `docs/OKUMA.md`.
-- 500 soru ayda 19–64 TL tutar. Elimize aylık abonede 55 TL, yıllıkta ayda 28 TL geçer: hakkını her ay dolduran yıllık abone zarar ettirebilir.
+- Yapay zekâ 57 örnek sorunun 56-57'sini birebir okudu, 46-49'unda konuyu doğru buldu. Konu onay ekranında değiştirilebilir. Ayrıntı: `docs/OKUMA.md`.
+- 500 soru ayda yaklaşık 19 TL tutar. Elimize aylık abonede 55 TL, yıllıkta ayda 28 TL geçer. Konu listesini önbellekte sıcak tutmak, kullanıcı sayısından bağımsız, hepsi için ayda en çok 22 TL kadar ekler.
 - **Hukuki metinleri hiçbir avukat görmedi.** Fotoğrafların yurt dışındaki modele gitmesi için KVKK 9. madde işlemleri yapılmadı.
 - Yayından önce Claude anahtarı ve sunucunun ürettiği sırlar yenilenmeli: bir ekran görüntüsünde okunur çıktılar. Yenilerini kişisel bir cihazdan ve ağdan gir.
 - `~/.config/telafi` klasörünü yedekle: Apple'ın bir kez indirttiği iki anahtar ve imza sertifikası orada.

@@ -4,6 +4,7 @@ import { log } from './log.ts';
 import { cleanPdfs, pdfJob, pdfMailJob } from './pdf.ts';
 import { explainJob, failStuck, readJob } from './questions.ts';
 import { type JobName, type Jobs, startQueue, stopQueue } from './queue.ts';
+import { keepListsWarm } from './reading.ts';
 import { storage } from './storage.ts';
 import { forgetNotifications } from './store.ts';
 
@@ -26,6 +27,7 @@ export const HANDLERS: { [N in JobName]: Handler<N> } = {
     await forgetNotifications();
     await cleanPdfs();
   },
+  warm: () => keepListsWarm(),
 };
 
 /** Okuma beklenen iş; aynı anda birkaç öğrenci sırada takılmasın. */
@@ -45,6 +47,7 @@ export async function startWorker() {
       }
     });
   await boss.schedule('cleanup', '7,37 * * * *', {}, { tz: 'Europe/Istanbul' });
+  await boss.schedule('warm', '*/5 * * * *', {}, { tz: 'Europe/Istanbul' });
   log('info', 'worker_started', { jobs: Object.keys(HANDLERS) });
 }
 

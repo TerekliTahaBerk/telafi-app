@@ -11,9 +11,11 @@ export type Jobs = {
   'pdf-mail': { pdfId: string };
   'purge-files': { prefix: string };
   cleanup: Record<string, never>;
+  /** Konu listesini modelin önbelleğinde tutar. */
+  warm: Record<string, never>;
 };
 export type JobName = keyof Jobs;
-export const JOB_NAMES: JobName[] = ['read', 'explain', 'insight', 'pdf', 'pdf-mail', 'purge-files', 'cleanup'];
+export const JOB_NAMES: JobName[] = ['read', 'explain', 'insight', 'pdf', 'pdf-mail', 'purge-files', 'cleanup', 'warm'];
 
 let boss: PgBoss | undefined;
 export async function startQueue() {

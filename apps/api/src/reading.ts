@@ -1,6 +1,7 @@
 import { type Exam, examTree, findTopic, LETTERS, type Letter, lettersFor, type Option, type Reason } from '@telafi/shared';
 import { z } from 'zod';
-import { askModel } from './ai.ts';
+import { askModel, touchCache } from './ai.ts';
+import { pool, rows } from './db.ts';
 import { env } from './env.ts';
 
 const zPoint = z.object({ left: z.number(), top: z.number(), right: z.number(), bottom: z.number() });
@@ -111,19 +112,31 @@ export function shapeRead(r: z.infer<typeof zRead>, exam: Exam, size: { width: n
   return { ok: true, topicId: path?.exam === exam ? path.topic.id : null, text, options, figure, confidence, unsure };
 }
 
+const reading = (exam: Exam) => ({ system: readSystem(exam), schema: zRead, effort: 'low' as const, keepHour: true });
+
+/**
+ * Konu listesi önbellekte bir saat kalır, her kullanımda yenilenir. Yeniden yazmak 20 dokunuş kadar tutar;
+ * bu yüzden 50 dakikada bir dokunulur ve son okumadan 16 saat sonra bırakılır.
+ */
+const TOUCH_EVERY = 50 * 60_000;
+const lastUse = new Map<Exam, number>();
+export async function keepListsWarm(now = Date.now()) {
+  for (const { exam } of await rows<{ exam: Exam }>(pool, "select distinct exam from questions where created_at > now() - interval '16 hours'"))
+    if (now - (lastUse.get(exam) ?? 0) >= TOUCH_EVERY && await touchCache({ model: env.AI_READ_MODEL, ...reading(exam) })) lastUse.set(exam, now);
+}
+
 export async function readPhoto(userId: string, exam: Exam, photo: { body: Buffer; width: number; height: number }, model = env.AI_READ_MODEL, onText?: (soFar: string) => void): Promise<ReadResult> {
   const r = await askModel(userId, 'read', {
     model,
-    system: readSystem(exam),
-    schema: zRead,
+    ...reading(exam),
     maxTokens: 12_000,
-    effort: 'low',
     onText,
     content: [
       { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: photo.body.toString('base64') } },
       { type: 'text', text: `Transcribe this question. The image is ${photo.width} x ${photo.height} pixels.` },
     ],
   });
+  if (model === env.AI_READ_MODEL) lastUse.set(exam, Date.now());
   return shapeRead(r, exam, photo);
 }
 

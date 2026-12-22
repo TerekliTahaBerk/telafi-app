@@ -13,10 +13,12 @@ const PRICES: Record<string, [number, number, number, number]> = {
   'claude-sonnet-5-6': [2, 10, 0.1, 2.5],
   'claude-opus-5-6': [4, 20, 0.2, 5],
 };
-export type Usage = { input: number; output: number; cacheRead: number; cacheWrite: number };
+/** `cacheWriteHour`, `cacheWrite` içindeki bir saatlik kısımdır; iki kat girdi fiyatından yazılır. */
+export type Usage = { input: number; output: number; cacheRead: number; cacheWrite: number; cacheWriteHour?: number };
 export const costUsd = (model: string, u: Usage) => {
   const p = PRICES[model] ?? PRICES['claude-opus-5-6']!;
-  return (u.input * p[0] + u.output * p[1] + u.cacheRead * p[2] + u.cacheWrite * p[3]) / 1e6;
+  const hour = u.cacheWriteHour ?? 0;
+  return (u.input * p[0] + u.output * p[1] + u.cacheRead * p[2] + (u.cacheWrite - hour) * p[3] + hour * 2 * p[0]) / 1e6;
 };
 
 export type AiKind = 'read' | 'explain' | 'insight';
@@ -27,6 +29,8 @@ export type ModelRequest = {
   schema: z.ZodType;
   maxTokens: number;
   effort: 'low' | 'medium' | 'high';
+  /** Yönerge önbellekte beş dakika yerine bir saat kalsın. */
+  keepHour?: boolean;
   /** Yanıt yazılırken o ana kadarki metinle çağrılır. Bitmemiş ve denetlenmemiştir; yalnızca ilerleyişi göstermek için. */
   onText?: (soFar: string) => void;
 };
@@ -42,7 +46,7 @@ let transport = async (r: ModelRequest): Promise<ModelReply> => {
   const stream = client.messages.stream({
     model: r.model,
     max_tokens: r.maxTokens,
-    system: [{ type: 'text', text: r.system, cache_control: { type: 'ephemeral' } }],
+    system: [{ type: 'text', text: r.system, cache_control: { type: 'ephemeral', ttl: r.keepHour ? '1h' : '5m' } }],
     messages: [{ role: 'user', content: r.content }],
     output_config: { format: { type, schema }, effort: r.effort },
   });
@@ -54,7 +58,10 @@ let transport = async (r: ModelRequest): Promise<ModelReply> => {
   return {
     stop: m.stop_reason,
     output,
-    usage: { input: m.usage.input_tokens, output: m.usage.output_tokens, cacheRead: m.usage.cache_read_input_tokens ?? 0, cacheWrite: m.usage.cache_creation_input_tokens ?? 0 },
+    usage: {
+      input: m.usage.input_tokens, output: m.usage.output_tokens, cacheRead: m.usage.cache_read_input_tokens ?? 0,
+      cacheWrite: m.usage.cache_creation_input_tokens ?? 0, cacheWriteHour: m.usage.cache_creation?.ephemeral_1h_input_tokens ?? 0,
+    },
   };
 };
 /** Testler modele giden isteği görmek ve yanıtı belirlemek için bunu değiştirir. */
@@ -72,8 +79,25 @@ export async function aiCallsLeft(db: Db, userId: string) {
   return r!.n < AI_CALLS_PER_MONTH[(await plan(db, userId)).plan];
 }
 
+const record = (userId: string | null, kind: AiKind | 'warm', model: string, u: Usage, ok: boolean) => pool.query(
+  `insert into ai_calls (user_id, kind, model, input_tokens, output_tokens, cache_read_tokens, cache_write_tokens, cost_usd, ok)
+   select $1::uuid, $2, $3, $4, $5, $6, $7, $8, $9 where $1::uuid is null or exists (select 1 from users where id = $1::uuid)`,
+  [userId, kind, model, u.input, u.output, u.cacheRead, u.cacheWrite, costUsd(model, u), ok]);
+
+/** Yönergeyi önbellekte tutmak için bir tokenlik istek. Kullanıcı verisi taşımaz, yanıtı kullanılmaz. */
+export async function touchCache(req: Pick<ModelRequest, 'model' | 'system' | 'schema' | 'effort' | 'keepHour'>): Promise<boolean> {
+  try {
+    const { usage } = await transport({ ...req, maxTokens: 1, content: [{ type: 'text', text: '.' }] });
+    await record(null, 'warm', req.model, usage, true);
+    return true;
+  } catch (e) {
+    log('warn', 'cache_touch', { model: req.model, status: (e as { status?: number }).status, name: (e as Error).name });
+    return false;
+  }
+}
+
 /**
- * Modele giden tek kapı. İzin her çağrıdan hemen önce yeniden denetlenir;
+ * Kullanıcı verisi taşıyan her istek için tek kapı. İzin her çağrıdan hemen önce yeniden denetlenir;
  * yanıt şemaya uymuyorsa hiçbir alanı kullanılmaz.
  */
 export async function askModel<S extends z.ZodType>(userId: string, kind: AiKind, req: Omit<ModelRequest, 'schema'> & { schema: S }): Promise<z.infer<S>> {
@@ -88,12 +112,7 @@ export async function askModel<S extends z.ZodType>(userId: string, kind: AiKind
     throw new AiFail('request');
   }
   const parsed = reply.stop === 'end_turn' ? req.schema.safeParse(reply.output) : undefined;
-  const cost = costUsd(req.model, reply.usage);
-  await pool.query(
-    `insert into ai_calls (user_id, kind, model, input_tokens, output_tokens, cache_read_tokens, cache_write_tokens, cost_usd, ok)
-     select id, $2, $3, $4, $5, $6, $7, $8, $9 from users where id = $1`,
-    [userId, kind, req.model, reply.usage.input, reply.usage.output, reply.usage.cacheRead, reply.usage.cacheWrite, cost, Boolean(parsed?.success)],
-  );
+  await record(userId, kind, req.model, reply.usage, Boolean(parsed?.success));
   if (!parsed?.success) {
     log('warn', 'ai_output', { kind, model: req.model, stop: reply.stop });
     throw new AiFail('output');

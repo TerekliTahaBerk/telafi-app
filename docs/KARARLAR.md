@@ -62,3 +62,5 @@ Geri alınabilir kararlar, en yenisi altta. Her satır: tarih, karar, neden.
 - İstek gitmediğinde telefon bağlıysa "Bağlantı yok" yerine "Şu an ulaşamıyoruz" yazar.
 - Kamera, sayfada birden çok soru varsa ekranın ortasındakini değil çerçevenin içindekini seçer. Çerçevede iki soru başlıyorsa seçmez, kullanıcı elle çeker.
 - Disk doluyken derleme `AZ_YER=1` ile yapılır: paketler yer kaplamadan kopyalanır, hata ayıklama bilgisi satır numarasıyla sınırlanır. Çökme raporları yine satır gösterir.
+- Konu listesi modelin önbelleğinde bir saat kalır. Bir sınavda son 16 saatte soru geldiyse sunucu listeyi 50 dakikada bir tek tokenlik istekle tazeler; istekte kullanıcı verisi yoktur, bedeli `ai_calls` tablosuna `warm` diye yazılır. Listeyi yeniden yazmak 20 tazeleme kadar tutuyor.
+- Konu listesi kısaltılmadı: numara ya da yalnızca ad yazmak konu doğruluğunu düşürdü, kazancı soru başına 0,3 kuruştu.

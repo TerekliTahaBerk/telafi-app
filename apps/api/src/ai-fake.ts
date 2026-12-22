@@ -15,6 +15,7 @@ export async function fakeReply(r: ModelRequest): Promise<ModelReply> {
   const usage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
   const out = (output: unknown): ModelReply => ({ stop: 'end_turn', output, usage });
   const said = JSON.stringify(r.content);
+  if (r.maxTokens === 1) return { ...out(undefined), stop: 'max_tokens' };
   if (r.system.includes('transcribe one photographed')) {
     const q = READS[n++ % READS.length]!;
     const ids = [...r.system.matchAll(/^(\S+) \| /gm)].map((m) => m[1]!);
