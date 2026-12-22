@@ -27,7 +27,7 @@ Son güncelleme: 2026-12-22, 20:30
 
 ## Yayın
 - Coolify'da yula.co / production içindeki `telafi-app`. Kendiliğinden yayınlamaz, Redeploy düğmesi gerekir. Her yayında 20–60 saniye kesinti olur (son yayın `59edb5b`, 22 Aralık 20.26, 57 saniye).
-- `gh workflow run canli`: sertifika, Apple bağlantı kuralları ve `/health`, bu ağın dışındaki bir Mac'ten denetlenir.
+- `gh workflow run canli`: sertifika, Apple bağlantı kuralları ve `/health`, bu ağın dışındaki bir Mac'ten denetlenir. Son yayından sonra 22 Aralık 20.49'da geçti.
 - Geliştirme ağı HTTPS'i kendi sertifikasıyla yeniden imzalıyorsa simülatör ona güvenmez: uygulama simülatörde canlıya doğrudan bağlanamaz (-1200, çevrimdışı görünür). Canlı deneme için `localhost` üzerinden bir aktarıcı kullanıldı; güven ayarı değiştirilmedi.
 - Ortamdaki öteki yedi kaynağa dokunulmaz.
 - `yedek` servisi günde bir yedek alır ve geçici bir Postgres'e geri yükleyerek dener. Yedek aynı sunucuda durur.

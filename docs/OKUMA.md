@@ -52,7 +52,7 @@ Kur 51,35 TL (TCMB, 21 Aralık 2026 alış). Bir soru, bir okuma ve bir açıkla
 | Haiku 5.5 | 0,04 TL | 19 TL | 1.458 soru | 729 soru |
 | Sonnet 5.6 | 0,79 TL (ölçüm ortalaması) | 393 TL | 70 soru | 35 soru |
 
-Haiku satırı konu listesi önbellekten okununca geçerli. Liste eskiden önbellekte 5 dakika kalıyordu; seyrek gelen her soru onu yeniden yazdırıyor, soru başına bedeli 0,13 TL'ye çıkarıyordu. Artık bir saat kalıyor ve sunucu 50 dakikada bir tek tokenlik, kullanıcı verisi içermeyen bir istekle tazeliyor. O sınavda 16 saat soru gelmezse tazeleme durur.
+Haiku satırı konu listesi önbellekten okununca geçerli. Liste eskiden önbellekte 5 dakika kalıyordu; seyrek gelen her soru onu yeniden yazdırıyor, soru başına bedeli 0,13 TL'ye çıkarıyordu. Artık bir saat kalıyor ve sunucu 50 dakikada bir tek tokenlik, kullanıcı verisi içermeyen bir istekle tazeliyor. O sınavda 16 saat soru gelmezse tazeleme durur. 22 Aralık 2026'da canlıdaki sunucudan ayrı bir denemeyle ölçüldü: 50. dakikada dokunulan liste 100. dakikada önbellekten okundu (15.068 token), dokunulmayan kopya baştan yazıldı (15.070 token).
 
 Tazelemenin bedeli kullanıcı sayısına bağlı değil, dört sınavın toplamı için hesapla:
 
