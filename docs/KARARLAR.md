@@ -32,3 +32,4 @@ Geri alınabilir kararlar, en yenisi altta. Her satır: tarih, karar, neden.
 - Sürüm onaylanınca kendiliğinden yayına çıkmaz; "Manually release this version" seçili.
 - İki abonelik ürünü aynı seviyede. İngilizce metin hem ABD hem Birleşik Krallık yerelinde var.
 - Okuma ölçümü 37 kendi sorumuz ve 3 tuzak fotoğrafla hazır (`scripts/okuma-olc.sh`), 5 dolarda durur. Ölçülene kadar iki iş de Haiku 5.5'te; Sonnet 5.6 bu fiyatla 500 soruda zarar ettirir (`docs/OKUMA.md`).
+- 6,3 inç mağaza görüntüleri 6,9 inç setinden küçültülür; "Telafi 17 Pro" simülatörü için izin verilirse oradan yeniden çekilir.

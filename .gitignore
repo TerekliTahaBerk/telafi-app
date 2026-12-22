@@ -35,3 +35,6 @@ tmp/
 # Repo herkese açık: özel tasarım dosyası ve görev metni yalnızca yerelde durur
 /tasarim/
 /docs/GOREV.md
+
+# 6,9 inç setten üretilir: scripts/shrink-shots.mjs
+/store/screenshots/*/6.3/
