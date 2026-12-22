@@ -26,7 +26,7 @@ Son güncelleme: 2026-12-22, 20:15
 - `bash scripts/ios-release.sh --arsiv` imzasız arşiv alır. Seçeneksiz hâli yükler ama incelemeye göndermez. Disk doluysa `AZ_YER=1` ile çalıştır; yine de 6 GB kadar boş yer olsun.
 
 ## Yayın
-- Coolify'da yula.co / production içindeki `telafi-app`. Kendiliğinden yayınlamaz, Redeploy düğmesi gerekir. Her yayında 20–30 saniye kesinti olur.
+- Coolify'da yula.co / production içindeki `telafi-app`. Kendiliğinden yayınlamaz, Redeploy düğmesi gerekir. Her yayında 20–45 saniye kesinti olur (son yayın `8150aa3`, 22 Aralık 20.09, 45 saniye).
 - `gh workflow run canli`: sertifika, Apple bağlantı kuralları ve `/health`, bu ağın dışındaki bir Mac'ten denetlenir.
 - Geliştirme ağı HTTPS'i kendi sertifikasıyla yeniden imzalıyorsa simülatör ona güvenmez: uygulama simülatörde canlıya doğrudan bağlanamaz (-1200, çevrimdışı görünür). Canlı deneme için `localhost` üzerinden bir aktarıcı kullanıldı; güven ayarı değiştirilmedi.
 - Ortamdaki öteki yedi kaynağa dokunulmaz.

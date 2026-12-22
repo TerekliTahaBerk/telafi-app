@@ -29,5 +29,5 @@
 - Destek adresi `telafi@kirmaba.resend.app`. Gelen mail Resend'de "Receiving" altında görünür, sana bildirim gelmez.
 - Mağazadan gerçek para ile alınan Plus, taklit Apple imzasıyla testten geçti. Apple gerçek ortamı yayından önce açmıyor (401), bu yüzden ilk gerçek satın almayı yayın günü sen dene.
 - Yalnızca Türkiye'de satışta. Avrupa Birliği için satıcı (DSA) beyanı gerekir.
-- Yedekler aynı sunucuda duruyor. Her yayında yaklaşık 30 saniye kesinti olur.
+- Yedekler aynı sunucuda duruyor. Her yayında 20–45 saniye kesinti olur.
 - ALES, KPSS Türkçe/Matematik/Güncel ve YDT konu adları resmî listeden değil, çıkarım.
