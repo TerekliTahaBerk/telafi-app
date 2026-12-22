@@ -10,9 +10,10 @@ import { Screen } from '@/components/screen';
 import { Head, Lead } from '@/components/txt';
 import { type FailCode, pageUrl } from '@/data/api';
 import { useOnline } from '@/data/network';
-import { sync } from '@/data/notebook';
+import { sync, useNotebook } from '@/data/notebook';
 import { useCapture } from '@/hooks/use-capture';
 import { t } from '@/i18n';
+import { errorKey } from '@/lib/errors';
 import { SPOTS } from '@/lib/motion';
 import { C } from '@/theme';
 
@@ -50,10 +51,10 @@ const STEP = 52;
 /** Amblemin son yuvarlağı yerinden düşmüş. */
 export function NotebookFailed({ error }: { error: FailCode }) {
   const online = useOnline();
-  const ours = online && error !== 'offline';
+  const { syncing } = useNotebook();
   return (
     <Screen tabs footer={<>
-      <Button label={t('retry')} onPress={() => void sync()} />
+      <Button label={t('retry')} busy={syncing} onPress={() => void sync()} />
       <LinkButton label={t('support')} onPress={() => void openBrowserAsync(pageUrl('support'))} />
     </>}>
       <View style={styles.area} {...HIDDEN}>
@@ -66,7 +67,7 @@ export function NotebookFailed({ error }: { error: FailCode }) {
       </View>
       <View accessibilityLiveRegion="polite">
         <Head style={styles.failed}>{t('main.failed')}</Head>
-        <Lead style={styles.failedBody}>{t(ours ? 'main.failed.body' : 'error.offline')}</Lead>
+        <Lead style={styles.failedBody}>{t(error === 'offline' ? errorKey(error, online) : 'main.failed.body')}</Lead>
       </View>
     </Screen>
   );

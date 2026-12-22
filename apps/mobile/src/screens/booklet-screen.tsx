@@ -64,7 +64,7 @@ export function BookletScreen() {
       <Screen bleed footer={<LinkButton label={t('to.notebook')} onPress={home} />}>
         <Paper done={Math.floor((ready / Math.max(1, count)) * BLOCKS)} />
         <View style={styles.head}>
-          <Head size={34} style={styles.fill}>{t('booklet.preparing')}</Head>
+          <Head size={34} accessibilityLabel={t('booklet.preparing').replace('\n', ' ')} style={styles.fill}>{t('booklet.preparing')}</Head>
           <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants"><LogoDots size={13} step={15} /></View>
         </View>
         {/* Son adım PDF'in basılması: bütün sorular dizilse de çubuk dolmaz. */}

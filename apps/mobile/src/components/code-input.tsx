@@ -25,7 +25,7 @@ export function CodeInput({ label, value, onChange, error }: { label: string; va
             const digit = value[i];
             const now = focused && i === value.length;
             return (
-              <View key={i} style={[styles.circle, { width: size, height: size, borderRadius: size / 2 }, digit ? styles.full : now ? styles.now : null]}>
+              <View key={i} style={[styles.circle, { width: size, height: size, borderRadius: size / 2 }, digit ? styles.full : now ? (dark ? styles.nowDark : styles.now) : null]}>
                 {digit ? <Txt size={size > 40 ? 23 : 15} weight={700} color={C.onText} maxFontSizeMultiplier={1.2}>{digit}</Txt> : null}
               </View>
             );
@@ -47,5 +47,6 @@ const styles = StyleSheet.create({
   circle: { alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: C.openRing, backgroundColor: C.open },
   full: { borderColor: C.text, backgroundColor: C.text },
   now: { borderColor: C.focus, boxShadow: [layer(C.focusHalo, { spread: 4 })] },
-  input: { ...StyleSheet.absoluteFill, opacity: 0.02, fontSize: 23, textAlign: 'left' },
+  nowDark: { borderColor: C.open, boxShadow: [layer(C.ground, { spread: 3 }), layer(C.focus, { spread: 6 })] },
+  input: { ...StyleSheet.absoluteFill, opacity: 0.02, color: 'transparent', fontSize: 23, textAlign: 'left' },
 });

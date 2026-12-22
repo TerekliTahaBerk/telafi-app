@@ -63,14 +63,16 @@ const GAP = 4;
 type SubjectProps = { subject: SubjectSummary; subjects: SubjectSummary[]; /** Ekran yeni açıldı; yuvarlaklar yalnızca o zaman sırayla yanar. */ first: boolean; onChoose: (id: string) => void; due: number; notices: ReactNode };
 function Subject({ subject, subjects, first, onChoose, due, notices }: SubjectProps) {
   const router = useRouter();
-  const { width } = useWindowDimensions();
+  const { width, fontScale } = useWindowDimensions();
+  // Büyük yazıda konu adı dar sütuna sığmaz, kelime ortasından bölünür; o zaman yuvarlaklar adın altına iner.
+  const stacked = fontScale > 1.3;
   const saved = useInsight();
   const written = saved?.subjects.find((s) => s.subjectId === subject.id)?.sentence;
   const hint = written ? null : subjectHint(subject);
   const sentence = written ?? (hint && t(`main.hint.${hint.reason}`, { topic: hint.topic, total: hint.total, part: phrases.part(hint.n) }));
   const title = subject.open ? t('main.waiting', { n: subject.open }) : t('main.none');
   // Satıra sığan yuvarlak; sığmayanın yerine kalan sayı yazılır.
-  const room = Math.floor((width - EDGE * 4 - NAME - 24 + GAP) / (DOT + GAP));
+  const room = Math.floor((width - EDGE * 4 - (stacked ? 24 * fontScale : NAME + 24) + GAP) / (DOT + GAP));
   return (
     <>
       <Bleed>
@@ -100,8 +102,10 @@ function Subject({ subject, subjects, first, onChoose, due, notices }: SubjectPr
             key={k.path.topic.id} accessibilityRole="button" accessibilityLabel={`${k.path.topic.name}. ${t('circles.label', { filled: k.filled, open: k.open })}`}
             onPress={() => router.push({ pathname: '/topic/[id]', params: { id: k.path.topic.id } })} style={({ pressed }) => [styles.topic, pressed && styles.pressed]}
           >
-            <Txt weight={600} style={styles.name}>{k.path.topic.name}</Txt>
-            <View style={styles.dots}><Circles filled={k.filled} open={k.open} size={DOT} gap={GAP} max={k.filled + k.open > room ? room - 2 : room} light={first} /></View>
+            <View style={stacked ? styles.stacked : styles.line}>
+              <Txt weight={600} style={!stacked && styles.name}>{k.path.topic.name}</Txt>
+              <View style={!stacked && styles.dots}><Circles filled={k.filled} open={k.open} size={DOT} gap={GAP} max={k.filled + k.open > room ? room - 2 : room} light={first} /></View>
+            </View>
             <Txt weight={600} color={C.soft} style={styles.count}>{k.open}</Txt>
           </Pressable>
         ))}
@@ -124,6 +128,8 @@ const styles = StyleSheet.create({
   hint: { marginTop: 10 },
   topics: { marginTop: 12, paddingVertical: 6, paddingHorizontal: 20 },
   topic: { flexDirection: 'row', alignItems: 'center', minHeight: 47, paddingVertical: 4 },
+  line: { flex: 1, flexDirection: 'row', alignItems: 'center' },
+  stacked: { flex: 1, gap: 6, paddingVertical: 6 },
   name: { width: NAME, paddingEnd: 6 },
   dots: { flex: 1 },
   count: { fontVariant: ['tabular-nums'] },

@@ -15,6 +15,7 @@ import { Head, Lead } from '@/components/txt';
 import { api, failCode, type FailCode } from '@/data/api';
 import { putInsight, useInsight } from '@/data/insight';
 import { useNotebook } from '@/data/notebook';
+import { isOnline } from '@/data/network';
 import { getMe, useMe } from '@/data/session';
 import { t } from '@/i18n';
 import { errorKey } from '@/lib/errors';
@@ -70,7 +71,7 @@ export function InsightScreen() {
 
 function TrendPart({ insight, failed, onRetry }: { insight: Insight | null; failed: FailCode | null; onRetry: () => void }) {
   const charts = insight?.charts;
-  if (!insight || !charts) return failed ? <StateView title={t('insight.failed')} body={t(errorKey(failed))} main={{ label: t('retry'), onPress: onRetry }} /> : <Loading />;
+  if (!insight || !charts) return failed ? <StateView title={t('insight.failed')} body={t(errorKey(failed, isOnline()))} main={{ label: t('retry'), onPress: onRetry }} /> : <Loading />;
   const have = charts.weeks.reduce((n, w) => n + w.added, 0);
   return have < INSIGHT_MIN_QUESTIONS ? <Few have={have} /> : <Trend insight={insight} charts={charts} />;
 }

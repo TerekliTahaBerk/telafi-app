@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 import { failCode, type FailCode } from '@/data/api';
+import { isOnline } from '@/data/network';
 import { t } from '@/i18n';
 import { errorKey } from '@/lib/errors';
 
@@ -23,5 +24,5 @@ export function useAction() {
       setBusy(false);
     }
   }, []);
-  return { run, busy, code, error: code && t(errorKey(code)), clear: useCallback(() => setCode(null), []) };
+  return { run, busy, code, error: code && t(errorKey(code, isOnline())), clear: useCallback(() => setCode(null), []) };
 }

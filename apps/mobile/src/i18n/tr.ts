@@ -579,6 +579,7 @@ export const tr = {
   'plus.opened.insight': 'İçgörülerimi gör',
 
   'error.offline': 'Bağlantı yok. Bağlanınca tekrar dene.',
+  'error.unreachable': 'Şu an ulaşamıyoruz. Birazdan yeniden dene.',
   'error.server': 'Bir şeyler ters gitti. Birazdan tekrar dene.',
   'error.rate_limited': 'Çok hızlı gittin. Biraz bekleyip tekrar dene.',
   'error.code_wrong': 'Bu kod doğru değil. Mailindeki 6 haneye bir daha bak.',

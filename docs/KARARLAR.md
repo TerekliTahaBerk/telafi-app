@@ -55,3 +55,8 @@ Geri alınabilir kararlar, en yenisi altta. Her satır: tarih, karar, neden.
 - iOS'un açılış görüntüsü telefonun temasını izler, uygulamadaki seçimi izleyemez. Telefon açık, uygulama karanlık seçiliyse uygulamanın kendi ilk karesinden önce mavi açılış görünür.
 - Karanlıktaki ışık, yuvarlak başına gölge yerine hazır görseldir (`assets/glow.png`). Yalnızca grafik çubuklarında gölge kullanılır.
 - Mailler ve veli onay sayfası da telefonun temasına uyar. PDF kitapçığı bundan etkilenmez, hep açık renktedir.
+- Renk canlandırılmaz: Reanimated, iOS'un değişken renklerini canlandıramaz ve uygulama düşer. Seçim, anahtar ve yükleme dalgası üst üste iki katmanın saydamlığıyla yapılır.
+- Kenarlık ve gölge renkleri pencerenin temasını izlesin diye `modules/look` pencereye görünmez bir izleyici ekler. React Native bu iki rengi görünümün değil, iş parçacığının temasından okuyor.
+- Uzun tekrar turunda üstteki yuvarlaklar küçülür. Kod alanı en çok 12 yuvarlak gösterir; App Review kodu altı haneden uzun.
+- Yazı boyu 1,3 katı geçince defterde yuvarlaklar konu adının altına iner.
+- İstek gitmediğinde telefon bağlıysa "Bağlantı yok" yerine "Şu an ulaşamıyoruz" yazar.

@@ -17,6 +17,7 @@ import { useNow } from '@/hooks/use-now';
 import { type Key, t } from '@/i18n';
 import { clock, deviceDay, takenAgo } from '@/lib/dates';
 import { dueQuestions, unfinished } from '@/lib/notebook';
+import { queueOrder } from '@/lib/queue-order';
 import { photoSource } from '@/lib/reading';
 import { C } from '@/theme';
 
@@ -40,9 +41,9 @@ export function QueueScreen() {
   const now = useNow();
   const { questions } = useNotebook();
   const items = useQueue().map((i) => fromQueue(i, online));
-  const list = [...items, ...unfinished(questions).map(fromQuestion)].sort((a, b) => Number(b.ready) - Number(a.ready) || a.at.localeCompare(b.at));
+  const away = !online && items.some((e) => !e.ready);
+  const list = queueOrder([...items, ...unfinished(questions).map(fromQuestion)], away);
   const stored = list.filter((e) => e.stored && !e.ready);
-  const away = !online && stored.length > 0;
   const due = dueQuestions(questions, deviceDay()).length;
 
   const row = (e: Entry) => {

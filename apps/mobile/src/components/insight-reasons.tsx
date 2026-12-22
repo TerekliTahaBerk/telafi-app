@@ -1,7 +1,7 @@
 import { EXAMS, type Insight, type Question, type Reason, subjectLabel, subjectsOf } from '@telafi/shared';
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { t } from '@/i18n';
 import { cellLabel, circleSize, columns, matrixHead, matrixOf, matrixSummary, MIN_OPEN, type Row } from '@/lib/insight';
 import { C, layer } from '@/theme';
@@ -42,18 +42,21 @@ export function Reasons({ questions, insight }: { questions: Question[]; insight
   );
 }
 
+const NAME_SCALE = 1.15;
 export function Matrix({ rows, max, summary, at, onPick }: { rows: Row[]; max: number; summary?: string; at?: At; onPick?: (at: At) => void }) {
+  // "Matematik" büyük yazıda da tek parça kalsın diye ad sütunu yazıyla birlikte genişler.
+  const name = { width: 86 * Math.min(NAME_SCALE, Math.max(1, useWindowDimensions().fontScale)) };
   return (
     <Card style={styles.table}>
       <View accessible={!!summary} accessibilityRole="image" accessibilityLabel={summary} style={styles.columns}>
-        <View style={styles.name} />
+        <View style={name} />
         {columns.map((c) => <Txt key={c} size={14} weight={600} color={C.soft} center maxFontSizeMultiplier={1.2} style={styles.column}>{t(`insight.column.${c}`)}</Txt>)}
       </View>
       <View>
         {rows.map((row) => (
           <View key={row.id} style={styles.row}>
             {/* Dersi her yuvarlak kendi etiketinde söyler. */}
-            <Txt accessible={false} accessibilityElementsHidden importantForAccessibility="no" weight={600} leading={1.25} maxFontSizeMultiplier={1.15} style={styles.name}>{row.label}</Txt>
+            <Txt accessible={false} accessibilityElementsHidden importantForAccessibility="no" weight={600} leading={1.25} maxFontSizeMultiplier={NAME_SCALE} style={name}>{row.label}</Txt>
             {columns.map((reason) => {
               const { n } = row.cells[reason];
               const size = circleSize(n, max);
@@ -101,7 +104,6 @@ const styles = StyleSheet.create({
   columns: { flexDirection: 'row' },
   column: { flex: 1 },
   row: { flexDirection: 'row', alignItems: 'center', minHeight: 60 },
-  name: { width: 86 },
   cell: { flex: 1, minHeight: 60, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5 },
   beside: { marginLeft: 4 },
   detail: { marginTop: 12, paddingTop: 18, paddingHorizontal: 20, paddingBottom: 16, gap: 14 },

@@ -17,4 +17,5 @@ const KEYS: Partial<Record<ErrorCode | 'offline', Key>> = {
   not_found: 'error.not_found',
   purchase_other_account: 'plus.other',
 };
-export const errorKey = (code: ErrorCode | 'offline'): Key => KEYS[code] ?? 'error.server';
+/** İstek gitmedi ama telefon bağlıysa sorun kullanıcının bağlantısında değildir. */
+export const errorKey = (code: ErrorCode | 'offline', online: boolean): Key => (code === 'offline' && online ? 'error.unreachable' : KEYS[code] ?? 'error.server');

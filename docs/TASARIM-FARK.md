@@ -56,26 +56,36 @@
 
 Tasarım ikinci kez değişti. Yalnızca karanlık tema gelmedi: açık temada da kenardan kenara pembe bantlar yerine 28 köşeli kartlar var.
 
-| Ekran | Tasarımda | Uygulamada şimdi | Durum |
+| Ekran | Tasarımda | Önceki hâli | Durum |
 |---|---|---|---|
-| Renkler | Açık soru açıkta kırmızı halka, karanlıkta koyu nokta. Telafi açıkta lacivert, karanlıkta ışık veren sarı. Kart, seçili satır, düğme ve metin iki temada ayrı. | Tek tema, 60 dosyada `C.*`. Navbar ve ışık halkasında sabit renk kodu. | Bekliyor |
-| Görünüm (yeni) | Otomatik, Açık, Karanlık; üç küçük önizleme, PDF notu. | Yok. | Bekliyor |
-| Sistem | Durum çubuğu, klavye, açılış ve pencereler temaya uyar. | Hep açık. | Bekliyor |
-| Navbar | Karanlıkta koyu cam, seçili zemin #363F58, yazı beyaz. | Yalnız açık. | Bekliyor |
-| Düğmeler | 54 yüksek, 27 köşe. Pasif düğme seçili zemininde. | 56 yüksek, gri pasif. | Bekliyor |
-| Defter | Hap biçiminde ders sekmeleri; üstte bütün soruların yuvarlakları, "29 soru bekliyor" ve ipucu tek kartta; konular ikinci kartta tek satır. | Altı çizgili sekme, büyük başlık, bantlı konu satırları, sarı ipucu. | Bekliyor |
-| Konu | Özet kartı, "Neden yapamadın?" çubukları, soru kartı. | Bantlı liste. | Bekliyor |
-| Soru | "Temiz metin / Fotoğraf" anahtarı, "Ne oldu?" kartı. | Metin ve fotoğraf alt alta. | Bekliyor |
-| Tekrar çöz | Üstte küçük yuvarlaklar ortada, şıklar hap, sonuç yüzen kart. | Pembe bant ilerleme, düz şıklar, alt kart. | Bekliyor |
-| Tekrar bitti | Büyük yuvarlaklar, "Sıradaki tekrarlar" kartı. | Bant. | Bekliyor |
-| Boş defter, yükleniyor, hata, bağlantı yok | Kart içinde; hata ekranında düşen yuvarlak; bağlantı yok küçük hap. | Bantlar, üstte lacivert şerit. | Bekliyor |
-| İçgörü (4 ekran) | Hap sekmeler, başlık fosforsuz, grafikler kartta, büyük sayılar; seçili neden mavi; günlerin sağında "28 günün 21'i". | Altı çizgili sekme, sarı başlık, kenardan kenara. | Bekliyor |
-| İzin ekranları, hatırlatma | Soru cevap kartı; büyük saat ve bildirim kartı; hap saatler. | Bantlar. | Bekliyor |
-| Okunuyor, kadraj, onay, neden, eklendi | Kâğıt 28 köşe, adımlar kartta, alanlar kartta, nedenler ayrı haplar, aralık çizgisi. | Bantlar ve düz satırlar. | Bekliyor |
-| PDF (3 ekran) | Konular ve anahtarlar iki kartta; kâğıt aşağı doğru erir, gönderildi ekranında aynı kâğıt. | Bantlar. | Bekliyor |
-| Karşılama, giriş, kod, yaş, veli, sınav | Solan yuvarlak alanı; hap giriş kutusu; tekerlek gibi yıl seçimi; sınavlar ayrı haplar. | Köşeli kutu, liste, bantlar. | Bekliyor |
-| Hesap, Plus, Plus açıldı, sınır, silme | Dört kart; 20 noktalı kullanım; Plus açıldı artık temaya uyar (mavi ekran kalktı). | Düz liste, bantlar, mavi ekran. | Bekliyor |
-| Hareket | Telafi 600 ms dolar, büyüme ve halka kalktı. Dalga 1,6 sn. Açılışta yıldız yok. | 450 ms büyüme, halka, 1,5 sn. | Bekliyor |
+| Renkler | Açık soru açıkta kırmızı halka, karanlıkta koyu nokta. Telafi açıkta lacivert, karanlıkta ışık veren sarı. Kart, seçili satır, düğme ve metin iki temada ayrı. | Tek tema, 60 dosyada `C.*`. Navbar ve ışık halkasında sabit renk kodu. | Bitti |
+| Görünüm (yeni) | Otomatik, Açık, Karanlık; üç küçük önizleme, PDF notu. | Yok. | Bitti |
+| Sistem | Durum çubuğu, klavye, açılış ve pencereler temaya uyar. | Hep açık. | Bitti |
+| Navbar | Karanlıkta koyu cam, seçili zemin #363F58, yazı beyaz. | Yalnız açık. | Bitti |
+| Düğmeler | 54 yüksek, 27 köşe. Pasif düğme seçili zemininde. | 56 yüksek, gri pasif. | Bitti |
+| Defter | Hap biçiminde ders sekmeleri; üstte bütün soruların yuvarlakları, "29 soru bekliyor" ve ipucu tek kartta; konular ikinci kartta tek satır. | Altı çizgili sekme, büyük başlık, bantlı konu satırları, sarı ipucu. | Bitti |
+| Konu | Özet kartı, "Neden yapamadın?" çubukları, soru kartı. | Bantlı liste. | Bitti |
+| Soru | "Temiz metin / Fotoğraf" anahtarı, "Ne oldu?" kartı. | Metin ve fotoğraf alt alta. | Bitti |
+| Tekrar çöz | Üstte küçük yuvarlaklar ortada, şıklar hap, sonuç yüzen kart. | Pembe bant ilerleme, düz şıklar, alt kart. | Bitti |
+| Tekrar bitti | Büyük yuvarlaklar, "Sıradaki tekrarlar" kartı. | Bant. | Bitti |
+| Boş defter, yükleniyor, hata, bağlantı yok | Kart içinde; hata ekranında düşen yuvarlak; bağlantı yok küçük hap. | Bantlar, üstte lacivert şerit. | Bitti |
+| İçgörü (4 ekran) | Hap sekmeler, başlık fosforsuz, grafikler kartta, büyük sayılar; seçili neden mavi; günlerin sağında "28 günün 21'i". | Altı çizgili sekme, sarı başlık, kenardan kenara. | Bitti |
+| İzin ekranları, hatırlatma | Soru cevap kartı; büyük saat ve bildirim kartı; hap saatler. | Bantlar. | Bitti |
+| Okunuyor, kadraj, onay, neden, eklendi | Kâğıt 28 köşe, adımlar kartta, alanlar kartta, nedenler ayrı haplar, aralık çizgisi. | Bantlar ve düz satırlar. | Bitti |
+| PDF (3 ekran) | Konular ve anahtarlar iki kartta; kâğıt aşağı doğru erir, gönderildi ekranında aynı kâğıt. | Bantlar. | Bitti |
+| Karşılama, giriş, kod, yaş, veli, sınav | Solan yuvarlak alanı; hap giriş kutusu; tekerlek gibi yıl seçimi; sınavlar ayrı haplar. | Köşeli kutu, liste, bantlar. | Bitti |
+| Hesap, Plus, Plus açıldı, sınır, silme | Dört kart; 20 noktalı kullanım; Plus açıldı artık temaya uyar (mavi ekran kalktı). | Düz liste, bantlar, mavi ekran. | Bitti |
+| Hareket | Telafi 600 ms dolar, büyüme ve halka kalktı. Dalga 1,6 sn. Açılışta yıldız yok. | 450 ms büyüme, halka, 1,5 sn. | Bitti |
+
+Her ekranın açık ve karanlık görüntüsü simülatörde tasarımla yan yana kondu. Karşılaştırırken bulunup düzeltilenler:
+
+- Seçim ve yükleme animasyonları uygulamayı düşürüyordu: Reanimated değişken renkleri canlandıramıyor. Artık saydamlık canlanıyor, bunu bir test koruyor.
+- Uygulamanın teması telefonunkinden farklıysa kenarlık ve gölgeler telefonun temasında kalıyordu.
+- Kamera izni ekranında açık temada durum çubuğu beyaz kalıyordu.
+- Karanlıkta kod ekranının etkin hanesi tasarımdaki gibi aralıklı halka değildi; yazılan kod yuvarlakların arkasında silik görünüyordu.
+- Bağlantı yokken sırada bekleyen fotoğraflar listenin en altındaydı.
+- Sunucu yanıt vermediğinde, telefon bağlıyken bile "Bağlantı yok" yazıyordu. "Yeniden dene" sürerken düğme tepki vermiyordu.
+- Büyük yazıda defterdeki konu ve içgörüdeki ders adları kelime ortasından bölünüyordu.
 
 ## Bilerek ayrılan yerler
 
@@ -92,4 +102,7 @@ Tasarım ikinci kez değişti. Yalnızca karanlık tema gelmedi: açık temada d
 - **Dil seçimi kalktı.** Uygulama yalnızca Türkçe; Arapça düzen denetimi de bu yüzden yapılmadı.
 - **Hatırlama çizgisi "eklenmesinden" değil, soruyu son gördüğünden beri geçen güne göre çizilir.** Tekrar aralıkları da böyle sayılır. Altında yazar.
 - **Haftanın notu Gidişat'ın altında kalır.** Tasarımda yok, uygulamada çalışan bir özellik. "Ders ders" cümleleri de Nedenler'in altında.
+- **Doğum yılı seçili gelmez.** Tasarımda 2008 seçili duruyor; yaş veli onayını belirlediği için kullanıcı kendisi seçer.
+- **Bekleyen veli onayında "yakında haber vereceğiz" denmez.** Onay gelince bu ekranda görünür, ayrıca bildirim gitmez.
+- **Hata ekranında alt çubuk kalır.** Kullanıcı deftere ulaşamasa da hesabına ve desteğe ulaşabilsin.
 - **Telafi, o hafta açıkken doğru çözülen sorudur.** Aynı hafta yeniden yanlış yapılan sayılmaz.
