@@ -2,6 +2,7 @@ import type { AttemptInput, Insight, Me, Question } from '@telafi/shared';
 import { openDatabaseSync } from 'expo-sqlite';
 import type { QueueState } from '@/lib/access';
 import type { ReminderTime } from '@/lib/reminder-plan';
+import type { Unsaved } from './drafts';
 
 const db = openDatabaseSync('telafi.db');
 db.execSync(`
@@ -19,6 +20,8 @@ type Values = {
   reminder: ReminderTime | 'off';
   /** Kamera soruyu bulup sabit kalınca kendisi çeksin. */
   autoShoot: boolean;
+  /** Okunmuş ama deftere eklenmemiş soruların yarım kalan hali. */
+  drafts: Record<string, Unsaved>;
 };
 /** Otomatik çekim telefonun tercihi; çıkışta yalnızca o kalır. */
 const KEPT: (keyof Values)[] = ['autoShoot'];
@@ -49,8 +52,9 @@ export const local = {
   },
   removeQuestion: (id: string) => void db.runSync('delete from questions where id = ?', id),
 
-  attempts: () => db.getAllSync<AttemptInput>('select client_id as clientId, question_id as questionId, answer, at from attempts order by at'),
-  addAttempt: (a: AttemptInput) => void db.runSync('insert into attempts (client_id, question_id, answer, at) values (?, ?, ?, ?)', a.clientId, a.questionId, a.answer, a.at),
+  /** "Bilemedim" boş yazıyla durur: tablo eski sürümlerde boş değer almaz. */
+  attempts: () => db.getAllSync<AttemptInput>(`select client_id as clientId, question_id as questionId, nullif(answer, '') as answer, at from attempts order by at`),
+  addAttempt: (a: AttemptInput) => void db.runSync('insert into attempts (client_id, question_id, answer, at) values (?, ?, ?, ?)', a.clientId, a.questionId, a.answer ?? '', a.at),
   removeAttempts: (ids: string[]) => void db.runSync('delete from attempts where client_id in (select value from json_each(?))', JSON.stringify(ids)),
 
   queue: () => db.getAllSync<QueueItem>('select client_id as clientId, file, created_at as createdAt, state, reason, tries from queue order by created_at'),

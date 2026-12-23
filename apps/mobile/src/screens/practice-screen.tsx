@@ -1,7 +1,7 @@
 import type { Letter, Question } from '@telafi/shared';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { AccessibilityInfo, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { AccessibilityInfo, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button, LinkButton, TextLink } from '@/components/buttons';
 import { Dot } from '@/components/circles';
@@ -14,11 +14,11 @@ import { StateView } from '@/components/state-view';
 import { Head, Txt } from '@/components/txt';
 import { answer, getNotebook, useNotebook } from '@/data/notebook';
 import { phrases } from '@/i18n/phrases';
-import { t } from '@/i18n';
+import { type Key, t } from '@/i18n';
 import { deviceDay } from '@/lib/dates';
 import { activeOnes, dueQuestions, inCell } from '@/lib/notebook';
 import { TIME } from '@/lib/motion';
-import { type Answers, roundResult } from '@/lib/round';
+import { type Answers, passQuestion, roundResult } from '@/lib/round';
 import { C, EDGE, SHADE } from '@/theme';
 import { RoundDone } from './round-done';
 
@@ -36,78 +36,100 @@ function pickRound({ due, topic, question, subject, reason }: Params): Question[
 }
 const usable = (list: Question[]) => list.filter((q) => q.status === 'active' && q.correctAnswer);
 
+const begin = (round: Question[]) => ({ round, order: round.map((q) => q.id), index: 0 });
+
 export function PracticeScreen() {
   const router = useRouter();
   const params = useLocalSearchParams<Params>();
-  const [round, setRound] = useState(() => usable(pickRound(params)));
-  const [index, setIndex] = useState(0);
+  const [tour, setTour] = useState(() => begin(usable(pickRound(params))));
   const [answers, setAnswers] = useState<Answers>(new Map());
   const [ended, setEnded] = useState(false);
+  // Doğru şık tur sürerken düzeltilebilir; sorunun hep son hali gösterilir.
+  const { questions } = useNotebook();
+  const round = tour.round.map((q) => questions.find((x) => x.id === q.id) ?? q);
+  const { order, index } = tour;
 
   if (!round.length)
     return <Screen><StateView tone="made" title={t('solve.none.title')} body={t('solve.none.body')} main={{ label: t('to.notebook'), onPress: () => router.dismissTo('/') }} /></Screen>;
-  const question = round[index];
+  const question = round.find((q) => q.id === order[index]);
   if (!question || ended) {
-    const again = (ids: string[]) => { setRound(usable(getNotebook().questions.filter((q) => ids.includes(q.id)))); setIndex(0); setAnswers(new Map()); setEnded(false); };
+    const again = (ids: string[]) => { setTour(begin(usable(getNotebook().questions.filter((q) => ids.includes(q.id))))); setAnswers(new Map()); setEnded(false); };
     return <RoundDone round={round} answers={answers} onAgain={again} />;
   }
 
+  const alone = round.length === 1;
   // Tek soruluk çözümde ve hiç cevap verilmeden çıkınca özet gösterilmez.
-  const end = () => (round.length > 1 && answers.size ? setEnded(true) : router.back());
-  const next = () => (round.length === 1 ? router.back() : setIndex(index + 1));
+  const end = () => (!alone && answers.size ? setEnded(true) : router.back());
+  const next = () => (alone ? router.back() : setTour({ ...tour, index: index + 1 }));
+  const pass = () => {
+    const longer = passQuestion(order, index);
+    if (index + 1 === longer.length) return end();
+    setTour({ ...tour, order: longer, index: index + 1 });
+  };
   const { solved } = roundResult(round, answers);
   return (
     <Turn
-      key={question.id} question={question} count={t('solve.count', { i: index + 1, n: round.length })} last={index === round.length - 1} onEnd={end} onNext={next}
-      onAnswer={(right) => setAnswers((a) => new Map(a).set(question.id, right))}
+      key={index} question={question} count={t('solve.count', { i: round.indexOf(question) + 1, n: round.length })} last={index === order.length - 1}
+      passed={order.indexOf(question.id) < index} onEnd={end} onNext={next} onPass={alone ? undefined : pass}
+      onAnswer={(letter) => setAnswers((a) => new Map(a).set(question.id, letter))}
       dots={round.map((q) => ({ done: solved.includes(q.id), now: q.id === question.id }))}
     />
   );
 }
 
-function Turn({ question: q, count, last, dots, onEnd, onNext, onAnswer }: {
-  question: Question; count: string; last: boolean; dots: { done: boolean; now: boolean }[]; onEnd: () => void; onNext: () => void; onAnswer: (right: boolean) => void;
+function Turn({ question: q, count, last, passed, dots, onEnd, onNext, onPass, onAnswer }: {
+  question: Question; count: string; last: boolean; passed: boolean; dots: { done: boolean; now: boolean }[];
+  onEnd: () => void; onNext: () => void; onPass?: () => void; onAnswer: (letter: Letter | null) => void;
 }) {
   const { width } = useWindowDimensions();
   const [chosen, setChosen] = useState<Letter | null>(null);
   const [checked, setChecked] = useState(false);
+  const [shown, setShown] = useState(false);
   const [sheet, setSheet] = useState(0);
   const right = checked && chosen === q.correctAnswer;
   const wrong = checked && !right;
 
-  const check = () => {
-    if (!chosen) return AccessibilityInfo.announceForAccessibility(t('solve.pick'));
-    const ok = chosen === q.correctAnswer;
-    answer(q.id, chosen);
+  const give = (letter: Letter | null) => {
+    answer(q.id, letter);
     setChecked(true);
-    onAnswer(ok);
-    if (ok) buzz.success();
+    onAnswer(letter);
+    if (letter === q.correctAnswer) buzz.success();
   };
+  const check = () => (chosen ? give(chosen) : AccessibilityInfo.announceForAccessibility(t('solve.pick')));
+  const unknown = () => { setChosen(null); setShown(true); give(null); };
   const again = () => { setChosen(null); setChecked(false); };
 
   return (
     <View style={styles.fill}>
-      <Screen footer={checked ? <View style={{ height: sheet }} /> : <Button label={t('solve.check')} onPress={check} disabled={!chosen} hint={chosen ? undefined : t('solve.pick')} />}>
+      <Screen footer={checked ? <View style={{ height: sheet }} /> : <>
+        <Button label={t('solve.check')} onPress={check} disabled={!chosen} hint={chosen ? undefined : t('solve.pick')} />
+        <View style={styles.links}>
+          {onPass && <LinkButton label={t('solve.pass')} onPress={onPass} />}
+          <LinkButton label={t('solve.unknown')} onPress={unknown} />
+        </View>
+      </>}>
         <View style={styles.top}>
           <View style={styles.side}><TextLink label={t('solve.end')} onPress={onEnd} size={16} color={C.soft} /></View>
           <Progress dots={dots} />
           <Txt weight={600} color={C.soft} style={[styles.side, styles.count]}>{count}</Txt>
         </View>
-        <RichText text={q.text} math={q.math} size={22} style={styles.question} />
-        {q.hasFigure && q.photoUrl && <View style={styles.figure}><QuestionPhoto question={q} height={180} /></View>}
+        {passed && <Txt size={15} color={C.soft} style={styles.passed}>{t('solve.passed')}</Txt>}
+        <RichText text={q.text} math={q.math} size={22} style={passed ? styles.figure : styles.question} />
+        {(q.hasFigure || q.options.some((o) => !o.text)) && q.photoUrl && <View style={styles.figure}><QuestionPhoto question={q} height={180} /></View>}
         <View style={styles.options} accessibilityRole="radiogroup">
           {q.options.map((o) => {
             const on = o.letter === chosen;
+            const answerShown = shown && checked && o.letter === q.correctAnswer;
             return (
-              <Pressable key={o.letter} accessibilityRole="radio" accessibilityState={{ selected: on, disabled: checked }} disabled={checked} onPress={() => setChosen(o.letter)} style={[styles.option, on && styles.optionOn]}>
-                <LetterCircle letter={o.letter} size={32} tone={!on ? 'plain' : wrong ? 'wrong' : right ? 'right' : 'picked'} />
-                <RichText text={o.text} math={q.math} size={21} leading={1.35} width={width - EDGE * 2 - 70} style={styles.optionText} />
+              <Pressable key={o.letter} accessibilityRole="radio" accessibilityState={{ selected: on, disabled: checked }} disabled={checked} onPress={() => setChosen(o.letter)} style={[styles.option, (on || answerShown) && styles.optionOn]}>
+                <LetterCircle letter={o.letter} size={32} tone={answerShown || (on && right) ? 'right' : !on ? 'plain' : wrong ? 'wrong' : 'picked'} />
+                {o.text ? <RichText text={o.text} math={q.math} size={21} leading={1.35} width={width - EDGE * 2 - 70} style={styles.optionText} /> : <Txt color={C.soft} style={styles.optionText}>{q.photoUrl ? t('solve.option.photo') : ''}</Txt>}
               </Pressable>
             );
           })}
         </View>
       </Screen>
-      {checked && <Result question={q} right={right} last={last} onAgain={again} onNext={onNext} onHeight={setSheet} />}
+      {checked && <Result question={q} right={right} shown={shown} last={last} onAgain={again} onShow={() => setShown(true)} onNext={onNext} onHeight={setSheet} />}
     </View>
   );
 }
@@ -125,26 +147,37 @@ function Progress({ dots }: { dots: { done: boolean; now: boolean }[] }) {
   );
 }
 
+/** Cevap gösterilince ipucunun yerini alan yazı. */
+const EXPLANATION: Record<Question['explanationStatus'], Key> = { ready: 'solve.answer.none', none: 'solve.answer.none', failed: 'question.failed', pending: 'question.pending', mismatch: 'question.mismatch' };
+
 /** Cevabın sonucu alttan gelen kartta. */
-function Result({ question: q, right, last, onAgain, onNext, onHeight }: { question: Question; right: boolean; last: boolean; onAgain: () => void; onNext: () => void; onHeight: (h: number) => void }) {
+function Result({ question: q, right, shown, last, onAgain, onShow, onNext, onHeight }: {
+  question: Question; right: boolean; shown: boolean; last: boolean; onAgain: () => void; onShow: () => void; onNext: () => void; onHeight: (h: number) => void;
+}) {
+  const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { width } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
   const due = useNotebook().questions.find((x) => x.id === q.id)?.dueOn;
-  const title = t(right ? 'solve.right.title' : 'solve.wrong.title');
-  const body = !right ? (q.hint ?? t('solve.wrong.plain')) : due ? t('solve.right.body', { when: phrases.inDays(phrases.daysTo(due), true) }) : t('solve.right.last');
+  const when = due ? t('solve.right.body', { when: phrases.inDays(phrases.daysTo(due), true) }) : t('solve.right.last');
+  const written = right ? null : shown ? q.explanation : q.hint;
+  const title = right ? t('solve.right.title') : shown ? t('solve.answer.title', { letter: q.correctAnswer! }) : t('solve.wrong.title');
+  const body = written ?? (right ? when : t(shown ? EXPLANATION[q.explanationStatus] : 'solve.wrong.plain'));
   useEffect(() => { AccessibilityInfo.announceForAccessibility(`${title}. ${body}`); }, [title, body]);
+  const next = { label: t(last ? 'solve.end' : 'solve.next'), onPress: onNext };
   return (
     <Enter y={360} fade={false} duration={350} style={styles.sheet}>
       <View onLayout={(e) => onHeight(e.nativeEvent.layout.height)} style={[styles.card, { paddingBottom: Math.max(insets.bottom - 8, 18) }]}>
         <Head size={27} leading={1.1}>{title}</Head>
-        <View style={styles.body}>
-          {!right && q.hint ? <RichText text={q.hint} math={q.math} size={16} leading={1.4} color={C.body} width={width - 64} ui /> : <Txt leading={1.4} color={C.body}>{body}</Txt>}
-        </View>
-        {right ? <Button label={t(last ? 'solve.end' : 'solve.next')} onPress={onNext} /> : (
-          <>
-            <Button label={t('solve.again')} onPress={onAgain} />
-            <LinkButton label={t('solve.skip')} onPress={onNext} />
-          </>
+        <ScrollView style={[styles.body, { maxHeight: height * 0.36 }]} alwaysBounceVertical={false}>
+          {written ? <RichText text={written} math={q.math} size={16} leading={1.4} color={C.body} width={width - 64} ui /> : <Txt leading={1.4} color={C.body}>{body}</Txt>}
+          {shown && !right && <Txt size={15} color={C.soft} style={styles.when}>{when}</Txt>}
+        </ScrollView>
+        {right || shown ? <Button {...next} /> : <Button label={t('solve.again')} onPress={onAgain} />}
+        {!right && (
+          <View style={styles.links}>
+            {shown ? <LinkButton label={t('solve.answer.edit')} onPress={() => router.push({ pathname: '/capture/[id]', params: { id: q.id } })} />
+              : <><LinkButton label={t('solve.show')} onPress={onShow} /><LinkButton {...next} /></>}
+          </View>
         )}
       </View>
     </Enter>
@@ -158,6 +191,7 @@ const styles = StyleSheet.create({
   count: { textAlign: 'right', fontVariant: ['tabular-nums'] },
   dots: { flexDirection: 'row' },
   question: { marginTop: 26 },
+  passed: { marginTop: 16 },
   figure: { marginTop: 14 },
   options: { marginTop: 24, gap: 8 },
   option: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 54, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 27, backgroundColor: C.card },
@@ -165,5 +199,7 @@ const styles = StyleSheet.create({
   optionText: { flex: 1 },
   sheet: { position: 'absolute', left: 12, right: 12, bottom: 12 },
   card: { paddingTop: 22, paddingHorizontal: 20, borderRadius: 34, backgroundColor: C.sheet, boxShadow: SHADE.sheet },
-  body: { marginTop: 6, marginBottom: 16 },
+  body: { flexGrow: 0, marginTop: 6, marginBottom: 16 },
+  when: { marginTop: 10 },
+  links: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: 16 },
 });

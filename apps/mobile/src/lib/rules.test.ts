@@ -3,10 +3,13 @@ import { captureRoute, keepsPhoneData, nextStep, queueStateFor, retryDelay } fro
 import { cropRect, dragCorner, MIN_FRAME, shownRect, photoPart, viewPart } from './crop';
 import { linesOf, markRects } from './mark-lines';
 import { mathFlow, runs } from './math-flow';
-import { draftOf, draftProblem, toConfirm, withExam } from './options';
+import { blankOptions, draftOf, draftProblem, sameDraft, toConfirm, withExam } from './options';
 import { plain } from './plain';
 import { letterList, photoSource, stepsDone } from './reading';
 import { me, question } from './test-data';
+
+const five = (['A', 'B', 'C', 'D', 'E'] as const).map((letter, i) => ({ letter, text: String(i + 1) }));
+const emptied = five.map((o) => (o.letter === 'A' ? { ...o, text: ' ' } : o));
 
 describe('telefondaki veri kimin', () => {
   it('yalnızca aynı hesap girerse kalır', () => {
@@ -70,12 +73,31 @@ describe('onay formu', () => {
     expect(draftProblem(d)).toBe('topic');
   });
   it('eksikleri sırayla söyler, boş bırakılan cevap kabul edilir', () => {
-    const d = draftOf(question({ yourAnswer: null }), 'YKS');
+    const d = draftOf(question({ yourAnswer: null, options: five }), 'YKS');
     expect(draftProblem(d)).toBeNull();
     expect(draftProblem({ ...d, text: '  ' })).toBe('text');
     expect(draftProblem({ ...d, correctAnswer: null })).toBe('correct');
+    expect(draftProblem({ ...d, correctAnswer: null, options: emptied })).toBe('option');
     expect(draftProblem({ ...d, yourAnswer: 'B' })).toBe('same');
     expect(toConfirm({ ...d, text: ' x ' }, 'sure', ' not ')).toMatchObject({ text: 'x', note: 'not', reason: 'sure' });
+  });
+  it('boşaltılan ya da hiç yazılmayan şık söylenir', () => {
+    const q = question({ options: five });
+    expect(blankOptions({ ...draftOf(q, 'YKS'), options: emptied }, q)).toEqual(['A']);
+    const typed = question({ status: 'failed', options: emptied, missing: ['A'] });
+    expect(blankOptions(draftOf(typed, 'YKS'), typed)).toEqual(['A']);
+    const lgs = question({ exam: 'LGS', options: five.slice(0, 4) });
+    expect(blankOptions(withExam(draftOf(lgs, 'LGS'), 'YKS'), lgs)).toEqual(['E']);
+  });
+  it('resim olan şık okunurken boş gelir ve boş kalabilir', () => {
+    const q = question({ status: 'review', options: emptied });
+    expect(blankOptions(draftOf(q, 'YKS'), q)).toEqual([]);
+    expect(draftProblem(draftOf(q, 'YKS'), q)).toBeNull();
+  });
+  it('değişiklik olup olmadığını bütün alanlardan anlar', () => {
+    const d = draftOf(question({ options: five }), 'YKS');
+    expect(sameDraft(d, draftOf(question({ options: five }), 'YKS'))).toBe(true);
+    expect([{ text: 'y' }, { options: emptied }, { yourAnswer: null }, { correctAnswer: 'C' as const }, { topicId: null }].map((x) => sameDraft(d, { ...d, ...x }))).toEqual([false, false, false, false, false]);
   });
 });
 

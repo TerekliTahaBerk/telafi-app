@@ -18,7 +18,7 @@ import { useDark } from '@/data/appearance';
 import { kv } from '@/data/db';
 import { useNotebook } from '@/data/notebook';
 import { cropPhoto, discard, keepFull } from '@/data/photos';
-import { addPhoto, queueFile, useQueue } from '@/data/queue';
+import { addPhoto, queueFile, recrop, useQueue } from '@/data/queue';
 import { getMe } from '@/data/session';
 import { t } from '@/i18n';
 import type { Rect, Size } from '@/lib/crop';
@@ -46,6 +46,7 @@ export function CameraScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const focused = useIsFocused();
+  /** Yeniden çekilen soru. Yeni fotoğraf onun yerine geçer; çekilmeden dönülürse soru olduğu gibi kalır. */
   const { again } = useLocalSearchParams<{ again?: string }>();
   const camera = useRef<LiveCameraRef>(null);
   const [permission, ask] = useCameraPermissions();
@@ -54,7 +55,8 @@ export function CameraScreen() {
   const [area, setArea] = useState<Size | null>(null);
   const [frame, setFrame] = useState<Rect | null>(null);
   const [picked, setPicked] = useState<Picked | null>(null);
-  const [auto, setAuto] = useState(() => kv.get('autoShoot') ?? true);
+  // Beğenilmeyen kare hemen bir daha çekilmesin: yeniden çekerken düğmeye kullanıcı basar.
+  const [auto, setAuto] = useState(() => !again && (kv.get('autoShoot') ?? true));
   const [flash, setFlash] = useState(false);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -73,8 +75,6 @@ export function CameraScreen() {
   useEffect(() => navigation.setOptions({ statusBarStyle: denied && !picked && !dark ? 'dark' : 'light' }), [navigation, denied, picked, dark]);
   // Ekrandan çıkınca bulunan soru unutulur; çekilmiş sorunun kendisi değil, yoksa dönünce bir daha çekilirdi.
   useFocusEffect(useCallback(() => () => { watch.current = { ...start, shot: watch.current.shot }; setSeen(watch.current); }, []));
-  // Yeniden çekmek için dönüldüyse aynı soru bir daha çekilebilir.
-  useEffect(() => { if (again) { watch.current = start; setSeen(start); } }, [again]);
 
   const pick = async () => {
     const r = await launchImageLibraryAsync({ mediaTypes: ['images'], quality: 1, exif: false }).catch(() => null);
@@ -90,6 +90,11 @@ export function CameraScreen() {
     setFailed(false);
     try {
       const cut = await cropPhoto(await photo(), view, rect, fit);
+      if (again) {
+        await recrop(again, cut.uri);
+        keepFull(again, cut.full);
+        return router.back();
+      }
       const id = await addPhoto(cut.uri);
       keepFull(id, cut.full);
       router.push({ pathname: '/capture/[id]', params: { id } });
@@ -118,10 +123,11 @@ export function CameraScreen() {
   };
   const toggle = () => { kv.set('autoShoot', !auto); setAuto(!auto); };
 
+  const problem = again ? 'camera.again.failed' : 'camera.failed';
   if (picked)
     return (
       <Cropper
-        uri={picked.uri} size={picked} busy={busy} error={failed ? t('camera.failed') : null} onBack={() => { discard(picked.uri); setPicked(null); }}
+        uri={picked.uri} size={picked} busy={busy} error={failed ? t(problem) : null} onBack={() => { discard(picked.uri); setPicked(null); }}
         onUse={(view, rect) => void use(async () => picked.uri, view, rect, 'contain')}
       />
     );
@@ -129,7 +135,7 @@ export function CameraScreen() {
 
   const found = area && seen.found ? around(seen.found.rect, area) : null;
   const shown = found ?? frame;
-  const status = failed ? 'camera.failed' : !found ? 'camera.hint' : seen.taken ? 'camera.found.taken' : auto ? 'camera.found.hold' : 'camera.found.press';
+  const status = failed ? problem : !found ? 'camera.hint' : seen.taken ? 'camera.found.taken' : auto ? 'camera.found.hold' : 'camera.found.press';
   return (
     <View style={styles.fill}>
       <View style={styles.fill} onLayout={({ nativeEvent: { layout } }) => { const size = { w: layout.width, h: layout.height }; setArea(size); setFrame(startFrame(size)); }}>
@@ -157,7 +163,7 @@ export function CameraScreen() {
           <Txt size={14} weight={600} color={C.onCamera} maxFontSizeMultiplier={1.3}>{t('camera.gallery')}</Txt>
         </Pressable>
         <Shutter label={t('camera.shoot')} busy={busy} filling={auto && !!found && !seen.taken && !busy} onPress={shoot}>{busy && <WaitDots color={C.camera} size={8} gap={5} />}</Shutter>
-        <Waiting onPress={() => router.push('/queue')} />
+        {again ? <View style={styles.side} /> : <Waiting onPress={() => router.push('/queue')} />}
       </View>
       {shots > 0 && <Flash key={shots} />}
     </View>

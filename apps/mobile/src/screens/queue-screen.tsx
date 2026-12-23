@@ -1,6 +1,6 @@
 import type { Question } from '@telafi/shared';
 import { Image } from 'expo-image';
-import { useRouter } from 'expo-router';
+import { useIsFocused, useRouter } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { BackLink, Button } from '@/components/buttons';
 import { Rows } from '@/components/card';
@@ -10,6 +10,7 @@ import { OfflinePill } from '@/components/offline-pill';
 import { Screen } from '@/components/screen';
 import { Head, Lead, Txt } from '@/components/txt';
 import type { QueueItem } from '@/data/db';
+import { getDraft } from '@/data/drafts';
 import { useOnline } from '@/data/network';
 import { useNotebook } from '@/data/notebook';
 import { queueFile, useQueue } from '@/data/queue';
@@ -31,7 +32,7 @@ function fromQueue(i: QueueItem, online: boolean): Entry {
 }
 const fromQuestion = (q: Question): Entry => ({
   id: q.clientId, at: q.createdAt, image: photoSource(q),
-  status: q.status === 'review' ? 'queue.review' : q.status === 'failed' ? 'queue.failed' : 'queue.reading', ready: q.status === 'review' || q.status === 'failed', stored: false,
+  status: getDraft(q.id)?.draft.correctAnswer === null ? 'queue.answer' : q.status === 'review' ? 'queue.review' : q.status === 'failed' ? 'queue.failed' : 'queue.reading', ready: q.status === 'review' || q.status === 'failed', stored: false,
 });
 
 /** Çekilip deftere girmemiş sorular. Bağlantı yokken telefonda bekleyenleri anlatır. */
@@ -39,6 +40,8 @@ export function QueueScreen() {
   const router = useRouter();
   const online = useOnline();
   const now = useNow();
+  // Kontrol ekranından dönünce satırların durumu yenilenir.
+  useIsFocused();
   const { questions } = useNotebook();
   const items = useQueue().map((i) => fromQueue(i, online));
   const away = !online && items.some((e) => !e.ready);
@@ -54,7 +57,7 @@ export function QueueScreen() {
     const status = photo ? t(ago.key, { n: ago.n }) : t(e.status);
     return (
       <Pressable
-        key={e.id} accessibilityRole="button" accessibilityLabel={`${title}, ${status}`} onPress={() => router.push({ pathname: '/capture/[id]', params: { id: e.id } })}
+        key={e.id} accessibilityRole="button" accessibilityLabel={`${title}, ${status}`} onPress={() => router.push({ pathname: '/capture/[id]', params: { id: e.id, from: 'queue' } })}
         style={({ pressed }) => [styles.row, pressed && styles.pressed]}
       >
         <Image source={e.image} style={styles.image} contentFit="cover" cachePolicy="disk" />

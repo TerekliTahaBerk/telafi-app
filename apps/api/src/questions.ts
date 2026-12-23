@@ -202,7 +202,7 @@ export async function confirmQuestion(userId: string, id: string, input: Confirm
       explanation = case when $13 then explanation end, hint = case when $13 then hint end, explanation_status = $14, updated_at = now() where id = $1`,
       [id, input.exam, input.topicId, input.text, JSON.stringify(input.options), JSON.stringify(math), input.yourAnswer, input.correctAnswer, input.reason, input.note,
         touched && input.options.every((o) => o.text), LOW_CONFIDENCE, same, same ? 'ready' : explain ? 'pending' : 'none']);
-    await c.query('update attempts set correct = (answer = $2) where question_id = $1', [id, input.correctAnswer]);
+    await c.query('update attempts set correct = coalesce(answer = $2, false) where question_id = $1', [id, input.correctAnswer]);
     await replay(c, userId, id);
     return !same && explain;
   });
@@ -255,7 +255,7 @@ export async function addAttempts(userId: string, list: AttemptInput[]) {
     for (const a of list) {
       const r = await c.query(
         `insert into attempts (user_id, question_id, client_id, answer, correct, at)
-         select $1, q.id, $3, $4, q.correct_answer = $4, greatest(least($5::timestamptz, now()), q.confirmed_at)
+         select $1, q.id, $3, $4, coalesce(q.correct_answer = $4, false), greatest(least($5::timestamptz, now()), q.confirmed_at)
          from questions q where q.id = $2 and q.user_id = $1 and q.status = 'active'
          on conflict (user_id, client_id) do nothing`, [userId, a.questionId, a.clientId, a.answer, a.at]);
       if (r.rowCount) ids.add(a.questionId);

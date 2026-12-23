@@ -2,23 +2,25 @@
 
 24 Aralık 2026. Bütün ekranların kodu okundu, önemli akışlar iPhone 17 Pro Max simülatöründe yerel sunucu ve sahte modelle denendi. Uygulama kodu değişmedi. "Denendi" simülatörde görüldü, "Kodda" yalnızca kodda okundu demektir.
 
+**24 Aralık, 01.10: 1–6 ve 8 düzeltildi, simülatörde tek tek denendi.** 7'nin ilk yarısı da yapıldı: özet, cevaplanmayan soru sayısını yazıyor. Kalanlar duruyor. Tablodaki satır numaraları düzeltmeden önceki koda aittir.
+
 ## Önce düzeltilecekler
 
 | # | Ne oluyor | Nerede | Öneri | Nasıl görüldü |
 | --- | --- | --- | --- | --- |
-| 1 | Tekrar çözerken soru boş geçilemiyor. Tek çıkış turu bitiren "Bitir". Tur yeniden açılınca aynı soru yine başa geliyor. | `practice-screen.tsx:90` | "Boş geç": cevap yazılmaz, soru turun sonunda bir kez daha gelir. Yanında "Bilemedim": yanlış sayılır, doğrusu gösterilir. | Denendi |
-| 2 | Yanlış cevapta doğru şık da çözüm de görünmüyor. Yalnızca ipucu, "Tekrar dene" ve "Sonraya bırak" var. Cevap anahtarı yanlış girilmişse öğrenci bunu anlayamıyor. | `practice-screen.tsx:133` | "Doğrusunu gör": doğru şık ve açıklama. Oradan "Düzelt". | Denendi |
-| 3 | Okunan soruda sol üstteki "‹ Yeniden çek" geri düğmesi gibi duruyor, sormadan siliyor. Okunmuş soru aylık haktan düşmüş oluyor ve geri gelmiyor. Kamera hemen yeniden çekiyor. | `review-screen.tsx:60`, `capture-screen.tsx:70`, `apps/api/src/questions.ts:162` | Sol üst "Sonra bak" olur. "Yeniden çek" ayrı düğmeye iner ve aynı sorunun fotoğrafını değiştirir, ikinci hak düşmez. | Denendi |
-| 4 | Doğru şık bilinmiyorsa soru kaydedilemiyor ve ekranda "sonra tamamla" yok. | `lib/options.ts:27` | "Cevabı sonra gireceğim": soru sırada bekler. | Denendi |
-| 5 | Düzeltirken geri basınca değişiklikler sormadan kayboluyor. | `review-screen.tsx:60` | Değişiklik varsa "Kaydetmeden çık?" sorusu. | Denendi |
-| 6 | Boş şıkla kaydedilebiliyor, çözerken boş bir şık çıkıyor. | `lib/options.ts:27` | Boş şık varsa uyar ve kaydettirme. | Denendi |
+| 1 ✓ | Tekrar çözerken soru boş geçilemiyor. Tek çıkış turu bitiren "Bitir". Tur yeniden açılınca aynı soru yine başa geliyor. | `practice-screen.tsx:90` | "Boş geç": cevap yazılmaz, soru turun sonunda bir kez daha gelir. Yanında "Bilemedim": yanlış sayılır, doğrusu gösterilir. | Denendi |
+| 2 ✓ | Yanlış cevapta doğru şık da çözüm de görünmüyor. Yalnızca ipucu, "Tekrar dene" ve "Sonraya bırak" var. Cevap anahtarı yanlış girilmişse öğrenci bunu anlayamıyor. | `practice-screen.tsx:133` | "Doğrusunu gör": doğru şık ve açıklama. Oradan "Düzelt". | Denendi |
+| 3 ✓ | Okunan soruda sol üstteki "‹ Yeniden çek" geri düğmesi gibi duruyor, sormadan siliyor. Okunmuş soru aylık haktan düşmüş oluyor ve geri gelmiyor. Kamera hemen yeniden çekiyor. | `review-screen.tsx:60`, `capture-screen.tsx:70`, `apps/api/src/questions.ts:162` | Sol üst "Sonra bak" olur. "Yeniden çek" ayrı düğmeye iner ve aynı sorunun fotoğrafını değiştirir, ikinci hak düşmez. | Denendi |
+| 4 ✓ | Doğru şık bilinmiyorsa soru kaydedilemiyor ve ekranda "sonra tamamla" yok. | `lib/options.ts:27` | "Cevabı sonra gireceğim": soru sırada bekler. | Denendi |
+| 5 ✓ | Düzeltirken geri basınca değişiklikler sormadan kayboluyor. | `review-screen.tsx:60` | Değişiklik varsa "Kaydetmeden çık?" sorusu. | Denendi |
+| 6 ✓ | Boş şıkla kaydedilebiliyor, çözerken boş bir şık çıkıyor. | `lib/options.ts:27` | Boş şık varsa uyar ve kaydettirme. | Denendi |
 
 ## Sonra
 
 | # | Ne oluyor | Nerede | Öneri | Nasıl görüldü |
 | --- | --- | --- | --- | --- |
 | 7 | Tur yarıda bitince kaç sorunun kaldığı yazmıyor. İlkinde yanlış, ikincide doğru yapılan soru yalnızca telafi edilmiş sayılıyor. | `round-done.tsx:39` | "Bugün 14 soru kaldı" ve "Kaldığın yerden sürdür". | Denendi |
-| 8 | "Sonraya bırak" yanlış sayıldıktan sonra çıkıyor, adı yanıltıyor. | `practice-screen.tsx:146` | "Sıradaki soru". | Denendi |
+| 8 ✓ | "Sonraya bırak" yanlış sayıldıktan sonra çıkıyor, adı yanıltıyor. | `practice-screen.tsx:146` | "Sıradaki soru". | Denendi |
 | 9 | İlerleme yuvarlaklarında yanlış, geçilen ve görülmeyen soru aynı. | `practice-screen.tsx` | Üç ayrı görünüm. | Denendi |
 | 10 | Defterde bir ders seçiliyken düğme bütün derslerin tekrarını karışık açıyor. Tek ders çözülemiyor. | `notebook-screen.tsx:113` | Seçili dersin tekrarları için ikinci düğme. | Denendi |
 | 11 | Konu listesinde hangi sorunun açık, hangisinin telafi edildiği görünmüyor. | `topic-screen.tsx:57` | Satır başına yuvarlak. | Denendi |
@@ -36,6 +38,6 @@
 - Yapay zekâ izni vermeyen hiç soru ekleyemiyor; elle yazma yalnızca okunamayan fotoğraftan sonra açılıyor. (Kodda, `lib/access.ts:20`)
 - Sunucu tek bir cevabı geçersiz bulursa sıradaki 200 cevaba kadar hepsi siliniyor. (Kodda, `data/notebook.ts:62`)
 
-## Yaparken dikkat
+## Yayın sırası
 
 "Bilemedim" için cevap alanı sunucuda boş olabilmeli (`attempts.answer` ve `zAttempt`). Önce sunucu yayınlanır, sonra uygulama; yoksa eski sunucu kaydı reddeder ve son maddedeki toplu silme devreye girer. "Boş geç" yalnızca uygulamada yapılır.

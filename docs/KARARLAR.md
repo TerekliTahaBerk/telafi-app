@@ -69,3 +69,8 @@ Geri alınabilir kararlar, en yenisi altta. Her satır: tarih, karar, neden.
 - Videonun iki sonu vardır: "Çok yakında App Store'da" onaydan önce, "iPhone için App Store'da" onaydan sonra paylaşılır.
 - Yazılar ekranın 1550. pikselinin üstünde biter; altını Instagram ve TikTok kendi yazılarıyla kapatıyor.
 - Videodaki ses ve müzik ElevenLabs'in ücretli planındaki kredilerle üretildi, ek ödeme yapılmadı. Dosyalar depoya konmaz.
+- "Boş geç" cevap yazmaz, soru turun sonunda bir kez daha gelir; ikinci kez geçilirse defterde bekler. "Bilemedim" yanlış sayılır, sunucuda şıksız bir cevap olarak durur ve doğrusu hemen gösterilir. Tek soruluk çözümde yalnızca "Bilemedim" vardır.
+- Yanlışta doğru şık kendiliğinden açılmaz: önce ipucu ve "Tekrar dene", isteyene "Doğrusunu gör". Cevap anahtarı turun içinden düzeltilebilir, verilen cevap yeni anahtara göre yeniden değerlendirilir.
+- "Yeniden çek" aynı sorunun fotoğrafını değiştirir, aylık haktan ikinci kez düşmez. O sırada otomatik çekim kapalı başlar, yoksa kamera aynı kareyi hemen yeniden çekiyor.
+- Deftere eklenmemiş sorunun yarım kalan düzeltmesi telefonda saklanır, uygulama kapansa da durur. Defterdeki sorunun yarım düzeltmesi saklanmaz, çıkarken sorulur.
+- Boş şık yalnızca sonradan silindiyse ya da elle hiç yazılmadıysa engellenir. Şıkkı resim olan soruda okuma o şıkkı bilerek boş bırakır; böyle soru kaydedilir ve çözerken fotoğrafı görünür.

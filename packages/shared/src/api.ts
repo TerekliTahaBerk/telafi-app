@@ -88,7 +88,8 @@ export const zConfirm = z.object({
 });
 export type ConfirmInput = z.infer<typeof zConfirm>;
 
-export const zAttempt = z.object({ questionId: z.uuid(), clientId: z.uuid(), answer: zLetter, at: z.iso.datetime({ offset: true }) });
+/** `answer` null ise öğrenci "Bilemedim" demiştir; yanlış sayılır. */
+export const zAttempt = z.object({ questionId: z.uuid(), clientId: z.uuid(), answer: zLetter.nullable(), at: z.iso.datetime({ offset: true }) });
 export type AttemptInput = z.infer<typeof zAttempt>;
 
 /** `since` verilirse yalnızca değişenler gelir; `ids` defterde duran soruların tam listesidir, olmayan silinmiştir. */

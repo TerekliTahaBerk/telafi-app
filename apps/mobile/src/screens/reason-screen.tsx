@@ -31,7 +31,8 @@ export function ReasonScreen() {
     void run(async () => {
       putQuestions([await api.confirm(id, toConfirm(saved.draft, reason, note))]);
       dropDraft(id);
-      if (saved.wasActive) router.dismissTo({ pathname: '/question/[id]', params: { id } });
+      // Düzeltme nereden açıldıysa oraya dönülür: soru ekranı ya da tekrar turu.
+      if (saved.wasActive) router.dismiss(2);
       else router.replace({ pathname: '/added/[id]', params: { id } });
     }, (code) => {
       if (code !== 'quota_questions') return false;

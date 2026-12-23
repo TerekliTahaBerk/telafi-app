@@ -65,8 +65,8 @@ async function sendAttempts() {
   if (store.get().pending.length) await sendAttempts();
 }
 
-/** Cevap önce telefona yazılır; bağlantı varsa hemen, yoksa bağlanınca gider. */
-export function answer(questionId: string, letter: Letter) {
+/** Cevap önce telefona yazılır; bağlantı varsa hemen, yoksa bağlanınca gider. "Bilemedim" null'dır. */
+export function answer(questionId: string, letter: Letter | null) {
   const a: AttemptInput = { questionId, clientId: randomUUID(), answer: letter, at: new Date().toISOString() };
   local.addAttempt(a);
   show({ pending: [...store.get().pending, a] });

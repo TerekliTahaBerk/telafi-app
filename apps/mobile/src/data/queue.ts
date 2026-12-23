@@ -4,6 +4,7 @@ import { Directory, File, Paths } from 'expo-file-system';
 import { opensUploads, queueStateFor, retryDelay } from '@/lib/access';
 import { api, failCode } from './api';
 import { local, type QueueItem } from './db';
+import { dropDraft } from './drafts';
 import { dropQuestion, findQuestion, putQuestions } from './notebook';
 import { getMe, onSessionChange, onSignOut, refreshMe } from './session';
 import { createStore } from './store';
@@ -41,7 +42,7 @@ export async function addPhoto(uri: string): Promise<string> {
   return clientId;
 }
 
-/** Kadrajı düzeltilen fotoğraf: yüklenmediyse sıradakinin yerine geçer, yüklendiyse sunucudaki soru yeniden okunur. */
+/** Kadrajı düzeltilen ya da yeniden çekilen fotoğraf: yüklenmediyse sıradakinin yerine geçer, yüklendiyse sunucudaki soru yeniden okunur. */
 export async function recrop(clientId: string, uri: string) {
   await uploads.get(clientId)?.catch(() => {});
   const item = store.get().items.find((i) => i.clientId === clientId);
@@ -57,7 +58,9 @@ export async function recrop(clientId: string, uri: string) {
     return;
   }
   const q = findQuestion(clientId);
-  if (q) putQuestions([await api.replacePhoto(q.id, new File(uri))]);
+  if (!q) return;
+  putQuestions([await api.replacePhoto(q.id, new File(uri))]);
+  dropDraft(q.id);
 }
 
 /** Sorudan vazgeçilir. Yüklenmekteyse yükleme beklenir, yoksa sunucuda sahipsiz bir soru kalırdı. */
@@ -68,6 +71,7 @@ export async function drop(clientId: string) {
   if (!q) return;
   await api.deleteQuestion(q.id);
   dropQuestion(q.id);
+  dropDraft(q.id);
 }
 
 const uploads = new Map<string, Promise<unknown>>();

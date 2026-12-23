@@ -14,7 +14,7 @@ import { Head, Lead, Txt } from '@/components/txt';
 import { api } from '@/data/api';
 import type { QueueItem } from '@/data/db';
 import { useDark } from '@/data/appearance';
-import { dropDraft } from '@/data/drafts';
+import { getDraft } from '@/data/drafts';
 import { useOnline } from '@/data/network';
 import { putQuestions, sync, useNotebook } from '@/data/notebook';
 import { cropPhoto, fullPhoto, keepFull } from '@/data/photos';
@@ -35,12 +35,13 @@ const pending = (q: Question | undefined) => q?.status === 'queued' || q?.status
 /** Çekilen fotoğrafın yüklenmesinden onaya kadar olan her hali. `id`, telefonda verilen numara ya da soru numarasıdır. */
 export function CaptureScreen() {
   const router = useRouter();
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, from } = useLocalSearchParams<{ id: string; from?: string }>();
   const item = useQueue().find((i) => i.clientId === id);
   const { questions, loaded, syncing } = useNotebook();
   const question = questions.find((q) => q.clientId === id || q.id === id);
   const clientId = question?.clientId ?? id;
-  const [manual, setManual] = useState(false);
+  // Elle yazılıp yarım bırakılan soru yazıldığı yerden açılır.
+  const [manual, setManual] = useState(() => question?.status === 'failed' && !!getDraft(question.id));
   const [cropping, setCropping] = useState(false);
   /** Okunuşu izlenen soru bitince kendiliğinden onaya geçmez; sonucu görüp düğmeye basar. */
   const [watching, setWatching] = useState(false);
@@ -48,7 +49,8 @@ export function CaptureScreen() {
   const navigation = useNavigation();
   const dark = useDark();
   // Kadraj koyu zeminde açılır; köşesi sürüklenirken ekran geri kaymasın.
-  useEffect(() => navigation.setOptions({ statusBarStyle: cropping || dark ? 'light' : 'dark', gestureEnabled: !cropping }), [navigation, cropping, dark]);
+  useEffect(() => navigation.setOptions({ statusBarStyle: cropping || dark ? 'light' : 'dark' }), [navigation, cropping, dark]);
+  useEffect(() => navigation.setOptions({ gestureEnabled: !cropping }), [navigation, cropping]);
   const running = !!item || pending(question);
   if (running && !watching) setWatching(true);
 
@@ -67,7 +69,8 @@ export function CaptureScreen() {
 
   const camera = () => router.dismissTo('/camera');
   const home = () => router.dismissTo('/');
-  const retake = () => { router.dismissTo({ pathname: '/camera', params: { again: clientId } }); dropLater(clientId); };
+  const later = () => (from === 'queue' ? router.back() : home());
+  const retake = () => router.push({ pathname: '/camera', params: { again: clientId } });
   const full = fullPhoto(clientId);
   const fix = full && { label: t('crop.fix'), onPress: () => setCropping(true) };
 
@@ -79,7 +82,6 @@ export function CaptureScreen() {
           const cut = await cropPhoto(full.uri, view, rect, 'contain');
           await recrop(clientId, cut.uri);
           keepFull(clientId, cut.full);
-          if (question) dropDraft(question.id);
           setManual(false);
           setCropping(false);
         })}
@@ -92,7 +94,13 @@ export function CaptureScreen() {
   }
   if (watching && (item || (question && question.status !== 'failed')))
     return <Reading key={clientId} item={item} question={question} fix={fix} onNext={camera} onHome={home} onCheck={() => setWatching(false)} />;
-  if (question) return <ReviewScreen key={question.id} question={question} onRetake={retake} />;
+  if (question)
+    return (
+      <ReviewScreen
+        key={question.id} question={question} onLater={later} onBack={() => setManual(false)} onRetake={retake}
+        onDiscard={() => { later(); dropLater(clientId); }}
+      />
+    );
   if (!loaded || syncing) return <Screen><StateView title={t('loading')} tone="later" main={{ label: t('to.notebook'), onPress: home }} /></Screen>;
   return <Screen><StateView title={t('read.gone.title')} body={t('read.gone.body')} tone="later" main={{ label: t('to.notebook'), onPress: home }} /></Screen>;
 }

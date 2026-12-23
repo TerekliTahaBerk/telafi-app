@@ -20,7 +20,7 @@ const MAX_DOTS = 6;
 
 export function RoundDone({ round, answers, onAgain }: { round: Question[]; answers: Answers; onAgain: (ids: string[]) => void }) {
   const router = useRouter();
-  const { answered, solved, missed } = roundResult(round, answers);
+  const { answered, solved, missed, left } = roundResult(round, answers);
   const ids = new Set(round.filter((q) => answers.has(q.id)).map((q) => q.id));
   const next = nextReviews(useNotebook().questions.filter((q) => ids.has(q.id)), deviceDay()).slice(0, 4);
   const circles = [...solved.map(() => true), ...missed.map(() => false)];
@@ -37,6 +37,7 @@ export function RoundDone({ round, answers, onAgain }: { round: Question[]; answ
       </View>
       <Head size={38} style={styles.title}>{solved.length ? t('solve.done.title', { n: answered, part: phrases.partObject(solved.length) }) : t('solve.done.none')}</Head>
       <Lead style={styles.body}>{!missed.length ? t('solve.done.all') : solved.length ? t('solve.done.some', { n: missed.length }) : t('solve.done.body')}</Lead>
+      {left > 0 && <Txt color={C.soft} style={styles.body}>{t('solve.done.left', { n: left })}</Txt>}
       {next.length > 0 && (
         <>
           <Title>{t('solve.done.next')}</Title>

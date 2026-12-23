@@ -5,7 +5,7 @@ import type { QueueItem } from './db';
 
 const fake = vi.hoisted(() => ({
   me: null as unknown, listeners: [] as (() => void)[], refusal: null as string | null,
-  refreshMe: vi.fn(async () => {}), upload: vi.fn(), replacePhoto: vi.fn(), deleteQuestion: vi.fn(async () => {}), rows: [] as unknown[], questions: [] as unknown[], moved: [] as string[],
+  refreshMe: vi.fn(async () => {}), upload: vi.fn(), replacePhoto: vi.fn(), deleteQuestion: vi.fn(async () => {}), dropDraft: vi.fn(), rows: [] as unknown[], questions: [] as unknown[], moved: [] as string[],
 }));
 vi.mock('expo-crypto', () => ({ randomUUID: () => 'yeni' }));
 vi.mock('expo-file-system', () => ({
@@ -14,6 +14,7 @@ vi.mock('expo-file-system', () => ({
   File: class { exists = true; uri: string; constructor(...parts: unknown[]) { this.uri = String(parts.at(-1)); } async move() { fake.moved.push(this.uri); } delete() {} },
 }));
 vi.mock('./db', () => ({ local: { queue: () => fake.rows, saveQueueItem() {}, removeQueueItem() {} } }));
+vi.mock('./drafts', () => ({ dropDraft: fake.dropDraft }));
 vi.mock('./notebook', () => ({ putQuestions: (q: unknown[]) => fake.questions.push(...q), dropQuestion: (id: string) => { fake.questions = fake.questions.filter((q) => (q as { id: string }).id !== id); }, findQuestion: (id: string) => fake.questions.find((q) => (q as { clientId: string }).clientId === id) }));
 vi.mock('./session', () => ({
   getMe: () => fake.me, onSignOut() {}, refreshMe: fake.refreshMe, onSessionChange: (fn: () => void) => void fake.listeners.push(fn),
@@ -39,6 +40,7 @@ beforeEach(() => {
   fake.questions.length = 0;
   fake.moved.length = 0;
   fake.deleteQuestion.mockClear();
+  fake.dropDraft.mockClear();
 });
 
 it('sunucu izin yok derse hesap bilgisi yenilenir: ekranlar eski onayı göstermesin', async () => {
@@ -100,4 +102,29 @@ it('yüklenmemiş sorudan vazgeçince hiç yüklenmez', async () => {
   await drop('foto');
   await runQueue();
   expect([fake.upload.mock.calls.length, fake.deleteQuestion.mock.calls.length]).toEqual([0, 0]);
+});
+
+const read = { id: 'soru', clientId: 'foto', status: 'review' };
+it('yeniden çekilen fotoğraf aynı sorunun yerine geçer: soru silinmez, eski metinden kalan düzeltme unutulur', async () => {
+  const { recrop, removeFromQueue } = await start(student('approved'), photo('waiting', null));
+  removeFromQueue('foto');
+  fake.questions.push(read);
+  await recrop('foto', 'yeni.jpg');
+  expect(fake.replacePhoto.mock.calls.map((c) => c[0])).toEqual(['soru']);
+  expect([fake.deleteQuestion.mock.calls.length, fake.dropDraft.mock.calls]).toEqual([0, [['soru']]]);
+});
+it('yeni fotoğraf gönderilemezse soru ve düzeltmesi olduğu gibi kalır', async () => {
+  const { recrop, removeFromQueue } = await start(student('approved'), photo('waiting', null));
+  removeFromQueue('foto');
+  fake.questions.push(read);
+  fake.replacePhoto.mockRejectedValue(new Error('offline'));
+  await expect(recrop('foto', 'yeni.jpg')).rejects.toThrow('offline');
+  expect([fake.questions, fake.dropDraft.mock.calls]).toEqual([[read], []]);
+});
+it('silinen sorunun düzeltmesi de silinir', async () => {
+  const { drop, removeFromQueue } = await start(student('approved'), photo('waiting', null));
+  removeFromQueue('foto');
+  fake.questions.push(read);
+  await drop('foto');
+  expect(fake.dropDraft.mock.calls).toEqual([['soru']]);
 });

@@ -361,6 +361,17 @@ describe('onay ve tekrar', () => {
     r = (await call('PUT', `/v1/questions/${q.id}`, { token: u.token, json: { ...goodConfirm, correctAnswer: 'B' } })).json;
     expect(r.filled).toBe(true);
   });
+  it('bilemedim cevabı yanlış sayılır, doğru şık değişince de yanlış kalır', async () => {
+    const u = await ready('bilemedim@telafi.test');
+    const q = await addQuestion(u.token);
+    await pool.query("update questions set confirmed_at = now() - interval '10 days', stage = 2, filled = true where id = $1", [q.id]);
+    const sent = await call('POST', '/v1/attempts', { token: u.token, json: { attempts: [{ questionId: q.id, clientId: crypto.randomUUID(), answer: null, at: new Date().toISOString() }] } });
+    expect(sent.status).toBe(200);
+    expect(sent.json.questions[0]).toMatchObject({ filled: false, stage: 0 });
+    const r = (await call('PUT', `/v1/questions/${q.id}`, { token: u.token, json: { ...goodConfirm, correctAnswer: 'B' } })).json;
+    expect(r).toMatchObject({ correctAnswer: 'B', filled: false, stage: 0 });
+    expect((await pool.query('select answer, correct from attempts where question_id = $1', [q.id])).rows).toEqual([{ answer: null, correct: false }]);
+  });
   it('eşitleme yalnızca değişeni ve kalan kimlikleri verir', async () => {
     const u = await ready('esitle@telafi.test');
     const a = await addQuestion(u.token);
