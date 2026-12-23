@@ -2,7 +2,7 @@
 
 Bağlam sıfırlanırsa önce `docs/GOREV.md` (yalnızca bu Mac'te), sonra bu dosya, sonra `docs/KARARLAR.md` okunur.
 
-Son güncelleme: 2026-12-24, 00:35
+Son güncelleme: 2026-12-24, 00:55
 
 | Aşama | Durum |
 | --- | --- |
@@ -17,6 +17,7 @@ Son güncelleme: 2026-12-24, 00:35
 | 8. Hukuki sayfalar, mağaza | Uygulama, sayfalar ve mağaza yalnızca Türkçe. App Store Connect'teki öteki beş dil 22 Aralık'ta kaldırıldı; Türkçe metin, inceleme notu, 7'şer ekran görüntüsü ve aboneliklerin inceleme görüntüsü yeni ekranlara göre yenilendi. Gizlilik etiketi yayınlandı; yaş sınıfı (4+), içerik hakları ve destek adresi girildi. İnceleme iletişim bilgisi, güncel not ve inceleme hesabının adresi girildi, geri okunup doğrulandı. Giriş şifresi de girildi, sunucudaki kodla aynı. |
 | 9. Derleme ve yükleme | `8b6dff5` imzalandı, yüklendi (202612221440), 1.0.0 sürümüne ve TestFlight'taki "İç test" grubuna bağlandı (yalnızca hesap sahibi). İlk abonelik Apple'ın kuralı gereği web sitesinden, abonelik grubu ve sürümle aynı gönderimde yollanır; API ile yollanamaz. Kullanıcının isteğiyle 22 Aralık 19.44'te dört öğe birlikte gönderildi, durum "Waiting for Review". Kullanıcının isteğiyle onaydan sonra kendiliğinden yayına çıkar. |
 | 10. Tanıtım videosu | Bitti, paylaşılmadı. İki dosya `video/out` içinde (yalnızca bu Mac'te); nasıl yeniden çizileceği `video/README.md` içinde. |
+| 11. Uygulama taraması | Liste çıktı (`docs/TARAMA.md`), düzeltmeler başlamadı. İlk sırada boş geçememek var. |
 
 ## Testler
 `bash scripts/check.sh`: tip denetimi, ortak kod 9, API 95, mobil 118 test, anahtar taraması. CI her push'ta aynısını çalıştırır.
