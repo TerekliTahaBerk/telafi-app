@@ -65,3 +65,7 @@ Geri alınabilir kararlar, en yenisi altta. Her satır: tarih, karar, neden.
 - Konu listesi modelin önbelleğinde bir saat kalır. Bir sınavda son 16 saatte soru geldiyse sunucu listeyi 50 dakikada bir tek tokenlik istekle tazeler; istekte kullanıcı verisi yoktur, bedeli `ai_calls` tablosuna `warm` diye yazılır. Listeyi yeniden yazmak 20 tazeleme kadar tutuyor.
 - Konu listesi kısaltılmadı: numara ya da yalnızca ad yazmak konu doğruluğunu düşürdü, kazancı soru başına 0,3 kuruştu.
 - Fotoğrafta birden çok soru tam görünüyorsa boylarına bakılmadan uyarı verilir, model birini seçmez. Komşu sorular kenarda kesikse tam olan okunur.
+- Tanıtım videosu 34,5 saniye, dikey ve seslidir; `video/` içinde Remotion ile çizilir. Ekranlar uygulamanın gerçek kaydıdır, sorular bizim yazdıklarımızdır; fiyat, kullanıcı sayısı ve başarı vaadi yoktur.
+- Videonun iki sonu vardır: "Çok yakında App Store'da" onaydan önce, "iPhone için App Store'da" onaydan sonra paylaşılır.
+- Yazılar ekranın 1550. pikselinin üstünde biter; altını Instagram ve TikTok kendi yazılarıyla kapatıyor.
+- Videodaki ses ve müzik ElevenLabs'in ücretli planındaki kredilerle üretildi, ek ödeme yapılmadı. Dosyalar depoya konmaz.
