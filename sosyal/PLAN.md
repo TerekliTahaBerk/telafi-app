@@ -68,8 +68,8 @@ Sık gelecek sorulara cevap:
 2. **Hesapların kimliğini tamamla.** TikTok ve Facebook'ta eski hesaplar 24 Aralık'ta boşaltılıp Telafi'ye çevrildi, Instagram'da yeni hesap açıldı. Kullanıcı adı Instagram'da `telafi.app`, TikTok ve Facebook'ta `telafidefteri`. Her yerde ad "Telafi, yanlış defteri" (aramada çıksın diye), kategori Eğitim, biyografi "Yanlış defterin cebinde. YKS, LGS, ALES ve KPSS için. iPhone'da."
    - TikTok: kullanıcı adı, logo ve biyografi tamam. Ad 25 Aralık'tan sonra değişebiliyor; kullanıcı adı 23 Ocak 2027'den sonra `telafi.app` yapılabilir.
    - Facebook: tamam (`facebook.com/telafidefteri`). `telafi.app` orada alınamıyor.
-   - Instagram: yeni hesap açıldı (`instagram.com/telafi.app`); ad, logo, biyografi, işletme profili ve Eğitim kategorisi tamam. Bağlantı yalnızca telefondaki uygulamadan ekleniyor, eksik. Facebook sayfasında bu ad yazıyor, iki hesap birbirine bağlı değil. Eski hesap (`onlinedershanem.tr`) boş duruyor, üzerinde Telafi'nin logosu ve biyografisi var; biyografisi yeni hesaba yönlendirecek.
-3. **Instagram'da bağlantıya App Store adresini koy.** Hesap işletme profili, izlenme verisi "Pano" içinde.
+   - Instagram: tamam (`instagram.com/telafi.app`, yeni hesap). Facebook sayfasında bu ad yazıyor, iki hesap birbirine bağlı değil; reklam verilecekse bağlanır. Eski hesap (`onlinedershanem.tr`) artık açılmıyor, kullanılmayacak.
+3. **Instagram bağlantısı hazır.** App Store adresi profilde. Hesap işletme profili, izlenme verisi "Pano" içinde.
 4. **TikTok'ta İşletme hesabı** seç. Müzik kitaplığı ticari kullanıma açık olanla sınırlanır, bizim videolar kendi sesiyle geldiği için bu bir şey kaybettirmez. Profil bağlantısı için TikTok'un kendi sayfaları farklı koşul yazıyor (doğrulanmış işletme ya da 1.000 takipçi); açılmazsa "App Store'da: telafi yanlış defteri" yazısı yeter.
 5. **Kampanya bağlantısı al.** App Store Connect, App Analytics içinden biri `instagram`, biri `tiktok` adıyla. İndirmenin nereden geldiği ancak böyle görünür.
 6. **Profil boş durmasın.** İlk videodan önce `appstore`, `soru-1` serisi ve `neden-1` serisini yükle. Profil resmi ve öne çıkanlar `gonderi/` içinde.
