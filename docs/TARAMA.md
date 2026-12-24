@@ -37,6 +37,8 @@
 - Soru arama yok. (Kodda)
 - Yapay zekâ izni vermeyen hiç soru ekleyemiyor; elle yazma yalnızca okunamayan fotoğraftan sonra açılıyor. (Kodda, `lib/access.ts:20`)
 - Sunucu tek bir cevabı geçersiz bulursa sıradaki 200 cevaba kadar hepsi siliniyor. (Kodda, `data/notebook.ts:62`)
+- VoiceOver, otomatik çekim kapalıyken de düğmeyi "Otomatik çekim açık" diye okuyor. (Denendi, `camera-screen.tsx:153`)
+- Okunan soru silinince ana ekranda bir an "1 soru senden bir şey bekliyor" görünüp kayboluyor. (Denendi)
 
 ## Yayın sırası
 

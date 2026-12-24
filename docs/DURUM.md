@@ -2,7 +2,7 @@
 
 Bağlam sıfırlanırsa önce `docs/GOREV.md` (yalnızca bu Mac'te), sonra bu dosya, sonra `docs/KARARLAR.md` okunur.
 
-Son güncelleme: 2026-12-24, 09:50
+Son güncelleme: 2026-12-24, 10:20
 
 | Aşama | Durum |
 | --- | --- |
@@ -15,7 +15,7 @@ Son güncelleme: 2026-12-24, 09:50
 | 6. PDF ve mail | PDF yerelde basıldı; uygulama karanlık temadayken istenen kitapçık da açık renkte çıktı. CI aynı imajın içindeki Chromium ile her push'ta basıyor. Canlı sunucuda inceleme hesabıyla 9 soruluk kitapçık basıldı, indirildi, maili gitti. Telefondan da bir kitapçık istendi, maili teslim edildi. |
 | 7. Abonelik | StoreKit ve sunucu doğrulaması yazıldı, imza denetimi testli. Satın alma düğmesi Apple giriş penceresini açıyor, iptalden sonra eski hâline dönüyor. Apple'ın deneme bildirimi canlı sunucuya ulaştı. TestFlight'taki derlemeden aylık Plus alındı: Apple'ın `SUBSCRIBED / INITIAL_BUY` bildirimi geldi, abonelik kaydı oluştu. Yıllık alım, yenilenme, iptal ve iade gerçek bildirimle görülmedi. Yayından sonra Apple'ın gerçek ortamı anahtarımızı tanıyor (24 Aralık, önceden 401); gerçek parayla satın alma denenmedi. |
 | 8. Hukuki sayfalar, mağaza | Uygulama, sayfalar ve mağaza yalnızca Türkçe. App Store Connect'teki öteki beş dil 22 Aralık'ta kaldırıldı; Türkçe metin, inceleme notu, 7'şer ekran görüntüsü ve aboneliklerin inceleme görüntüsü yeni ekranlara göre yenilendi. Gizlilik etiketi yayınlandı; yaş sınıfı (4+), içerik hakları ve destek adresi girildi. İnceleme iletişim bilgisi, güncel not ve inceleme hesabının adresi girildi, geri okunup doğrulandı. Giriş şifresi de girildi, sunucudaki kodla aynı. |
-| 9. Derleme ve yükleme | `8b6dff5` imzalandı, yüklendi (202612221440), 1.0.0 sürümüne ve TestFlight'taki "İç test" grubuna bağlandı (yalnızca hesap sahibi). İlk abonelik Apple'ın kuralı gereği web sitesinden, abonelik grubu ve sürümle aynı gönderimde yollanır; API ile yollanamaz. Kullanıcının isteğiyle 22 Aralık 19.44'te dört öğe birlikte gönderildi, onaylandı ve 24 Aralık 02.00'de Türkiye mağazasında kendiliğinden yayına çıktı. İki abonelik de onaylı. `5f9f967` 1.0.1 olarak yüklendi (202612240635), yalnızca TestFlight'a; incelemeye gönderilmedi. |
+| 9. Derleme ve yükleme | `8b6dff5` imzalandı, yüklendi (202612221440), 1.0.0 sürümüne ve TestFlight'taki "İç test" grubuna bağlandı (yalnızca hesap sahibi). İlk abonelik Apple'ın kuralı gereği web sitesinden, abonelik grubu ve sürümle aynı gönderimde yollanır; API ile yollanamaz. Kullanıcının isteğiyle 22 Aralık 19.44'te dört öğe birlikte gönderildi, onaylandı ve 24 Aralık 02.00'de Türkiye mağazasında kendiliğinden yayına çıktı. İki abonelik de onaylı. `5f9f967` 1.0.1 olarak yüklendi (202612240635), TestFlight'ta. Kullanıcının isteğiyle 24 Aralık 10.14'te App Review'a gönderildi, durum "Waiting for Review"; onaydan sonra kendiliğinden yayına çıkar. |
 | 10. Tanıtım videosu | Bitti, paylaşılmadı. İki dosya `video/out` içinde (yalnızca bu Mac'te); nasıl yeniden çizileceği `video/README.md` içinde. |
 | 11. Uygulama taraması | İlk altı bulgu ve 8. bulgu düzeltildi, simülatörde denendi (`docs/TARAMA.md`). Sunucu tarafı canlıda, uygulama tarafı 1.0.1'de (TestFlight). Mağazadaki 1.0.0'da yok, gerçek telefonda denenmedi. 7–15 duruyor. |
 

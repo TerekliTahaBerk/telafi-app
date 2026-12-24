@@ -2,7 +2,7 @@
 
 **Telafi yayında.** Apple 1.0.0'ı ve iki aboneliği onayladı, uygulama 24 Aralık 02.00'den beri Türkiye App Store'unda: https://apps.apple.com/tr/app/id6850419592
 
-Taramadan çıkan düzeltmeler (boş geçme, doğrusunu görme, yeniden çekme, yarım kalan soru) 1.0.1'de. Mağazadaki sürümde henüz yoklar.
+Taramadan çıkan düzeltmeler (boş geçme, doğrusunu görme, yeniden çekme, yarım kalan soru) 1.0.1'de. 24 Aralık 10.14'te App Review'a gönderildi; onaylanınca güncelleme **kendiliğinden yayına çıkar**. O zamana kadar mağazada 1.0.0 var.
 
 ## Nerede denendi
 | | Ne |
@@ -20,7 +20,7 @@ Taramadan çıkan düzeltmeler (boş geçme, doğrusunu görme, yeniden çekme, 
 ## Senin yapacakların
 1. **İlk gerçek satın almayı dene.** Gerçek parayla Plus hiç alınmadı. Apple gerçek ortamı yayınla birlikte açtı, anahtarımızı tanıyor.
 2. Claude anahtarını ve sunucunun ürettiği sırları yenile (aşağıda).
-3. TestFlight'ta 1.0.1'i dene. Beğenirsen "mağazaya gönder" de, incelemeye ben gönderirim.
+3. TestFlight'ta 1.0.1'i dene. Bir sorun görürsen onaydan önce söyle, gönderimi geri çekerim. Ret gelirse nedenini bana ilet.
 
 ## Bilmen gerekenler
 - **Yalnızca Türkçe.** Görevdeki "5 dil" ve "Arapça" satırlarını, sonradan "sadece Türkçe olsun" dediğin için uygulamadım. App Store Connect'teki öteki beş dili kaldırdım.
