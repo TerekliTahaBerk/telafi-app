@@ -136,8 +136,8 @@ export const posts = (img) => [
     head('Bugünün\ndenemesi', 84, 264, 168, '#fff', ring('#fff')) +
     box(60, 660, 960, 744, `background:#fff;box-shadow:${SHADOW}`, ['Türkçe', 'Sosyal', 'Matematik', 'Fen'].map((t, r) => head(t, 50, 38 + r * 174, 50, R.navy, '', 'h2') + Array.from({ length: 10 }, (_, i) => box(50 + i * 87, 104 + r * 174, 74, 74, `border-radius:50%;border:5px solid ${R.navy}`)).join('')).join('')) +
     text('Yanlışın kadar yuvarlak boya, bizi etiketle.', 84, 1440, 900, 46, '#fff') + sign(1666, '#fff', R.yellow) },
-  { id: 'hikaye-soru', w: W, h: S, bg: R.navy, title: 'Hikâye, 30 saniye', html:
-    head('30 saniyen var', 84, 264, 116, '#fff', ring(R.yellow)) + strip(446, 270, -2, soru('3, 5, 9, 17, ?', 56, 40, 1000, 150, R.navy, 'line-height:1.2;white-space:nowrap')) +
+  { id: 'hikaye-soru', w: W, h: S, bg: R.navy, title: 'Hikâye, 5 saniye', html:
+    head('5 saniyen var', 84, 264, 116, '#fff', ring(R.yellow)) + strip(446, 270, -2, soru('3, 5, 9, 17, ?', 56, 40, 1000, 150, R.navy, 'line-height:1.2;white-space:nowrap')) +
     [29, 31, 33, 34, 36].map((n, i) => bubble('ABCDE'[i], 84, 790 + i * 136, 116, empty('#fff', 116)) + soru(String(n), 250, 784 + i * 136, 300, 100, '#fff', 'line-height:1.25')).join('') + text('Cevabı yarın burada.', 84, 1476, 900, 46, '#fff') + sign(1700, '#fff', R.yellow) },
   { id: 'reels-kapak', w: W, h: S, bg: R.red, title: 'Reels kapağı', html:
     head('Eksi, parantezin\niçine de girer', 84, 500, 118, '#fff', ring('#fff')) + strip(850, 300, -2, soru('−(x − 3) = −x − 3', 50, 82, 1100, 122, R.navy, 'line-height:1.2;white-space:nowrap') + loop(792, 104, 108, 108, 12) + pen(814, 16, 66, 66, 'M33 3 C35 24 33 44 31 63 M3 34 C24 32 44 32 63 31', 12), 0) + sign(1684, '#fff', R.yellow) },

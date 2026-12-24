@@ -14,9 +14,10 @@ Dikey (1080×1920), 60 kare/sn, 34,5 saniye. Remotion ile çizilir; ekranlar uyg
 
 `src/reels/` altında, 1080×1920, 30 kare/sn. Her gün `sosyal/takvim.json` içinde bir satır; `kalip` hangi sahnenin çizeceğini söyler: `sure`, `hata`, `sozcuk`, `hangisi`, `defter`. Yeni hafta için kod yazılmaz, veri eklenir.
 
-- `./reels.sh h1` bir haftayı, `./reels.sh h2-pzt` tek videoyu `out/reels/` içine çizer. Ses 7 dB yükseltilir, tepe -1,5 dB'de tutulur.
+- `./reels.sh h1` bir haftayı, `./reels.sh h2-pzt` tek videoyu `out/reels/` içine çizer. Ses 3 dB yükseltilir, tepe -1,5 dB'de tutulur.
 - `Son.tsx` ortak kapanış: "Yanlış mı yaptın?", ardından "Telafi et."
+- `python3 seslendir.py` seslendirmeyi böler (`public/ses/soz/`) ve süreleri `src/reels/soz.json` içine yazar; sahne zamanları oradan hesaplanır. Kayıtlar ElevenLabs'ten (`eleven_v4`, Gülsu Çağıran), `kaynak/soz/` içinde. Metin: `python3 seslendir.py metin`.
 - `python3 efekt.py` kısa sesleri üretir (`public/ses/efekt/`). Kalem sesi ElevenLabs kaydından kesilir (`kaynak/efekt/`), ötekiler kodla üretilir.
-- Kare bakmak için: `KOMP=h1-pzt KARE=30 ./kareler.sh 0.5 16 31`.
+- Kare bakmak için: `KOMP=h1-pzt KARE=30 ./kareler.sh 0.5 6 10 16`. Bitmiş videoları `python3 ../sosyal/olc.py` denetler.
 
 Kayıtlar, ses dosyaları ve çıktılar depoda değildir; bu Mac'te `video/kaynak`, `video/public` ve `video/out` içinde durur.

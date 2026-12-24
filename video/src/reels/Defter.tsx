@@ -2,9 +2,9 @@ import React from 'react'
 import { AbsoluteFill } from 'remotion'
 import { Dokunus, Klip, Telefon, type Kamera } from '../Telefon'
 import { ARA, CIK, deger, useSaniye } from '../zaman'
-import { SON, Son } from './Son'
+import { Son, sonBoyu } from './Son'
 import { ICGORU, IcgoruReel, KITAPCIK, KitapcikReel, TEKRAR, TekrarReel } from './DefterDiger'
-import { Anlatici, Ses } from './parca'
+import { Anlatici, Ses, Soz } from './parca'
 import { ZEMIN, type DefterVeri } from './veri'
 
 const CEKTI = 2.63
@@ -14,7 +14,7 @@ const DOL = 9.75
 const BIT = 13.2
 const DIGER = { kitapcik: [KITAPCIK, KitapcikReel], tekrar: [TEKRAR, TekrarReel], icgoru: [ICGORU, IcgoruReel] } as const
 const diger = (v: DefterVeri) => DIGER[v.ekran as keyof typeof DIGER]
-export const defterBoyu = (v: DefterVeri) => (diger(v)?.[0] ?? BIT) + SON
+export const defterBoyu = (v: DefterVeri) => (diger(v)?.[0] ?? BIT) + sonBoyu('siradaki')
 const DOLUS = [10.05, 10.6, 11.15, 11.7, 12.25]
 
 const kamera = (t: number): Kamera => {
@@ -58,7 +58,8 @@ const Cek: React.FC<{ v: DefterVeri }> = ({ v }) => {
           { an: DOL, yazi: 'Çözdükçe\nyuvarlak dolsun', nokta: 'dolu', noktaRenk: r.nokta },
         ]}
       />
-      <Son an={BIT} zemin={r.kapanis} soru={'Sıradaki\nyanlışını'} alt={'Çek, kaydet, unutma.\nGerisini defter hatırlar.'} />
+      <Son an={BIT} ad="siradaki" zemin={r.kapanis} soru={'Sıradaki\nyanlışını'} />
+      {[0.1, OKU + 0.1, SOR + 0.1, DOL + 0.1].map((an, i) => <Soz key={i} ad={`${v.id}-s${i}`} an={an} />)}
 
       <Ses ad="yatak" an={0} sure={BIT} dongu />
       <Ses ad="tik" an={0.75} ses={1.4} sure={0.2} />

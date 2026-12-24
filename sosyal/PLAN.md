@@ -10,25 +10,31 @@ Her gün bir dikey video. Aynı dosya Instagram Reels'e ve TikTok'a yüklenir.
 
 | Gün | Video | Kanca | İzleyen ne yazar |
 | --- | --- | --- | --- |
-| Pazartesi | 30 saniyelik problem | "Cevap 72 değil, 30 saniyen var" | Şıkkını |
-| Salı | Hatalı çözüm | "Bu çözümde bir hata var" | Satırın harfini |
+| Pazartesi | 5 saniyelik soru | "Cevap 100 değil, 5 saniyen var" | Şıkkını |
+| Salı | Hatalı çözüm | "Bu çözümde bir hata var, 5 saniyede bul" | Satırın harfini |
 | Çarşamba | Beş sözcük, iki yazım | "Herkes mi, herkez mi" | Doğru sayısını |
-| Perşembe | 15-20 saniyelik soru | "Cevap 100 değil, 15 saniyen var" | Şıkkını |
+| Perşembe | 5 saniyelik soru | "Cevap 10 değil, 5 saniyen var" | Şıkkını |
 | Cuma | Uygulamadan bir özellik | "Yanlış soruyu çözüp geçme" | Sorusunu |
-| Cumartesi | 10 saniyelik işlem | "Cevap 10 değil, 10 saniyen var" | İlk cevabını |
+| Cumartesi | 5 saniyelik soru | "Cevap 0 değil, 5 saniyen var" | İlk cevabını |
 | Pazar | Deneme akşamı, A'dan E'ye | "Denemeden çıkınca ilk ne diyorsun" | Harfini, bir de arkadaşını |
 
 Haftada altı gün soru ve deneme hâli, bir gün uygulama. Uygulama öteki altı günde yalnızca kapanışta görünür.
 
-Çarşamba Instagram'a bir de kaydırmalı gider (TikTok'ta fotoğraf gönderisi), hepsi `gonderi/` içinde hazır: 1. hafta `neden-1`…`5`, 2. hafta `soru-lgs`…`3`, 3. hafta `takvim`, 4. hafta `soru-1`…`4`. Sonuncusu ilk günün sorusu: "Bunu üç hafta önce sormuştuk. Şimdi yapabiliyor musun?"
+Çarşamba Instagram'a bir de kaydırmalı gider (TikTok'ta fotoğraf gönderisi), hepsi `gonderi/` içinde hazır: 1. hafta `neden-1`…`5`, 2. hafta `soru-lgs`…`3`, 3. hafta `takvim`, 4. hafta `soru-1`…`4`. Sonuncusu profilin açılış sorusu: "Bunu açılışta sormuştuk. Şimdi yapabiliyor musun?"
 
 ## Bir video nasıl işler
 
-1. **İlk kare:** soru ve şıklar baştan ekranda. Kanca bir merak bırakır: tanıdık bir cevap söylenir ve çizilir. "Cevap 72 değil" doğru bir cümledir: 72, kalanın değil bütünün yarısını alanın vardığı sayı. Cevabı söylemez, kimsenin ne işaretlediğine dair söz de vermez.
-2. **Süre:** yuvarlaklar her saniye boşalır. Yarıda ipucu gelir, son beş saniyede "şıkkını yaz".
-3. **Tuzak:** "72 mi dedin?" Şık kırmızı kalemle çizilir, neden oraya düşüldüğü tek cümleyle yazılır.
-4. **Çözüm:** en çok üç satır, doğru şık sarıya döner.
-5. **Kapanış, 4,6 saniye:** "Yanlış mı yaptın?" Son yuvarlak çizilir, beş yuvarlak toplanıp logo olur, kırmızı sarıya döner: **"Telafi et."** Altında "Soruyu çek, kaydet. Yarın yeniden sorsun." ve "App Store'da: Telafi".
+Bir soru videosu 18-23 saniye. Ses ve yazı birlikte yürür, sahne değişimleri seslendirmeye göre ayarlı.
+
+1. **İlk kare:** soru, şıklar ve beş dolu yuvarlak baştan ekranda. Ses hemen girer: "Cevap 100 değil. 5 saniyen var!" Doğru ama eksik bir cümle: akla ilk gelen sayıyı eler, cevabı söylemez, kimsenin ne işaretlediğine dair söz de vermez.
+2. **Beş saniye:** beş yuvarlak, şıklarla aynı hizada. Her saniye biri boşalır, tik sesi gelir. Başlık "Şıkkını yoruma yaz" olur. İpucu yok, seslendirme de susar.
+3. **Tuzak:** "100 mü dedin?" Şık kırmızı kalemle çizilir, neden oraya düşüldüğü tek cümleyle söylenir.
+4. **Çözüm:** "Cevap 96!" Doğru şık sarıya döner, en çok üç satır sesle birlikte gelir.
+5. **Kapanış, yaklaşık 5,5 saniye:** "Yanlış mı yaptın?" Son yuvarlak çizilir, beş yuvarlak toplanıp logo olur, kırmızı sarıya döner: **"Telafi et."** Ardından "Soruyu çek, yarın yeniden sorsun." ve "App Store'da: Telafi".
+
+Beş sayısı her yerde aynı: beş saniye, beş şık, beş tekrar, logodaki beş nokta. Süreyi değiştirmiyoruz, dizi "5 saniyen var" diye tanınsın.
+
+Soru beş saniyede *cevaplanır*, çözülmesi gerekmez. O yüzden hepsi kısa ve akla hemen yanlış bir sayı getiren sorular. Yetişemeyen videoyu durdurur ya da baştan izler, ikisi de işimize yarar.
 
 Kapanışın sorusu güne göre değişir, cevabı hep aynıdır:
 
@@ -37,14 +43,14 @@ Kapanışın sorusu güne göre değişir, cevabı hep aynıdır:
 | Süreli soru | Yanlış mı yaptın? | Telafi et. |
 | Hatalı çözüm | Sen de mi kaçırdın? | Telafi et. |
 | Sözcük | Takıldığın oldu mu? | Telafi et. |
-| Deneme akşamı | Bakmadıysan / Netin düştüyse | Telafi et. |
+| Deneme akşamı | Bakmadıysan / Şıkkın E değilse / Netin düştüyse / Tatil bitmeden | Telafi et. |
 | Uygulama | Sıradaki yanlışını | Telafi et. |
 
-Videolar sessiz izlense de anlaşılır. Tik ve zil kodla üretildi, kalem sesi ElevenLabs'in ücretli planından; hazır müzik ve seslendirme yok.
+Seslendirme ElevenLabs'ten: Gülsu Çağıran, tanıtım videosundaki ses. Bütün ay tek ses, dizi sesinden de tanınsın. Söylenen her şey ekranda yazılı, sessiz izleyen de kaçırmaz. Tik ve zil kodla üretildi, kalem sesi ElevenLabs'in ücretli planından; hazır müzik yok.
 
 ## Günde 15 dakika
 
-1. **Yükle (5 dk).** Videoyu ve `TAKVIM.md` içindeki metni koy. Kapak: videonun ilk saniyesi. İstersen uygulamanın kendi kitaplığından, çok kısık bir müzik ekle.
+1. **Yükle (5 dk).** Videoyu ve `TAKVIM.md` içindeki metni koy. Kapak: videonun ilk saniyesi. **Yapay zekâ etiketini aç** (Instagram'da "AI info", TikTok'ta "AI-generated content"): ses yapay. Müzik ekleme, konuşmayı bastırır.
 2. **Sabitle (1 dk).** Sabit yorumu yaz ve sabitle.
 3. **Cevapla (8 dk).** İlk yorumlara tek tek. "D" yazana "D'ye götüren adım şu: …" de; yalnızca emoji bırakma.
 4. **Ertesi gün hikâye (1 dk).** Dünkü soruyu hikâyeye koy, üstüne test çıkartması. Pazar günü `hikaye-form`.
@@ -53,6 +59,7 @@ Sık gelecek sorulara cevap:
 
 - *Android var mı?* "Şimdilik yalnızca iPhone. Android'i yazarsak ilk burada söyleriz."
 - *Ücretli mi?* "Ayda 20 soru ve 1 kitapçık ücretsiz. Fazlası için Plus var."
+- *Bu ses gerçek mi?* "Hayır, yapay seslendirme. Soruları ve çözümleri biz hazırlıyoruz."
 - *Cevap yanlış!* Önce soruyu yeniden çöz. Haklıysa "Haklısın, bizim yanlışımız" yaz, sabitle, ertesi gün düzeltmesini paylaş. Markaya en çok yakışan gönderi bu olur.
 
 ## Başlamadan önce
@@ -74,15 +81,12 @@ Her pazar akşamı, her video için beş sayı yazılır: ortalama izlenme yüzd
 | Ne görürsek | Ne yaparız |
 | --- | --- |
 | Çoğu ilk 3 saniyede gidiyor | Kancayı değiştir, soruyu değiştirme |
-| Süre bitmeden gidiyorlar | 30'u 20'ye, 20'yi 15'e indir |
-| Cevaptan sonra gidiyorlar | Kapanışı 4,6 saniyeden 3'e indir |
+| Beş saniye bitmeden gidiyorlar | Soruyu kısalt, tek satıra indir |
+| Cevaptan sonra gidiyorlar | Kapanışı 5,5 saniyeden 3'e indir |
 | İzleniyor, profil ziyareti yok | Metnin ilk satırına uygulamayı al |
 | Profil ziyareti var, indirme yok | Sorun mağaza sayfasında, videoda değil |
 
-İki deneme takvimin içinde duruyor:
-
-- **Süre:** aynı hafta 30, 15-20 ve 10 saniyelik sorular var. Dört hafta sonra en çok sonuna kadar izlenen kalır.
-- **Saat:** tek haftalar 18.30, çift haftalar 21.00. Aynı günün iki saati karşılaştırılır. "En iyi saat" listelerine bakmıyoruz, bizim takipçimiz ne zaman bakıyorsa o.
+Takvimin içinde bir deneme duruyor, **saat:** tek haftalar 18.30, çift haftalar 21.00. Aynı günün iki saati karşılaştırılır. "En iyi saat" listelerine bakmıyoruz, bizim takipçimiz ne zaman bakıyorsa o. Süre bütün ay 5 saniye, karşılaştırmaya karışmasın.
 
 İkinci haftanın sonunda en iyi kalıp haftada iki güne çıkar, en zayıfı bir hafta daha denenir, yine zayıfsa düşer. İlk hedef takipçi sayısı değil: bir videonun, takipçimiz olmayanlara gösterilmesi. Dört haftadan önce sayı hedefi koymuyoruz, elimizde karşılaştıracak veri yok.
 
@@ -103,12 +107,14 @@ Dil ve görsel kuralları `README.md` içinde. Bu plana özel olanlar:
 
 ## Yeni hafta eklemek
 
-1. `takvim.json` içine günleri yaz (kalıplar: `sure`, `hata`, `sozcuk`, `hangisi`, `defter`).
+1. `takvim.json` içine günleri yaz (kalıplar: `sure`, `hata`, `sozcuk`, `hangisi`, `defter`). Söylenecekler `ses` alanında.
 2. Soruların hesabını `dogrula.py` içine ekle ve çalıştır.
-3. `node sosyal/takvim.mjs` metinleri, `cd video && ./reels.sh h5` videoları çizer (bir hafta yaklaşık iki dakika).
+3. `cd video && python3 seslendir.py metin sure5` ElevenLabs'e verilecek metni yazar. Kaydı ve sözcük zamanlarını `kaynak/soz/` içine koy, `python3 seslendir.py` ile böl. Bir ayın sesi yaklaşık 3.400 kredi.
+4. `node sosyal/takvim.mjs` metinleri, `cd video && ./reels.sh h5` videoları çizer. `python3 sosyal/olc.py` süreyi, boyutu ve ses düzeyini denetler.
 
 ## Kaynaklar
 
 - YKS 2027 takvimi: [memurlar.net](https://www.memurlar.net/haber/1182361/osym-2027-sinav-takvimi-aciklandi-yks-ags-ve-kpss-tarihleri.html). LGS: [sabah.com.tr](https://www.sabah.com.tr/egitim/lgs-13-haziranda-yapilacak-7691869). Karne ve tatil: [meb.gov.tr](https://www.meb.gov.tr/2026-2027-egitim-ogretim-yili-calisma-takvimi-aciklandi/haber/41057/tr).
 - TikTok İşletme hesabı: [müzik](https://ads.tiktok.com/help/article/how-to-use-the-commercial-music-library), [özellikler](https://ads.us.tiktok.com/help/article/tiktok-business-account-features?lang=en), [profil bağlantısı](https://www.tiktok.com/support/faq_detail?id=7598614283081030165&category=web_account).
+- Yapay zekâ etiketi: [Meta](https://transparency.meta.com/governance/tracking-impact/labeling-ai-content/), [TikTok](https://support.tiktok.com/en/using-tiktok/creating-videos/ai-generated-content). İkisi de yapay içeriği etiketliyor. Yalnızca sesi yapay olan bir animasyonda etiketin zorunlu olduğunu bu sayfalarda doğrulayamadık; açık tutmak güvenli taraf.
 - Instagram'da izlenme süresi ve göndermenin öne çıktığını sosyal medya araçlarının yazıları söylüyor ([Hootsuite](https://blog.hootsuite.com/instagram-algorithm/), [Socialpilot](https://www.socialpilot.co/blog/instagram-reels-algorithm)), Meta'nın kendi belgesinden doğrulanmadı.

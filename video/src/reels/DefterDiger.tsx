@@ -4,11 +4,10 @@ import { COZUM } from '../sahne/Kitapcik'
 import { BOY, Dokunus, EN, Ekran, Klip, Telefon } from '../Telefon'
 import { ARA, CIK, YAY, deger, giris, useSaniye } from '../zaman'
 import { Son } from './Son'
-import { Anlatici, METIN, R, Serit, Ses, at, type Durak } from './parca'
+import { Anlatici, METIN, R, Serit, Ses, Soz, at, type Durak } from './parca'
 import { ZEMIN, type DefterVeri } from './veri'
 
 type Parca = { v: DefterVeri }
-const ALT = 'Çek, kaydet, unutma.\nGerisini defter hatırlar.'
 
 const Sahne: React.FC<{ v: DefterVeri; bit: number; duraklar: Omit<Durak, 'nokta'>[]; children: React.ReactNode; ust?: React.ReactNode }> = ({ v, bit, duraklar, children, ust }) => {
   const r = ZEMIN[v.zemin]
@@ -17,7 +16,8 @@ const Sahne: React.FC<{ v: DefterVeri; bit: number; duraklar: Omit<Durak, 'nokta
       {children}
       <Anlatici boy={v.kanca.split('\n').some((s) => s.length > 16) ? 102 : 112} renk={r.yazi} ust={250} duraklar={[{ an: 0, yazi: v.kanca }, ...duraklar].map((d, i, h) => ({ ...d, nokta: i === h.length - 1 ? 'dolu' : 'halka', noktaRenk: r.nokta }))} />
       {ust}
-      <Son an={bit} zemin={r.kapanis} soru={'Sıradaki\nyanlışını'} alt={ALT} />
+      <Son an={bit} ad="siradaki" zemin={r.kapanis} soru={'Sıradaki\nyanlışını'} />
+      {[0, ...duraklar.map((d) => d.an)].map((an, i) => <Soz key={i} ad={`${v.id}-s${i}`} an={an + 0.1} />)}
       <Ses ad="yatak" an={0} sure={bit} dongu />
     </AbsoluteFill>
   )

@@ -1,37 +1,39 @@
 /** Günlük planı anlatan panolar. `still(id)` videodan alınmış karenin adresini verir (plan/kare/). */
 import { at, box, bubble, fill, full, head, R, ring, text } from './kareler.mjs';
-import { baslik, cevap, gunler, saat, sure, tarih } from './takvim.mjs';
+import { anlar, baslik, gunler, saat, sure, tarih } from './takvim.mjs';
 
 const W = 2240, X = 90;
 const esc = (s) => s.replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const shot = (src, x, y, w, alt = '') => `<img src="${src}" alt="${esc(alt)}" style="${at(x, y)}width:${w}px;height:${Math.round((w * 16) / 9)}px;object-fit:cover;display:block;border-radius:18px">`;
 const GUN = { Pzt: 'Pazartesi', Sal: 'Salı', Çar: 'Çarşamba', Per: 'Perşembe', Cum: 'Cuma', Cmt: 'Cumartesi', Paz: 'Pazar' };
 const RITIM = [
-  ['30 saniyelik problem', 'Şıkkını yazar'],
-  ['Hatalı çözüm', 'Satırın harfini yazar'],
+  ['5 saniyelik soru', 'Şıkkını yazar'],
+  ['Hatalı çözüm, 5 saniyede bul', 'Satırın harfini yazar'],
   ['Beş sözcük, iki yazım', 'Doğru sayısını yazar'],
-  ['15-20 saniyelik soru', 'Şıkkını yazar'],
+  ['5 saniyelik soru', 'Şıkkını yazar'],
   ['Uygulamadan bir özellik', 'Sorusunu yazar'],
-  ['10 saniyelik işlem', 'İlk cevabını yazar'],
+  ['5 saniyelik soru', 'İlk cevabını yazar'],
   ['Deneme akşamı, A’dan E’ye', 'Harfini yazar, arkadaşını etiketler'],
 ];
+const ilk = anlar(gunler[0]);
+const sn = (s) => `${Math.round(s)}. saniye`;
 const ADIM = [
-  ['adim-1', 'İlk kare', 'Soru, şıklar ve kanca aynı anda ekranda. Söylenen cevap çizilir.'],
-  ['adim-2', '16. saniye', 'Yarıda ipucu gelir. Her saniye bir yuvarlak boşalır.'],
-  ['adim-3', '31. saniye', 'Tuzak şık çizilir, oraya nasıl düşüldüğü tek cümleyle yazar.'],
-  ['adim-4', '37. saniye', 'Üç satır çözüm. Doğru şık sarıya döner.'],
-  ['adim-5', '43. saniye', 'Beş yuvarlak toplanır, logo olur. Telafi et.'],
+  ['adim-1', 'İlk kare', '“Cevap 100 değil. 5 saniyen var!” Soru ve şıklar baştan ekranda.'],
+  ['adim-2', sn(ilk.bit - 5), 'Beş yuvarlak, beş saniye. Her saniye biri boşalır, ses susar.'],
+  ['adim-3', sn(ilk.bit), '“100 mü dedin?” Tuzak şık çizilir, nedeni tek cümle.'],
+  ['adim-4', sn(ilk.cevap), '“Cevap 96!” Doğru şık sarıya döner, çözüm sesle birlikte gelir.'],
+  ['adim-5', sn(ilk.son), '“Yanlış mı yaptın? Telafi et.” Beş yuvarlak logo olur.'],
 ];
 const SON = [['son-1', 'Süreli soru'], ['son-2', 'Hatalı çözüm'], ['son-3', 'Sözcük'], ['son-4', 'Deneme akşamı'], ['son-5', 'Uygulama'], ['adim-5', 'Hepsinin cevabı']];
 const GUNLUK = [
-  ['Yükle', '5 dakika', 'Aynı video Instagram Reels’e ve TikTok’a. Metin takvimden kopyalanır.'],
+  ['Yükle', '5 dakika', 'Aynı video Reels’e ve TikTok’a. Metin takvimden, yapay zekâ etiketi açık.'],
   ['Sabitle', '1 dakika', 'Hazır yorumu yaz, sabitle: “Kaç dedin? Harfini yaz.”'],
   ['Cevapla', '8 dakika', 'İlk yorumlara tek tek: “D’ye götüren adım şu.”'],
   ['Hikâye', '1 dakika', 'Dünkü soru, üstünde test çıkartması.'],
 ];
 const OLCU = [
   ['Çoğu ilk 3 saniyede gidiyor', 'Kancayı değiştir, soru kalsın'],
-  ['Süre bitmeden gidiyorlar', '30’u 20’ye, 20’yi 15’e indir'],
+  ['Beş saniye bitmeden gidiyorlar', 'Soruyu tek satıra indir'],
   ['Cevaptan sonra gidiyorlar', 'Kapanışı 3 saniyeye indir'],
   ['İzleniyor, profile bakan yok', 'Uygulamayı metnin ilk satırına al'],
   ['Profile bakan var, indiren yok', 'Mağaza sayfasına bak, videoya değil'],

@@ -7,14 +7,15 @@ set -e
 cd "$(dirname "$0")"
 C="$HOME/Library/Caches/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-mac-arm64/chrome-headless-shell"
 [ -f public/ses/efekt/yatak.wav ] || python3 efekt.py
+[ -f public/ses/soz/son-cagri.wav ] || python3 seslendir.py
 [ -f public/kare/icgoru.png ] || cp ../store/gorsel/ekran/icgoru.png public/kare/
 P=$(mktemp -d)/paket
 npx remotion bundle --out-dir="$P" --log=error </dev/null
 mkdir -p out/reels
 yap() {
   npx remotion render "$P" "$1" "$P/$1.mp4" --codec=h264 --crf=15 --pixel-format=yuv420p --color-space=bt709 --audio-bitrate=320k --concurrency="${ESZ:-3}" --browser-executable="$C" --log=error </dev/null
-  # Telefonda duyulsun: 7 dB yukarı, tepe -1,5 dB'de tutulur. Görüntü yeniden sıkıştırılmaz.
-  ffmpeg -v error -y -i "$P/$1.mp4" -c:v copy -af "volume=7dB,alimiter=limit=0.84:level=false" -c:a aac -b:a 256k -ar 48000 -movflags +faststart "out/reels/$1.mp4" </dev/null
+  # Telefonda duyulsun: 3 dB yukarı, tepe -1,5 dB'de tutulur. Görüntü yeniden sıkıştırılmaz.
+  ffmpeg -v error -y -i "$P/$1.mp4" -c:v copy -af "volume=3dB,alimiter=limit=0.84:level=false" -c:a aac -b:a 256k -ar 48000 -movflags +faststart "out/reels/$1.mp4" </dev/null
   mv "$P/$1.mp4" "$P/bitti.mp4"
 }
 export -f yap; export P C ESZ

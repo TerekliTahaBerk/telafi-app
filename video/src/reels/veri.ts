@@ -2,8 +2,8 @@ import takvim from '../../../sosyal/takvim.json'
 import { R } from '../tema'
 
 // Günlük reels'lerin verisi `sosyal/takvim.json` içinde. Yeni soru oraya yazılır, sahne kendiliğinden çizer.
-type Ortak = { id: string; zemin: keyof typeof ZEMIN; kanca: string }
-export type SureVeri = Ortak & { kalip: 'sure'; sure: number; ipucu: string; soru: string; siklar: string[]; dogru: string; tuzak: string; tuzakSoru: string; neden: string; cozum: string[] }
+type Ortak = { id: string; zemin: keyof typeof ZEMIN; kanca: string; ses: Record<string, string> }
+export type SureVeri = Ortak & { kalip: 'sure'; sure: number; soru: string; siklar: string[]; dogru: string; tuzak: string; tuzakSoru: string; neden: string; cozum: string[] }
 export type HataVeri = Ortak & { kalip: 'hata'; sure: number; soru: string; satirlar: string[]; yer: string; dogru: string; neden: string; sonuc: string }
 export type SozcukVeri = Ortak & { kalip: 'sozcuk'; ciftler: string[][] }
 export type HangisiVeri = Ortak & { kalip: 'hangisi'; secenekler: string[][]; son: string }

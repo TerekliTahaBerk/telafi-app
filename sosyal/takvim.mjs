@@ -31,8 +31,25 @@ export const cevap = (r) =>
   r.kalip === 'sure' ? `${r.dogru}) ${r.siklar['ABCDE'.indexOf(r.dogru)]}. Tuzak ${r.tuzak}: ${r.neden}`
     : r.kalip === 'hata' ? `${r.yer} satırı. ${r.neden} Doğrusu ${r.sonuc}.`
       : r.kalip === 'sozcuk' ? r.ciftler.map((c) => c[c[2] === 'A' ? 0 : 1]).join(', ') : ''
-/** Videonun süresi, saniye. Sahnelerdeki hesabın aynısı. */
-export const sure = (r) => Math.round(r.kalip === 'sure' ? 10.85 + r.sure + r.cozum.length : r.kalip === 'hata' ? 11.6 + r.sure : r.kalip === 'sozcuk' ? 7.6 + 3.8 * r.ciftler.length : r.kalip === 'hangisi' ? 8.9 + 2.1 * r.secenekler.length : { cek: 17.8, kitapcik: 16.6, tekrar: 17, icgoru: 16.2 }[r.ekran])
+const SOZ = JSON.parse(readFileSync(yol('../video/src/reels/soz.json'), 'utf8'))
+const KAPANIS_ADI = { sure: 'yanlis', hata: 'kacirdin', sozcuk: 'takildin', defter: 'siradaki' }
+const PAZAR = { Bakmadıysan: 'bakmadiysan', 'Şıkkın E değilse': 'edegilsen', 'Netin düştüyse': 'netin', 'Tatil bitmeden': 'tatil' }
+/** Videodaki anlar, saniye: geri sayım biter, cevap gelir, kapanış başlar, video biter. `video/src/reels` içindeki hesabın aynısı. */
+export const anlar = (r) => {
+  const u = (a) => SOZ[`${r.id}-${a}`]
+  let bit, cvp, son
+  if (r.kalip === 'sure' || r.kalip === 'hata') {
+    bit = 0.2 + u('kanca') + 5
+    cvp = bit + (r.kalip === 'sure' ? 0.45 : 0.5) + u('tuzak')
+    const n = r.kalip === 'sure' ? r.cozum.length : 0
+    son = r.kalip === 'sure' ? cvp + Math.max(u('cevap') + 0.45, 1.25 + n * Math.max(0.55, (u('cevap') - 0.9) / n)) : cvp + Math.max(1.5, u('cevap')) + 0.6
+  } else if (r.kalip === 'sozcuk') son = Math.max(1.9, u('kanca') + 0.35) + 1.9 * (r.ciftler.length - 1) + 0.95 * r.ciftler.length + 0.75 + Math.max(2, u('liste'))
+  else if (r.kalip === 'hangisi') son = 0.4 + u('kanca') + r.secenekler.reduce((t, _, i) => t + u(`soz${i}`) + u(`cevap${i}`) + 0.32, 0) + 0.6 + Math.max(1.5, u('liste'))
+  else son = { cek: 13.2, kitapcik: 12, tekrar: 12.4, icgoru: 11.6 }[r.ekran]
+  const k = `son-${r.kalip === 'hangisi' ? PAZAR[r.son] : KAPANIS_ADI[r.kalip]}`
+  return { bit, cevap: cvp, son, boy: son + Math.max(1.45, 0.32 + SOZ[`${k}-soru`]) + SOZ[`${k}-telafi`] + 0.88 + SOZ['son-cagri'] }
+}
+export const sure = (r) => Math.round(anlar(r).boy)
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   let m = '# Dört haftalık takvim\n\n`takvim.json` dosyasından üretilir, elle değiştirme. Her günün metni ve sabitlenecek yorumu kopyalanmaya hazır. Neden böyle: [PLAN.md](PLAN.md).\n'

@@ -58,4 +58,4 @@ Kısa cümle, sen dili. Önce olan biteni söyler, sonra ne yapacağını. "Opti
 node sosyal/ciz.mjs
 ```
 
-Tek kare için adı yazılır: `node sosyal/ciz.mjs soru-1`. Plan panoları (`plan/`) videolardan alınmış karelerle çizilir; kareler `plan/kare/` içinde. Yeni kare `kareler.mjs` içindeki listeye eklenir. Uygulama ekranları `store/gorsel/ekran/` içinden gelir.
+Tek kare için adı yazılır: `node sosyal/ciz.mjs soru-1`. Plan panoları (`plan/`) videolardan alınmış karelerle çizilir; kareleri `python3 sosyal/olc.py` videoları denetlerken `plan/kare/` içine çıkarır. Yeni kare `kareler.mjs` içindeki listeye eklenir. Uygulama ekranları `store/gorsel/ekran/` içinden gelir.
