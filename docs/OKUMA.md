@@ -34,16 +34,16 @@ bash scripts/okuma-olc.sh
 
 ## Elimize geçen para
 
-App Store Connect'teki fiyat ekranından, 22 Aralık 2026. Vergi ve Apple komisyonu düşülmüş hâli:
+App Store Connect API'sinden, 24 Aralık 2026. Vergi ve Apple komisyonu düşülmüş hâli:
 
 | Abonelik | Fiyat | %30 komisyonla | %15 komisyonla |
 |---|---|---|---|
-| Aylık | 99,99 TL | 55,41 TL | 67,28 TL |
-| Yıllık | 599,99 TL | 332,49 TL (ayda 27,71) | 403,74 TL (ayda 33,65) |
+| Aylık (25 Aralık'tan beri) | 119,99 TL | 68,24 TL | 82,87 TL |
+| Yıllık | 599,99 TL | 341,24 TL (ayda 28,44) | 414,37 TL (ayda 34,53) |
 
 %15, abonenin ikinci yılında ya da Small Business Program'a kabul edilince geçerli.
 
-Aylık 99,99 TL'nin yolu, kendi hesabımız (toplam Apple'ın yazdığıyla kuruşu kuruşuna aynı): 16,66 TL KDV (%20), 4,17 TL ikinci bir vergi (%5, dijital hizmet vergisi olmalı), 23,75 TL Apple komisyonu (%30), kalan 55,41 TL.
+Aylık 119,99 TL'nin yolu, kendi hesabımız (toplam Apple'ın yazdığıyla aynı): 20,00 TL KDV (%20), 2,50 TL ikinci bir vergi (%2,5, dijital hizmet vergisi olmalı), 29,25 TL Apple komisyonu (%30), kalan 68,24 TL. Apple'ın 22 Aralık'taki fiyat ekranı ikinci vergiyi %5'ten hesaplıyordu; eski 99,99 TL için orada 55,41, şimdi 56,87 TL yazıyor.
 
 ## Soru başına bedel
 
@@ -51,8 +51,8 @@ Kur 51,35 TL (TCMB, 21 Aralık 2026 alış). Bir soru, bir okuma ve bir açıkla
 
 | Model | Soru başına | Ayda 500 soru | Aylık abonede başabaş | Yıllık abonede başabaş |
 |---|---|---|---|---|
-| Haiku 5.5 | 0,04 TL | 19 TL | 1.458 soru | 729 soru |
-| Sonnet 5.6 | 0,79 TL (ölçüm ortalaması) | 393 TL | 70 soru | 35 soru |
+| Haiku 5.5 | 0,04 TL | 19 TL | 1.796 soru | 748 soru |
+| Sonnet 5.6 | 0,79 TL (ölçüm ortalaması) | 393 TL | 86 soru | 36 soru |
 
 Haiku satırı konu listesi önbellekten okununca geçerli. Liste eskiden önbellekte 5 dakika kalıyordu; seyrek gelen her soru onu yeniden yazdırıyor, soru başına bedeli 0,13 TL'ye çıkarıyordu. Artık bir saat kalıyor ve sunucu 50 dakikada bir tek tokenlik, kullanıcı verisi içermeyen bir istekle tazeliyor. O sınavda 16 saat soru gelmezse tazeleme durur. 22 Aralık 2026'da canlıdaki sunucudan ayrı bir denemeyle ölçüldü: 50. dakikada dokunulan liste 100. dakikada önbellekten okundu (15.068 token), dokunulmayan kopya baştan yazıldı (15.070 token).
 
@@ -68,14 +68,15 @@ Sunucu, mail, içgörü cümlesi ve başarısız okumalar bu hesapta yok.
 ## Ne anlama geliyor
 
 - **Sonnet 5.6 bu fiyatla 500 soruda zarar ettirir**, okumada kazandırdığı da az. Varsayılan Haiku 5.5 kaldı.
+
 Plus hakkı 24 Aralık 2026'da 500'den 300'e indirildi. Hakkını sonuna kadar kullanan aboneden kalan, sunucu, mail ve kendi gelir vergimiz düşülmeden:
 
 | | 500 soru | 300 soru |
 |---|---|---|
 | Yapay zekâ gideri | 19 TL | 11 TL |
-| Aylık abone | ayda 36 TL | ayda 44 TL |
-| Yıllık abone | ayda 9 TL | ayda 16 TL |
+| Aylık abone, 119,99 TL | ayda 49 TL | ayda 57 TL |
+| Yıllık abone, 599,99 TL | ayda 9 TL | ayda 17 TL |
 
 - Kaç kişinin sınıra ulaşacağını bilmiyoruz.
 
-Karar senin: ilk aylarda üst sınıra yakın kalırsak yıllık fiyatı artırmak ya da aylık soru hakkını düşürmek gerekebilir. Small Business Program'a başvurmak da geliri yaklaşık beşte bir artırır. Koddan yapılabilecek ilk iş YKS konu listesini kısaltmak; üst sınırın çoğu ondan geliyor. Doğruluğu etkileyebileceği için dokunmadım.
+Karar senin: ilk aylarda üst sınıra yakın kalırsak yıllık fiyatı artırmak gerekebilir. Small Business Program'a başvurmak da geliri yaklaşık beşte bir artırır. Koddan yapılabilecek ilk iş YKS konu listesini kısaltmak; üst sınırın çoğu ondan geliyor. Doğruluğu etkileyebileceği için dokunmadım.

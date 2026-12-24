@@ -28,7 +28,7 @@ Taramanın kalan bulguları da düzeltildi (sürdürme, soru arama, elle yazma, 
 - **Yalnızca Türkçe.** Görevdeki "5 dil" ve "Arapça" satırlarını, sonradan "sadece Türkçe olsun" dediğin için uygulamadım. App Store Connect'teki öteki beş dili kaldırdım.
 - Telefonun kendi açılış ekranı iOS'un ayarını izler, uygulamadaki seçimi bilemez. Uygulamanın kendi ilk karesinden itibaren tema doğru.
 - Yapay zekâ 57 örnek sorunun 56-57'sini birebir okudu, 46-49'unda konuyu doğru buldu. Konu onay ekranında değiştirilebilir. Ayrıntı: `docs/OKUMA.md`.
-- Plus 500'den 300 soruya iniyor (`docs/DURUM.md`, "Plus 300 soru"). 300 soru ayda yaklaşık 11 TL tutar. Elimize aylık abonede 55 TL, yıllıkta ayda 28 TL geçer. Konu listesini önbellekte sıcak tutmak, kullanıcı sayısından bağımsız, hepsi için ayda en çok 22 TL kadar ekler.
+- Plus 500'den 300 soruya iniyor (`docs/DURUM.md`, "Plus 300 soru"). 300 soru ayda yaklaşık 11 TL tutar. Aylık Plus 25 Aralık'tan itibaren 119,99 TL; elimize 68 TL geçer, yıllıkta ayda 28 TL. Konu listesini önbellekte sıcak tutmak, kullanıcı sayısından bağımsız, hepsi için ayda en çok 22 TL kadar ekler.
 - **Hukuki metinleri hiçbir avukat görmedi.** Fotoğrafların yurt dışındaki modele gitmesi için KVKK 9. madde işlemleri yapılmadı.
 - **Uygulama yayında, Claude anahtarı ve sunucunun ürettiği sırlar hâlâ yenilenmedi:** bir ekran görüntüsünde okunur çıktılar. Yenilerini kişisel bir cihazdan ve ağdan gir.
 - `~/.config/telafi` klasörünü yedekle: Apple'ın bir kez indirttiği iki anahtar ve imza sertifikası orada.

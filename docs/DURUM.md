@@ -35,6 +35,8 @@ Son güncelleme: 2026-12-24, 10:50
 - `yedek` servisi günde bir yedek alır ve geçici bir Postgres'e geri yükleyerek dener. Yedek aynı sunucuda durur.
 
 ## Plus 300 soru
+Aylık fiyat App Store Connect'te 25 Aralık 2026'ya 119,99 TL olarak kondu (yıllık 599,99 aynı). Önceki aboneler 99,99'da kalır. Uygulama fiyatı mağazadan okur, derleme gerekmez.
+
 Uygulama ve `store/` metinleri 300 yazıyor. Sunucu, `apps/api/src/users.ts` içindeki `oldPlus.until` boş olduğu sürece herkese 500 verir. 1.0.2 mağazaya çıkarken sırayla:
 1. App Store Connect'te iki aboneliğin açıklamasını ve inceleme görüntüsünü (`store/screenshots/plus-inceleme.png`, şu an 500 yazıyor) yenile. Apple bunları incelemeye alabilir.
 2. 1.0.2 yayına çıkınca `until` için birkaç gün sonrasını yaz: eski sürümler güncellensin. Aynı anda `TERMS_VERSION` tarihini yenile, sunucuyu yayınla.
