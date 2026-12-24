@@ -2,15 +2,15 @@
 
 **Telafi yayında.** Apple 1.0.0'ı ve iki aboneliği onayladı, uygulama 24 Aralık 02.00'den beri Türkiye App Store'unda: https://apps.apple.com/tr/app/id6850419592
 
-**1.0.2 de yayında** (24 Aralık gecesi onaylandı).
+**1.0.2 de yayında** (24 Aralık gecesi onaylandı). **1.0.3:** 25 Aralık 01.40'ta iki abonelikle birlikte incelemeye gönderildi, onaylanınca kendiliğinden yayına çıkar.
 
 **Son değişiklikler** (25 Aralık):
 - Veli onayı ve doğum yılı adımı kalktı. Sunucu tarafı eski sürümlerde de adımları atlatır, yeni derleme beklemez.
 - Mailler `telafi@koktenmat.com` adresinden gider.
 - Kullanıcı, soru, harcama ve Plus sayıları koktenmat.com yönetim panelinde, "Telafi İstatistikleri" bölümünde.
-- Uygulama ve sunucu hataları için panelde "Hatalar" sekmesi hazır, yayınlanmadı. Uygulamanın içindeki hatalar yeni derlemeyle gelmeye başlar.
-- Aylık haklar ayın birinde değil, kayıt ya da Plus gününde yenilenecek. Yazıldı, sunucu yayınlanmadı.
-- Açılışta "Telafi bir Kökten Matematik ürünüdür" imzası var. Telefonlara yalnızca yeni derlemeyle gelir; derleme yüklenmedi. Mağaza açıklamasındaki "velinin onayı gerekir" cümlesi de yeni sürümle birlikte kalkar.
+- Uygulama ve sunucu hataları panelde "Hatalar" sekmesinde. Uygulamanın içindeki hatalar 1.0.3 ile gelmeye başlar.
+- Aylık haklar ayın birinde değil, kayıt ya da Plus gününde yenileniyor.
+- Açılışta "Telafi bir Kökten Matematik ürünüdür" imzası var. Telefonlara 1.0.3 ile gelir.
 
 ## Nerede denendi
 | | Ne |
@@ -29,7 +29,7 @@
 ## Senin yapacakların
 1. **İlk gerçek satın almayı dene.** Gerçek parayla Plus hiç alınmadı. Apple gerçek ortamı yayınla birlikte açtı, anahtarımızı tanıyor.
 2. Claude anahtarını ve sunucunun ürettiği sırları yenile (aşağıda).
-3. 1.0.2'yi telefonunda dene, sorun görürsen söyle.
+3. 1.0.3'ü TestFlight'tan telefonunda dene, sorun görürsen söyle.
 
 ## Bilmen gerekenler
 - **Yalnızca Türkçe.** Görevdeki "5 dil" ve "Arapça" satırlarını, sonradan "sadece Türkçe olsun" dediğin için uygulamadım. App Store Connect'teki öteki beş dili kaldırdım.
