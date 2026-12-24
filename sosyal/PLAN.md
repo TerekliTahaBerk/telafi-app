@@ -50,7 +50,7 @@ Seslendirme ElevenLabs'ten: Gülsu Çağıran, tanıtım videosundaki ses. Büt�
 
 ## Günde 15 dakika
 
-1. **Yükle (5 dk).** Videoyu ve `TAKVIM.md` içindeki metni koy. Kapak: videonun ilk saniyesi. **Yapay zekâ etiketini aç** (Instagram'da "AI info", TikTok'ta "AI-generated content"): ses yapay. Müzik ekleme, konuşmayı bastırır.
+1. **Yükle (5 dk).** Videoyu ve `TAKVIM.md` içindeki metni koy. Kapak: videonun ilk saniyesi. **Yapay zekâ etiketini aç** (Instagram'da "AI info", TikTok'ta "AI-generated content"): ses yapay. Meta Business Suite'in reels ekranında bu etiket yok; Instagram ve Facebook'un kendi ekranından ayrı ayrı yükle. Müzik ekleme, konuşmayı bastırır.
 2. **Sabitle (1 dk).** Sabit yorumu yaz ve sabitle.
 3. **Cevapla (8 dk).** İlk yorumlara tek tek. "D" yazana "D'ye götüren adım şu: …" de; yalnızca emoji bırakma.
 4. **Ertesi gün hikâye (1 dk).** Dünkü soruyu hikâyeye koy, üstüne test çıkartması. Pazar günü `hikaye-form`.
@@ -68,11 +68,11 @@ Sık gelecek sorulara cevap:
 2. **Hesapların kimliğini tamamla.** TikTok ve Facebook'ta eski hesaplar 24 Aralık'ta boşaltılıp Telafi'ye çevrildi, Instagram'da yeni hesap açıldı. Kullanıcı adı Instagram'da `telafi.app`, TikTok ve Facebook'ta `telafidefteri`. Her yerde ad "Telafi, yanlış defteri" (aramada çıksın diye), kategori Eğitim, biyografi "Yanlış defterin cebinde. YKS, LGS, ALES ve KPSS için. iPhone'da."
    - TikTok: kullanıcı adı, logo ve biyografi tamam. Ad 25 Aralık'tan sonra değişebiliyor; kullanıcı adı 23 Ocak 2027'den sonra `telafi.app` yapılabilir.
    - Facebook: tamam (`facebook.com/telafidefteri`). `telafi.app` orada alınamıyor.
-   - Instagram: tamam (`instagram.com/telafi.app`, yeni hesap). Facebook sayfasında bu ad yazıyor, iki hesap birbirine bağlı değil; reklam verilecekse bağlanır. Eski hesap (`onlinedershanem.tr`) artık açılmıyor, kullanılmayacak.
+   - Instagram: tamam (`instagram.com/telafi.app`, yeni hesap). Facebook sayfasına Meta Business üzerinden bağlı; mesaj erişimi kapalı. Eski hesap (`onlinedershanem.tr`) artık açılmıyor, kullanılmayacak.
 3. **Instagram bağlantısı hazır.** App Store adresi profilde. Hesap işletme profili, izlenme verisi "Pano" içinde.
 4. **TikTok'ta İşletme hesabı** seç. Müzik kitaplığı ticari kullanıma açık olanla sınırlanır, bizim videolar kendi sesiyle geldiği için bu bir şey kaybettirmez. Profil bağlantısı için TikTok'un kendi sayfaları farklı koşul yazıyor (doğrulanmış işletme ya da 1.000 takipçi); açılmazsa "App Store'da: telafi yanlış defteri" yazısı yeter.
 5. **Kampanya bağlantısı al.** App Store Connect, App Analytics içinden biri `instagram`, biri `tiktok` adıyla. İndirmenin nereden geldiği ancak böyle görünür.
-6. **Profil boş durmasın.** 24–27 Aralık arası her gün Instagram'a bir gönderi: `appstore`, `soru-1` serisi, `ayni-d`, `biliyordum`. TikTok 28 Aralık'taki ilk videoyla başlar; adı o güne kadar değişmiş olmalı. `gece` 1.0.2 yayına çıkana kadar bekler, karanlık tema o sürümde. Profil resmi ve öne çıkanlar `gonderi/` içinde.
+6. **Profil boş durmasın.** 24–27 Aralık arası her gün Instagram ile Facebook'a bir gönderi: `appstore`, `soru-1` serisi, `ayni-d`, `biliyordum`. 24'ünde bir de `h1-per` reels'i çıktı; yerine 31 Aralık'ta `h4-per` geçer, 21 Ocak için yeni video gerekir. `h1-per` TikTok'ta henüz yok. TikTok 28 Aralık'taki ilk videoyla başlar; adı o güne kadar değişmiş olmalı. `gece` 1.0.2 yayına çıkana kadar bekler, karanlık tema o sürümde. Profil resmi ve öne çıkanlar `gonderi/` içinde.
 7. İlk videoyu paylaşmadan kendi telefonunda aç: yazılar düğmelerin altında kalıyor mu, ses fazla mı?
 
 Takvim 24 Aralık'ta gönderilerle açılır, videolar 28 Aralık Pazartesi'ye göre yazıldı. Geç başlarsan sıra olduğu gibi kayar, yine bir pazartesi başla. Tarihe bağlı iki video var: "Karne geldi" 22 Ocak'ta, "15 tatil planın hangisi" 24 Ocak'ta anlamlı.

@@ -51,7 +51,10 @@ export const anlar = (r) => {
 }
 export const sure = (r) => Math.round(anlar(r).boy)
 
-/** Videolardan önceki dört gün: hazır gönderiler, yalnızca Instagram. Metinleri `metinler.json` içinde. */
+/** Videolardan önceki dört gün: hazır gönderiler, bir de ilk günün reels'i. Gönderi metinleri `metinler.json` içinde. */
+const ACILIS_REELS = { id: 'h1-per', tarih: '2026-12-24', gun: 'Per', adres: 'https://www.instagram.com/reel/DhVPKg4zdKP/' }
+/** Açılışta kullanılan videonun yerine geçen; onun günü boşalır. */
+const YERINE = { 'h1-per': 'h4-per' }
 const ACILIS = [
   { tarih: '2026-12-24', gun: 'Per', ad: 'App Store duyurusu', metin: 'appstore', kareler: ['appstore'], adres: 'https://www.instagram.com/p/DhVON8UzkGh/' },
   { tarih: '2026-12-25', gun: 'Cum', ad: 'Kumaş sorusu', metin: 'soru-1', kareler: ['soru-1', 'soru-2', 'soru-3', 'soru-4'] },
@@ -62,17 +65,27 @@ const ACILIS = [
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const METIN = JSON.parse(readFileSync(yol('./metinler.json'), 'utf8'))
   let m = '# Dört haftalık takvim\n\n`takvim.json` dosyasından üretilir, elle değiştirme. Her günün metni ve sabitlenecek yorumu kopyalanmaya hazır. Neden böyle: [PLAN.md](PLAN.md).\n'
-  m += `\n## Açılış, ${tarih(ACILIS[0].tarih)} – ${tarih(ACILIS.at(-1).tarih)}, yalnızca Instagram\n`
+  m += `\n## Açılış, ${tarih(ACILIS[0].tarih)} – ${tarih(ACILIS.at(-1).tarih)}, Instagram ve Facebook\n`
   for (const a of ACILIS) {
     m += `\n### ${tarih(a.tarih)} ${GUN[a.gun]}: ${a.ad}\n\n`
     m += `Görsel ${a.kareler.map((k) => `\`${k}.png\``).join(', ')}${a.kareler.length > 1 ? ', bu sırayla kaydırmalı' : ''}.${a.adres ? ` [Paylaşıldı](${a.adres}).` : ''}\n\n`
     m += '```text\n' + METIN[a.metin] + '\n```\n'
+    if (a.tarih === ACILIS_REELS.tarih) {
+      const r = gunler.find((x) => x.id === ACILIS_REELS.id)
+      m += `\nReels \`${r.id}.mp4\`: ${baslik(r)}. [Paylaşıldı](${ACILIS_REELS.adres}).\n\n`
+      m += '```text\n' + paylasim(r) + '\n```\n\n' + `Sabit yorum: ${sabit(r)}\n`
+    }
   }
   for (const h of [1, 2, 3, 4]) {
     const g = gunler.filter((r) => r.hafta === h)
     m += `\n## ${h}. hafta, ${tarih(g[0].tarih)} – ${tarih(g[6].tarih)}, saat ${saat(g[0])}\n`
-    for (const r of g) {
-      m += `\n### ${tarih(r.tarih)} ${GUN[r.gun]}: ${baslik(r)}\n\n`
+    for (const yer of g) {
+      if (Object.values(YERINE).includes(yer.id)) {
+        m += `\n### ${tarih(yer.tarih)} ${GUN[yer.gun]}: yeni video gerekiyor\n\nBu günün videosu (\`${yer.id}.mp4\`) öne alındı.\n`
+        continue
+      }
+      const r = YERINE[yer.id] ? gunler.find((x) => x.id === YERINE[yer.id]) : yer
+      m += `\n### ${tarih(yer.tarih)} ${GUN[yer.gun]}: ${baslik(r)}\n\n`
       m += `Video \`${r.id}.mp4\`, ${sure(r)} saniye.`
       m += (r.soru && r.kalip === 'sure' ? ` ${r.ders}: ${r.soru}` : '') + '\n\n'
       if (cevap(r)) m += `Cevap: ${cevap(r)}\n\n`

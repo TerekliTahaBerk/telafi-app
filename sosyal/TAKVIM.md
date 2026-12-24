@@ -2,7 +2,7 @@
 
 `takvim.json` dosyasından üretilir, elle değiştirme. Her günün metni ve sabitlenecek yorumu kopyalanmaya hazır. Neden böyle: [PLAN.md](PLAN.md).
 
-## Açılış, 24 Aralık – 27 Aralık, yalnızca Instagram
+## Açılış, 24 Aralık – 27 Aralık, Instagram ve Facebook
 
 ### 24 Aralık Perşembe: App Store duyurusu
 
@@ -11,6 +11,18 @@ Görsel `appstore.png`. [Paylaşıldı](https://www.instagram.com/p/DhVON8UzkGh/
 ```text
 Yanlış defterin cebinde. YKS, LGS, ALES ve KPSS için, iPhone’da. App Store’da ara: telafi yanlış defteri.
 ```
+
+Reels `h1-per.mp4`: Cevap 10 değil, 5 saniyen var. [Paylaşıldı](https://www.instagram.com/reel/DhVPKg4zdKP/).
+
+```text
+Akla ilk gelen sayı, sağlaması yapılmamış sayıdır. Sen kaç dedin?
+
+Yanlış yaptıysan kaydet, yarın yeniden sorsun: Telafi, App Store’da.
+
+#ales #kpss #mantıksoruları #zekasorusu
+```
+
+Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım.
 
 ### 25 Aralık Cuma: Kumaş sorusu
 
@@ -86,14 +98,14 @@ Takıldığın sözcüğü deftere yaz: Telafi, App Store’da.
 
 Sabit yorum: Kaç doğrun var? 5’te 5 yapan, karıştırdığı başka bir sözcüğü yazsın.
 
-### 31 Aralık Perşembe: Cevap 10 değil, 5 saniyen var
+### 31 Aralık Perşembe: Cevap 5 değil, 5 saniyen var
 
-Video `h1-per.mp4`, 21 saniye. TYT Matematik: Defterle kalem 110 lira. Defter, kalemden 100 lira pahalı. Kalem kaç lira?
+Video `h4-per.mp4`, 21 saniye. Mantık: Düz bir ipi 5 parçaya ayırmak için kaç kez kesersin?
 
-Cevap: A) 5. Tuzak B: Kalem 10 ise defter 110 olur. Toplam 120 eder.
+Cevap: B) 4. Tuzak C: Son kesim iki parça birden verir.
 
 ```text
-Akla ilk gelen sayı, sağlaması yapılmamış sayıdır. Sen kaç dedin?
+Ağaç dikme, merdiven, ip: hepsi aynı tuzak. Sen kaç dedin?
 
 Yanlış yaptıysan kaydet, yarın yeniden sorsun: Telafi, App Store’da.
 
@@ -416,21 +428,9 @@ Takıldığın sözcüğü deftere yaz: Telafi, App Store’da.
 
 Sabit yorum: Kaç doğrun var? 5’te 5 yapan, karıştırdığı başka bir sözcüğü yazsın.
 
-### 21 Ocak Perşembe: Cevap 5 değil, 5 saniyen var
+### 21 Ocak Perşembe: yeni video gerekiyor
 
-Video `h4-per.mp4`, 21 saniye. Mantık: Düz bir ipi 5 parçaya ayırmak için kaç kez kesersin?
-
-Cevap: B) 4. Tuzak C: Son kesim iki parça birden verir.
-
-```text
-Ağaç dikme, merdiven, ip: hepsi aynı tuzak. Sen kaç dedin?
-
-Yanlış yaptıysan kaydet, yarın yeniden sorsun: Telafi, App Store’da.
-
-#ales #kpss #mantıksoruları #zekasorusu
-```
-
-Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım.
+Bu günün videosu (`h4-per.mp4`) öne alındı.
 
 ### 22 Ocak Cuma: Karne geldi, yanlışlar duruyor
 
