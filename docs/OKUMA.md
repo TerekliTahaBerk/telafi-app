@@ -38,8 +38,10 @@ App Store Connect API'sinden, 24 Aralık 2026. Vergi ve Apple komisyonu düşül
 
 | Abonelik | Fiyat | %30 komisyonla | %15 komisyonla |
 |---|---|---|---|
-| Aylık (25 Aralık'tan beri) | 119,99 TL | 68,24 TL | 82,87 TL |
-| Yıllık | 599,99 TL | 341,24 TL (ayda 28,44) | 414,37 TL (ayda 34,53) |
+| Aylık | 119,99 TL | 68,24 TL | 82,87 TL |
+| Yıllık | 719,99 TL | 409,49 TL (ayda 34,12) | 497,24 TL (ayda 41,44) |
+
+Bu fiyatlar 25 Aralık 2026'dan beri; önce 99,99 ve 599,99 TL idi.
 
 %15, abonenin ikinci yılında ya da Small Business Program'a kabul edilince geçerli.
 
@@ -51,8 +53,8 @@ Kur 51,35 TL (TCMB, 21 Aralık 2026 alış). Bir soru, bir okuma ve bir açıkla
 
 | Model | Soru başına | Ayda 500 soru | Aylık abonede başabaş | Yıllık abonede başabaş |
 |---|---|---|---|---|
-| Haiku 5.5 | 0,04 TL | 19 TL | 1.796 soru | 748 soru |
-| Sonnet 5.6 | 0,79 TL (ölçüm ortalaması) | 393 TL | 86 soru | 36 soru |
+| Haiku 5.5 | 0,04 TL | 19 TL | 1.796 soru | 898 soru |
+| Sonnet 5.6 | 0,79 TL (ölçüm ortalaması) | 393 TL | 86 soru | 43 soru |
 
 Haiku satırı konu listesi önbellekten okununca geçerli. Liste eskiden önbellekte 5 dakika kalıyordu; seyrek gelen her soru onu yeniden yazdırıyor, soru başına bedeli 0,13 TL'ye çıkarıyordu. Artık bir saat kalıyor ve sunucu 50 dakikada bir tek tokenlik, kullanıcı verisi içermeyen bir istekle tazeliyor. O sınavda 16 saat soru gelmezse tazeleme durur. 22 Aralık 2026'da canlıdaki sunucudan ayrı bir denemeyle ölçüldü: 50. dakikada dokunulan liste 100. dakikada önbellekten okundu (15.068 token), dokunulmayan kopya baştan yazıldı (15.070 token).
 
@@ -75,8 +77,8 @@ Plus hakkı 24 Aralık 2026'da 500'den 300'e indirildi. Hakkını sonuna kadar k
 |---|---|---|
 | Yapay zekâ gideri | 19 TL | 11 TL |
 | Aylık abone, 119,99 TL | ayda 49 TL | ayda 57 TL |
-| Yıllık abone, 599,99 TL | ayda 9 TL | ayda 17 TL |
+| Yıllık abone, 719,99 TL | ayda 15 TL | ayda 23 TL |
 
 - Kaç kişinin sınıra ulaşacağını bilmiyoruz.
 
-Karar senin: ilk aylarda üst sınıra yakın kalırsak yıllık fiyatı artırmak gerekebilir. Small Business Program'a başvurmak da geliri yaklaşık beşte bir artırır. Koddan yapılabilecek ilk iş YKS konu listesini kısaltmak; üst sınırın çoğu ondan geliyor. Doğruluğu etkileyebileceği için dokunmadım.
+Small Business Program'a başvurmak da geliri yaklaşık beşte bir artırır. Koddan yapılabilecek ilk iş YKS konu listesini kısaltmak; üst sınırın çoğu ondan geliyor. Doğruluğu etkileyebileceği için dokunmadım.

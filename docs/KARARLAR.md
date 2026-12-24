@@ -86,4 +86,4 @@ Geri alınabilir kararlar, en yenisi altta. Her satır: tarih, karar, neden.
 - PDF sekmesi yalnızca son kitapçığı ve yalnızca istendiği telefonda hatırlar. Bağlantı süresi (7 gün) dolunca satır kalkar.
 - Bildirim izni kapalıyken Hesap saat yazmaz, "İzin kapalı" yazar.
 - Plus ayda 300 soru (kullanıcının kararı, 24 Aralık); ücretsiz 20 kaldı. Mağazadaki sürümler 500 sattığı için sınır tarihe bağlı: tarihten önce başlayan dönem bitene kadar 500'de kalır. Dönemin başı bitişten bir ay ya da bir yıl geri sayılarak bulunur, yeni sütun açılmadı.
-- Aylık Plus 119,99 TL (kullanıcı "120" dedi; Apple'da tam 120,00 basamağı yok). Apple onaylı abonelikte hemen değişikliği kabul etmediği için ertesi güne kondu. Fiyat artışı mevcut abonelere uygulanmaz.
+- Aylık Plus 119,99, yıllık 719,99 TL (kullanıcının kararı; Apple'da tam 120,00 basamağı yok). Yıllık, aylığın yarı fiyatına gelir. Apple onaylı abonelikte hemen değişikliği kabul etmediği için ertesi güne kondu. Fiyat artışı mevcut abonelere uygulanmaz.

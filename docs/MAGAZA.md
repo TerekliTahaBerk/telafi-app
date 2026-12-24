@@ -48,7 +48,7 @@ Grup: Telafi Plus. Yıllık ve aylık ürün aynı düzeyde (level 1), çünkü 
 | Ürün | Süre | Türkiye fiyatı |
 | --- | --- | --- |
 | `com.digiones.telafi.plus.aylik` | 1 ay | 119,99 TL (25 Aralık 2026'dan beri, önce 99,99) |
-| `com.digiones.telafi.plus.yillik` | 1 yıl | 599,99 TL |
+| `com.digiones.telafi.plus.yillik` | 1 yıl | 719,99 TL (25 Aralık 2026'dan beri, önce 599,99) |
 
 Açıklamada "sınırsız PDF" demiyoruz, çünkü sınır var: günde 10, ayda 100. İçgörünün Gidişat sekmesi ücretsiz, Nedenler ve Konular Plus'ta; açıklama da böyle ayırıyor.
 
