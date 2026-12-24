@@ -7,6 +7,7 @@ import { type JobName, type Jobs, startQueue, stopQueue } from './queue.ts';
 import { keepListsWarm } from './reading.ts';
 import { storage } from './storage.ts';
 import { forgetNotifications } from './store.ts';
+import { summaryJob } from './summary.ts';
 
 type Handler<N extends JobName> = (data: Jobs[N]) => Promise<void>;
 export const HANDLERS: { [N in JobName]: Handler<N> } = {
@@ -28,6 +29,7 @@ export const HANDLERS: { [N in JobName]: Handler<N> } = {
     await cleanPdfs();
   },
   warm: () => keepListsWarm(),
+  summary: () => summaryJob(),
 };
 
 /** Okuma beklenen iş; aynı anda birkaç öğrenci sırada takılmasın. */
@@ -48,6 +50,7 @@ export async function startWorker() {
     });
   await boss.schedule('cleanup', '7,37 * * * *', {}, { tz: 'Europe/Istanbul' });
   await boss.schedule('warm', '*/5 * * * *', {}, { tz: 'Europe/Istanbul' });
+  await boss.schedule('summary', '0,30 9-23 * * *', {}, { tz: 'Europe/Istanbul' });
   log('info', 'worker_started', { jobs: Object.keys(HANDLERS) });
 }
 

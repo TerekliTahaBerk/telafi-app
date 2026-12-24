@@ -163,6 +163,39 @@ describe('App Store bildirimleri', () => {
     await notify('REFUND_REVERSED', { ...old, signedDate: Date.now() + 2000 });
     expect((await me(u.token)).plan).toBe('plus');
   });
+  it('gerçek satışlar günlük sayaca bir kez, tutarıyla yazılır; TestFlight yazılmaz', async () => {
+    const before = env.APPLE_APP_ID;
+    env.APPLE_APP_ID = 6850419592;
+    await pool.query('truncate store_days');
+    try {
+      const u = await ready('sayac@telafi.test');
+      const t = transaction((await me(u.token)).appAccountToken, { environment: 'Production', price: 119990, currency: 'TRY' });
+      const send = (notificationType: string, over: object = {}, subtype?: string, uuid = randomUUID()) => call('POST', '/apple/bildirim', { json: { signedPayload: sign({
+        notificationType, subtype, notificationUUID: uuid, version: '2.0', signedDate: Date.now(),
+        data: { bundleId: 'com.digiones.telafi', appAppleId: 6850419592, environment: 'Production', signedTransactionInfo: sign({ ...t, ...over }) } }) } });
+      const uuid = randomUUID();
+      await Promise.all([send('SUBSCRIBED', {}, 'INITIAL_BUY', uuid), send('SUBSCRIBED', {}, 'INITIAL_BUY', uuid)]);
+      await send('DID_RENEW');
+      await send('DID_RENEW');
+      await send('DID_CHANGE_RENEWAL_STATUS', {}, 'AUTO_RENEW_DISABLED');
+      await send('REFUND', { revocationDate: Date.now(), revocationPercentage: 25000 });
+      await send('PRICE_INCREASE', {}, 'PENDING');
+      // Hesabını silen ama Apple'da aboneliği süren kişinin ödemesi de gelirdir.
+      await send('DID_RENEW', { originalTransactionId: randomUUID(), appAccountToken: randomUUID(), productId: PRODUCTS.yearly, price: 719990 });
+      await notify('SUBSCRIBED', transaction(undefined, { price: 119990, currency: 'TRY' }));
+      const { rows } = await pool.query("select event, product_id, n, paid::int from store_days where day = (now() at time zone 'Europe/Istanbul')::date order by event, product_id");
+      expect(rows).toEqual([
+        { event: 'new', product_id: PRODUCTS.monthly, n: 1, paid: 119990 },
+        { event: 'off', product_id: PRODUCTS.monthly, n: 1, paid: 0 },
+        { event: 'refund', product_id: PRODUCTS.monthly, n: 1, paid: -29998 },
+        { event: 'renewed', product_id: PRODUCTS.monthly, n: 2, paid: 239980 },
+        { event: 'renewed', product_id: PRODUCTS.yearly, n: 1, paid: 719990 },
+      ]);
+    } finally {
+      env.APPLE_APP_ID = before;
+      setAppleRoots(roots);
+    }
+  });
   it('Apple anahtarı tek satır, başlıksız ya da çok satırlı girilince de okunur', () => {
     const pem = generateKeyPairSync('ec', { namedCurve: 'P-256' }).privateKey.export({ type: 'pkcs8', format: 'pem' }) as string;
     const oneLine = pem.trim().replaceAll('\n', '\\n');

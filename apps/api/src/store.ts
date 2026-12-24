@@ -10,6 +10,7 @@ import { one, pool, tx } from './db.ts';
 import { env } from './env.ts';
 import { ApiFail } from './errors.ts';
 import { log } from './log.ts';
+import { countSale } from './summary.ts';
 
 const cert = (name: string) => readFileSync(new URL(`../certs/${name}.cer`, import.meta.url));
 let roots = [cert('AppleRootCA-G2'), cert('AppleRootCA-G3')];
@@ -121,6 +122,7 @@ export async function storeNotification(signedPayload: string) {
     const fresh = await c.query('insert into store_notifications (uuid, type, subtype, original_transaction_id) values ($1,$2,$3,$4) on conflict do nothing',
       [n.notificationUUID, n.notificationType ?? '', n.subtype ?? null, t?.originalTransactionId ?? null]);
     if (!fresh.rowCount || !t?.originalTransactionId || !t.expiresDate || !isPlus(t.productId)) return;
+    await countSale(c, n.notificationType ?? '', n.subtype, t);
     await c.query('select pg_advisory_xact_lock(hashtextextended($1, 1))', [t.originalTransactionId]);
     const owner = await ownerOf(c, t);
     if (owner) await save(c, owner.id, t, r);
