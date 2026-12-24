@@ -24,7 +24,7 @@ Son güncelleme: 2026-12-25
 | 14. Hata izleme | Yazıldı, yayınlanmadı. Uygulamadaki ve sunucudaki hatalar `errors` tablosunda toplanır (`009_hatalar.sql`, `apps/api/src/problems.ts`), panelde "Hatalar" sekmesinde görünür (online-dershanem `feat/telafi-hatalar`, gönderilmedi). Simülatörde bilerek çıkarılan dört hata (kapanma, açılamayan ekran, yakalanmayan söz, işlem hatası) yerel sunucuya ulaştı; panel yerelde uydurma 9 hatayla iki genişlikte denendi. Uygulama tarafı ancak yeni derlemeyle gelir; şimdiki sürümlerden yalnızca sunucuda görülen hatalar gelir. iOS'un kendisinin kapattığı uygulama burada görünmez, App Store Connect'tedir. |
 
 ## Testler
-`bash scripts/check.sh`: tip denetimi, ortak kod 8, API 142, mobil 157 test, anahtar taraması. CI her push'ta aynısını çalıştırır.
+`bash scripts/check.sh`: tip denetimi, ortak kod 8, API 156, mobil 157 test, anahtar taraması. CI her push'ta aynısını çalıştırır.
 
 ## Yerelde çalıştırma
 - `npm run db:local` bu projeye ait Postgres'i 5544 portunda açar (veriler `tmp/pg`).
@@ -44,10 +44,17 @@ Panel her isteği imzalar, sunucu `STATS_PUBLIC_KEY` ile doğrular (Coolify, `te
 ## Hata yığınını okumak
 Paneldeki teknik ayrıntıda `main.jsbundle:1:1722086` gibi yerler yazar. `scripts/ios-release.sh` her derlemenin haritasını `tmp/ios-release/harita/<derleme>.map` olarak saklar (yalnızca bu Mac'te; gerçek arşivde henüz denenmedi). Kaynaktaki satır: `npx metro-symbolicate tmp/ios-release/harita/<derleme>.map 1 1722086`. Eski derlemelerin haritası yok.
 
-## Plus 300 soru
+## Plus soru hakkı: 500, 300, 200
 Fiyatlar App Store Connect'te 25 Aralık 2026'ya kondu: aylık 119,99, yıllık 719,99 TL. Önceki aboneler 99,99 ve 599,99'da kalır. Uygulama fiyatı mağazadan okur, derleme gerekmez.
 
-300 yazan 1.0.2, 24 Aralık'ta onaylandı. Sunucu 1 Ocak 2027'ye kadar başlayan her Plus dönemine 500 verir, sonrakilere 300 (`oldPlus.until`, `apps/api/src/users.ts`). 24 Aralık'ta canlıda gerçek parayla alınmış Plus yoktu. 1 Ocak'tan önce biri alırsa koşullardaki söz gereği değişikliği uygulamada duyur; dönemi bitene kadar 500'de kalır.
+Karar 200 soru (25 Aralık). Kod ve mağaza metinleri (`store/`) 200 yazıyor, ama mağazadaki 1.0.2 hâlâ 300 satıyor. Bir dönem hangi hakla satıldıysa bitene kadar onda kalır (`oldPlus`, `apps/api/src/users.ts`): 1 Ocak 2027'den önce başlayan 500, sonrası 300. 200'e geçmek için sırayla:
+1. 1.0.3'ü yükle; mağaza açıklamasını ve iki aboneliğin açıklamasını ("Ayda 200 soru") aynı gönderimde incelemeye yolla.
+2. Yayına çıkınca `oldPlus` içindeki 300'ün `until` gününü yaz (1.0.2'dekiler güncellensin diye bir hafta sonrası) ve sunucuyu yayınla.
+
+24 Aralık'ta canlıda gerçek parayla alınmış Plus yoktu. Önceden alan biri varsa koşullardaki söz gereği değişikliği uygulamada duyur.
+
+## Hak dönemi
+Haklar ayın birinde değil, kişinin kendi gününde yenilenir (`plans` görünümü ve `quota_period`, `010_hak_donemi.sql`). Ücretsizde dönem kayıt gününün başında, Plus'ta Apple'ın bildirdiği alım anında başlar; biten Plus'tan sonra ücretsiz hak bittiği an yeniden başlar. Uygulama günü sunucudan okur, derleme gerekmez. Yayınlanmadı.
 
 ## Kullanıcıyı bekleyenler
 Açık kararlar. Tam liste `docs/SABAH.md` içinde. İnceleme hesabı canlı denemeden sonra silindi; ilk girişte sunucu örnek sorularla yeniden kurar.

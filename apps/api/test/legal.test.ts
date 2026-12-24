@@ -6,8 +6,9 @@ import { BACKUP_DAYS, LEGAL, LEGAL_KINDS, legalPage } from '../src/legal.ts';
 import { PROBLEM_DAYS } from '../src/problems.ts';
 import { oldPlus } from '../src/users.ts';
 
+const until = oldPlus.map((o) => o.until);
 const original = { SUPPORT_EMAIL: env.SUPPORT_EMAIL, SELLER_NAME: env.SELLER_NAME };
-afterEach(() => { Object.assign(env, original); oldPlus.until = null; });
+afterEach(() => { Object.assign(env, original); oldPlus.forEach((o, n) => { o.until = until[n]!; }); });
 
 describe('hukuki sayfalar', () => {
   it.each(LEGAL_KINDS)('%s üretilir', (k) => {
@@ -40,10 +41,18 @@ describe('hukuki sayfalar', () => {
   });
 
   it('koşullar, o gün Plus alana verilen soru hakkını yazar', () => {
-    oldPlus.until = new Date(Date.now() + 86400e3);
-    expect(legalPage('terms')).toContain('ayda 500 soru');
-    oldPlus.until = new Date(Date.now() - 86400e3);
-    expect(legalPage('terms')).toContain('ayda 300 soru');
+    const [tomorrow, yesterday] = [new Date(Date.now() + 86400e3), new Date(Date.now() - 86400e3)];
+    for (const [first, second, n] of [[tomorrow, null, 500], [yesterday, null, 300], [yesterday, tomorrow, 300], [yesterday, yesterday, 200]] as const) {
+      oldPlus[0]!.until = first;
+      oldPlus[1]!.until = second;
+      expect(legalPage('terms')).toContain(`ayda ${n} soru`);
+    }
+  });
+
+  it('koşullar hakkın kişinin kendi gününde yenilendiğini söyler', () => {
+    const html = legalPage('terms');
+    expect(html).toContain('Ücretsiz planda ilk dönem kayıt olduğun gün, Plus’ta Plus’ı aldığın an başlar.');
+    expect(html).not.toContain('ayın birinde');
   });
 
   it('abonelik bildiriminin gittiği şirket iki metinde de yazar', () => {

@@ -8,7 +8,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { keyState, pemKey } from '../src/crypto.ts';
 import { env } from '../src/env.ts';
 import { setAppleRoots } from '../src/store.ts';
-import { oldPlus } from '../src/users.ts';
+import { oldPlus, plusQuestions } from '../src/users.ts';
 import { call, jobs, pool, ready } from './helpers.ts';
 
 /** Apple'ınkiyle aynı yapıda bir sertifika zinciri: imza denetimi gerçekten çalışsın diye. */
@@ -52,30 +52,43 @@ const notify = (type: string, t: object, renewal?: object, uuid = randomUUID(), 
 });
 
 describe('satın alma', () => {
-  it('Apple imzası doğruysa Plus açılır, hak 500 olur', async () => {
+  it('Apple imzası doğruysa Plus açılır', async () => {
     const u = await ready('plus@telafi.test');
     const { appAccountToken } = await me(u.token);
     const r = await buy(u.token, sign(transaction(appAccountToken)));
-    expect(r.json).toMatchObject({ plan: 'plus', planAutoRenew: true, usage: { questionLimit: 500, pdfLimit: 100 } });
+    expect(r.json).toMatchObject({ plan: 'plus', planAutoRenew: true, usage: { questionLimit: plusQuestions(new Date()), pdfLimit: 100 } });
   });
-  it('500 soruluk eski Plus, değişiklikten önce başlayan dönemin sonuna kadar sürer', async () => {
+  it('dönem hangi soru hakkıyla satıldıysa bitene kadar onda kalır: 500, 300, 200', async () => {
     const limit = async (name: string, over: object) => {
       const u = await ready(`${name}@telafi.test`);
       return (await buy(u.token, sign(transaction((await me(u.token)).appAccountToken, over)))).json.usage.questionLimit;
     };
+    const ago = (days: number, length: number) => ({ purchaseDate: Date.now() - days * DAY, expiresDate: Date.now() + (length - days) * DAY });
     const yearly = { productId: PRODUCTS.yearly };
-    const before = oldPlus.until;
+    const before = oldPlus.map((o) => o.until);
     try {
-      oldPlus.until = new Date(Date.now() + DAY);
-      expect(await limit('gun-gelmedi', {})).toBe(500);
-      oldPlus.until = new Date(Date.now() - 5 * DAY);
-      expect(await limit('eski-aylik', { expiresDate: Date.now() + 20 * DAY })).toBe(500);
-      expect(await limit('eski-yillik', { ...yearly, expiresDate: Date.now() + 300 * DAY })).toBe(500);
-      expect(await limit('yeni-aylik', { expiresDate: Date.now() + 31 * DAY })).toBe(300);
-      expect(await limit('yeni-yillik', { ...yearly, expiresDate: Date.now() + 366 * DAY })).toBe(300);
+      oldPlus[0]!.until = new Date(Date.now() - 20 * DAY);
+      oldPlus[1]!.until = null;
+      expect(await limit('300-gunu-konmadi', ago(0, 30))).toBe(300);
+      oldPlus[1]!.until = new Date(Date.now() - 5 * DAY);
+      expect(await limit('aylik-500', ago(25, 30))).toBe(500);
+      expect(await limit('yillik-500', { ...yearly, ...ago(65, 365) })).toBe(500);
+      expect(await limit('aylik-300', ago(10, 30))).toBe(300);
+      expect(await limit('aylik-200', ago(1, 30))).toBe(200);
+      expect(await limit('yillik-200', { ...yearly, ...ago(1, 365) })).toBe(200);
     } finally {
-      oldPlus.until = before;
+      before.forEach((until, n) => { oldPlus[n]!.until = until; });
     }
+  });
+  it('hak dönemi Apple’ın bildirdiği alım anından sayılır, yenilenince yeni dönem başlar', async () => {
+    const u = await ready('donem-alim@telafi.test');
+    const t = transaction((await me(u.token)).appAccountToken, { purchaseDate: Date.now() - 12 * DAY, expiresDate: Date.now() + 18 * DAY });
+    const add = (ago: string, n: number) => pool.query("insert into usage_events (user_id, kind, ref, at) select $1, 'question', gen_random_uuid(), now() - $2::interval from generate_series(1, $3::int)", [u.id, ago, n]);
+    await add('13 days', 5);
+    await add('2 days', 8);
+    expect((await buy(u.token, sign(t))).json.usage.questions).toBe(8);
+    await notify('DID_RENEW', { ...t, purchaseDate: Date.now() - DAY, expiresDate: Date.now() + 29 * DAY, signedDate: Date.now() + 1000 });
+    expect((await me(u.token)).usage.questions).toBe(0);
   });
   it('imza, uygulama, ürün ya da ortam yanlışsa açılmaz', async () => {
     const u = await ready('sahte@telafi.test');
@@ -110,7 +123,7 @@ describe('satın alma', () => {
     try {
       const u = await ready('gercek@telafi.test');
       const t = transaction((await me(u.token)).appAccountToken, { environment: 'Production', signedDate: Date.now() - 1000 });
-      expect((await buy(u.token, sign(t))).json).toMatchObject({ plan: 'plus', usage: { questionLimit: 500 } });
+      expect((await buy(u.token, sign(t))).json).toMatchObject({ plan: 'plus', usage: { questionLimit: plusQuestions(new Date()) } });
       const send = (appAppleId: number) => call('POST', '/apple/bildirim', { json: { signedPayload: sign({
         notificationType: 'DID_CHANGE_RENEWAL_STATUS', notificationUUID: randomUUID(), version: '2.0', signedDate: Date.now(),
         data: { bundleId: 'com.digiones.telafi', appAppleId, environment: 'Production', signedTransactionInfo: sign({ ...t, signedDate: Date.now() }),

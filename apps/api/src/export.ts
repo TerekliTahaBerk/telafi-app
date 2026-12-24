@@ -15,7 +15,7 @@ export async function exportZip(userId: string): Promise<ReadableStream<Uint8Arr
     all('select text_version, granted_at, revoked_at from ai_consents where user_id = $1 order by granted_at'),
     all('select week_start, sentence, subjects, created_at from insights where user_id = $1 order by week_start'),
     all('select question_ids, status, created_at, emailed_at from pdf_jobs where user_id = $1 order by created_at'),
-    all('select product_id, expires_at, revoked_at, auto_renew from subscriptions where user_id = $1'),
+    all('select product_id, started_at, expires_at, revoked_at, auto_renew from subscriptions where user_id = $1'),
     all('select kind, at from usage_events where user_id = $1 order by at'),
     all('select day, hour from activity_hours where user_id = $1 order by day, hour'),
     all('select h.day, e.kind, e.place, e.message, h.version, h.os, h.n from error_hits h join errors e on e.id = h.error_id where h.user_id = $1 order by h.last_at'),

@@ -17,7 +17,7 @@ import { reportCaught, type ServerProblem } from './problems.ts';
 import { enqueue } from './queue.ts';
 import { explainQuestion, progressOf, readPhoto } from './reading.ts';
 import { storage, userPrefix } from './storage.ts';
-import { MONTH_START, plan } from './users.ts';
+import { plan } from './users.ts';
 
 type Row = Record<string, any>;
 /** jsonb anahtar sırasını değiştirir; metin karşılaştırması yanıltır. */
@@ -49,12 +49,12 @@ export async function syncQuestions(userId: string, since: Date | null): Promise
   return { at: at.toISOString(), ids: ids.map((r) => r.id), questions: changed.map(toQuestion) };
 }
 
-/** Bu ay kullanılan hak ve okunmayı bekleyenler birlikte sayılır; kilit altında çağrılmalı. */
+/** Bu dönem kullanılan hak ve okunmayı bekleyenler birlikte sayılır; kilit altında çağrılmalı. */
 async function assertQuestionQuota(c: PoolClient, userId: string, exceptId?: string) {
   const p = await plan(c, userId);
   const n = await one<{ n: number }>(c, `select
-    (select count(*) from usage_events where user_id = $1 and kind = 'question' and at >= ${MONTH_START} and ref is distinct from $2::uuid)::int
-    + (select count(*) from questions where user_id = $1 and status in ('queued','reading') and id is distinct from $2::uuid)::int as n`, [userId, exceptId ?? null]);
+    (select count(*) from usage_events where user_id = $1 and kind = 'question' and at >= $3 and ref is distinct from $2::uuid)::int
+    + (select count(*) from questions where user_id = $1 and status in ('queued','reading') and id is distinct from $2::uuid)::int as n`, [userId, exceptId ?? null, p.from]);
   if (n!.n >= p.questions) throw new ApiFail('quota_questions');
 }
 const useQuestion = (c: PoolClient, userId: string, id: string) =>

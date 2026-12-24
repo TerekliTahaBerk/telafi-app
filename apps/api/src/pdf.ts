@@ -14,7 +14,7 @@ import { reportCaught } from './problems.ts';
 import { enqueue } from './queue.ts';
 import { storage, userPrefix } from './storage.ts';
 import { t } from './texts.ts';
-import { MONTH_START, plan } from './users.ts';
+import { plan } from './users.ts';
 
 type Row = Record<string, any>;
 const prefix = (r: Row) => `${userPrefix(r.user_id)}pdf/${r.id}/`;
@@ -37,9 +37,9 @@ export async function requestPdf(userId: string, input: z.output<typeof zPdfRequ
     const limits = LIMITS[p.plan];
     // Hazırlanmakta olanlar da sayılır; yarıda kalmış eski bir iş hakkı kilitlemez.
     const used = await one<{ month: number; day: number; waiting: number }>(c, `select
-      count(*) filter (where at >= ${MONTH_START})::int as month, count(*) filter (where at >= now() - interval '1 day')::int as day,
+      count(*) filter (where at >= $2)::int as month, count(*) filter (where at >= now() - interval '1 day')::int as day,
       (select count(*)::int from pdf_jobs where user_id = $1 and status = 'queued' and created_at > now() - interval '30 minutes') as waiting
-      from usage_events where user_id = $1 and kind = 'pdf'`, [userId]);
+      from usage_events where user_id = $1 and kind = 'pdf'`, [userId, p.from]);
     if (used!.month + used!.waiting >= limits.pdfPerMonth || ('pdfPerDay' in limits && used!.day + used!.waiting >= limits.pdfPerDay)) throw new ApiFail('quota_pdf');
     const q = await rows<{ id: string }>(c, `select id from questions where user_id = $1 and status = 'active' and not filled and topic_id = any($2) order by array_position($2, topic_id), confirmed_at limit $3`,
       [userId, input.topicIds, PDF_MAX_QUESTIONS]);

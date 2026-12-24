@@ -1,4 +1,4 @@
-import { AI_CONSENT_VERSION, LIMITS, type Me, PRODUCTS } from '@telafi/shared';
+import { AI_CONSENT_VERSION, LIMITS, type Me } from '@telafi/shared';
 import { access } from './access.ts';
 import { hash, newToken } from './crypto.ts';
 import { type Db, lockUser, one, pool, tx } from './db.ts';
@@ -10,24 +10,23 @@ import { reportCaught } from './problems.ts';
 import { enqueue } from './queue.ts';
 import { storage, userPrefix } from './storage.ts';
 
-/** Aylık haklar Türkiye saatine göre ayın birinde yenilenir. */
-export const MONTH_START = "(date_trunc('month', now() at time zone 'Europe/Istanbul') at time zone 'Europe/Istanbul')";
-
 /**
- * 1.0.0 Plus'ı ayda 500 soru diye satıyordu. 300 yazan 1.0.2, 24 Aralık 2026'da onaylandı; eski sürümlerin güncellenmesi için bir hafta bırakıldı.
- * `until` gününden önce başlayan dönem, bitene kadar 500'de kalır. null olursa herkes 500 alır.
+ * Mağazadaki sürümlerin Plus için yazdığı eski soru hakları. `until` gününden önce başlayan dönem, bitene kadar o hakla sürer.
+ * 1.0.0 ayda 500, 1.0.2 ayda 300 yazıyor; 200 yazan 1.0.3 yayına çıkıp eskiler güncellenince 300'ün günü konur. null: daha bitmedi.
  */
-export const oldPlus: { questionsPerMonth: number; until: Date | null } = { questionsPerMonth: 500, until: new Date('2027-01-01T00:00:00+03:00') };
+export const oldPlus: { questions: number; until: Date | null }[] = [{ questions: 500, until: new Date('2027-01-01T00:00:00+03:00') }, { questions: 300, until: null }];
 export const plusQuestions = (periodStart: Date) =>
-  !oldPlus.until || periodStart < oldPlus.until ? oldPlus.questionsPerMonth : LIMITS.plus.questionsPerMonth;
+  oldPlus.find((o) => !o.until || periodStart < o.until)?.questions ?? LIMITS.plus.questionsPerMonth;
 
 export async function plan(db: Db, userId: string) {
-  const s = await one<{ expires_at: Date; auto_renew: boolean; started: Date }>(db, `select expires_at, auto_renew,
-      expires_at - case when product_id = $2 then interval '1 year' else interval '1 month' end as started
-    from subscriptions where user_id = $1 and revoked_at is null and expires_at > now() order by expires_at desc limit 1`, [userId, PRODUCTS.yearly]);
+  const p = await one<{ product_id: string | null; expires_at: Date | null; auto_renew: boolean | null; started_at: Date; from_at: Date; resets: string }>(db, `select product_id, expires_at, auto_renew, started_at, from_at,
+    to_char(next_at at time zone 'Europe/Istanbul', 'YYYY-MM-DD') as resets from plans where user_id = $1`, [userId]);
+  if (!p) throw new ApiFail('unauthorized');
+  const plus = p.product_id !== null;
   return {
-    plan: s ? ('plus' as const) : ('free' as const), questions: s ? plusQuestions(s.started) : LIMITS.free.questionsPerMonth,
-    until: s?.expires_at ?? null, autoRenew: Boolean(s?.auto_renew),
+    plan: plus ? ('plus' as const) : ('free' as const), questions: plus ? plusQuestions(p.started_at) : LIMITS.free.questionsPerMonth,
+    until: p.expires_at, autoRenew: Boolean(p.auto_renew),
+    /** Bu andan beri kullanılan hak sayılır (`plans`, 010_hak_donemi.sql). */ from: p.from_at, resetsOn: p.resets,
   };
 }
 
@@ -37,14 +36,13 @@ const PASSED = { birthYear: 2000, isMinor: false, guardian: { status: 'not_neede
 export async function me(db: Db, userId: string): Promise<Me> {
   const u = await one(db, 'select * from users where id = $1', [userId]);
   if (!u) throw new ApiFail('unauthorized');
-  const [a, p, usage] = [await access(db, userId), await plan(db, userId), await one(db, `
-    select count(*) filter (where kind = 'question')::int as q, count(*) filter (where kind = 'pdf')::int as p,
-      to_char(date_trunc('month', now() at time zone 'Europe/Istanbul') + interval '1 month', 'YYYY-MM-DD') as resets
-    from usage_events where user_id = $1 and at >= ${MONTH_START}`, [userId])];
+  const [a, p] = [await access(db, userId), await plan(db, userId)];
+  const usage = await one(db, `select count(*) filter (where kind = 'question')::int as q, count(*) filter (where kind = 'pdf')::int as p
+    from usage_events where user_id = $1 and at >= $2`, [userId, p.from]);
   return {
     ...PASSED, id: u.id, email: u.email, exam: u.exam, track: u.track, aiConsent: a.aiConsent,
     plan: p.plan, planUntil: p.until?.toISOString() ?? null, planAutoRenew: p.autoRenew, appAccountToken: u.app_account_token,
-    usage: { questions: usage!.q, questionLimit: p.questions, pdfs: usage!.p, pdfLimit: LIMITS[p.plan].pdfPerMonth, resetsOn: usage!.resets },
+    usage: { questions: usage!.q, questionLimit: p.questions, pdfs: usage!.p, pdfLimit: LIMITS[p.plan].pdfPerMonth, resetsOn: p.resetsOn },
   };
 }
 

@@ -9,6 +9,7 @@
 - Mailler `telafi@koktenmat.com` adresinden gider.
 - Kullanıcı, soru, harcama ve Plus sayıları koktenmat.com yönetim panelinde, "Telafi İstatistikleri" bölümünde.
 - Uygulama ve sunucu hataları için panelde "Hatalar" sekmesi hazır, yayınlanmadı. Uygulamanın içindeki hatalar yeni derlemeyle gelmeye başlar.
+- Aylık haklar ayın birinde değil, kayıt ya da Plus gününde yenilenecek. Yazıldı, sunucu yayınlanmadı.
 - Açılışta "Telafi bir Kökten Matematik ürünüdür" imzası var. Telefonlara yalnızca yeni derlemeyle gelir; derleme yüklenmedi. Mağaza açıklamasındaki "velinin onayı gerekir" cümlesi de yeni sürümle birlikte kalkar.
 
 ## Nerede denendi
@@ -34,7 +35,7 @@
 - **Yalnızca Türkçe.** Görevdeki "5 dil" ve "Arapça" satırlarını, sonradan "sadece Türkçe olsun" dediğin için uygulamadım. App Store Connect'teki öteki beş dili kaldırdım.
 - Telefonun kendi açılış ekranı iOS'un ayarını izler, uygulamadaki seçimi bilemez. Uygulamanın kendi ilk karesinden itibaren tema doğru.
 - Yapay zekâ 57 örnek sorunun 56-57'sini birebir okudu, 46-49'unda konuyu doğru buldu. Konu onay ekranında değiştirilebilir. Ayrıntı: `docs/OKUMA.md`.
-- Plus 1 Ocak'ta 500'den 300 soruya iniyor (`docs/DURUM.md`, "Plus 300 soru"). 300 soru ayda yaklaşık 11 TL tutar. 25 Aralık'tan itibaren aylık Plus 119,99, yıllık 719,99 TL; elimize aylıkta 68 TL, yıllıkta ayda 34 TL geçer. Apple'ın %15 komisyon programına (Small Business Program) 24 Aralık'ta başvuruldu, cevap e-postayla gelecek; onaylanırsa aylıkta 83, yıllıkta ayda 41 TL olur. İndirim, onayın geldiği mali ay bittikten 15 gün sonra başlar. Konu listesini önbellekte sıcak tutmak, kullanıcı sayısından bağımsız, hepsi için ayda en çok 22 TL kadar ekler.
+- Plus 1 Ocak'ta 500'den 300 soruya iniyor, 1.0.3 yayına çıkınca 200'e inecek (`docs/DURUM.md`, "Plus soru hakkı"). 200 soru ayda yaklaşık 7 TL, 300 soru 11 TL tutar. 25 Aralık'tan itibaren aylık Plus 119,99, yıllık 719,99 TL; elimize aylıkta 68 TL, yıllıkta ayda 34 TL geçer. Apple'ın %15 komisyon programına (Small Business Program) 24 Aralık'ta başvuruldu, cevap e-postayla gelecek; onaylanırsa aylıkta 83, yıllıkta ayda 41 TL olur. İndirim, onayın geldiği mali ay bittikten 15 gün sonra başlar. Konu listesini önbellekte sıcak tutmak, kullanıcı sayısından bağımsız, hepsi için ayda en çok 22 TL kadar ekler.
 - **Satışları iki yerden görürsün:** her sabah 9'da gelen özet maili ve RevenueCat'teki Telafi projesi (TestFlight alımları yalnızca "Sandbox data" açıkken görünür). Kesin para App Store Connect'te.
 - **Hukuki metinleri hiçbir avukat görmedi.** Fotoğrafların yurt dışındaki modele gitmesi için KVKK 9. madde işlemleri yapılmadı. Veli onayı da kalktığı için 18 yaşından küçüklerin verisi yalnızca kendi izinleriyle işleniyor; avukata önce bunu sor.
 - **Uygulama yayında, Claude anahtarı ve sunucunun ürettiği sırlar hâlâ yenilenmedi:** bir ekran görüntüsünde okunur çıktılar. Yenilerini kişisel bir cihazdan ve ağdan gir.

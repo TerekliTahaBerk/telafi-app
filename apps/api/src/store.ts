@@ -65,13 +65,13 @@ async function save(c: PoolClient, userId: string, t: JWSTransactionDecodedPaylo
   const expires = Math.max(t.expiresDate ?? 0, r?.gracePeriodExpiresDate ?? 0);
   const signed = Math.max(t.signedDate ?? 0, r?.signedDate ?? 0);
   await c.query(
-    `insert into subscriptions (original_transaction_id, user_id, product_id, environment, expires_at, revoked_at, auto_renew, signed_at)
-     values ($1,$2,$3,$4,$5,$6,coalesce($7, true),$8)
+    `insert into subscriptions (original_transaction_id, user_id, product_id, environment, expires_at, revoked_at, auto_renew, signed_at, started_at)
+     values ($1,$2,$3,$4,$5,$6,coalesce($7, true),$8,$9)
      on conflict (original_transaction_id) do update set user_id = excluded.user_id, product_id = excluded.product_id, environment = excluded.environment,
-       expires_at = excluded.expires_at, revoked_at = excluded.revoked_at, auto_renew = coalesce($7, subscriptions.auto_renew), signed_at = excluded.signed_at, updated_at = now()
+       expires_at = excluded.expires_at, revoked_at = excluded.revoked_at, auto_renew = coalesce($7, subscriptions.auto_renew), signed_at = excluded.signed_at, started_at = excluded.started_at, updated_at = now()
      where subscriptions.signed_at <= excluded.signed_at and (excluded.expires_at >= subscriptions.expires_at or excluded.expires_at > now())`,
     [t.originalTransactionId, userId, t.productId, t.environment, new Date(expires), t.revocationDate ? new Date(t.revocationDate) : null,
-      r ? r.autoRenewStatus === AutoRenewStatus.ON : null, new Date(signed)]);
+      r ? r.autoRenewStatus === AutoRenewStatus.ON : null, new Date(signed), new Date(t.purchaseDate ?? signed)]);
 }
 
 /** Önce kayıtlı abonelik, yoksa satın alırken imzaya giren hesap kimliği. */

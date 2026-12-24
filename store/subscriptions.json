@@ -10,7 +10,7 @@
       "duration": "1 year",
       "level": 1,
       "displayName": "Yıllık Plus",
-      "description": "Ayda 300 soru, ders ders içgörü, PDF",
+      "description": "Ayda 200 soru, ders ders içgörü, PDF",
       "price": {
         "territory": "TUR",
         "currency": "TRY",
@@ -24,7 +24,7 @@
       "duration": "1 month",
       "level": 1,
       "displayName": "Aylık Plus",
-      "description": "Ayda 300 soru, ders ders içgörü, PDF",
+      "description": "Ayda 200 soru, ders ders içgörü, PDF",
       "price": {
         "territory": "TUR",
         "currency": "TRY",

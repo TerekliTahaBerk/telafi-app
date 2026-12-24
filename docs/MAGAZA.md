@@ -62,7 +62,7 @@ Tanımlar: [App privacy details](https://developer.apple.com/app-store/app-priva
 | Photos or Videos | Soru fotoğrafı | App Functionality |
 | Other User Content | Soru metni, cevaplar, neden, not, açıklama | App Functionality, Product Personalization |
 | User ID | Hesap kimliği, satın almayı eşleştiren rastgele numara | App Functionality, Analytics |
-| Purchase History | Abonelik işlem numarası, ürün, tutar, bitiş tarihi | App Functionality, Analytics |
+| Purchase History | Abonelik işlem numarası, ürün, tutar, başlangıç ve bitiş tarihi | App Functionality, Analytics |
 | Product Interaction | Soru ekleme, tekrar çözme ve PDF tarihleri; uygulamanın kullanıldığı gün ve saat | App Functionality, Analytics |
 | Other Data Types | Sınav ve alan, saat dilimi, IP adresinin özeti | App Functionality |
 | Crash Data | Uygulama kapandığında ya da ekran açılamadığında hatanın teknik metni | App Functionality |

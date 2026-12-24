@@ -75,7 +75,7 @@ describe('istatistik ucu', () => {
   const sub = (id: string, where: string, product: string = PRODUCTS.monthly) =>
     pool.query("insert into subscriptions values (gen_random_uuid(),$1,$2,$3, now() + interval '20 days', null, true, now())", [id, product, where]);
   beforeAll(async () => {
-    oldPlus.until = null;
+    oldPlus[0]!.until = null;
     await pool.query('truncate users cascade');
     await pool.query('truncate store_days');
     a = await ready('ayse.uzun@telafi.test');
@@ -122,6 +122,9 @@ describe('istatistik ucu', () => {
     expect(row(a.id)).toMatchObject({ email: 'ays•••@telafi.test', plan: 'plus', used: 1, limit: 500, questions: 1, saved: 1, savedTotal: 1, answers: 1, correct: 1, answersTotal: 1, aiCalls: 1, activeDays: 1, exam: 'YKS' });
     expect(row(a.id).aiCostTotal).toBeCloseTo(row(a.id).aiCost + 0.5, 6);
     expect(row(b.id)).toMatchObject({ plan: 'free', used: 20, limit: 20, exam: 'LGS' });
+    // Hak ayın birinde değil, kişinin kendi gününde yenilenir.
+    const { rows: [own] } = await pool.query("select to_char(now() at time zone 'Europe/Istanbul' + interval '1 month', 'YYYY-MM-DD') as day");
+    for (const u of [a, b]) expect(row(u.id).resetsOn).toBe(own.day);
     expect(row(c.id)).toMatchObject({ plan: 'free', used: 0, limit: 20, hour: 21, activeDays: 1, saved: 0, answers: 0, aiCostTotal: 0 });
     expect(row(d.id)).toMatchObject({ plan: 'test' });
     expect(JSON.stringify(json)).not.toContain('ayse.uzun');

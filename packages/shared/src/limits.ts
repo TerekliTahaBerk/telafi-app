@@ -1,7 +1,7 @@
 export const LIMITS = {
   free: { questionsPerMonth: 20, pdfPerMonth: 1 },
   /** PDF'te "sınırsız", makul kullanım sınırıyla: günde 10, ayda 100. */
-  plus: { questionsPerMonth: 300, pdfPerMonth: 100, pdfPerDay: 10 },
+  plus: { questionsPerMonth: 200, pdfPerMonth: 100, pdfPerDay: 10 },
 } as const;
 export const PDF_MAX_QUESTIONS = 100;
 export const PDF_LINK_DAYS = 7;

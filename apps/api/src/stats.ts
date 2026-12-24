@@ -6,7 +6,7 @@ import { env } from './env.ts';
 import { ApiFail } from './errors.ts';
 import { APPLE_NET } from './mail.ts';
 import type { SaleEvent } from './summary.ts';
-import { MONTH_START, plusQuestions } from './users.ts';
+import { plusQuestions } from './users.ts';
 
 /** Kökten yönetim panelindeki "Telafi İstatistikleri" bölümünün okuduğu sayılar. Hiçbir uçta soru içeriği yoktur. */
 
@@ -39,6 +39,8 @@ const TODAY = "(now() at time zone 'Europe/Istanbul')::date";
 const START = `(${TODAY} - ($1::int - 1))`;
 const BEFORE = `(${START} - $1::int)`;
 const at = (day: string) => `(${day}::timestamp at time zone 'Europe/Istanbul')`;
+/** Para sayılarındaki "bu ay". Kişinin hak dönemi değildir, o `plans` görünümündedir. */
+const MONTH_START = `date_trunc('month', ${TODAY})::date`;
 const dayOf = (column: string) => `(${column} at time zone 'Europe/Istanbul')::date`;
 /** Bu günden önce uygulamayı açmak yazılmıyordu; o günlerde yalnızca bir iş yapanlar aktif sayılır. */
 const MEASURED = `(select ${dayOf('at')} from migrations where name = '008_kullanim_saati.sql')`;
@@ -53,7 +55,7 @@ const PEOPLE = 'join users u on u.id = x.user_id and not u.is_reviewer';
 export type Plan = 'plus' | 'free' | 'test';
 type Person = {
   id: string; email: string; exam: Exam | null; track: string | null; joined: Date; seen: Date | null; consent: boolean;
-  plan: Plan; product: 'monthly' | 'yearly' | null; until: Date | null; renewing: boolean; used: number; limit: number;
+  plan: Plan; product: 'monthly' | 'yearly' | null; until: Date | null; renewing: boolean; used: number; limit: number; resetsOn: string;
   /** Yapay zekânın okuduğu ve haktan düşen soru. */ questions: number; questionsTotal: number; saved: number; savedTotal: number;
   answers: number; correct: number; answersTotal: number; aiCalls: number; aiCost: number; aiCostTotal: number; activeDays: number; hour: number | null;
 };
@@ -62,16 +64,15 @@ type Person = {
 async function people(n: number, id: string | null = null): Promise<Person[]> {
   const list = await rows(pool, `
     select u.id, u.email, u.exam, u.track, u.created_at as joined, ac.user_id is not null as consent,
-      s.product_id, s.environment, s.expires_at as until, coalesce(s.auto_renew, false) as renewing, s.started,
+      s.product_id, s.environment, s.expires_at as until, coalesce(s.auto_renew, false) as renewing, s.started_at, (s.next_at at time zone 'Europe/Istanbul')::date as "resetsOn",
       coalesce(q.used, 0) as used, coalesce(q.period, 0) as questions, coalesce(q.total, 0) as "questionsTotal",
       coalesce(n.period, 0) as saved, coalesce(n.total, 0) as "savedTotal", coalesce(a.period, 0) as answers, coalesce(a.correct, 0) as correct, coalesce(a.total, 0) as "answersTotal",
       coalesce(i.calls, 0) as "aiCalls", coalesce(i.cost, 0) as "aiCost", coalesce(i.total, 0) as "aiCostTotal", coalesce(h.days, 0) as "activeDays", h.hour, h.seen
     from users u
     left join ai_consents ac on ac.user_id = u.id and ac.revoked_at is null
-    left join lateral (select product_id, environment, expires_at, auto_renew, expires_at - case when product_id = $3 then interval '1 year' else interval '1 month' end as started
-      from subscriptions where user_id = u.id and revoked_at is null and expires_at > now() order by environment = 'Production' desc, expires_at desc limit 1) s on true
-    left join (select user_id, count(*) filter (where at >= ${MONTH_START})::int as used, count(*) filter (where at >= ${at(START)})::int as period, count(*)::int as total
-      from usage_events where kind = 'question' group by 1) q on q.user_id = u.id
+    join plans s on s.user_id = u.id
+    left join lateral (select count(*) filter (where at >= s.from_at)::int as used, count(*) filter (where at >= ${at(START)})::int as period, count(*)::int as total
+      from usage_events where kind = 'question' and user_id = u.id) q on true
     left join (select user_id, count(*) filter (where confirmed_at >= ${at(START)})::int as period, count(*)::int as total from questions where ${SAVED} group by 1) n on n.user_id = u.id
     left join (select user_id, count(*) filter (where at >= ${at(START)})::int as period, count(*) filter (where at >= ${at(START)} and correct)::int as correct, count(*)::int as total
       from attempts where ${SOLVED} group by 1) a on a.user_id = u.id
@@ -79,11 +80,11 @@ async function people(n: number, id: string | null = null): Promise<Person[]> {
       from ai_calls group by 1) i on i.user_id = u.id
     left join (select user_id, max(last_at) as seen, count(distinct day) filter (where day >= ${START})::int as days,
       mode() within group (order by hour) filter (where day >= ${START}) as hour from activity_hours group by 1) h on h.user_id = u.id
-    where not u.is_reviewer and ($2::uuid is null or u.id = $2)`, [n, id, PRODUCTS.yearly]);
-  return list.map(({ product_id, environment, started, ...r }) => ({
+    where not u.is_reviewer and ($2::uuid is null or u.id = $2)`, [n, id]);
+  return list.map(({ product_id, environment, started_at, ...r }) => ({
     ...r, plan: !product_id ? 'free' : environment === 'Production' ? 'plus' : 'test',
     product: !product_id ? null : product_id === PRODUCTS.yearly ? 'yearly' : 'monthly',
-    limit: product_id ? plusQuestions(started) : LIMITS.free.questionsPerMonth,
+    limit: product_id ? plusQuestions(started_at) : LIMITS.free.questionsPerMonth,
   }) as Person);
 }
 
@@ -123,10 +124,10 @@ export async function overview(n: number) {
     rows(pool, `select extract(isodow from day)::int as dow, hour, count(*)::int as n from activity_hours x ${PEOPLE} where day >= ${START} group by 1, 2 order by 1, 2`, [n]),
     rows(pool, `select kind, count(*)::int as calls, count(*) filter (where ok)::int as ok, sum(cost_usd)::float8 as cost from ai_calls x left join users u on u.id = x.user_id
       where at >= ${at(START)} and u.is_reviewer is not true group by 1 order by cost desc`, [n]),
-    one(pool, `select coalesce(sum(cost_usd) filter (where at >= ${at(BEFORE)} and at < ${at(START)}), 0)::float8 as before, coalesce(sum(cost_usd) filter (where at >= ${MONTH_START}), 0)::float8 as month
+    one(pool, `select coalesce(sum(cost_usd) filter (where at >= ${at(BEFORE)} and at < ${at(START)}), 0)::float8 as before, coalesce(sum(cost_usd) filter (where at >= ${at(MONTH_START)}), 0)::float8 as month
       from ai_calls x left join users u on u.id = x.user_id where u.is_reviewer is not true and $1::int > 0`, [n]),
     rows<{ event: SaleEvent; n: number; paid: number }>(pool, `select event, sum(n)::int as n, sum(paid)::float8 / 1000 as paid from store_days where day >= ${START} group by 1`, [n]),
-    one(pool, `select coalesce(sum(paid), 0)::float8 / 1000 as paid from store_days where day >= date_trunc('month', ${TODAY})::date`),
+    one(pool, `select coalesce(sum(paid), 0)::float8 / 1000 as paid from store_days where day >= ${MONTH_START}`),
     one(pool, `select ${TODAY} as "to", ${START} as "from", ${MEASURED} as measured`, [n]),
     one(pool, `select coalesce(sum(n), 0)::int as period, count(distinct user_id)::int as people from error_hits where day >= ${START}`, [n]),
   ]);
@@ -193,13 +194,12 @@ export async function userDetail(id: string, n: number) {
     one(pool, `select (select count(*)::int from questions where user_id = $1 and ${SAVED} and filled) as filled,
       (select count(*)::int from attempts where user_id = $1 and not (${SOLVED})) as unknown, (select count(*)::int from attempts where user_id = $1 and correct) as correct`, [id]),
     rows(pool, `select kind, count(*)::int as calls, count(*) filter (where ok)::int as ok, sum(cost_usd)::float8 as cost from ai_calls where user_id = $2 and at >= ${at(START)} group by 1 order by cost desc`, [n, id]),
-    one(pool, `select (select count(*)::int from usage_events where user_id = $1 and kind = 'pdf' and at >= ${MONTH_START}) as pdfs,
-      (date_trunc('month', now() at time zone 'Europe/Istanbul') + interval '1 month')::date as resets, ${MEASURED} as measured`, [id]),
+    one(pool, `select (select count(*)::int from usage_events where user_id = $1 and kind = 'pdf' and at >= (select from_at from plans where user_id = $1)) as pdfs, ${MEASURED} as measured`, [id]),
     rows(pool, `select ${PROBLEM}, sum(h.n)::int as n, max(h.last_at) as "lastAt" from error_hits h join errors e on e.id = h.error_id
       where h.user_id = $2 and h.day >= ${START} group by e.id order by max(h.last_at) desc limit 20`, [n, id]),
   ]);
   return {
-    ...p, aiConsent: p.consent, pdfs: extra!.pdfs, pdfLimit: LIMITS[p.plan === 'free' ? 'free' : 'plus'].pdfPerMonth, resetsOn: extra!.resets, measuredFrom: extra!.measured,
+    ...p, aiConsent: p.consent, pdfs: extra!.pdfs, pdfLimit: LIMITS[p.plan === 'free' ? 'free' : 'plus'].pdfPerMonth, measuredFrom: extra!.measured,
     daily, hours: hours.map((h) => h.n), notebook, ai: kinds, errors,
   };
 }

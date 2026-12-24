@@ -71,13 +71,13 @@ Sunucu, mail, içgörü cümlesi ve başarısız okumalar bu hesapta yok.
 
 - **Sonnet 5.6 bu fiyatla 500 soruda zarar ettirir**, okumada kazandırdığı da az. Varsayılan Haiku 5.5 kaldı.
 
-Plus hakkı 24 Aralık 2026'da 500'den 300'e indirildi. Hakkını sonuna kadar kullanan aboneden kalan, sunucu, mail ve kendi gelir vergimiz düşülmeden:
+Plus hakkı 24 Aralık 2026'da 500'den 300'e, 25 Aralık'ta 200'e indirildi (200, 1.0.3 ile geçerli olur; soru başına gider aynı sayılarak hesaplandı). Hakkını sonuna kadar kullanan aboneden kalan, sunucu, mail ve kendi gelir vergimiz düşülmeden:
 
-| | 500 soru | 300 soru |
-|---|---|---|
-| Yapay zekâ gideri | 19 TL | 11 TL |
-| Aylık abone, 119,99 TL | ayda 49 TL | ayda 57 TL |
-| Yıllık abone, 719,99 TL | ayda 15 TL | ayda 23 TL |
+| | 500 soru | 300 soru | 200 soru |
+|---|---|---|---|
+| Yapay zekâ gideri | 19 TL | 11 TL | 7 TL |
+| Aylık abone, 119,99 TL | ayda 49 TL | ayda 57 TL | ayda 61 TL |
+| Yıllık abone, 719,99 TL | ayda 15 TL | ayda 23 TL | ayda 27 TL |
 
 - Kaç kişinin sınıra ulaşacağını bilmiyoruz.
 
