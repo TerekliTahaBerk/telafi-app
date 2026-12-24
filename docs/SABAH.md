@@ -2,7 +2,7 @@
 
 **Telafi yayında.** Apple 1.0.0'ı ve iki aboneliği onayladı, uygulama 24 Aralık 02.00'den beri Türkiye App Store'unda: https://apps.apple.com/tr/app/id6850419592
 
-**1.0.2 de onaylandı** (24 Aralık gecesi). Mağaza sayfasının herkeste yenilenmesi birkaç saat sürebilir.
+**1.0.2 de yayında** (24 Aralık gecesi onaylandı).
 
 **Son değişiklikler** (25 Aralık):
 - Veli onayı ve doğum yılı adımı kalktı. Sunucu tarafı eski sürümlerde de adımları atlatır, yeni derleme beklemez.
