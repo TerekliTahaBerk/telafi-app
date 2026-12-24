@@ -52,7 +52,7 @@ Grup: Telafi Plus. Yıllık ve aylık ürün aynı düzeyde (level 1), çünkü 
 
 Açıklamada "sınırsız PDF" demiyoruz, çünkü sınır var: günde 10, ayda 100. İçgörünün Gidişat sekmesi ücretsiz, Nedenler ve Konular Plus'ta; açıklama da böyle ayırıyor.
 
-## Gizlilik etiketi (22 Aralık 2026'da onaylandı ve yayınlandı)
+## Gizlilik etiketi (22 Aralık 2026'da yayınlandı, 24 Aralık'ta RevenueCat için güncellendi)
 
 Tanımlar: [App privacy details](https://developer.apple.com/app-store/app-privacy-details/). İzleme (tracking): hayır. Aşağıdakilerin hepsi "kullanıcıyla ilişkili".
 
@@ -61,8 +61,8 @@ Tanımlar: [App privacy details](https://developer.apple.com/app-store/app-priva
 | Email Address | Hesap adresi, 18 yaşından küçüklerde velinin adresi | App Functionality |
 | Photos or Videos | Soru fotoğrafı | App Functionality |
 | Other User Content | Soru metni, cevaplar, neden, not, açıklama | App Functionality, Product Personalization |
-| User ID | Hesap kimliği, satın almayı eşleştiren rastgele numara | App Functionality |
-| Purchase History | Abonelik işlem numarası, ürün, bitiş tarihi | App Functionality |
+| User ID | Hesap kimliği, satın almayı eşleştiren rastgele numara | App Functionality, Analytics |
+| Purchase History | Abonelik işlem numarası, ürün, tutar, bitiş tarihi | App Functionality, Analytics |
 | Product Interaction | Soru ekleme, tekrar çözme ve PDF tarihleri | App Functionality |
 | Other Data Types | Doğum yılı, sınav ve alan, saat dilimi, IP adresinin özeti | App Functionality |
 
@@ -71,6 +71,7 @@ Toplanmayanlar: ad, telefon, konum, rehber, sağlık, ödeme bilgisi, reklam kim
 Her sürümden önce bakılacaklar:
 - Apple, saklanan IP adresinin kullanım amacına göre beyan edilmesini istiyor, özetlenmiş IP için ayrıca bir şey yazmıyor. Biz IP'nin özetini giriş denemelerini sınırlamak için en çok 3 gün tutuyoruz; bu yüzden Other Data Types altına yazdık.
 - `apps/mobile/package.json` içinde analitik, reklam ya da çökme raporu paketi bulunmamalı. 22 Aralık 2026'da yoktu.
+- Etikette var olan bir veri türüne yeni amaç eklenince form "kimlikle ilişkili: Yes" gösterse de yeni amacı "ilişkili değil" diye kaydediyor. Yayından sonra önizlemede "Data Not Linked to You" kutusu çıkarsa türü yeniden açıp "Yes"i elle seç.
 - Bildirimler yalnızca telefonda kurulmalı. Uzak bildirim eklenirse Device ID de beyan edilir.
 
 ## Yaş sınıfı (22 Aralık 2026'da onaylandı ve girildi, sonuç 4+)
