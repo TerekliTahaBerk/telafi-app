@@ -132,5 +132,5 @@ xcodebuild -exportArchive -archivePath "$ARCHIVE" -exportPath "$OUT/export" -exp
   -authenticationKeyPath "$KEY_PATH" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER" \
   >"$OUT/4-upload.log" 2>&1 || fail "imza ya da yükleme başarısız: $OUT/4-upload.log"
 
-echo "Yüklendi: 1.0.0 ($BUILD). App Store Connect işlemeyi bitirince sürüm sayfasında Build bölümünden seç."
+echo "Yüklendi: $(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist") ($BUILD). App Store Connect işlemeyi bitirince sürüm sayfasında Build bölümünden seç."
 echo "Bu betik incelemeye göndermez."

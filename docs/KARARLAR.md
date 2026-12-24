@@ -74,3 +74,4 @@ Geri alınabilir kararlar, en yenisi altta. Her satır: tarih, karar, neden.
 - "Yeniden çek" aynı sorunun fotoğrafını değiştirir, aylık haktan ikinci kez düşmez. O sırada otomatik çekim kapalı başlar, yoksa kamera aynı kareyi hemen yeniden çekiyor.
 - Deftere eklenmemiş sorunun yarım kalan düzeltmesi telefonda saklanır, uygulama kapansa da durur. Defterdeki sorunun yarım düzeltmesi saklanmaz, çıkarken sorulur.
 - Boş şık yalnızca sonradan silindiyse ya da elle hiç yazılmadıysa engellenir. Şıkkı resim olan soruda okuma o şıkkı bilerek boş bırakır; böyle soru kaydedilir ve çözerken fotoğrafı görünür.
+- 1.0.0 onaylandığı için yeni derleme 1.0.1: Apple, onaylanmış sürüm numarasıyla yeni derleme almaz. Mağaza güncellemesi de aynı derlemeyle gönderilebilir.
