@@ -68,7 +68,7 @@ export const pdfMail = (to: string, p: PdfMail): Mail => {
 };
 
 /** Ödenen tutarın Apple payı ve vergiler düştükten sonra kalan kısmı (App Store Connect fiyat tablosu, 119,99 -> 68,24). Yüzde 15 komisyon başlayınca 0.6906 olur. */
-const APPLE_NET = 0.5687;
+export const APPLE_NET = 0.5687;
 const money = (n: number, digits = 2) => new Intl.NumberFormat('tr-TR', { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(n);
 const ALWAYS: SaleEvent[] = ['new', 'renewed', 'off'];
 const SOMETIMES: SaleEvent[] = ['on', 'failed', 'ended', 'refund', 'unrefund'];

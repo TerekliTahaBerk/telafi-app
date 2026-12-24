@@ -66,6 +66,8 @@ Tanımlar: [App privacy details](https://developer.apple.com/app-store/app-priva
 | Product Interaction | Soru ekleme, tekrar çözme ve PDF tarihleri | App Functionality |
 | Other Data Types | Sınav ve alan, saat dilimi, IP adresinin özeti | App Functionality |
 
+Eklenecek: Product Interaction türüne Analytics amacı. İstatistik bölümü canlıya alınırken, kullanıcının onayıyla girilir; o ana kadar tablo yayındaki etiketi gösterir.
+
 Toplanmayanlar: ad, telefon, konum, rehber, sağlık, ödeme bilgisi, reklam kimliği, arama geçmişi, çökme ve performans verisi.
 
 Her sürümden önce bakılacaklar:

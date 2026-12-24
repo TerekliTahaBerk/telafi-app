@@ -3,6 +3,7 @@ import { type Context, Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { secureHeaders } from 'hono/secure-headers';
 import { z } from 'zod';
+import { touch } from './activity.ts';
 import { logout, requestCode, sessionUser, verifyCode } from './auth.ts';
 import { keyState, verifyFileUrl } from './crypto.ts';
 import { one, pool } from './db.ts';
@@ -18,6 +19,7 @@ import { log } from './log.ts';
 import { mailReady } from './mail.ts';
 import { getPdf, openPdfLink, requestPdf } from './pdf.ts';
 import { addAttempts, confirmQuestion, deleteQuestion, getQuestion, replacePhoto, retryQuestion, syncQuestions, uploadQuestion, writeQuestion } from './questions.ts';
+import { assertPanel, overview, userDetail, userList, zOverview, zUser, zUsers } from './stats.ts';
 import { storage } from './storage.ts';
 import { addPurchase, storeNotification } from './store.ts';
 import { deleteAccount, me, setAiConsent } from './users.ts';
@@ -111,6 +113,18 @@ app.post('/apple/bildirim', bodyLimit({ maxSize: 256 * 1024 }), async (c) => {
   return c.json({ ok: true });
 });
 
+/** Kökten yönetim panelinin okuduğu istatistikler. İmza gövdeyi de kapsar; bu yüzden gövde önce metin olarak okunur. */
+const forPanel = <T extends z.ZodType>(path: string, schema: T, answer: (b: z.infer<T>) => Promise<object>) =>
+  app.post(path, small, async (c) => {
+    const text = await c.req.text();
+    assertPanel(path, text, c.req.header('x-telafi-zaman'), c.req.header('x-telafi-imza'));
+    c.header('cache-control', 'no-store');
+    return c.json(await answer(await body(c, schema)));
+  });
+forPanel('/yonetim/ozet', zOverview, (b) => overview(b.days));
+forPanel('/yonetim/kullanicilar', zUsers, userList);
+forPanel('/yonetim/kullanici', zUser, (b) => userDetail(b.id, b.days));
+
 /** Buradan sonraki her /v1 yolu oturum ister. */
 app.use('/v1/*', async (c, next) => {
   const token = c.req.header('authorization')?.match(/^Bearer ([\w-]{20,100})$/)?.[1];
@@ -118,6 +132,7 @@ app.use('/v1/*', async (c, next) => {
   if (!userId) throw new ApiFail('unauthorized');
   c.set('userId', userId);
   c.set('token', token);
+  await touch(userId);
   await next();
 });
 app.use('/v1/me', small);

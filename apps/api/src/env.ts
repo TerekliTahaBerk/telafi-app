@@ -20,6 +20,8 @@ const schema = z.object({
   SUPPORT_EMAIL: opt,
   /** Günlük abonelik özetinin gideceği adres. Boşsa özet gönderilmez. */
   REPORT_EMAIL: opt,
+  /** Kökten panelindeki Telafi İstatistikleri'nin açık anahtarı. Gizli değildir. Boşsa istatistik ucu kapalıdır. */
+  STATS_PUBLIC_KEY: opt,
   /** Hukuki sayfalardaki satıcı ve veri sorumlusu. App Store'da görünen adla aynı olmalı. */
   SELLER_NAME: z.string().trim().min(1).default('Taha Berk Terekli'),
   S3_ENDPOINT: opt,

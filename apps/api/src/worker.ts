@@ -1,3 +1,4 @@
+import { forgetActivity } from './activity.ts';
 import { migrate, pool } from './db.ts';
 import { insightJob } from './insight.ts';
 import { log } from './log.ts';
@@ -27,6 +28,7 @@ export const HANDLERS: { [N in JobName]: Handler<N> } = {
     await pool.query("delete from login_codes where expires_at < now() - interval '1 day'");
     await pool.query('delete from sessions where expires_at < now()');
     await forgetNotifications();
+    await forgetActivity();
     await cleanPdfs();
   },
   warm: () => keepListsWarm(),

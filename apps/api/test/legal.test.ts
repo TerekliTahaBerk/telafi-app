@@ -53,6 +53,12 @@ describe('hukuki sayfalar', () => {
     }
   });
 
+  it('kullanım saati ölçümü ve süresi iki metinde de yazar', () => {
+    for (const k of ['privacy', 'notice'] as const) expect(legalPage(k)).toContain('Uygulamayı kullandığın gün ve saatler: 1 yıl.');
+    expect(legalPage('privacy')).toContain('uygulamayı hangi gün ve saatte kullandığın');
+    expect(legalPage('notice')).toContain('Uygulamanın kullanıldığı gün ve saatler ile okutulan, kaydedilen ve çözülen soru sayısı');
+  });
+
   it('kaldırılan veli onayı hiçbir sayfada şart gibi yazmaz', () => {
     for (const k of LEGAL_KINDS) expect(legalPage(k)).not.toMatch(/onaylamadan|onayı gerekir|onay mailindeki/);
   });

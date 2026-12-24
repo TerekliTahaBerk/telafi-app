@@ -20,9 +20,10 @@ Son güncelleme: 2026-12-25
 | 10b. Kökten Matematik imzası | Açılışta logo çizilir, altında "Telafi bir Kökten Matematik ürünüdür" yazar. Simülatörde iki temada kare kare bakıldı; mağazadaki sürümde yok. |
 | 11. Uygulama taraması | Bütün bulgular düzeltildi, simülatörde denendi (`docs/TARAMA.md`). Hepsi 1.0.2'de, sunucu tarafı canlıda. Gerçek telefonda hiçbiri denenmedi. |
 | 12. Sosyal medya tasarımı | Tasarım anlayışı 7 panoda, 27 örnek kare (gönderi, hikâye, Reels kapağı, profil) ve metinleri hazır (`sosyal/README.md`). Dört haftalık günlük plan (`sosyal/PLAN.md`, `sosyal/TAKVIM.md`) ve 28 reels videosu hazır: her soru 5 saniye, ElevenLabs seslendirmesi (`video/out/reels/`, yalnızca bu Mac'te); soruların cevapları `sosyal/dogrula.py` ile yeniden hesaplandı. Gerçek telefonda bakılmadı; seslendirme yazıya döktürülerek denetlendi, kulakla dinlenmedi. Eski hesaplar boşaltıldı; Facebook Telafi'ye çevrildi, TikTok'un yalnızca adı eksik, Instagram'da yeni hesap hazır (`telafi.app`), Facebook sayfasına bağlı; ilk gönderi ve ilk reels 24 Aralık'ta ikisinde de çıktı (`sosyal/PLAN.md`, "Başlamadan önce"). |
+| 13. Yönetim istatistikleri | Kod hazır, canlıda değil. Sunucu `apps/api/src/stats.ts` ve `activity.ts`, veritabanı değişikliği `008_kullanim_saati.sql`; ekranlar online-dershanem reposunda, `feat/telafi-istatistikleri` dalında. İkisi yerelde uydurma 64 kullanıcıyla birlikte denendi, paneldeki sayılar veritabanından ayrıca sayılanla aynı çıktı. Canlıya alma sırası aşağıda. |
 
 ## Testler
-`bash scripts/check.sh`: tip denetimi, ortak kod 8, API 115, mobil 147 test, anahtar taraması. CI her push'ta aynısını çalıştırır.
+`bash scripts/check.sh`: tip denetimi, ortak kod 8, API 124, mobil 147 test, anahtar taraması. CI her push'ta aynısını çalıştırır.
 
 ## Yerelde çalıştırma
 - `npm run db:local` bu projeye ait Postgres'i 5544 portunda açar (veriler `tmp/pg`).
@@ -35,6 +36,12 @@ Son güncelleme: 2026-12-25
 - Geliştirme ağı HTTPS'i kendi sertifikasıyla yeniden imzalıyorsa simülatör ona güvenmez: uygulama simülatörde canlıya doğrudan bağlanamaz (-1200, çevrimdışı görünür). Canlı deneme için `localhost` üzerinden bir aktarıcı kullanıldı; güven ayarı değiştirilmedi.
 - Ortamdaki öteki yedi kaynağa dokunulmaz.
 - `yedek` servisi günde bir yedek alır ve geçici bir Postgres'e geri yükleyerek dener. Yedek aynı sunucuda durur.
+
+## İstatistikleri canlıya alma
+1. App Store gizlilik etiketinde Product Interaction türüne Analytics amacı eklenir (`docs/MAGAZA.md`); açılış kaydı sunucu yayınıyla başladığı için önce etiket.
+2. Telafi sunucusu yeniden yayınlanır. Kayıt ve gizlilik metni o anda birlikte değişir.
+3. online-dershanem dalı birleştirilip yayınlanır. Paneldeki "Bağlantı ve ölçüm" bölümü açık anahtarı yazar.
+4. Anahtar Coolify'daki `telafi-app`e `STATS_PUBLIC_KEY` olarak girilir, yeniden yayınlanır.
 
 ## Plus 300 soru
 Fiyatlar App Store Connect'te 25 Aralık 2026'ya kondu: aylık 119,99, yıllık 719,99 TL. Önceki aboneler 99,99 ve 599,99'da kalır. Uygulama fiyatı mağazadan okur, derleme gerekmez.
