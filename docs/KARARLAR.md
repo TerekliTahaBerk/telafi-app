@@ -87,3 +87,5 @@ Geri alınabilir kararlar, en yenisi altta. Her satır: tarih, karar, neden.
 - Bildirim izni kapalıyken Hesap saat yazmaz, "İzin kapalı" yazar.
 - Plus ayda 300 soru (kullanıcının kararı, 24 Aralık); ücretsiz 20 kaldı. Mağazadaki sürümler 500 sattığı için sınır tarihe bağlı: tarihten önce başlayan dönem bitene kadar 500'de kalır. Dönemin başı bitişten bir ay ya da bir yıl geri sayılarak bulunur, yeni sütun açılmadı.
 - Aylık Plus 119,99, yıllık 719,99 TL (kullanıcının kararı; Apple'da tam 120,00 basamağı yok). Yıllık, aylığın yarı fiyatına gelir. Apple onaylı abonelikte hemen değişikliği kabul etmediği için ertesi güne kondu. Fiyat artışı mevcut abonelere uygulanmaz.
+- 1.0.1 incelemeye girmeden geri çekildi, yerine 1.0.2 gönderildi: Apple aynı anda tek sürüm alıyor, 1.0.1'dekilerin hepsi 1.0.2'de var.
+- İki aboneliğin 300 soruluk açıklaması 1.0.2 ile aynı gönderimde. Eski açıklama onaya kadar yayında kalır, satış durmaz. İnceleme görüntüsü bugünkü karanlık temalı denemeden, büyütülerek alındı; simülatör yeniden açılmadı.

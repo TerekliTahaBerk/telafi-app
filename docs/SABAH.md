@@ -2,9 +2,7 @@
 
 **Telafi yayında.** Apple 1.0.0'ı ve iki aboneliği onayladı, uygulama 24 Aralık 02.00'den beri Türkiye App Store'unda: https://apps.apple.com/tr/app/id6850419592
 
-Taramadan çıkan düzeltmeler (boş geçme, doğrusunu görme, yeniden çekme, yarım kalan soru) 1.0.1'de. 24 Aralık 10.14'te App Review'a gönderildi; onaylanınca güncelleme **kendiliğinden yayına çıkar**. O zamana kadar mağazada 1.0.0 var.
-
-Taramanın kalan bulguları da düzeltildi (sürdürme, soru arama, elle yazma, son kitapçık ve ötekiler). Bunlar yalnızca kodda; telefona 1.0.2 derlemesiyle gelir.
+Taramadan çıkan düzeltmelerin hepsi 1.0.2'de. TestFlight'ta hazır, 24 Aralık 11.53'te App Review'a gönderildi; onaylanınca güncelleme **kendiliğinden yayına çıkar**. O zamana kadar mağazada 1.0.0 var. 1.0.1 incelemeye girmeden geri çekildi, içindekiler 1.0.2'de de var.
 
 ## Nerede denendi
 | | Ne |
@@ -17,12 +15,13 @@ Taramanın kalan bulguları da düzeltildi (sürdürme, soru arama, elle yazma, 
 1. Kitaptan bir soru çek: çerçeve soruya oturuyor mu, kendiliğinden çekiyor mu?
 2. Karanlık temada defteri hızlıca kaydır: takılıyor mu?
 3. Hesap > Görünüm'den temayı değiştir, uygulamayı kapatıp aç.
-4. Tekrarda "Boş geç" ve "Bilemedim"i dene. Bir soruyu yarıda bırakıp uygulamayı kapat, açınca kaldığı yerden devam ediyor mu?
+4. Tekrarda "Boş geç" ve "Bilemedim"i dene. Turu yarıda bırakıp uygulamayı kapat, açınca kaldığı yerden devam ediyor mu?
+5. Defterde bir soru ara, bir soruyu da "Elle yaz" ile ekle.
 
 ## Senin yapacakların
 1. **İlk gerçek satın almayı dene.** Gerçek parayla Plus hiç alınmadı. Apple gerçek ortamı yayınla birlikte açtı, anahtarımızı tanıyor.
 2. Claude anahtarını ve sunucunun ürettiği sırları yenile (aşağıda).
-3. TestFlight'ta 1.0.1'i dene. Bir sorun görürsen onaydan önce söyle, gönderimi geri çekerim. Ret gelirse nedenini bana ilet.
+3. TestFlight'ta 1.0.2'yi dene. Bir sorun görürsen onaydan önce söyle, gönderimi geri çekerim. Ret gelirse nedenini bana ilet.
 
 ## Bilmen gerekenler
 - **Yalnızca Türkçe.** Görevdeki "5 dil" ve "Arapça" satırlarını, sonradan "sadece Türkçe olsun" dediğin için uygulamadım. App Store Connect'teki öteki beş dili kaldırdım.
