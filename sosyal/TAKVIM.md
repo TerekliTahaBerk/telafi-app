@@ -24,6 +24,20 @@ Yanlış yaptıysan kaydet, yarın yeniden sorsun: Telafi, App Store’da.
 
 Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım.
 
+Reels `acilis.mp4`: Açılış filmi, 31 saniye. [Paylaşıldı](https://www.instagram.com/reel/DhVWtqkTjPn/).
+
+```text
+Ekimde D. Kasımda D. Aralıkta yine D.
+
+Yanlışına bir kez bakıp geçince aynı soru aynı yerden yine kaçıyor. Telafi soruyu saklar, yarın yeniden sorar. Doğru çözdükçe arası açılır.
+
+Sende hangi konu kendini tekrar ediyor?
+
+iPhone için, App Store’da. Ara: telafi yanlış defteri
+
+#yks #tyt #lgs #yanlışdefteri
+```
+
 ### 25 Aralık Cuma: Kumaş sorusu
 
 Görsel `soru-1.png`, `soru-2.png`, `soru-3.png`, `soru-4.png`, bu sırayla kaydırmalı.

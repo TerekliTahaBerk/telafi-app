@@ -1,6 +1,19 @@
-# Tanıtım videosu
+# Videolar
 
-Dikey (1080×1920), 60 kare/sn, 34,5 saniye. Remotion ile çizilir; ekranlar uygulamanın simülatördeki gerçek kaydıdır.
+Hepsi dikey (1080×1920), Remotion ile çizilir; ekranlar uygulamanın simülatördeki gerçek kaydıdır.
+
+## Açılış filmi
+
+Paylaşılan tanıtım videosu, 30 kare/sn, 31 saniye: `CRF=18 ./reels.sh acilis` -> `out/reels/acilis.mp4`. Tarayıcıdan yükleme sınırı 10 MB, CRF 18 bunun altında kalır.
+
+- `src/acilis/zaman.json`: sözlerin ve sahne geçişlerinin saniyeleri. Geçişler müziğin vuruşunda (120 tempo), değişirse `python3 src/acilis/muzik.py` yeniden çalışır.
+- `src/acilis/Acilis.tsx`: sahneler. Aynı soru üç ay üst üste D, yanlışlar deftere uçar, çek, oku, tekrar, dördüncü satırda C, gece, kitapçık, "Telafi et."
+- Sözler `seslendir.py` içindeki `ACILIS` listesinde, kaydı `kaynak/soz/acilis.mp3`.
+- Kapak 4,4. saniyenin karesi, 84 piksel aşağı kaydırılmış hâliyle: `out/acilis-kapak.png`. Profil ızgarası üstten kestiği için.
+
+## İlk tanıtım videosu
+
+Paylaşılmadı; sahnelerinin bir bölümü açılış filminde kullanılıyor. 60 kare/sn, 34,5 saniye.
 
 - `src/sahne/`: yedi sahne, sırayla Kanca, Cek, Oku, Tekrar, Karanlik, Kitapcik, Kapanis. Hepsi videonun başından sayılan tek saati kullanır.
 - `src/zaman.ts`: seslendirme cümlelerinin videodaki yeri (`SES`). Değişirse `karistir.py` içindeki aynı liste de değişir.

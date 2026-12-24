@@ -23,18 +23,37 @@ const Sahne: React.FC<{ v: DefterVeri; bit: number; duraklar: Omit<Durak, 'nokta
   )
 }
 
-export const KITAPCIK = 12
-const KAGIT = 7.5
-/** Konu seç, mailine gelsin, kâğıtta çöz. */
-export const KitapcikReel: React.FC<Parca> = ({ v }) => {
+/** Basılı kitapçık aşağıdan gelir, kumaş sorusuna yaklaşılır, kalemle çözülür. */
+export const KitapcikSayfa: React.FC<{ an: number }> = ({ an }) => {
   const t = useSaniye()
-  const g = giris(t, KAGIT, 0.6, CIK)
-  const z = giris(t, KAGIT + 0.7, 0.8, ARA)
+  const g = giris(t, an, 0.6, CIK)
+  const z = giris(t, an + 0.7, 0.8, ARA)
   // Sayfanın 990 birimlik ölçüsünde 4. soru (kumaş) ekrana yaklaşır.
   const fx = 495 + (721 - 495) * z
   const fy = 700 + (236 - 700) * z
   const olcek = 0.9 + 1.2 * z
   const y = 2500 - 1230 * g - 220 * z
+  if (g <= 0) return null
+  return (
+    <AbsoluteFill style={{ clipPath: 'inset(520px 0 0 0)' }}>
+      <div style={{ position: 'absolute', left: 540 - fx, top: y - fy, width: 990, height: 1401, background: '#fff', borderRadius: 4, transformOrigin: `${fx}px ${fy}px`, transform: `rotate(${-2 + z}deg) scale(${olcek})` }}>
+        <Img src={staticFile('kare/kitapcik-1.png')} style={{ width: 990, height: 1401 }} />
+        <svg width={990} height={1401} style={{ position: 'absolute', inset: 0 }}>
+          {COZUM.map(([ciz, sure, yol], i) => {
+            const p = giris(t, an + 1.5 + (ciz - COZUM[0][0]) * 1.6, sure * 1.6, ARA)
+            return p > 0 ? <path key={i} d={yol} fill="none" stroke={R.mavi} strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - p} /> : null
+          })}
+        </svg>
+      </div>
+    </AbsoluteFill>
+  )
+}
+
+export const KITAPCIK = 12
+const KAGIT = 7.5
+/** Konu seç, mailine gelsin, kâğıtta çöz. */
+export const KitapcikReel: React.FC<Parca> = ({ v }) => {
+  const t = useSaniye()
   return (
     <Sahne v={v} bit={KITAPCIK} duraklar={[{ an: 3.4, yazi: 'Telafi dizsin,\nmailine atsın' }, { an: KAGIT, yazi: 'Çıktısını al,\nkâğıtta çöz' }]}>
       <Telefon koyu kamera={{ olcek: deger(t, [0, 3, 3.6], [1.62, 1.62, 1.56], CIK), x: 540, y: 520 + giris(t, KAGIT, 0.5, ARA) * 1500 }}>
@@ -45,19 +64,7 @@ export const KitapcikReel: React.FC<Parca> = ({ v }) => {
         <Dokunus an={1.7} x={150} y={394} />
         <Dokunus an={2.1} x={150} y={494} />
       </Telefon>
-      {g > 0 ? (
-        <AbsoluteFill style={{ clipPath: 'inset(520px 0 0 0)' }}>
-          <div style={{ position: 'absolute', left: 540 - fx, top: y - fy, width: 990, height: 1401, background: '#fff', borderRadius: 4, transformOrigin: `${fx}px ${fy}px`, transform: `rotate(${-2 + z}deg) scale(${olcek})` }}>
-            <Img src={staticFile('kare/kitapcik-1.png')} style={{ width: 990, height: 1401 }} />
-            <svg width={990} height={1401} style={{ position: 'absolute', inset: 0 }}>
-              {COZUM.map(([an, sure, yol], i) => {
-                const p = giris(t, KAGIT + 1.5 + (an - COZUM[0][0]) * 1.6, sure * 1.6, ARA)
-                return p > 0 ? <path key={i} d={yol} fill="none" stroke={R.mavi} strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - p} /> : null
-              })}
-            </svg>
-          </div>
-        </AbsoluteFill>
-      ) : null}
+      <KitapcikSayfa an={KAGIT} />
       {[1.46, 1.7, 2.1].map((an) => <Ses key={an} ad="tik" an={an} ses={1.4} sure={0.2} />)}
       <Ses ad="gecis" an={KAGIT - 0.1} sure={0.6} />
       {[1.5, 2.1, 3.0].map((k) => <Ses key={k} ad="kalem" an={KAGIT + k} sure={0.45} />)}

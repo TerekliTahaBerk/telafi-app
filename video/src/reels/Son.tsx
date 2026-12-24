@@ -4,14 +4,16 @@ import { ARA, CIK, YAY, deger, giris, useSaniye } from '../zaman'
 import { BASLIK, Kalem, LOGO, METIN, Nokta, R, Ses, Soz, at, uzun } from './parca'
 
 const HARF = 'ABCDE'
-export type Kapanis = 'yanlis' | 'kacirdin' | 'takildin' | 'bakmadiysan' | 'edegilsen' | 'netin' | 'tatil' | 'siradaki'
+export type Kapanis = 'yanlis' | 'kacirdin' | 'takildin' | 'bakmadiysan' | 'edegilsen' | 'netin' | 'tatil' | 'siradaki' | 'acilis'
 /** "Telafi et" sözünün kapanış içindeki yeri; soru bitmeden toplanma başlamaz. */
 const soyle = (ad: Kapanis) => Math.max(1.45, 0.2 + uzun(`son-${ad}-soru`) + 0.12)
+/** Açılış filmi çağrısını kendi söyler, günlük videolar aynı cümleyi. */
+const cagriSozu = (ad: Kapanis) => (ad === 'acilis' ? 'son-acilis-cagri' : 'son-cagri')
 const cagri = (ad: Kapanis) => soyle(ad) + uzun(`son-${ad}-telafi`) + 0.18
-export const sonBoyu = (ad: Kapanis) => cagri(ad) + uzun('son-cagri') + 0.7
+export const sonBoyu = (ad: Kapanis) => cagri(ad) + uzun(cagriSozu(ad)) + 0.7
 
 /** Ortak kapanış: çizilen cevap satırı toplanır, Telafi'nin T'si olur, yanlış sarıya döner. */
-export const Son: React.FC<{ an: number; ad: Kapanis; zemin: string; soru: string; merkez?: { x: number; y: number } }> = ({ an, ad, zemin, soru, merkez }) => {
+export const Son: React.FC<{ an: number; ad: Kapanis; zemin: string; soru: string; merkez?: { x: number; y: number }; metin?: string; dugme?: string; alt?: string[] }> = ({ an, ad, zemin, soru, merkez, metin = 'Soruyu çek,\nyarın yeniden sorsun.', dugme = 'App Store’da: Telafi', alt = [] }) => {
   const t = useSaniye()
   if (t < an) return null
   const s = soyle(ad)
@@ -44,8 +46,11 @@ export const Son: React.FC<{ an: number; ad: Kapanis; zemin: string; soru: strin
         <div style={at(84, 790, { fontFamily: BASLIK, fontWeight: 700, fontSize: 212, lineHeight: 1, letterSpacing: '-0.03em', color: '#fff', whiteSpace: 'nowrap', opacity: gel(s), translate: `0px ${(1 - gel(s)) * 60}px` })}>
           Telafi et<Nokta tur="dolu" renk={R.sari} />
         </div>
-        <div style={at(84, 1052, { fontFamily: METIN, fontWeight: 600, fontSize: 62, lineHeight: 1.28, color: '#fff', whiteSpace: 'pre', opacity: gel(c), translate: `0px ${(1 - gel(c)) * 40}px` })}>{'Soruyu çek,\nyarın yeniden sorsun.'}</div>
-        <div style={at(84, 1278, { background: '#fff', color: R.lacivert, borderRadius: 80, padding: '30px 50px 32px', fontFamily: METIN, fontWeight: 700, fontSize: 52, lineHeight: 1, whiteSpace: 'nowrap', scale: String(0.75 + 0.25 * pil), transformOrigin: '0% 50%', opacity: Math.min(1, pil * 1.6) })}>App Store’da: Telafi</div>
+        <div style={at(84, 1052, { fontFamily: METIN, fontWeight: 600, fontSize: 62, lineHeight: 1.28, color: '#fff', whiteSpace: 'pre', opacity: gel(c), translate: `0px ${(1 - gel(c)) * 40}px` })}>{metin}</div>
+        <div style={at(84, 1278, { background: '#fff', color: R.lacivert, borderRadius: 80, padding: '30px 50px 32px', fontFamily: METIN, fontWeight: 700, fontSize: 52, lineHeight: 1, whiteSpace: 'nowrap', scale: String(0.75 + 0.25 * pil), transformOrigin: '0% 50%', opacity: Math.min(1, pil * 1.6) })}>{dugme}</div>
+        {alt.map((s, i) => (
+          <div key={s} style={at(84, 1424 + i * 58, { fontFamily: METIN, fontWeight: i ? 400 : 600, fontSize: i ? 32 : 40, lineHeight: 1, color: '#fff', whiteSpace: 'nowrap', opacity: gel(c + 0.95 + i * 0.1) * (i ? 0.8 : 1) })}>{s}</div>
+        ))}
       </Zemin>
       <Ses ad="gecis" an={an - 0.1} sure={0.6} />
       <Ses ad="kalem" an={an + 0.55} sure={0.5} ses={0.4} />
@@ -53,7 +58,7 @@ export const Son: React.FC<{ an: number; ad: Kapanis; zemin: string; soru: strin
       <Ses ad="dogru" an={an + s + 0.15} ses={0.3} />
       <Soz ad={`son-${ad}-soru`} an={an + 0.2} />
       <Soz ad={`son-${ad}-telafi`} an={an + s} />
-      <Soz ad="son-cagri" an={an + c} />
+      <Soz ad={cagriSozu(ad)} an={an + c} />
     </>
   )
 }

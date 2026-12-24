@@ -11,7 +11,7 @@ Panolar `kilavuz/`, örnek gönderiler `gonderi/`, altlarına yazılacak metinle
 | Parça | Kural |
 | --- | --- |
 | Nokta | Başlığın sonunda, bir tane. Halka: soru açık. Dolu: telafi edildi. Kaydırmalıda sağ alttaki noktalar kaçıncı karede olduğunu gösterir. |
-| Kırmızı kalem | Yanlışı çizer, doğrusunu yazar. Süs değildir, bir karede en çok iki yerde. |
+| Kırmızı kalem | Yanlışı çizer, doğrusunu yazar. Süs değildir, bir karede en çok iki yerde. Tek istisna açılış filmi: aynı D üç ayda üç kez çizilir, anlatılan şey tekrarın kendisi. |
 | Cevap satırı | Beş yuvarlak, toplanınca logonun T'si. İşaretlenen beyaz ya da lacivert, doğrusu sarı. LGS'de dört şık. |
 | Deneme kâğıdı | Soru ve işlem hep beyaz kâğıtta. Şerit hafif eğik durur, sağdan taşar. |
 

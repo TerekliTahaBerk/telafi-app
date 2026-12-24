@@ -31,7 +31,8 @@ export const karanlikKamera = (t: number): Kamera => ({
   y: 520,
 })
 
-export const Karanlik: React.FC = () => {
+/** `yazi` kapalıyken yalnız ekran çizilir; açılış filmi kendi başlığını koyar. */
+export const Karanlik: React.FC<{ yazi?: boolean }> = ({ yazi = true }) => {
   const t = useSaniye()
   if (t < KAPAN || t > 25.95) return null
   const k = karanlikKamera(t)
@@ -56,13 +57,13 @@ export const Karanlik: React.FC = () => {
         })}
         <div style={{ position: 'absolute', left: SON_NOKTA.x - 9, top: SON_NOKTA.y - 9, width: 18, height: 18, borderRadius: 9, background: R.isik, opacity: son, scale: String(0.6 + 0.4 * son + deger(t, [25, 25.1, 25.3], [0, 0.35, 0])), boxShadow: '0 0 14px rgba(255,215,94,0.8)' }} />
       </Telefon>
-      <Yazi
+      {yazi ? <Yazi
         boy={118} renk="#F3F5FC" cikis={27}
         satirlar={[
           [{ yazi: 'Gece', an: 23.62 }, { yazi: 'çalışırken', an: 23.8 }],
           [{ yazi: 'karanlık', an: 24.12, renk: R.isik }, { yazi: 'tema.', an: 24.4, renk: R.isik }],
         ]}
-      />
+      /> : null}
     </AbsoluteFill>
   )
 }

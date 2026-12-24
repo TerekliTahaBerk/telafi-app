@@ -53,6 +53,8 @@ export const sure = (r) => Math.round(anlar(r).boy)
 
 /** Videolardan önceki dört gün: hazır gönderiler, bir de ilk günün reels'i. Gönderi metinleri `metinler.json` içinde. */
 const ACILIS_REELS = { id: 'h1-per', tarih: '2026-12-24', gun: 'Per', adres: 'https://www.instagram.com/reel/DhVPKg4zdKP/' }
+/** Tanıtım filmi (`video/src/acilis/`), ilk günün ikinci reels'i. */
+const ACILIS_FILMI = { ad: 'Açılış filmi, 31 saniye', dosya: 'acilis', metin: 'acilis', adres: 'https://www.instagram.com/reel/DhVWtqkTjPn/' }
 /** Açılışta kullanılan videonun yerine geçen; onun günü boşalır. */
 const YERINE = { 'h1-per': 'h4-per' }
 const ACILIS = [
@@ -74,6 +76,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       const r = gunler.find((x) => x.id === ACILIS_REELS.id)
       m += `\nReels \`${r.id}.mp4\`: ${baslik(r)}. [Paylaşıldı](${ACILIS_REELS.adres}).\n\n`
       m += '```text\n' + paylasim(r) + '\n```\n\n' + `Sabit yorum: ${sabit(r)}\n`
+      m += `\nReels \`${ACILIS_FILMI.dosya}.mp4\`: ${ACILIS_FILMI.ad}. [Paylaşıldı](${ACILIS_FILMI.adres}).\n\n`
+      m += '```text\n' + METIN[ACILIS_FILMI.metin] + '\n```\n'
     }
   }
   for (const h of [1, 2, 3, 4]) {

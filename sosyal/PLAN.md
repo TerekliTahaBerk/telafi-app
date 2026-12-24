@@ -2,7 +2,7 @@
 
 Amaç tek cümle: **soruyu yanlış yapan öğrenci, yanlışını nereye kaydedeceğini aynı videoda öğrensin.** Etkileşim yoruma yazılan harften, indirme videonun son beş saniyesinden gelir.
 
-Hangi gün ne paylaşılacağı, metni ve sabit yorumu: [TAKVIM.md](TAKVIM.md). Hiçbir şey henüz paylaşılmadı; hesapların durumu "Başlamadan önce" bölümünde.
+Hangi gün ne paylaşılacağı, metni ve sabit yorumu: [TAKVIM.md](TAKVIM.md). 24 Aralık'ta App Store duyurusu, ilk soru ve açılış filmi Instagram ile Facebook'ta çıktı; hesapların durumu "Başlamadan önce" bölümünde.
 
 ## Haftanın ritmi
 

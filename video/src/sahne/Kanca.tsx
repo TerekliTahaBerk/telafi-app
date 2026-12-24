@@ -8,7 +8,7 @@ import { ARA, CIK, GIR, deger, giris, soz, useSaniye } from '../zaman'
 /** Logonun, halkaların toplandığı orta noktası. */
 export const MERKEZ = { x: 540, y: 830 }
 
-const Kesir: React.FC = () => (
+export const Kesir: React.FC = () => (
   <span style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'center', verticalAlign: 'middle', fontSize: '0.62em', lineHeight: 1.02, margin: '0 0.12em' }}>
     <span>1</span>
     <span style={{ borderTop: '0.06em solid currentColor', padding: '0 0.14em' }}>3</span>

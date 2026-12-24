@@ -13,6 +13,11 @@ SR = 48000
 KANCA, TUZAK, CEVAP = 'excited', 'teasing', 'confident'
 SON = [('yanlis', 'curious', 'Yanlış mı yaptın?'), ('kacirdin', 'curious', 'Sen de mi kaçırdın?'), ('takildin', 'curious', 'Takıldığın oldu mu?'), ('bakmadiysan', 'warmly', 'Bakmadıysan,'),
        ('edegilsen', 'warmly', 'Şıkkın E değilse,'), ('netin', 'warmly', 'Netin düştüyse,'), ('tatil', 'warmly', 'Tatil bitmeden,')]
+# Açılış filmi (src/acilis/): sırası sahne sırası.
+ACILIS = [('ekim', 'deadpan', 'Ekimde yanlış.'), ('kasim', 'deadpan', 'Kasımda yanlış.'), ('aralik', 'frustrated', 'Aralıkta yine yanlış.'), ('cunku', 'casually', 'Çünkü dönüp bakmadın.'),
+          ('tutar', 'warmly', 'Telafi, yanlışlarını senin yerine tutar.'), ('cek', 'upbeat', 'Soruyu çek.'), ('okur', 'upbeat', 'Okur, konusunu bulur.'), ('soyler', 'warmly', 'Nerede takıldığını söyler.'),
+          ('sorar', 'upbeat', 'Günü gelince aynı soruyu yeniden sorar.'), ('dogru', 'confident', 'Bu sefer doğru.'), ('gece', 'casually', 'Gece de açık.'), ('kitapcik', 'upbeat', 'İstersen kitapçığını yapar, kâğıtta çözersin.'),
+          ('son-acilis-soru', 'curious', 'Yanlış mı yaptın?'), ('son-acilis-telafi', '+' + CEVAP, 'Telafi et.'), ('son-acilis-cagri', 'warmly', "App Store'dan indir, ilk yanlışını çek.")]
 # Sonradan yenilenen sözler: ilk kayıttaki yerleri atlanır, `ek` kaydından gelir.
 EK = ('h2-car-kanca', 'son-edegilsen-soru', 'son-edegilsen-telafi')
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
@@ -29,6 +34,7 @@ def plan():
     son = [x for ad, ton, soru in SON for x in ((f'son-{ad}-soru', ton, soru), (f'son-{ad}-telafi', '+' + CEVAP, 'Telafi et.'))]
     son += [('son-siradaki-soru', 'warmly', 'Sıradaki yanlışını'), ('son-siradaki-telafi', '=' + CEVAP, 'telafi et.'), ('son-cagri', 'warmly', 'Soruyu çek, yarın yeniden sorsun.')]
     k['kapanis'] = son
+    k['acilis'] = [(ad if ad[:4] == 'son-' else f'acilis-{ad}', ton, soz) for ad, ton, soz in ACILIS]
     ek = [x for p in k.values() for x in p if x[0] in EK]
     return {a: [x for x in p if x[0] not in EK] for a, p in k.items()} | {'ek': ek}
 
