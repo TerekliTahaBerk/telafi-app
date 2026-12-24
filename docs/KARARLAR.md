@@ -4,13 +4,13 @@ Geri alınabilir kararlar, en yenisi altta. Her satır: tarih, karar, neden.
 
 - 2026-12-22: Mağaza adı "Telafi: Yanlış Defteri", bundle ID `com.digiones.telafi`. Görevdeki öneriler; kullanıcı "tam yetkin var" dedi. Bundle ID ilk derleme yüklenene kadar değişebilir.
 - 2026-12-22: API ve hukuki sayfalar `https://telafi.digiones.com` altında. `*.digiones.com` zaten Coolify sunucusuna gidiyor, DNS değişikliği gerekmiyor.
-- 2026-12-22: Mail göndereni `telafi@onlinedershanem.com`. Resend'de doğrulanmış tek domain bu, kullanıcı domain ayarını değiştirme dedi.
+- 2026-12-22: Mail göndereni `telafi@onlinedershanem.com`. Resend'de doğrulanmış tek domain bu, kullanıcı domain ayarını değiştirme dedi. (25 Aralık'ta değişti, aşağıda.)
 - 2026-12-22: Repo GitHub'da herkese açık. `tasarim/` ve `docs/GOREV.md` commit edilmiyor, yalnızca yerelde duruyor. Repo private yapılırsa `.gitignore` içindeki iki satır silinip eklenebilir.
 - 2026-12-22: Coolify'da önceden duran 7 kaynağa dokunulmuyor. Telafi kaynaklarının hepsi `telafi-` ile başlayacak.
 - 2026-12-22: Satıcı ve veri sorumlusu, App Store Connect hesabındaki kişi (bireysel hesap). Destek adresi sabaha onaylanacak.
 - 2026-12-22: Coolify'da yalnızca yula.co projesinin production ortamı kullanılıyor (kullanıcı bağlantıyı yeniden verdi). "yula.co" proje adı olarak okundu; adres `telafi.digiones.com` kalıyor.
 - 2026-12-22: Giriş kodu maili kuyruğa girmeden doğrudan gönderilir. Kuyruğa girseydi kod veritabanında açık dururdu. Diğer mailler kuyrukta.
-- 2026-12-22: 18 altı biri doğum yılını sonradan 18 üstüne çeviremez; yoksa veli onayı atlanırdı.
+- 2026-12-22: 18 altı biri doğum yılını sonradan 18 üstüne çeviremez; yoksa veli onayı atlanırdı. (Veli onayı 25 Aralık'ta kalktı, aşağıda.)
 - 2026-12-22: Depo olarak Garage 2.6 (S3 uyumlu, tek düğüm) kullanılıyor. Dışarı açık değil, dosyalar API'nin kısa süreli imzalı adresiyle açılıyor.
 - 2026-12-22: Konu listesi MEB ve ÖSYM kaynaklarından çıkarıldı (`docs/KONULAR.md`). ALES ile KPSS Türkçe, Matematik ve Güncel Bilgiler için ÖSYM yalnızca genel kapsam yayımlıyor; bu derslerin konu adları ve YDT soru tipleri çıkarım.
 - Sınav, öğrencinin seçtiği sınavdır; model yalnızca o sınavın konu listesinden seçer. Kullanıcı Onay ekranında değiştirebilir.
@@ -79,7 +79,7 @@ Geri alınabilir kararlar, en yenisi altta. Her satır: tarih, karar, neden.
 - Tek dersin tekrarı ikinci düğmedir, asıl düğme bütün derslerin tekrarı olarak kalır. Ders sekmeleri konu listesinin sırasında durur, açılışta açık sorusu en çok olan ders seçili gelir.
 - Tekrar günü gelen soruda cevap, açıklama ve not kapalıdır, "Cevabı göster" ile açılır. Cevaba bakmak tekrarı iptal etmez; yalnızca kazara görmeyi önler.
 - Fotoğraf, tekrar çözerken istenince açılır. Şekilli soruda her zaman görünür.
-- Elle yazma yapay zekâ izni istemez ama aylık soru hakkından düşer ve veli onayı ister. İzin yoksa metin sağlayıcıya gitmez, sorunun açıklaması olmaz.
+- Elle yazma yapay zekâ izni istemez ama aylık soru hakkından düşer. İzin yoksa metin sağlayıcıya gitmez, sorunun açıklaması olmaz.
 - Yalnızca nedeni değişen soru, açıklama yeniden yazılamıyorsa eskisini korur.
 - Sunucu geçersiz bir cevap kaydını atlar ve günlüğe sayısını yazar. İsteği ancak kayıtların hepsi geçersizse reddeder.
 - Arama telefondaki defterde yapılır, sunucuya sorgu gitmez. En çok 40 sonuç gösterir.
@@ -104,3 +104,7 @@ Geri alınabilir kararlar, en yenisi altta. Her satır: tarih, karar, neden.
 - RevenueCat yalnızca gelir paneli olarak bağlanıyor (kullanıcı istedi): uygulamaya SDK girmedi, yeni sürüm gerekmedi. Apple tek bildirim adresi kabul ettiği için adres bizde kaldı, doğrulanan bildirimi `apps/api/src/revenuecat.ts` olduğu gibi iletiyor (`REVENUECAT_APPLE_URL` boşsa iletmez). Plus'ı yine bizim sunucu açıp kapatıyor. Hesap silinince RevenueCat'teki kayıt kendiliğinden silinmiyor, metinlerde yazıyor.
 - RevenueCat, Apple anahtarı olarak sunucununkiyle aynı In-App Purchase anahtarını kullanıyor; anahtar yenilenirse iki yerde de değişmeli. Yüzde 15 komisyon başlayınca RevenueCat'te uygulama ayarlarındaki "Apple Small Business Program" tarihi de girilecek.
 - Profil resminde logo yaklaşık beşte bir küçültüldü (kullanıcı istedi), yuvarlak kesimde kenara yapışmıyor. Instagram ve Facebook'ta yeni çizim var; TikTok kaydederken doğrulama bulmacası soruyor, orada önceki çizim duruyor.
+- 2026-12-25: Veli onayı ve doğum yılı adımı kalktı (kullanıcı istedi, görevdeki şartın yerine geçer). Yapay zekâ izni duruyor. 1.0.2 ve öncesi adımları atlasın diye `/v1/me` onlara "geçildi" yanıtı verir (`PASSED`, `apps/api/src/users.ts`); eski sürümler kalmayınca silinebilir. Eski doğum yılı ve onay kayıtları silinmedi, hesapla birlikte silinir. Daha önce giden veli maillerindeki bağlantı yalnızca hesabı silmeye yarar.
+- 2026-12-25: Mailler `telafi@koktenmat.com` adresinden gider (kullanıcı istedi). Alan adı Resend'de doğrulandı, DNS Hostinger'da. Destek adresi değişmedi.
+- 2026-12-25: Açılışta "Telafi bir Kökten Matematik ürünüdür" imzası var; logo koktenmat.com'daki kök ve yapraktan çizildi. İmza okunsun diye açılış 1,5 saniyeden 2,1'e uzadı. iOS'un açılış görüntüsü 80 ms geç kalkar, yoksa animasyonun son hâli bir kare sızıyordu.
+- 2026-12-25: 1.0.2 onaylanınca Plus 300 sorunun başlangıcı 1 Ocak 2027 yapıldı: eski sürüm (500 yazıyor) güncellensin diye bir hafta, aylık hak da ayın birinde yenileniyor.

@@ -26,7 +26,7 @@ x-app-env: &app-env
   S3_SECRET_KEY: ${SERVICE_HEX_64_S3SECRET}
   ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
   RESEND_API_KEY: ${RESEND_API_KEY:-}
-  MAIL_FROM: ${MAIL_FROM:-Telafi <telafi@onlinedershanem.com>}
+  MAIL_FROM: ${MAIL_FROM:-Telafi <telafi@koktenmat.com>}
   MAIL_ALLOW_ONLY: ${MAIL_ALLOW_ONLY:-}
   SUPPORT_EMAIL: ${SUPPORT_EMAIL:-}
   REPORT_EMAIL: ${REPORT_EMAIL:-}

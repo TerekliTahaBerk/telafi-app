@@ -1,4 +1,4 @@
-import { AI_CONSENT_VERSION, GUARDIAN_VERSION, LIMITS, type Me, PRODUCTS } from '@telafi/shared';
+import { AI_CONSENT_VERSION, LIMITS, type Me, PRODUCTS } from '@telafi/shared';
 import { access } from './access.ts';
 import { hash, newToken } from './crypto.ts';
 import { type Db, lockUser, one, pool, tx } from './db.ts';
@@ -6,7 +6,6 @@ import { env } from './env.ts';
 import { ApiFail } from './errors.ts';
 import { limit } from './limit.ts';
 import { log } from './log.ts';
-import { guardianMail, sendMail } from './mail.ts';
 import { enqueue } from './queue.ts';
 import { storage, userPrefix } from './storage.ts';
 
@@ -14,10 +13,10 @@ import { storage, userPrefix } from './storage.ts';
 export const MONTH_START = "(date_trunc('month', now() at time zone 'Europe/Istanbul') at time zone 'Europe/Istanbul')";
 
 /**
- * 1.0.0 ve 1.0.1 Plus'ı ayda 500 soru diye satıyor. `until` gününden önce başlayan dönem, bitene kadar 500'de kalır.
- * null: 300 soruluk sürüm daha mağazada değil, herkes 500 alır. Ne zaman ve nasıl konacağı docs/DURUM.md içinde.
+ * 1.0.0 Plus'ı ayda 500 soru diye satıyordu. 300 yazan 1.0.2, 24 Aralık 2026'da onaylandı; eski sürümlerin güncellenmesi için bir hafta bırakıldı.
+ * `until` gününden önce başlayan dönem, bitene kadar 500'de kalır. null olursa herkes 500 alır.
  */
-export const oldPlus: { questionsPerMonth: number; until: Date | null } = { questionsPerMonth: 500, until: null };
+export const oldPlus: { questionsPerMonth: number; until: Date | null } = { questionsPerMonth: 500, until: new Date('2027-01-01T00:00:00+03:00') };
 export const plusQuestions = (periodStart: Date) =>
   !oldPlus.until || periodStart < oldPlus.until ? oldPlus.questionsPerMonth : LIMITS.plus.questionsPerMonth;
 
@@ -31,6 +30,9 @@ export async function plan(db: Db, userId: string) {
   };
 }
 
+/** 1.0.2 ve öncesi doğum yılı ile veli onayı adımlarını bu alanlara bakarak gösterir. Herkese "geçildi" denir, yeni uygulama okumaz. */
+const PASSED = { birthYear: 2000, isMinor: false, guardian: { status: 'not_needed', email: null } };
+
 export async function me(db: Db, userId: string): Promise<Me> {
   const u = await one(db, 'select * from users where id = $1', [userId]);
   if (!u) throw new ApiFail('unauthorized');
@@ -39,34 +41,10 @@ export async function me(db: Db, userId: string): Promise<Me> {
       to_char(date_trunc('month', now() at time zone 'Europe/Istanbul') + interval '1 month', 'YYYY-MM-DD') as resets
     from usage_events where user_id = $1 and at >= ${MONTH_START}`, [userId])];
   return {
-    id: u.id, email: u.email, exam: u.exam, track: u.track, birthYear: u.birth_year,
-    isMinor: a.minor, guardian: a.guardian, aiConsent: a.aiConsent,
+    ...PASSED, id: u.id, email: u.email, exam: u.exam, track: u.track, aiConsent: a.aiConsent,
     plan: p.plan, planUntil: p.until?.toISOString() ?? null, planAutoRenew: p.autoRenew, appAccountToken: u.app_account_token,
     usage: { questions: usage!.q, questionLimit: p.questions, pdfs: usage!.p, pdfLimit: LIMITS[p.plan].pdfPerMonth, resetsOn: usage!.resets },
   };
-}
-
-export async function requestGuardian(userId: string, email: string) {
-  const u = await one<{ email: string }>(pool, 'select email from users where id = $1', [userId]);
-  if (!u) throw new ApiFail('unauthorized');
-  if (u.email === email) throw new ApiFail('guardian_same_email');
-  const a = await access(pool, userId);
-  if (a.guardian.status === 'not_needed' || a.guardian.status === 'approved') throw new ApiFail('not_editable');
-  // Hem hesabı hem karşı adresi koru: kimse başkasının kutusunu onay mailiyle dolduramasın.
-  await limit(`guardian:${userId}`, 5, 86400);
-  await limit(`guardian-to:${hash('rate', email)}`, 5, 86400);
-  const token = newToken();
-  const id = await tx(async (c) => {
-    await lockUser(c, userId);
-    const r = await one(c, 'insert into guardian_consents (user_id, guardian_email, token_hash, text_version) values ($1,$2,$3,$4) returning id', [userId, email, hash('guardian', token), GUARDIAN_VERSION]);
-    return r!.id as string;
-  });
-  try {
-    await sendMail(guardianMail(email, u.email, `${env.PUBLIC_URL}/veli/${token}`));
-  } catch (e) {
-    await pool.query('delete from guardian_consents where id = $1', [id]);
-    throw e;
-  }
 }
 
 export async function setAiConsent(userId: string, granted: boolean) {

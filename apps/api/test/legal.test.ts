@@ -49,8 +49,12 @@ describe('hukuki sayfalar', () => {
     for (const k of ['privacy', 'notice'] as const) {
       const html = legalPage(k);
       expect(html).toContain('RevenueCat, Inc.');
-      expect(html).toContain('<time datetime="2026-12-24">');
+      expect(html).toContain('<time datetime="2026-12-25">');
     }
+  });
+
+  it('kaldırılan veli onayı hiçbir sayfada şart gibi yazmaz', () => {
+    for (const k of LEGAL_KINDS) expect(legalPage(k)).not.toMatch(/onaylamadan|onayı gerekir|onay mailindeki/);
   });
 
   it('yedek süresi yedek betiğiyle uyuşur', () => {

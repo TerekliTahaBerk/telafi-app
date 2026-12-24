@@ -14,6 +14,6 @@ export const question = (over: Partial<Question> = {}): Question => {
   };
 };
 export const me = (over: Partial<Me> = {}): Me => ({
-  id: 'u', email: 'a@b.test', exam: 'YKS', track: 'sayisal', birthYear: 2000, isMinor: false, guardian: { status: 'not_needed', email: null }, aiConsent: true,
+  id: 'u', email: 'a@b.test', exam: 'YKS', track: 'sayisal', aiConsent: true,
   plan: 'free', planUntil: null, planAutoRenew: false, appAccountToken: 't', usage: { questions: 0, questionLimit: 20, pdfs: 0, pdfLimit: 1, resetsOn: '2027-01-01' }, ...over,
 });

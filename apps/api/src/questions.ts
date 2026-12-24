@@ -5,7 +5,7 @@ import {
 } from '@telafi/shared';
 import type { PoolClient } from 'pg';
 import sharp from 'sharp';
-import { assertAiAllowed, assertMayAdd } from './access.ts';
+import { assertAiAllowed } from './access.ts';
 import { aiCallsLeft } from './ai.ts';
 import { signedFileUrl } from './crypto.ts';
 import { type Db, lockUser, one, pool, rows, tx } from './db.ts';
@@ -181,7 +181,6 @@ export const confirmQuestion = (userId: string, id: string, input: ConfirmInput)
 
 /** Fotoğrafı olmayan soru; yapay zekâ izni istemez. Aynı kayıt yeniden gelirse ikinci soru açılmaz. */
 export async function writeQuestion(userId: string, clientId: string, input: ConfirmInput) {
-  await assertMayAdd(pool, userId);
   return saveQuestion(userId, input, async (c) =>
     (await one(c, 'select * from questions where user_id = $1 and client_id = $2', [userId, clientId]))
     ?? one(c, "insert into questions (user_id, client_id, exam, status) values ($1, $2, $3, 'failed') returning *", [userId, clientId, input.exam]));

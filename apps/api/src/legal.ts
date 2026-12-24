@@ -1,5 +1,5 @@
 import {
-  AI_CONSENT_VERSION, CODE_MINUTES, GUARDIAN_VERSION, LIMITS, PAGES, PDF_LINK_DAYS, TERMS_VERSION,
+  AI_CONSENT_VERSION, CODE_MINUTES, LIMITS, NOTICE_VERSION, PAGES, PDF_LINK_DAYS, TERMS_VERSION,
 } from '@telafi/shared';
 import { env } from './env.ts';
 import { esc, page } from './html.ts';
@@ -17,7 +17,7 @@ export const LEGAL_KINDS = Object.keys(PAGES) as LegalKind[];
 /** Yedek betiği 14 günü dolmuş dosyayı siler; gün yuvarlaması ve günlük tur ile en uzun ömür 16 gündür. */
 export const BACKUP_DAYS = 16;
 
-const VERSIONS: Record<LegalKind, string | null> = { privacy: AI_CONSENT_VERSION, notice: GUARDIAN_VERSION, terms: TERMS_VERSION, support: null };
+const VERSIONS: Record<LegalKind, string | null> = { privacy: AI_CONSENT_VERSION, notice: NOTICE_VERSION, terms: TERMS_VERSION, support: null };
 /** Sayılar tek yerden gelir: sınır değişirse sayfa da değişir. */
 const VALUES: Record<string, string | number> = {
   freeQuestions: LIMITS.free.questionsPerMonth, freePdf: LIMITS.free.pdfPerMonth,

@@ -11,9 +11,9 @@ The app is in Turkish only, because the exams are. Labels: Defterimi aç = open 
 SIGN IN
 There are no passwords. The app normally emails a 6-digit code. For the review account, no email is sent: tap "Hesabım var" (I have an account), enter the user name from Sign-In Information, continue, and enter the password from Sign-In Information as the code.
 
-The review account opens as an adult student preparing for YKS, with 33 sample questions we wrote ourselves, spread over eight weeks. Permission for AI processing is left off so that you can see the request. If you delete the account and sign in again, it is filled again.
+The review account opens as a student preparing for YKS, with 33 sample questions we wrote ourselves, spread over eight weeks. Permission for AI processing is left off so that you can see the request. If you delete the account and sign in again, it is filled again.
 
-New accounts are asked for a birth year. For anyone who may be under 18, the app emails a parent or guardian and keeps the camera locked until they approve, so a minor account cannot be used fully without that second mailbox. A birth year that makes the user a minor cannot later be changed to an adult one inside the app.
+New accounts only choose their exam and field. The app does not ask for age.
 
 MAIN FLOW
 1. Tap the camera button. Before the first photo, the app asks for permission to send photos to our AI provider, Anthropic. It states what is sent, to whom and why. No photo is sent without it: the question can be typed by hand instead. It can be withdrawn in the Account tab.

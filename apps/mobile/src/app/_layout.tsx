@@ -13,7 +13,7 @@ import { Opening } from '@/components/opening';
 import { useDark } from '@/data/appearance';
 import { useMe } from '@/data/session';
 import { useAppServices } from '@/hooks/use-app-services';
-import { nextStep } from '@/lib/access';
+import { signedUp } from '@/lib/access';
 import { C } from '@/theme';
 
 void SplashScreen.preventAutoHideAsync();
@@ -24,14 +24,19 @@ export default function RootLayout() {
   });
   const me = useMe();
   const dark = useDark();
-  const ready = !!me && nextStep(me) === null;
+  const ready = !!me && signedUp(me);
   /** Oturum ya da kayıt durumu değişince kapanan ekranların yerine açılacak ekran. */
   const start = ready ? '(tabs)' : me ? 'onboarding' : 'welcome';
   const show = loaded || !!failed;
   const [opening, setOpening] = useState(true);
   const opened = useCallback(() => setOpening(false), []);
   useAppServices(ready && show);
-  useEffect(() => { if (show) void SplashScreen.hideAsync(); }, [show]);
+  // CSS animasyonları ilk kareyi son hâliyle çizer. iOS'un açılış görüntüsü o kare geçene kadar üstte kalır.
+  useEffect(() => {
+    if (!show) return;
+    const id = setTimeout(() => void SplashScreen.hideAsync(), 80);
+    return () => clearTimeout(id);
+  }, [show]);
   if (!show) return null;
 
   return (
@@ -42,7 +47,7 @@ export default function RootLayout() {
           <Stack.Screen name="camera" options={{ gestureEnabled: false, animation: 'fade', statusBarStyle: 'light', contentStyle: { backgroundColor: C.camera } }} />
           <Stack.Screen name="added/[id]" options={{ gestureEnabled: false }} />
           <Stack.Screen name="plus" options={{ presentation: 'modal' }} />
-          {['ai-consent', 'guardian-status', 'guardian', 'exam', 'queue', 'search', 'write', 'capture/[id]', 'reason/[id]', 'topic/[id]', 'question/[id]', 'practice', 'booklet/[id]', 'limit', 'reminder', 'appearance', 'data', 'delete-account']
+          {['ai-consent', 'exam', 'queue', 'search', 'write', 'capture/[id]', 'reason/[id]', 'topic/[id]', 'question/[id]', 'practice', 'booklet/[id]', 'limit', 'reminder', 'appearance', 'data', 'delete-account']
             .map((name) => <Stack.Screen key={name} name={name} />)}
         </Stack.Protected>
         <Stack.Protected guard={!!me && !ready} redirectTo={start}>

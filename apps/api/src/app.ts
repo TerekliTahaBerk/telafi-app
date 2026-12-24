@@ -1,4 +1,4 @@
-import { type ApiError, isMinorByYear, isTrackOf, PAGES, zAttempt, zConfirm, zEmail, zExam, zPdfRequest, zPurchase } from '@telafi/shared';
+import { type ApiError, isTrackOf, PAGES, zAttempt, zConfirm, zEmail, zExam, zPdfRequest, zPurchase } from '@telafi/shared';
 import { type Context, Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { secureHeaders } from 'hono/secure-headers';
@@ -20,7 +20,7 @@ import { getPdf, openPdfLink, requestPdf } from './pdf.ts';
 import { addAttempts, confirmQuestion, deleteQuestion, getQuestion, replacePhoto, retryQuestion, syncQuestions, uploadQuestion, writeQuestion } from './questions.ts';
 import { storage } from './storage.ts';
 import { addPurchase, storeNotification } from './store.ts';
-import { deleteAccount, me, requestGuardian, setAiConsent } from './users.ts';
+import { deleteAccount, me, setAiConsent } from './users.ts';
 
 export type Env = { Variables: { userId: string; token: string } };
 export type Ctx = Context<Env>;
@@ -129,36 +129,27 @@ app.post('/v1/logout', async (c) => {
 });
 app.get('/v1/me', async (c) => c.json(await me(pool, c.get('userId'))));
 
-const thisYear = () => new Date().getUTCFullYear();
 app.patch('/v1/me', async (c) => {
   const id = c.get('userId');
   const b = await body(c, z.object({
-    /** 1.0.0'ın ilk derlemesi dil de gönderir; uygulama artık yalnızca Türkçe olduğu için okunmaz. */
-    locale: z.string().optional(),
+    /** Eski sürümler dil ve doğum yılı da gönderir; ikisi de okunmaz. */
+    locale: z.string().optional(), birthYear: z.int().optional(),
     timeZone: zTimeZone.optional(), exam: zExam.optional(), track: z.string().max(40).nullable().optional(),
-    birthYear: z.int().refine((y) => y >= thisYear() - 100 && y <= thisYear() - 5).optional(),
   }).strict());
-  const u = await one(pool, 'select exam, birth_year from users where id = $1', [id]);
-  if (b.birthYear !== undefined && u!.birth_year !== null && u!.birth_year !== b.birthYear) {
-    // 18 altı biri yılını değiştirip veli onayını atlayamasın. Daha küçük yaşa düzeltmek serbest.
-    if (isMinorByYear(u!.birth_year, new Date()) && !isMinorByYear(b.birthYear, new Date())) throw new ApiFail('not_editable');
-  }
+  const u = await one(pool, 'select exam from users where id = $1', [id]);
   const exam = b.exam ?? u!.exam;
   if (b.track && !(exam && isTrackOf(exam, b.track))) throw new ApiFail('bad_request', 'track');
-  await pool.query(`update users set time_zone = coalesce($2, time_zone), birth_year = coalesce($3, birth_year),
-    track = case when $5 then $6 when $4::text is not null and $4 is distinct from exam then null else track end, exam = coalesce($4, exam) where id = $1`,
-    [id, b.timeZone ?? null, b.birthYear ?? null, b.exam ?? null, b.track !== undefined, b.track ?? null]);
+  await pool.query(`update users set time_zone = coalesce($2, time_zone),
+    track = case when $4 then $5 when $3::text is not null and $3 is distinct from exam then null else track end, exam = coalesce($3, exam) where id = $1`,
+    [id, b.timeZone ?? null, b.exam ?? null, b.track !== undefined, b.track ?? null]);
   return c.json(await me(pool, id));
 });
 app.delete('/v1/me', async (c) => {
   await deleteAccount(c.get('userId'));
   return c.json({ ok: true });
 });
-app.post('/v1/me/guardian', async (c) => {
-  const b = await body(c, z.object({ email: zEmail }));
-  await requestGuardian(c.get('userId'), b.email);
-  return c.json(await me(pool, c.get('userId')));
-});
+/** Veli onayı kalktı. O ekranda kalmış eski bir uygulama takılmasın diye mail göndermeden yanıt verir. */
+app.post('/v1/me/guardian', async (c) => c.json(await me(pool, c.get('userId'))));
 app.put('/v1/me/ai-consent', async (c) => {
   const b = await body(c, z.object({ granted: z.boolean() }));
   await setAiConsent(c.get('userId'), b.granted);

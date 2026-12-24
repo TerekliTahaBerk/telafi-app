@@ -14,7 +14,7 @@ export const zOption = z.object({ letter: zLetter, text: z.string().max(1000) })
 export const ERROR_CODES = [
   'bad_request', 'unauthorized', 'forbidden', 'not_found', 'rate_limited', 'server',
   'code_wrong', 'code_expired', 'code_locked', 'mail_failed',
-  'guardian_required', 'guardian_same_email', 'ai_consent_required',
+  'ai_consent_required',
   'quota_questions', 'quota_pdf', 'photo_invalid', 'not_editable', 'purchase_invalid', 'purchase_other_account',
 ] as const;
 export type ErrorCode = (typeof ERROR_CODES)[number];
@@ -66,9 +66,6 @@ export type Me = {
   email: string;
   exam: (typeof EXAMS)[number] | null;
   track: string | null;
-  birthYear: number | null;
-  isMinor: boolean;
-  guardian: { status: 'not_needed' | 'missing' | 'pending' | 'approved' | 'revoked'; email: string | null };
   aiConsent: boolean;
   plan: 'free' | 'plus';
   planUntil: string | null;
@@ -137,7 +134,7 @@ export const zPurchase = z.object({ jws: z.string().min(100).max(20_000) });
 export const PAGES = { privacy: '/gizlilik', notice: '/aydinlatma', terms: '/kosullar', support: '/destek' } as const;
 /*
  * Uçlar (hepsi oturum ister, /v1/auth/* dışında):
- * GET/PATCH/DELETE /v1/me · POST /v1/me/guardian · PUT /v1/me/ai-consent · GET /v1/me/export (zip) · POST /v1/logout
+ * GET/PATCH/DELETE /v1/me · PUT /v1/me/ai-consent · GET /v1/me/export (zip) · POST /v1/logout
  * GET /v1/questions?since= · POST /v1/questions (multipart: clientId, photo) · GET/PUT/DELETE /v1/questions/:id · POST /v1/questions/:id/retry · POST /v1/questions/:id/photo (multipart: photo)
  * PUT /v1/questions/manual/:clientId (elle yazılan yeni soru) · POST /v1/attempts (bozuk kayıtlar atlanır, hepsi bozuksa bad_request) · POST /v1/math · GET /v1/insight
  * POST /v1/pdfs · GET /v1/pdfs/:id · POST /v1/purchases (Me döner)

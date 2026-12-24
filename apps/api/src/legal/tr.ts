@@ -26,9 +26,9 @@ export default {
           'Verini istediğin an indirebilir, hesabını uygulamadan silebilirsin.',
         ]] },
         { h: 'Topladığımız veriler', b: [[
-          'Hesap: e-posta adresin, doğum yılın, saat dilimin, sınavın ve alanın.',
+          'Hesap: e-posta adresin, saat dilimin, sınavın ve alanın.',
           'Defter: soru fotoğrafı, sorunun metni ve şıkları, senin cevabın, doğru cevap, neden yapamadığın, konusu, kendine yazdığın not, yapay zekânın yazdığı açıklama ve haftalık içgörü, sonraki çözümlerin ve tarihleri.',
-          '18 yaşından küçüksen: velinin e-posta adresi ile onayın istendiği, verildiği ve geri alındığı tarihler.',
+          'Eski kayıtlar: 25 Aralık 2026’dan önce doğum yılını ve 18 yaşından küçükler için velinin e-posta adresini soruyorduk. Artık sormuyoruz. O tarihten önce yazdıysan bu bilgiler onay tarihleriyle birlikte hesabında durur.',
           'İzin: yapay zekâ iznini verdiğin ve geri aldığın tarihler.',
           'Abonelik: Apple’ın ilettiği işlem numarası, ürün, bitiş tarihi ve yenilenme durumu. Bildirimde ödediğin tutar ve App Store ülken de yazar. Kartını ve Apple hesabındaki bilgileri görmeyiz.',
           'Güvenlik: giriş denemelerini sınırlamak için IP adresinin ve e-postanın özeti. IP adresinin kendisini kaydetmeyiz.',
@@ -41,13 +41,13 @@ export default {
           'Tekrar hatırlatmaları telefonunda kurulur, bunun için sunucumuza veri gitmez.',
         ]] },
         { h: 'Yapay zekâya ne gidiyor', b: [
-          'Sen izin vermeden, 18 yaşından küçüksen velin de onaylamadan yapay zekâya hiçbir şey göndermeyiz. İzni ve onayı her istekten hemen önce yeniden kontrol ederiz.',
+          'Sen izin vermeden yapay zekâya hiçbir şey göndermeyiz. İzni her istekten hemen önce yeniden kontrol ederiz.',
           [
             'Soruyu okumak için: fotoğraf ve sınavın.',
             'Hatanı açıklamak için: soru metni, şıklar, doğru cevap, senin cevabın, seçtiğin neden ve konu adı. Soruda şekil varsa fotoğraf da gider.',
             'Haftalık içgörü için: ders ve konu adları ile soru sayıları.',
           ],
-          'E-posta adresin, doğum yılın, velinin adresi ve kendine yazdığın not gitmez. Fotoğraf ise olduğu gibi gider: karede adın, yüzün ya da başkasına ait bir bilgi varsa onu da göndermiş olursun. Yalnızca soruyu çek.',
+          'E-posta adresin ve kendine yazdığın not gitmez. Fotoğraf ise olduğu gibi gider: karede adın, yüzün ya da başkasına ait bir bilgi varsa onu da göndermiş olursun. Yalnızca soruyu çek.',
           'Açıklamaları ve içgörü cümlesini yapay zekâ yazar, bir insan kontrol etmez. Hata yapabilir.',
           'Anthropic’in [ticari koşullarına](https://www.anthropic.com/legal/commercial-terms) göre gönderdiklerimiz model eğitiminde kullanılamaz. Anthropic bunları en çok 30 gün sakladığını açıklıyor. Güvenlik sistemi bir isteği kural ihlali olarak işaretlerse bu süre 2 yıla çıkabilir, kanun gerektirirse uzayabilir.',
         ] },
@@ -55,9 +55,9 @@ export default {
           [
             'Hetzner Online GmbH, Almanya: sunucumuz. Veritabanı, fotoğraflar ve yedekler burada durur.',
             'Anthropic, ABD: yapay zekâ. Gönderilenler ABD’de saklanır, model başka ülkelerdeki sunucularda da çalışabilir.',
-            'Resend (Plus Five Five, Inc.), ABD: giriş kodu, veli onayı ve PDF mailleri. Gönderilen mailler orada 30 gün durur.',
+            'Resend (Plus Five Five, Inc.), ABD: giriş kodu ve PDF mailleri. Gönderilen mailler orada 30 gün durur.',
             'Apple: abonelik ve ödeme. Satın alırken Apple’a hesabını eşleştiren rastgele bir numara iletiriz, adını ya da e-postanı iletmeyiz. Apple ödemeyi kendi gizlilik koşullarına göre işler.',
-            'RevenueCat, Inc., ABD: abonelik gelirimizin takibi. Plus aldıysan Apple’ın bize gönderdiği abonelik bildirimini iletiriz: işlem numarası, ürün, tutar, ülke, tarihler ve satın alırken Apple’a ilettiğimiz rastgele numara. E-postanı, doğum yılını ve defterini iletmeyiz.',
+            'RevenueCat, Inc., ABD: abonelik gelirimizin takibi. Plus aldıysan Apple’ın bize gönderdiği abonelik bildirimini iletiriz: işlem numarası, ürün, tutar, ülke, tarihler ve satın alırken Apple’a ilettiğimiz rastgele numara. E-postanı ve defterini iletmeyiz.',
           ],
           'Verini, bu sayfada yazılanla en az aynı düzeyde korumayan bir şirketle paylaşmayız. Bunların dışında yalnızca yetkili bir makam kanuna uygun olarak isterse bilgi veririz.',
         ] },
@@ -72,8 +72,9 @@ export default {
           'Hiçbir sistem tamamen güvenli değildir. Verini etkileyen bir ihlal olursa sana ve yetkili kuruma haber veririz.',
         ] },
         { h: '18 yaşından küçüksen', b: [
-          'Velin onaylamadan fotoğraf yükleyemezsin ve yapay zekâya hiçbir şey gitmez. Onay için veline bir mail göndeririz, bu mailde senin e-posta adresin yazar. Yaşını yalnızca yazdığın doğum yılından biliriz, kimlik istemeyiz.',
-          'Veliler için: onay mailindeki bağlantıyla onayınızı istediğiniz an geri alabilir, hesabı ve bütün verileri silebilirsiniz. Bu yüzden maili saklayın.',
+          'Yaşını sormayız ve velinden ayrıca onay almayız. Bu sayfayı, kullanım koşullarını ve yapay zekâ iznini velinle birlikte oku, izni birlikte ver.',
+          'Veliler için: çocuğunuzun verisi Hesap ekranından indirilebilir, yapay zekâ izni oradan geri alınabilir, hesap oradan silinebilir. Size daha önce onay maili geldiyse içindeki bağlantıyla hesabı siz de silebilirsiniz.',
+          { mail: 'Veli olarak bir isteğiniz varsa şu adrese yazın: {email}' },
         ] },
         { h: 'Kontrol sende', b: [
           [
@@ -100,7 +101,7 @@ export default {
           [
             'E-posta adresi, saat dilimi, oturum kaydı: hesap açmak ve giriş yapmak için. Sözleşmenin kurulması ve ifası (m. 5/2-c).',
             'Sınav, alan, soru fotoğrafı, soru metni ve şıklar, cevaplar, yanlış nedeni, konu, not, tekrar tarihleri, soru ekleme ve PDF tarihleri: yanlış defterini tutmak, tekrar takvimini ve kullanım haklarını hesaplamak için. Sözleşmenin ifası (m. 5/2-c).',
-            'Doğum yılı, velinin e-posta adresi, onay tarihleri: 18 yaşından küçükler için veli onayı almak ve bu onayı gösterebilmek için. Hukuki yükümlülük ve bir hakkın korunması (m. 5/2-ç ve e).',
+            'Doğum yılı, velinin e-posta adresi, onay tarihleri: 25 Aralık 2026’dan beri toplamıyoruz. Daha önce alınanları, o dönemdeki onayı gösterebilmek için hesap silinene kadar saklıyoruz. Bir hakkın korunması (m. 5/2-e).',
             'Soru fotoğrafı, soru metni ve şıklar, cevaplar, yanlış nedeni, konu adı, soru sayıları: yapay zekâ ile soruyu okumak, hatayı açıklamak ve haftalık içgörü cümlesini yazmak için. Açık rıza (m. 5/1).',
             'E-posta adresi ve seçilen sorular: PDF kitapçığı hazırlayıp göndermek için. Sözleşmenin ifası (m. 5/2-c).',
             'Apple işlem numarası, ürün, bitiş tarihi, yenilenme durumu: aboneliği hesaba tanımlamak için. Sözleşmenin ifası (m. 5/2-c).',
@@ -110,7 +111,7 @@ export default {
           ],
           'Sağlık, din ya da biyometrik veri gibi özel nitelikli veri istemiyoruz. Fotoğraflarda böyle bir bilginin görünmemesine dikkat edin.',
         ] },
-        { h: 'Verileri nasıl topluyoruz', b: ['Verileri elektronik ortamda topluyoruz: uygulamaya yazılanlar, uygulamadan yüklenen fotoğraflar, veli onay sayfasındaki seçimler, Apple’ın abonelik bildirimleri ve bağlantı sırasında sunucuya ulaşan IP adresi.'] },
+        { h: 'Verileri nasıl topluyoruz', b: ['Verileri elektronik ortamda topluyoruz: uygulamaya yazılanlar, uygulamadan yüklenen fotoğraflar, Apple’ın abonelik bildirimleri ve bağlantı sırasında sunucuya ulaşan IP adresi.'] },
         { h: 'Verileri kimlere aktarıyoruz', b: [
           [
             'Hetzner Online GmbH (Almanya): barındırma. Hesap, defter, fotoğraf ve yedeklerin tamamı.',
@@ -129,9 +130,9 @@ export default {
         ] },
         { h: 'Saklama süreleri', b: [keep] },
         { h: '18 yaşından küçük kullanıcılar ve veliler', b: [
-          'Doğum yılına göre 18 yaşından küçük olabilecek her kullanıcı için veli onayı isteriz. Veli onaylayana kadar fotoğraf yüklenmez ve yapay zekâya veri gitmez. Öğrencinin kendi izni de ayrıca gerekir.',
-          'Veli, onay mailindeki bağlantıyla onayını geri alabilir ya da hesabı bütün verileriyle silebilir. Onay geri alınınca kayıtlı veriler silinene kadar durur, yeni veri işlenmez.',
-          'Yaşı kimlikle doğrulamayız, yazılan doğum yılına güveniriz. Uygulamada sohbet, herkese açık profil, başka kullanıcılarla paylaşım ve reklam yoktur. Açıklamaları bir insanın değil yapay zekânın yazdığını kullanıcıya söyleriz.',
+          'Telafi’yi 18 yaşından küçükler de kullanabilir. Yaş sormayız ve ayrı bir veli onayı almayız. 18 yaşından küçük kullanıcıların bu metni ve yapay zekâ iznini velisiyle birlikte okumasını isteriz.',
+          'Veli, çocuğu adına aşağıdaki hakları kullanabilir ve hesabın bütün verileriyle silinmesini isteyebilir. 25 Aralık 2026’dan önce gönderilmiş onay maillerindeki bağlantı da hesabı silmek için çalışır.',
+          'Uygulamada sohbet, herkese açık profil, başka kullanıcılarla paylaşım ve reklam yoktur. Açıklamaları bir insanın değil yapay zekânın yazdığını kullanıcıya söyleriz.',
         ] },
         { h: 'Haklarınız', b: [
           'Kanun’un 11. maddesine göre veri sorumlusuna başvurarak şunları isteyebilirsiniz:',
@@ -164,7 +165,7 @@ export default {
       intro: 'Telafi’yi kullanarak bu koşulları kabul edersin. 18 yaşından küçüksen bunları velinle birlikte oku.',
       sections: [
         { h: 'Telafi nedir', b: ['Telafi, YKS, LGS, ALES ve KPSS’ye hazırlananlar için bir yanlış defteridir. Yapamadığın sorunun fotoğrafını çekersin, uygulama soruyu metne çevirir, konusuna yerleştirir ve günü gelince yeniden sorar. Uygulamayı {seller} sunar.'] },
-        { h: 'Kimler kullanabilir', b: ['18 yaşından küçüksen fotoğraf yüklemek için velinin onayı gerekir. Doğum yılını doğru yaz. Velin onayını geri alırsa yeni fotoğraf yükleyemezsin.'] },
+        { h: 'Kimler kullanabilir', b: ['Bu sınavlara hazırlanan herkes kullanabilir. 18 yaşından küçüksen Telafi’yi velinin bilgisi ve izniyle kullan. Plus’ı da velinin izniyle al.'] },
         { h: 'Hesabın', b: ['E-posta adresinle ve gönderdiğimiz kodla giriş yaparsın. Kodu kimseyle paylaşma. Hesap kişiseldir, başkasına kullandırma.'] },
         { h: 'Yüklediğin sorular', b: [
           'Yalnızca fotoğrafını çekme hakkın olan soruları, kendi çalışman için yükle. Kitap ve denemelerdeki sorular başkasının eseri olabilir. PDF kitapçığını satma, yayımlama, toplu dağıtma.',
@@ -210,13 +211,13 @@ export default {
         { h: 'Soru yanlış okundu', b: ['Onay ekranında metne dokunup düzelt. Deftere eklediğin bir soruyu da sonradan düzenleyebilirsin.'] },
         { h: 'Açıklama yanlış ya da yok', b: ['Açıklamayı yapay zekâ yazar ve hata yapabilir. Kendi anahtarına ve öğretmenine güven. Yapay zekâ senin girdiğin doğru cevaba ulaşamazsa açıklama göstermeyiz. Önce doğru şıkkı girip girmediğine bak.'] },
         { h: 'Giriş kodu gelmedi', b: ['Gereksiz klasörüne ve adresi doğru yazdığına bak. Kod {codeMinutes} dakika geçerlidir ve yalnızca son gönderilen kod çalışır. Çok sık istersen bir saat kadar beklemen gerekebilir.'] },
-        { h: 'Velime onay maili gelmedi', b: ['Velinin adresini kontrol edip maili yeniden gönder. Yalnızca son maildeki bağlantı çalışır. Velinin adresi senin adresinle aynı olamaz.', 'Veliler için: onayı geri almak ya da hesabı silmek için de aynı maildeki bağlantıyı kullanabilirsiniz.'] },
+        { h: 'Uygulama hâlâ doğum yılımı ya da velimi soruyor', b: ['Bu adımları 25 Aralık 2026’da kaldırdık. Kaydını yarım bıraktığın eski bir sürüm yine de sorabilir: ne yazarsan yaz devam edebilirsin, yazdığını kaydetmeyiz ve kimseye mail göndermeyiz. Veliler için: daha önce gelen maildeki bağlantıyla hesabı silebilirsiniz.'] },
         { h: 'PDF gelmedi', b: ['PDF, hesabındaki e-posta adresine gider. Gereksiz klasörüne bak. Bağlantı {linkDays} gün açık kalır, süresi dolarsa kitapçığı uygulamadan yeniden iste.'] },
         { h: 'Plus’ı aldım ama görünmüyor', b: ['Satın alırken kullandığın Apple hesabıyla açık olduğundan emin ol, Plus ekranında satın alımı geri yükle. Abonelik, satın aldığın Telafi hesabına bağlıdır.'] },
         { h: 'Aboneliği iptal etmek istiyorum', b: ['iPhone’da Ayarlar’ı aç, adına dokun, Abonelikler’den Telafi’yi seç. Dönem sonuna kadar Plus’ı kullanırsın, defterin silinmez. İade için [Apple’a başvur](https://reportaproblem.apple.com).'] },
         { h: 'Verimi indirmek ya da hesabımı silmek istiyorum', b: ['İkisi de uygulamadaki Hesap ekranında. Hesabı silmek geri alınamaz ve Apple aboneliğini iptal etmez.'] },
         { h: 'İnternetim yok', b: ['Defterini açıp çözmeye devam edebilirsin. Çektiğin fotoğraflar sırada bekler, bağlantı gelince yüklenir.'] },
-        { h: 'Bize ulaş', b: ['Telafi’yi {seller} geliştiriyor.', { mail: 'Çözemediğin bir şey olursa yaz: {email}. Hesabındaki e-posta adresinden yazarsan daha çabuk buluruz. Kod ya da şifre gönderme.' }, { mail: 'Doğum yılını yanlış girdiysen ve uygulama düzeltmene izin vermiyorsa bunu da yaz.' }] },
+        { h: 'Bize ulaş', b: ['Telafi’yi {seller} geliştiriyor.', { mail: 'Çözemediğin bir şey olursa yaz: {email}. Hesabındaki e-posta adresinden yazarsan daha çabuk buluruz. Kod ya da şifre gönderme.' }] },
       ],
     },
   },

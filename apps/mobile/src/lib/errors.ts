@@ -8,8 +8,6 @@ const KEYS: Partial<Record<ErrorCode | 'offline', Key>> = {
   code_expired: 'error.code_expired',
   code_locked: 'error.code_locked',
   mail_failed: 'error.mail_failed',
-  guardian_same_email: 'error.guardian_same_email',
-  guardian_required: 'error.guardian_required',
   ai_consent_required: 'error.ai_consent_required',
   quota_questions: 'error.quota_questions',
   quota_pdf: 'error.quota_pdf',

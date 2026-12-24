@@ -99,11 +99,10 @@ Her ekranın açık ve karanlık görüntüsü simülatörde tasarımla yan yana
 - **Okunamadı ekranında fotoğrafın üstüne kırmızı halka çizilmez.** Şıkkın nerede kesildiği bilinmiyor. Yerine hangi şıkların okunduğu, hangilerinin eksik olduğu gösterilir.
 - **Çalışılan günler takvim haftasıyla dizilir.** Gün başlıkları Pazartesi'den başladığı için içinde bulunulan haftanın gelecek günleri boş kalır.
 - **Az veriyle grafik çizilmez.** Yerine kaç soru ya da tekrar daha gerektiği yazar.
-- **Veli satırı Hesap ekranında kalır.** Tasarımda yok, uygulamada çalışıyor.
+- **Doğum yılı ve veli ekranları yok.** Veli onayı 25 Aralık'ta kullanıcının isteğiyle kalktı; yukarıdaki doğum yılı ve veli satırları o güne kadarki hâli anlatır.
+- **Açılışta Kökten Matematik imzası var.** Tasarımda yok, kullanıcı istedi.
 - **Dil seçimi kalktı.** Uygulama yalnızca Türkçe; Arapça düzen denetimi de bu yüzden yapılmadı.
 - **Hatırlama çizgisi "eklenmesinden" değil, soruyu son gördüğünden beri geçen güne göre çizilir.** Tekrar aralıkları da böyle sayılır. Altında yazar.
 - **Haftanın notu Gidişat'ın altında kalır.** Tasarımda yok, uygulamada çalışan bir özellik. "Ders ders" cümleleri de Nedenler'in altında.
-- **Doğum yılı seçili gelmez.** Tasarımda 2008 seçili duruyor; yaş veli onayını belirlediği için kullanıcı kendisi seçer.
-- **Bekleyen veli onayında "yakında haber vereceğiz" denmez.** Onay gelince bu ekranda görünür, ayrıca bildirim gitmez.
 - **Hata ekranında alt çubuk kalır.** Kullanıcı deftere ulaşamasa da hesabına ve desteğe ulaşabilsin.
 - **Telafi, o hafta açıkken doğru çözülen sorudur.** Aynı hafta yeniden yanlış yapılan sayılmaz.

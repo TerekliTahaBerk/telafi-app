@@ -45,7 +45,6 @@ export function AccountScreen() {
     { text: t('cancel'), style: 'cancel' },
     { text: t('account.signout'), style: 'destructive', onPress: () => { setLeaving(true); void signOut(); } },
   ]);
-  const guardian = me.guardian.status;
   const reminding = status === 'on' && reminder !== 'off' ? t('account.reminder.at', { time: clock(reminder.hour, reminder.minute) }) : status === 'blocked' ? t('account.reminder.blocked') : status ? t('account.off') : undefined;
 
   return (
@@ -74,7 +73,6 @@ export function AccountScreen() {
         <SettingRow label={t('account.pdf')} value={me.email} />
       </Rows>
       <Rows style={styles.rows}>
-        {guardian !== 'not_needed' && <SettingRow label={t('account.guardian')} value={t(`account.guardian.${guardian}`)} onPress={() => router.push('/guardian-status')} />}
         <SettingRow label={t('account.ai')} value={t(me.aiConsent ? 'account.on' : 'account.off')} onPress={() => router.push({ pathname: '/ai-consent', params: { from: 'account' } })} />
         <SettingRow label={t('account.data')} onPress={() => router.push('/data')} />
         <SettingRow label={t('account.help')} onPress={() => void openBrowserAsync(pageUrl('support'))} />

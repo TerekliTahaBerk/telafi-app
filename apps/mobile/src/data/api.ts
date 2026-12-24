@@ -52,7 +52,7 @@ async function call<T>(method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE', path
   return parse<T>(status, text, sent);
 }
 
-type Profile = { timeZone?: string; exam?: Me['exam'] & string; track?: string | null; birthYear?: number };
+type Profile = { timeZone?: string; exam?: Me['exam'] & string; track?: string | null };
 
 export const api = {
   sendCode: (email: string) => call<{ ok: true }>('POST', '/v1/auth/code', { email }),
@@ -61,7 +61,6 @@ export const api = {
   me: () => call<Me>('GET', '/v1/me'),
   updateMe: (p: Profile) => call<Me>('PATCH', '/v1/me', p),
   deleteMe: () => call<{ ok: true }>('DELETE', '/v1/me'),
-  guardian: (email: string) => call<Me>('POST', '/v1/me/guardian', { email }),
   aiConsent: (granted: boolean) => call<Me>('PUT', '/v1/me/ai-consent', { granted }),
   questions: (since: string | null) => call<QuestionSync>('GET', `/v1/questions${since ? `?since=${encodeURIComponent(since)}` : ''}`, undefined, 30_000),
   question: (id: string) => call<Question>('GET', `/v1/questions/${id}`),

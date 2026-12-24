@@ -1,8 +1,13 @@
-# Durum raporu, 24 Aralık 2026
+# Durum raporu, 25 Aralık 2026
 
 **Telafi yayında.** Apple 1.0.0'ı ve iki aboneliği onayladı, uygulama 24 Aralık 02.00'den beri Türkiye App Store'unda: https://apps.apple.com/tr/app/id6850419592
 
-Taramadan çıkan düzeltmelerin hepsi 1.0.2'de. TestFlight'ta hazır. Yeni mağaza görselleri ve banner'lar için geri çekilip 24 Aralık 12.35'te App Review'a yeniden gönderildi; onaylanınca güncelleme **kendiliğinden yayına çıkar**. O zamana kadar mağazada 1.0.0 var. 1.0.1 incelemeye girmeden geri çekildi, içindekiler 1.0.2'de de var.
+**1.0.2 de onaylandı** (24 Aralık gecesi). Mağaza sayfasının herkeste yenilenmesi birkaç saat sürebilir.
+
+**Son değişiklikler** (25 Aralık):
+- Veli onayı ve doğum yılı adımı kalktı. Sunucu tarafı eski sürümlerde de adımları atlatır, yeni derleme beklemez.
+- Mailler `telafi@koktenmat.com` adresinden gider.
+- Açılışta "Telafi bir Kökten Matematik ürünüdür" imzası var. Telefonlara yalnızca yeni derlemeyle gelir; derleme yüklenmedi. Mağaza açıklamasındaki "velinin onayı gerekir" cümlesi de yeni sürümle birlikte kalkar.
 
 ## Nerede denendi
 | | Ne |
@@ -21,15 +26,15 @@ Taramadan çıkan düzeltmelerin hepsi 1.0.2'de. TestFlight'ta hazır. Yeni mağ
 ## Senin yapacakların
 1. **İlk gerçek satın almayı dene.** Gerçek parayla Plus hiç alınmadı. Apple gerçek ortamı yayınla birlikte açtı, anahtarımızı tanıyor.
 2. Claude anahtarını ve sunucunun ürettiği sırları yenile (aşağıda).
-3. TestFlight'ta 1.0.2'yi dene. Bir sorun görürsen onaydan önce söyle, gönderimi geri çekerim. Ret gelirse nedenini bana ilet.
+3. 1.0.2'yi telefonunda dene, sorun görürsen söyle.
 
 ## Bilmen gerekenler
 - **Yalnızca Türkçe.** Görevdeki "5 dil" ve "Arapça" satırlarını, sonradan "sadece Türkçe olsun" dediğin için uygulamadım. App Store Connect'teki öteki beş dili kaldırdım.
 - Telefonun kendi açılış ekranı iOS'un ayarını izler, uygulamadaki seçimi bilemez. Uygulamanın kendi ilk karesinden itibaren tema doğru.
 - Yapay zekâ 57 örnek sorunun 56-57'sini birebir okudu, 46-49'unda konuyu doğru buldu. Konu onay ekranında değiştirilebilir. Ayrıntı: `docs/OKUMA.md`.
-- Plus 500'den 300 soruya iniyor (`docs/DURUM.md`, "Plus 300 soru"). 300 soru ayda yaklaşık 11 TL tutar. 25 Aralık'tan itibaren aylık Plus 119,99, yıllık 719,99 TL; elimize aylıkta 68 TL, yıllıkta ayda 34 TL geçer. Apple'ın %15 komisyon programına (Small Business Program) 24 Aralık'ta başvuruldu, cevap e-postayla gelecek; onaylanırsa aylıkta 83, yıllıkta ayda 41 TL olur. İndirim, onayın geldiği mali ay bittikten 15 gün sonra başlar. Konu listesini önbellekte sıcak tutmak, kullanıcı sayısından bağımsız, hepsi için ayda en çok 22 TL kadar ekler.
+- Plus 1 Ocak'ta 500'den 300 soruya iniyor (`docs/DURUM.md`, "Plus 300 soru"). 300 soru ayda yaklaşık 11 TL tutar. 25 Aralık'tan itibaren aylık Plus 119,99, yıllık 719,99 TL; elimize aylıkta 68 TL, yıllıkta ayda 34 TL geçer. Apple'ın %15 komisyon programına (Small Business Program) 24 Aralık'ta başvuruldu, cevap e-postayla gelecek; onaylanırsa aylıkta 83, yıllıkta ayda 41 TL olur. İndirim, onayın geldiği mali ay bittikten 15 gün sonra başlar. Konu listesini önbellekte sıcak tutmak, kullanıcı sayısından bağımsız, hepsi için ayda en çok 22 TL kadar ekler.
 - **Satışları iki yerden görürsün:** her sabah 9'da gelen özet maili ve RevenueCat'teki Telafi projesi (TestFlight alımları yalnızca "Sandbox data" açıkken görünür). Kesin para App Store Connect'te.
-- **Hukuki metinleri hiçbir avukat görmedi.** Fotoğrafların yurt dışındaki modele gitmesi için KVKK 9. madde işlemleri yapılmadı.
+- **Hukuki metinleri hiçbir avukat görmedi.** Fotoğrafların yurt dışındaki modele gitmesi için KVKK 9. madde işlemleri yapılmadı. Veli onayı da kalktığı için 18 yaşından küçüklerin verisi yalnızca kendi izinleriyle işleniyor; avukata önce bunu sor.
 - **Uygulama yayında, Claude anahtarı ve sunucunun ürettiği sırlar hâlâ yenilenmedi:** bir ekran görüntüsünde okunur çıktılar. Yenilerini kişisel bir cihazdan ve ağdan gir.
 - `~/.config/telafi` klasörünü yedekle: Apple'ın bir kez indirttiği iki anahtar ve imza sertifikası orada.
 - Destek adresi `telafi@kirmaba.resend.app`. Gelen mail Resend'de "Receiving" altında görünür, sana bildirim gelmez.

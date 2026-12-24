@@ -20,7 +20,6 @@ import { useMe } from '@/data/session';
 import { useAction } from '@/hooks/use-action';
 import { phrases } from '@/i18n/phrases';
 import { t } from '@/i18n';
-import { guardianBlocks } from '@/lib/access';
 import { draftOf } from '@/lib/options';
 import { C, EDGE } from '@/theme';
 
@@ -115,11 +114,10 @@ function Explanation({ question: q, onEdit }: { question: Question; onEdit: () =
   if (q.explanationStatus === 'pending') return <View style={styles.pending}><WaitDots color={C.text} size={9} gap={6} /><Txt color={C.soft}>{t('question.pending')}</Txt></View>;
   if (q.explanationStatus === 'mismatch')
     return <View><Txt leading={1.45} weight={500}>{t('question.mismatch')}</Txt><TextLink label={t('question.mismatch.action')} onPress={onEdit} size={16} /></View>;
-  const allowed = !!me && me.aiConsent && !guardianBlocks(me);
   return (
     <View>
       <Txt leading={1.45} color={C.soft}>{t(q.explanationStatus === 'failed' ? 'question.failed' : 'question.none')}</Txt>
-      {allowed && (busy ? <View accessible accessibilityRole="progressbar" accessibilityLabel={t('question.pending')} style={styles.busy}><WaitDots color={C.text} size={9} gap={6} /></View> : <TextLink label={t('question.ask')} onPress={ask} size={16} />)}
+      {me?.aiConsent && (busy ? <View accessible accessibilityRole="progressbar" accessibilityLabel={t('question.pending')} style={styles.busy}><WaitDots color={C.text} size={9} gap={6} /></View> : <TextLink label={t('question.ask')} onPress={ask} size={16} />)}
       <ErrorText text={error} />
     </View>
   );

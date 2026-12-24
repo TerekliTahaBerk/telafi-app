@@ -54,18 +54,6 @@ export const codeMail = (to: string, code: string): Mail => {
   };
 };
 
-export const guardianMail = (to: string, studentEmail: string, url: string): Mail => {
-  const items = [t('guardian.item1'), t('guardian.item2'), t('guardian.item3')];
-  const body = t('guardian.body', { email: studentEmail });
-  return {
-    to,
-    subject: t('guardian.subject'),
-    html: mailHtml(t('guardian.title'),
-      `${mailP(esc(body))}${mailRows(items.map((label) => ({ label })))}${mailButton(url, t('guardian.button'))}${mailNote(`${esc(t('guardian.ignore'))}<br><br>${esc(t('guardian.keep'))}`)}`),
-    text: [body, ...items.map((i) => `- ${i}`), url, t('guardian.ignore'), t('guardian.keep')].join('\n\n'),
-  };
-};
-
 export type PdfMail = { id: string; url: string; count: number; answerKey: boolean; topics: { name: string; n: number }[] };
 export const pdfMail = (to: string, p: PdfMail): Mail => {
   const body = `${t('pdf.body', { n: p.count })}${p.answerKey ? ` ${t('pdf.answers')}` : ''}`;

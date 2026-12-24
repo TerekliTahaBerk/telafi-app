@@ -58,13 +58,13 @@ Tanımlar: [App privacy details](https://developer.apple.com/app-store/app-priva
 
 | Veri türü | Ne | Amaç |
 | --- | --- | --- |
-| Email Address | Hesap adresi, 18 yaşından küçüklerde velinin adresi | App Functionality |
+| Email Address | Hesap adresi | App Functionality |
 | Photos or Videos | Soru fotoğrafı | App Functionality |
 | Other User Content | Soru metni, cevaplar, neden, not, açıklama | App Functionality, Product Personalization |
 | User ID | Hesap kimliği, satın almayı eşleştiren rastgele numara | App Functionality, Analytics |
 | Purchase History | Abonelik işlem numarası, ürün, tutar, bitiş tarihi | App Functionality, Analytics |
 | Product Interaction | Soru ekleme, tekrar çözme ve PDF tarihleri | App Functionality |
-| Other Data Types | Doğum yılı, sınav ve alan, saat dilimi, IP adresinin özeti | App Functionality |
+| Other Data Types | Sınav ve alan, saat dilimi, IP adresinin özeti | App Functionality |
 
 Toplanmayanlar: ad, telefon, konum, rehber, sağlık, ödeme bilgisi, reklam kimliği, arama geçmişi, çökme ve performans verisi.
 
@@ -87,8 +87,8 @@ Tanımlar: [Age ratings values and definitions](https://developer.apple.com/help
 | User-Generated Content | No | Kullanıcının yüklediğini başka kimse görmez |
 | Messaging and Chat, Social Media, Shared Location | No | Yok |
 | Advertising | No | Yok |
-| Parental Controls | No | Veli onayı var, ama uygulamanın içinde değil, mailde işler |
-| Age Assurance | No | Doğum yılını kullanıcı yazar, doğrulanmaz |
+| Parental Controls | No | Yok |
+| Age Assurance | No | Yaş sorulmaz |
 
 Apple'ın tanım sayfasında yapay zekâ için ayrı bir soru görmedik (sayfanın sonundaki Kore ve Vietnam bölümü okunmadı). App Store Connect API'sindeki alanlarda da böyle bir soru yok. Web formunda çıkarsa açıklamaları yapay zekânın yazdığı belirtilmeli.
 

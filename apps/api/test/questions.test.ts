@@ -6,7 +6,7 @@ import { cleanPhoto } from '../src/photo.ts';
 import { finishedFields, keepListsWarm, readSystem, shapeRead } from '../src/reading.ts';
 import { storage } from '../src/storage.ts';
 import { HANDLERS } from '../src/worker.ts';
-import { addQuestion, asked, call, explainJob, goodConfirm, goodRead, jobs, lastLink, model, photo, pool, readJob, ready, replacePhoto, signIn, upload } from './helpers.ts';
+import { addQuestion, asked, call, explainJob, goodConfirm, goodRead, jobs, model, photo, pool, readJob, ready, replacePhoto, signIn, upload } from './helpers.ts';
 
 beforeEach(() => {
   asked.length = 0;
@@ -18,25 +18,10 @@ const path = (url: string) => url.replace('http://telafi.test', '');
 
 describe('izin olmadan modele istek gitmez', () => {
   it('yapay zekâ izni yoksa fotoğraf da alınmaz', async () => {
-    const u = await signIn('izinsiz@telafi.test', { birthYear: 2000, exam: 'YKS' });
+    const u = await signIn('izinsiz@telafi.test', { exam: 'YKS' });
     expect((await upload(u.token)).json.error).toBe('ai_consent_required');
     expect((await pool.query('select 1 from questions where user_id = $1', [u.id])).rowCount).toBe(0);
     expect([asked.length, jobs.length]).toEqual([0, 0]);
-  });
-  it('18 altında veli onayı gelmeden fotoğraf alınmaz, onaydan sonra alınır', async () => {
-    const u = await ready('kucuk@telafi.test', { birthYear: new Date().getUTCFullYear() - 15, exam: 'LGS', track: '8-sinif' });
-    expect((await upload(u.token)).json.error).toBe('guardian_required');
-    await call('POST', '/v1/me/guardian', { token: u.token, json: { email: 'veli-soru@telafi.test' } });
-    expect((await upload(u.token)).json.error).toBe('guardian_required');
-    await call('POST', lastLink('veli-soru@telafi.test'), { form: { islem: 'onay', beyan: '1' } });
-    const me = (await call('GET', '/v1/me', { token: u.token })).json;
-    expect(me.guardian.status).toBe('approved');
-    expect((await upload(u.token)).status).toBe(201);
-  });
-  it('yaşı bilinmeyen 18 altı sayılır', async () => {
-    const u = await signIn('yassiz@telafi.test', { exam: 'YKS' });
-    await call('PUT', '/v1/me/ai-consent', { token: u.token, json: { granted: true } });
-    expect((await upload(u.token)).json.error).toBe('guardian_required');
   });
   it('yüklemeden sonra izin geri alınırsa kuyruktaki okuma ve açıklama da durur', async () => {
     const u = await ready('geri@telafi.test');
@@ -416,7 +401,7 @@ describe('elle yazılan soru', () => {
   const write = (token: string, clientId: string, json: object = goodConfirm) => call('PUT', `/v1/questions/manual/${clientId}`, { token, json });
   const used = async (token: string) => (await call('GET', '/v1/me', { token })).json.usage.questions;
   it('yapay zekâ izni olmadan eklenir, modele hiçbir şey gitmez ve haktan bir kez düşer', async () => {
-    const u = await signIn('elle@telafi.test', { birthYear: 2000, exam: 'YKS' });
+    const u = await signIn('elle@telafi.test', { exam: 'YKS' });
     const id = crypto.randomUUID();
     const r = await write(u.token, id);
     expect(r.status).toBe(200);
@@ -433,15 +418,11 @@ describe('elle yazılan soru', () => {
     expect(jobs).toEqual([{ name: 'explain', data: { questionId: r.json.id } }]);
   });
   it('eksik ya da hakkı dolmuş soru geride yarım kayıt bırakmaz', async () => {
-    const u = await signIn('elle-dolu@telafi.test', { birthYear: 2000, exam: 'YKS' });
+    const u = await signIn('elle-dolu@telafi.test', { exam: 'YKS' });
     expect((await write(u.token, crypto.randomUUID(), { ...goodConfirm, yourAnswer: 'C' })).json.error).toBe('bad_request');
     await pool.query("insert into usage_events (user_id, kind, ref) select $1, 'question', gen_random_uuid() from generate_series(1, 20)", [u.id]);
     expect((await write(u.token, crypto.randomUUID())).json.error).toBe('quota_questions');
     expect((await pool.query('select 1 from questions where user_id = $1', [u.id])).rowCount).toBe(0);
-  });
-  it('18 altında veli onayı olmadan eklenmez', async () => {
-    const u = await signIn('elle-kucuk@telafi.test', { birthYear: new Date().getUTCFullYear() - 15, exam: 'LGS' });
-    expect((await write(u.token, crypto.randomUUID())).json.error).toBe('guardian_required');
   });
 });
 

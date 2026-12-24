@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { captureRoute, keepsPhoneData, nextStep, queueStateFor, retryDelay, writeRoute } from './access';
+import { captureRoute, keepsPhoneData, signedUp, queueStateFor, retryDelay, writeRoute } from './access';
 import { keptBooklet } from './booklet';
 import { cropRect, dragCorner, MIN_FRAME, shownRect, photoPart, viewPart } from './crop';
 import { linesOf, markRects } from './mark-lines';
@@ -24,24 +24,19 @@ describe('telefondaki veri kimin', () => {
 });
 
 describe('kayıt ve izinler', () => {
-  it('eksik adımı sırasıyla ister', () => {
-    expect(nextStep(me({ birthYear: null }))).toBe('birth-year');
-    expect(nextStep(me({ isMinor: true, guardian: { status: 'missing', email: null }, exam: null }))).toBe('guardian');
-    expect(nextStep(me({ exam: null }))).toBe('exam');
-    expect(nextStep(me({ isMinor: true, guardian: { status: 'pending', email: 'v@b.test' } }))).toBeNull();
+  it('kayıt yalnızca sınav seçmeyi ister', () => {
+    expect([signedUp(me({ exam: null })), signedUp(me())]).toEqual([false, true]);
   });
-  it('kamera veli onayı, izin ve haktan sonra açılır', () => {
+  it('kamera izin ve haktan sonra açılır', () => {
     const usage = { questions: 18, questionLimit: 20, pdfs: 0, pdfLimit: 1, resetsOn: '2027-01-01' };
-    expect(captureRoute(me({ isMinor: true, guardian: { status: 'pending', email: 'v@b.test' }, aiConsent: false }), 0)).toBe('/guardian-status');
     expect(captureRoute(me({ aiConsent: false }), 0)).toBe('/ai-consent');
     expect(captureRoute(me({ usage }), 2)).toBe('/limit');
     expect(captureRoute(me({ usage }), 1)).toBe('/camera');
   });
-  it('elle yazmak yapay zekâ izni istemez, veli onayı ve hak yine gerekir', () => {
+  it('elle yazmak yapay zekâ izni istemez, hak yine gerekir', () => {
     const usage = { questions: 20, questionLimit: 20, pdfs: 0, pdfLimit: 1, resetsOn: '2027-01-01' };
     expect(writeRoute(me({ aiConsent: false }), 0)).toBe('/write');
     expect(writeRoute(me({ aiConsent: false, usage }), 0)).toBe('/limit');
-    expect(writeRoute(me({ isMinor: true, guardian: { status: 'pending', email: 'v@b.test' } }), 0)).toBe('/guardian-status');
   });
   it('yüklenemeyen fotoğraf nedenine göre bekler, durur ya da geri çevrilir', () => {
     expect((['offline', 'server', 'quota_questions', 'photo_invalid'] as const).map(queueStateFor)).toEqual(['waiting', 'waiting', 'blocked', 'rejected']);

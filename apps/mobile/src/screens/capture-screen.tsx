@@ -153,8 +153,7 @@ function Blocked({ item, onRetake }: { item: QueueItem; onRetake: () => void }) 
   const why: { title: Key; body: Key; label: Key; go: () => void } =
     item.state === 'rejected' ? { title: 'read.rejected.title', body: 'read.rejected.body', label: 'read.again', go: onRetake }
     : item.reason === 'quota_questions' ? { title: 'queue.quota', body: 'error.quota_questions', label: 'limit.see', go: () => router.push('/limit') }
-    : item.reason === 'ai_consent_required' ? { title: 'queue.permission', body: 'error.ai_consent_required', label: 'continue', go: () => router.push('/ai-consent') }
-    : { title: 'queue.permission', body: 'error.guardian_required', label: 'continue', go: () => router.push('/guardian-status') };
+    : { title: 'queue.permission', body: 'error.ai_consent_required', label: 'continue', go: () => router.push('/ai-consent') };
   return (
     <Screen>
       <BackLink label={t('to.notebook')} onPress={home} />

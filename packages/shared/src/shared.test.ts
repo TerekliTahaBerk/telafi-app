@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { answerSrs, hasMath, initialSrs, INTERVALS, isMinorByYear, localDay, plainText, splitMath, translate } from './index.ts';
+import { answerSrs, hasMath, initialSrs, INTERVALS, localDay, plainText, splitMath, translate } from './index.ts';
 
 describe('aralıklı tekrar', () => {
   it('günü gelince doğru cevapla 1, 3, 7, 15, 30 gün ilerler ve biter', () => {
@@ -29,15 +29,6 @@ describe('aralıklı tekrar', () => {
     const at = new Date('2026-12-21T21:30:00Z');
     expect(localDay(at, 'Europe/Istanbul')).toBe('2026-12-22');
     expect(localDay(at, 'America/New_York')).toBe('2026-12-21');
-  });
-});
-
-describe('yaş', () => {
-  const now = new Date('2026-12-22T00:00:00Z');
-  it('yaş kesin 18 üstü değilse 18 altı sayılır', () => {
-    expect(isMinorByYear(2009, now)).toBe(true);
-    expect(isMinorByYear(2008, now)).toBe(true);
-    expect(isMinorByYear(2007, now)).toBe(false);
   });
 });
 

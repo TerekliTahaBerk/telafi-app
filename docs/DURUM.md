@@ -2,12 +2,12 @@
 
 Bağlam sıfırlanırsa önce `docs/GOREV.md` (yalnızca bu Mac'te), sonra bu dosya, sonra `docs/KARARLAR.md` okunur.
 
-Son güncelleme: 2026-12-24, 13:00
+Son güncelleme: 2026-12-25
 
 | Aşama | Durum |
 | --- | --- |
 | 1. İskelet, CI, API yayını | Bitti. API `https://telafi.digiones.com` adresinde çalışıyor; veritabanı, depolama, mail, yapay zekâ ve Apple anahtarı hazır (`/health`). |
-| 2. Giriş, yaş, veli, izin | Bitti. Kayıt, veli onayı, geri alma, veli eliyle silme, hesap silme ve oturum düşmesi simülatörde denendi. Resend ile gerçek bir deneme maili ulaştı. Canlı sunucu giriş kodu mailini gönderiyor. |
+| 2. Giriş, izin | Bitti. Kayıt, izin, hesap silme ve oturum düşmesi simülatörde denendi. Doğum yılı ve veli onayı 25 Aralık'ta kaldırıldı. Resend ile gerçek bir deneme maili ulaştı. Canlı sunucu giriş kodu mailini gönderiyor. |
 | 3. Fotoğraf okuma | Bitti. Simülatörde sahte modelle uçtan uca denendi. Gerçek model 57 kendi sorumuzla ölçüldü (`docs/OKUMA.md`). Canlı sunucuda iki yapay fotoğraf okundu, biri açıklandı. Gerçek telefon fotoğrafı denenmedi. |
 | 4. Defter, tekrar | Bitti. Çevrimiçi ve çevrimdışı tekrar, hatırlatmalar ve hesap değişimi simülatörde denendi. |
 | 5. İçgörü | Bitti. Gidişat, Nedenler ve Konular grafikleri kullanıcının kendi cevaplarından çiziliyor. Canlı sunucuda gerçek modelle bir cümle üretildi. |
@@ -21,7 +21,7 @@ Son güncelleme: 2026-12-24, 13:00
 | 12. Sosyal medya tasarımı | Tasarım anlayışı 7 panoda, 27 örnek kare (gönderi, hikâye, Reels kapağı, profil) ve metinleri hazır (`sosyal/README.md`). Dört haftalık günlük plan (`sosyal/PLAN.md`, `sosyal/TAKVIM.md`) ve 28 reels videosu hazır: her soru 5 saniye, ElevenLabs seslendirmesi (`video/out/reels/`, yalnızca bu Mac'te); soruların cevapları `sosyal/dogrula.py` ile yeniden hesaplandı. Gerçek telefonda bakılmadı; seslendirme yazıya döktürülerek denetlendi, kulakla dinlenmedi. Eski hesaplar boşaltıldı; Facebook Telafi'ye çevrildi, TikTok'un yalnızca adı eksik, Instagram'da yeni hesap hazır (`telafi.app`), Facebook sayfasına bağlı; ilk gönderi ve ilk reels 24 Aralık'ta ikisinde de çıktı (`sosyal/PLAN.md`, "Başlamadan önce"). |
 
 ## Testler
-`bash scripts/check.sh`: tip denetimi, ortak kod 9, API 104, mobil 147 test, anahtar taraması. CI her push'ta aynısını çalıştırır.
+`bash scripts/check.sh`: tip denetimi, ortak kod 8, API 115, mobil 147 test, anahtar taraması. CI her push'ta aynısını çalıştırır.
 
 ## Yerelde çalıştırma
 - `npm run db:local` bu projeye ait Postgres'i 5544 portunda açar (veriler `tmp/pg`).
@@ -38,10 +38,7 @@ Son güncelleme: 2026-12-24, 13:00
 ## Plus 300 soru
 Fiyatlar App Store Connect'te 25 Aralık 2026'ya kondu: aylık 119,99, yıllık 719,99 TL. Önceki aboneler 99,99 ve 599,99'da kalır. Uygulama fiyatı mağazadan okur, derleme gerekmez.
 
-Uygulama ve `store/` metinleri 300 yazıyor. Sunucu, `apps/api/src/users.ts` içindeki `oldPlus.until` boş olduğu sürece herkese 500 verir. Sırayla:
-1. Yapıldı: iki aboneliğin "Ayda 300 soru" açıklaması, notu ve inceleme görüntüsü 1.0.2 ile aynı gönderimde. Onaylanana kadar mağazada eski açıklama (500) durur.
-2. 1.0.2 yayına çıkınca `until` için birkaç gün sonrasını yaz: eski sürümler güncellensin. Aynı anda `TERMS_VERSION` tarihini yenile, sunucuyu yayınla.
-3. O gün süren bir Plus varsa koşullardaki söz gereği değişikliği uygulamada duyur. Dönemi bitene kadar 500'de kalır.
+300 yazan 1.0.2, 24 Aralık'ta onaylandı. Sunucu 1 Ocak 2027'ye kadar başlayan her Plus dönemine 500 verir, sonrakilere 300 (`oldPlus.until`, `apps/api/src/users.ts`). 24 Aralık'ta canlıda gerçek parayla alınmış Plus yoktu. 1 Ocak'tan önce biri alırsa koşullardaki söz gereği değişikliği uygulamada duyur; dönemi bitene kadar 500'de kalır.
 
 ## Kullanıcıyı bekleyenler
 Açık kararlar. Tam liste `docs/SABAH.md` içinde. İnceleme hesabı canlı denemeden sonra silindi; ilk girişte sunucu örnek sorularla yeniden kurar.

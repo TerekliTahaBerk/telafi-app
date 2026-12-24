@@ -1,7 +1,8 @@
 import { findTopic, localDay, type Question, splitMath, zConfirm } from '@telafi/shared';
 import { describe, expect, it } from 'vitest';
 import { assertAiAllowed } from '../src/access.ts';
-import { call, jobs, lastCode, lastLink, mails, pool, signIn } from './helpers.ts';
+import { hash, newToken } from '../src/crypto.ts';
+import { call, jobs, lastCode, mails, pool, ready, signIn } from './helpers.ts';
 
 const year = new Date().getUTCFullYear();
 const verify = (email: string, code: string) => call('POST', '/v1/auth/verify', { json: { email, code, timeZone: 'Europe/Istanbul' } });
@@ -16,7 +17,7 @@ describe('giriş kodu', () => {
     expect(JSON.stringify(row)).not.toContain(code);
     const ok = await verify('bir@telafi.test', code);
     expect(ok.status).toBe(200);
-    expect(ok.json.me).toMatchObject({ email: 'bir@telafi.test', plan: 'free', isMinor: true, aiConsent: false });
+    expect(ok.json.me).toMatchObject({ email: 'bir@telafi.test', plan: 'free', aiConsent: false });
     expect((await verify('bir@telafi.test', code)).json.error).toBe('code_expired');
   });
   it('beş yanlıştan sonra doğru kod da kabul edilmez', async () => {
@@ -53,7 +54,7 @@ describe('giriş kodu', () => {
     const enter = async () => (await verify('inceleme@telafi.test', '424242')).json;
     const list = async (token: string) => (await call('GET', '/v1/questions', { token })).json.questions as Question[];
     const first = await enter();
-    expect(first.me).toMatchObject({ exam: 'YKS', isMinor: false, aiConsent: false, plan: 'free', usage: { questions: 0 } });
+    expect(first.me).toMatchObject({ exam: 'YKS', aiConsent: false, plan: 'free', usage: { questions: 0 } });
     const questions = await list(first.token);
     expect(questions.length).toBeGreaterThanOrEqual(10);
     const today = localDay(new Date(), 'Europe/Istanbul');
@@ -83,37 +84,43 @@ describe('giriş kodu', () => {
   });
 });
 
-describe('yaş, veli ve izin', () => {
-  it('18 altında veli onayı olmadan, sonra izin olmadan kapı kapalıdır', async () => {
-    const { token, id } = await signIn('ogrenci@telafi.test', { birthYear: year - 15 });
-    await expect(assertAiAllowed(pool, id)).rejects.toMatchObject({ code: 'guardian_required' });
+describe('izin ve kaldırılan veli onayı', () => {
+  /** Veli onayı varken gönderilmiş bir mailin kaydı. */
+  const oldMail = async (userId: string, more = '') => {
+    const token = newToken();
+    await pool.query(`insert into guardian_consents (user_id, guardian_email, token_hash, text_version, requested_at${more && ', approved_at, revoked_at'}) values ($1, 'veli@telafi.test', $2, '2026-12-24', now()${more})`, [userId, hash('guardian', token)]);
+    return `/veli/${token}`;
+  };
+  it('yaş sorulmaz, yalnızca yapay zekâ izni gerekir', async () => {
+    const { token, id } = await signIn('ogrenci@telafi.test');
+    await expect(assertAiAllowed(pool, id)).rejects.toMatchObject({ code: 'ai_consent_required' });
     await call('PUT', '/v1/me/ai-consent', { token, json: { granted: true } });
-    await expect(assertAiAllowed(pool, id)).rejects.toMatchObject({ code: 'guardian_required' });
-
-    expect((await call('POST', '/v1/me/guardian', { token, json: { email: 'ogrenci@telafi.test' } })).json.error).toBe('guardian_same_email');
-    const asked = await call('POST', '/v1/me/guardian', { token, json: { email: 'veli@telafi.test' } });
-    expect(asked.json.guardian).toEqual({ status: 'pending', email: 'veli@telafi.test' });
-    const link = lastLink('veli@telafi.test');
-
-    // Bağlantıyı açmak ya da kutuyu işaretlemeden göndermek onay sayılmaz.
-    expect((await call('GET', link)).text).toContain('Onaylıyorum');
-    await call('POST', link, { form: { islem: 'onay' } });
-    await expect(assertAiAllowed(pool, id)).rejects.toMatchObject({ code: 'guardian_required' });
-
-    expect((await call('POST', link, { form: { islem: 'onay', beyan: '1' } })).text).toContain('Onay verildi');
     await expect(assertAiAllowed(pool, id)).resolves.toBeUndefined();
     await call('PUT', '/v1/me/ai-consent', { token, json: { granted: false } });
     await expect(assertAiAllowed(pool, id)).rejects.toMatchObject({ code: 'ai_consent_required' });
-    await call('PUT', '/v1/me/ai-consent', { token, json: { granted: true } });
-
-    await call('POST', link, { form: { islem: 'geri' } });
-    await expect(assertAiAllowed(pool, id)).rejects.toMatchObject({ code: 'guardian_required' });
-    expect((await call('GET', '/v1/me', { token })).json.guardian.status).toBe('revoked');
   });
-  it('veli hesabı ve verileri silebilir', async () => {
-    const { token, id } = await signIn('silinecek@telafi.test', { birthYear: year - 14 });
-    await call('POST', '/v1/me/guardian', { token, json: { email: 'veli2@telafi.test' } });
-    const link = lastLink('veli2@telafi.test');
+  it('eski sürümler yaş ve veli adımlarını atlar, gönderdikleri doğum yılı kaydedilmez', async () => {
+    const { token, id } = await signIn('eski@telafi.test');
+    const passed = { birthYear: expect.any(Number), isMinor: false, guardian: { status: 'not_needed', email: null } };
+    expect((await call('GET', '/v1/me', { token })).json).toMatchObject(passed);
+    expect((await call('PATCH', '/v1/me', { token, json: { birthYear: year - 15 } })).json).toMatchObject(passed);
+    const sent = mails.length;
+    expect((await call('POST', '/v1/me/guardian', { token, json: { email: 'veli@telafi.test' } })).json).toMatchObject(passed);
+    expect(mails.length).toBe(sent);
+    expect((await pool.query('select birth_year from users where id = $1', [id])).rows).toEqual([{ birth_year: null }]);
+  });
+  it('onayı beklenen ya da geri alınmış hesap da açılır', async () => {
+    const u = await ready('bekleyen@telafi.test');
+    await oldMail(u.id);
+    await expect(assertAiAllowed(pool, u.id)).resolves.toBeUndefined();
+    await oldMail(u.id, ', now(), now()');
+    await expect(assertAiAllowed(pool, u.id)).resolves.toBeUndefined();
+  });
+  it('eski maildeki bağlantı onayın kalktığını söyler, veli hesabı oradan silebilir', async () => {
+    const { token, id } = await signIn('silinecek@telafi.test');
+    const link = await oldMail(id);
+    const open = await call('GET', link);
+    expect([open.status, open.text.includes('Onay artık gerekmiyor'), open.text.includes('Onaylıyorum')]).toEqual([200, true, false]);
     await call('POST', link, { form: { islem: 'sil' } });
     expect((await call('GET', '/v1/me', { token })).status).toBe(200);
     expect((await call('POST', link, { form: { islem: 'sil', eminim: '1' } })).text).toContain('Hesap silindi');
@@ -121,35 +128,20 @@ describe('yaş, veli ve izin', () => {
     expect(jobs).toContainEqual({ name: 'purge-files', data: { prefix: `u/${id}/` } });
     expect((await call('GET', link)).status).toBe(404);
   });
-  it('yeni onay maili eski bağlantıyı geçersiz kılar', async () => {
-    const { token } = await signIn('ikimail@telafi.test', { birthYear: year - 16 });
-    await call('POST', '/v1/me/guardian', { token, json: { email: 'yanlis@telafi.test' } });
-    const old = lastLink('yanlis@telafi.test');
-    await call('POST', '/v1/me/guardian', { token, json: { email: 'dogru@telafi.test' } });
-    expect((await call('POST', old, { form: { islem: 'onay', beyan: '1' } })).status).toBe(404);
-    expect((await call('GET', lastLink('dogru@telafi.test'))).status).toBe(200);
+  it('yalnızca son maildeki bağlantı çalışır', async () => {
+    const { id } = await signIn('ikimail@telafi.test');
+    const old = await oldMail(id);
+    const last = await oldMail(id);
+    expect([(await call('GET', old)).status, (await call('GET', last)).status]).toEqual([404, 200]);
   });
-  it('öğrenci 18 yaşını geçince veli bağlantısı kapanır', async () => {
-    const u = await signIn('buyuyen@telafi.test', { birthYear: new Date().getUTCFullYear() - 17 });
-    await call('POST', '/v1/me/guardian', { token: u.token, json: { email: 'veli-buyuyen@telafi.test' } });
-    const link = lastLink('veli-buyuyen@telafi.test');
+  it('öğrenci 18 yaşını geçince bağlantı kapanır, veli yetişkinin hesabını silemez', async () => {
+    const { token, id } = await signIn('buyudu@telafi.test');
+    const link = await oldMail(id);
+    await pool.query('update users set birth_year = $2 where id = $1', [id, year - 18]);
     expect((await call('GET', link)).status).toBe(200);
-    await pool.query('update users set birth_year = 1990 where id = $1', [u.id]);
-    expect((await call('GET', link)).status).toBe(404);
+    await pool.query('update users set birth_year = $2 where id = $1', [id, year - 19]);
     expect((await call('POST', link, { form: { islem: 'sil', eminim: '1' } })).status).toBe(404);
-    expect((await call('GET', '/v1/me', { token: u.token })).status).toBe(200);
-  });
-  it('18 altı doğum yılını değiştirip onayı atlayamaz', async () => {
-    const { token } = await signIn('kacak@telafi.test', { birthYear: year - 15 });
-    expect((await call('PATCH', '/v1/me', { token, json: { birthYear: year - 25 } })).json.error).toBe('not_editable');
-    expect((await call('PATCH', '/v1/me', { token, json: { birthYear: year - 14 } })).status).toBe(200);
-  });
-  it('yetişkinde veli gerekmez, yaş girilmemişse gerekir', async () => {
-    const { token, id } = await signIn('yetiskin@telafi.test');
-    await call('PUT', '/v1/me/ai-consent', { token, json: { granted: true } });
-    await expect(assertAiAllowed(pool, id)).rejects.toMatchObject({ code: 'guardian_required' });
-    await call('PATCH', '/v1/me', { token, json: { birthYear: year - 25 } });
-    await expect(assertAiAllowed(pool, id)).resolves.toBeUndefined();
+    expect((await call('GET', '/v1/me', { token })).status).toBe(200);
   });
 });
 
@@ -161,8 +153,8 @@ describe('hesap', () => {
     expect((await call('PATCH', '/v1/me', { token, json: { exam: 'LGS' } })).json).toMatchObject({ exam: 'LGS', track: null });
   });
   it('silinen hesaptan geriye satır kalmaz, başka hesap etkilenmez', async () => {
-    const a = await signIn('a@telafi.test', { birthYear: 1990 });
-    const b = await signIn('b@telafi.test', { birthYear: 1990 });
+    const a = await signIn('a@telafi.test');
+    const b = await signIn('b@telafi.test');
     await call('PUT', '/v1/me/ai-consent', { token: a.token, json: { granted: true } });
     expect((await call('DELETE', '/v1/me', { token: a.token })).status).toBe(200);
     const left = await pool.query('select (select count(*) from users where id = $1) + (select count(*) from sessions where user_id = $1) + (select count(*) from ai_consents where user_id = $1) as n', [a.id]);

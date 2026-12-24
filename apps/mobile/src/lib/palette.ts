@@ -162,6 +162,8 @@ export const PALETTE = {
   splash: pair('#2743D6', '#0B0D13'),
   splashText: pair('#FFFFFF', '#F5F6FA'),
   splashLast: pair('#FFE55A', '#FFD75E'),
+  /** Kökten Matematik işaretinin yaprağı. */
+  splashLeaf: pair('#8FC9A9', '#8FC9A9'),
   /** Plus açılınca kurulan amblem. */
   plus: pair('#2743D6', '#FFD75E'),
   plusLast: pair('#FFE55A', '#FFD75E'),

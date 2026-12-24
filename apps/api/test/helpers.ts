@@ -38,7 +38,6 @@ export async function call(method: string, path: string, opts: { token?: string;
   return { status: res.status, text, json: (() => { try { return JSON.parse(text); } catch { return null; } })() };
 }
 export const lastCode = (to: string) => mails.findLast((m) => m.to === to)!.text.match(/\b\d{6}\b/)![0];
-export const lastLink = (to: string) => new URL(mails.findLast((m) => m.to === to)!.text.match(/https?:\S+/)![0]).pathname;
 
 export async function signIn(email: string, patch?: Record<string, unknown>) {
   await call('POST', '/v1/auth/code', { json: { email } });
@@ -46,9 +45,9 @@ export async function signIn(email: string, patch?: Record<string, unknown>) {
   if (patch) await call('PATCH', '/v1/me', { token: r.json.token, json: patch });
   return { token: r.json.token as string, id: r.json.me.id as string };
 }
-/** Yetişkin, sınavını seçmiş ve yapay zekâ izni vermiş kullanıcı. */
+/** Sınavını seçmiş ve yapay zekâ izni vermiş kullanıcı. */
 export async function ready(email: string, patch: Record<string, unknown> = {}) {
-  const u = await signIn(email, { birthYear: 2000, exam: 'YKS', track: 'sayisal', ...patch });
+  const u = await signIn(email, { exam: 'YKS', track: 'sayisal', ...patch });
   await call('PUT', '/v1/me/ai-consent', { token: u.token, json: { granted: true } });
   return u;
 }

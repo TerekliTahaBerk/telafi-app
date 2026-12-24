@@ -217,7 +217,7 @@ export const SAMPLES: Sample[] = [
 /** İnceleme hesabında eksik olan örnekleri ekler. Yapay zekâ izni bilerek verilmez: inceleyen o ekranı kendisi görsün. */
 export async function fillReviewAccount(c: PoolClient, userId: string) {
   const have = new Set((await rows<{ text: string }>(c, 'select text from questions where user_id = $1', [userId])).map((q) => q.text));
-  if (!have.size) await c.query("update users set birth_year = coalesce(birth_year, 2000), exam = 'YKS', track = 'sayisal' where id = $1", [userId]);
+  if (!have.size) await c.query("update users set exam = 'YKS', track = 'sayisal' where id = $1", [userId]);
   for (const s of SAMPLES) {
     if (have.has(s.text)) continue;
     const [explanation, hint] = s.say;

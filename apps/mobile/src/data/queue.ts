@@ -14,8 +14,10 @@ import { createStore } from './store';
 const folder = () => new Directory(Paths.document, 'sira');
 export const queueFile = (item: Pick<QueueItem, 'file'>) => new File(folder(), item.file);
 
+/** 1.0.2 ve öncesinde veli onayı beklerken takılan fotoğraf; onay kalktığı için sıraya döner. */
+const freed = (i: QueueItem): QueueItem => ((i.reason as string) === 'guardian_required' ? { ...i, state: 'waiting', reason: null } : i);
 /** `leaving`: silinmekte olan soruların numaraları. */
-const store = createStore<{ items: QueueItem[]; leaving: string[] }>({ items: local.queue(), leaving: [] });
+const store = createStore<{ items: QueueItem[]; leaving: string[] }>({ items: local.queue().map(freed), leaving: [] });
 export const useQueue = () => store.use().items;
 export const isLeaving = (clientId: string) => store.get().leaving.includes(clientId);
 
@@ -121,7 +123,7 @@ export async function runQueue(retryBlocked = false) {
         const code = failCode(e);
         const state = queueStateFor(code as ErrorCode | 'offline');
         save({ ...item, state, reason: code, tries: item.tries + 1 });
-        // Sunucu izin yok dediyse telefondaki hesap bilgisi eskidir; ekranlar "onay var" demeyi sürdürmesin.
+        // Sunucu izin yok dediyse telefondaki hesap bilgisi eskidir; ekranlar "izin var" demeyi sürdürmesin.
         if (state === 'blocked') stale = true;
         if (state === 'waiting') {
           timer = setTimeout(() => void runQueue(), retryDelay(item.tries));
