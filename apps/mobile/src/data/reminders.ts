@@ -3,6 +3,7 @@ import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 import { t } from '@/i18n';
 import { type Permission, planReminders, type Reminder, reminderStatus, type ReminderTime } from '@/lib/reminder-plan';
+import { failCode } from './api';
 import { kv } from './db';
 import { getNotebook, onNotebookChange } from './notebook';
 import { getMe, onSignOut } from './session';
@@ -57,14 +58,14 @@ export async function scheduleReminders() {
 export function setReminder(time: ReminderTime | 'off') {
   kv.set('reminder', time);
   store.set({ time });
-  void scheduleReminders().catch(() => {});
+  void scheduleReminders().catch(failCode);
 }
 
 export async function askReminderPermission(): Promise<boolean> {
   const permission = await readPermission();
   if (permission !== 'ask') return permission === 'granted';
   const { granted } = await Notifications.requestPermissionsAsync({ ios: { allowAlert: true, allowSound: true, allowBadge: false } });
-  await scheduleReminders().catch(() => {});
+  await scheduleReminders().catch(failCode);
   return granted;
 }
 
@@ -75,7 +76,7 @@ onNotebookChange(() => {
   if (plannedFor === questions) return;
   plannedFor = questions;
   clearTimeout(timer);
-  timer = setTimeout(() => void scheduleReminders().catch(() => {}), 1500);
+  timer = setTimeout(() => void scheduleReminders().catch(failCode), 1500);
 });
 onSignOut(async () => {
   clearTimeout(timer);

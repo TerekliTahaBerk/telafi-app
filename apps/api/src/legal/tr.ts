@@ -7,6 +7,7 @@ const keep = [
   'IP ve e-posta özetleri: en çok 3 gün.',
   'Oturum: 180 gün hiç kullanılmazsa.',
   'Uygulamayı kullandığın gün ve saatler: 1 yıl.',
+  'Hata kayıtları: 90 gün. Hesap daha önce silinirse bu kaydın hesapla bağı kalmaz.',
   'Veritabanı yedekleri: en çok {backupDays} gün. Silinen hesap son yedekten de bu süre içinde çıkar.',
   'Apple’ın abonelik bildirimlerinin türü ve işlem numarası: 180 gün. Hesap daha önce silinirse bu kaydın hesapla bağı kalmaz.',
   'Aynı bildirimlerin RevenueCat’e ilettiğimiz kopyası: bizde en çok 2 gün. RevenueCat’te, silinmesi istenene ya da RevenueCat’i bırakana kadar durur, hesap silinince kendiliğinden silinmez.',
@@ -34,6 +35,7 @@ export default {
           'Abonelik: Apple’ın ilettiği işlem numarası, ürün, bitiş tarihi ve yenilenme durumu. Bildirimde ödediğin tutar ve App Store ülken de yazar. Kartını ve Apple hesabındaki bilgileri görmeyiz.',
           'Güvenlik: giriş denemelerini sınırlamak için IP adresinin ve e-postanın özeti. IP adresinin kendisini kaydetmeyiz.',
           'Ölçüm: aylık hakkını saymak için soru ekleme ve PDF tarihleri; her yapay zekâ isteğinin türü, uzunluğu ve maliyeti; uygulamayı hangi gün ve saatte kullandığın. Bu kayda soru içeriği ve hangi ekrana baktığın girmez. Bu sayıları ve okuttuğun, kaydettiğin, çözdüğün soru sayısını yalnızca uygulamayı işleten kişi kendi yönetim panelinde görür.',
+          'Hatalar: uygulama kapanır, bir ekran açılmaz ya da sunucu bir işi bitiremezse hatanın teknik metni, çıktığı ekran, uygulama ve iOS sürümü, kaç kez çıktığı ve hesabının numarası. Kayda sorunun metnini, fotoğrafını ve notunu yazmayız; teknik metnin içine e-posta adresi, uzun bir numara ya da uzun bir alıntı karışırsa saklamadan önce sileriz. Bu kaydı da yalnızca uygulamayı işleten kişi görür.',
         ]] },
         { h: 'Toplamadığımız veriler', b: [[
           'Adını sormuyoruz. Konumunu, rehberini ve reklam kimliğini almıyoruz.',
@@ -110,6 +112,7 @@ export default {
             'IP adresinin ve e-postanın özeti: kötüye kullanımı önlemek için. Meşru menfaat (m. 5/2-f).',
             'Yapay zekâ isteğinin türü, uzunluğu ve maliyeti: hizmetin maliyetini izlemek için. Meşru menfaat (m. 5/2-f).',
             'Uygulamanın kullanıldığı gün ve saatler ile okutulan, kaydedilen ve çözülen soru sayısı: uygulamanın ne kadar kullanıldığını görmek ve geliştirmek için. Meşru menfaat (m. 5/2-f).',
+            'Uygulamada ve sunucuda çıkan hataların teknik kaydı, uygulama ve iOS sürümü: hatayı bulup düzeltmek için. Meşru menfaat (m. 5/2-f).',
           ],
           'Sağlık, din ya da biyometrik veri gibi özel nitelikli veri istemiyoruz. Fotoğraflarda böyle bir bilginin görünmemesine dikkat edin.',
         ] },

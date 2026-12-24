@@ -1,3 +1,5 @@
+// Hatalar en baştan yakalansın diye her şeyden önce yüklenir.
+import { atPlace } from '@/data/problems';
 import { BricolageGrotesque_700Bold } from '@expo-google-fonts/bricolage-grotesque/700Bold';
 import { Figtree_400Regular } from '@expo-google-fonts/figtree/400Regular';
 import { Figtree_500Medium } from '@expo-google-fonts/figtree/500Medium';
@@ -6,7 +8,7 @@ import { Figtree_700Bold } from '@expo-google-fonts/figtree/700Bold';
 import { STIXTwoText_400Regular } from '@expo-google-fonts/stix-two-text/400Regular';
 import { STIXTwoText_700Bold } from '@expo-google-fonts/stix-two-text/700Bold';
 import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
+import { Stack, useSegments } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useCallback, useEffect, useState } from 'react';
 import { Opening } from '@/components/opening';
@@ -18,10 +20,14 @@ import { C } from '@/theme';
 
 void SplashScreen.preventAutoHideAsync();
 
+export { Broken as ErrorBoundary } from '@/components/broken';
+
 export default function RootLayout() {
   const [loaded, failed] = useFonts({
     BricolageGrotesque_700Bold, Figtree_400Regular, Figtree_500Medium, Figtree_600SemiBold, Figtree_700Bold, STIXTwoText_400Regular, STIXTwoText_700Bold,
   });
+  // Yeni ekran çizilirken çıkan hata da kendi ekranına yazılsın diye etkide değil burada verilir.
+  atPlace(useSegments().join('/'));
   const me = useMe();
   const dark = useDark();
   const ready = !!me && signedUp(me);

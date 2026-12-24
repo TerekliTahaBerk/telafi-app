@@ -1,6 +1,7 @@
 import type { ApiError, AttemptInput, ConfirmInput, ErrorCode, Insight, MathSvg, Me, PdfJob, Question, QuestionSync } from '@telafi/shared';
 import { PAGES } from '@telafi/shared';
 import { type File, UploadType } from 'expo-file-system';
+import { expo } from '../../app.json';
 
 export const API_URL = (process.env.EXPO_PUBLIC_API_URL ?? 'https://telafi.digiones.com').replace(/\/$/, '');
 export const pageUrl = (page: keyof typeof PAGES) => `${API_URL}${PAGES[page]}`;
@@ -11,17 +12,35 @@ export class ApiFail extends Error {
     super(code);
   }
 }
-export const failCode = (e: unknown): FailCode => (e instanceof ApiFail ? e.code : 'server');
+let unexpected = (_: unknown) => {};
+export const onUnexpected = (fn: typeof unexpected) => { unexpected = fn; };
+/** Sunucunun bilinen yanıtı değilse uygulamanın kendi hatasıdır; kullanıcı "ters gitti" görür, hata da kaydedilir. */
+export function failCode(e: unknown): FailCode {
+  if (e instanceof ApiFail) return e.code;
+  unexpected(e);
+  return 'server';
+}
+
+let miss = (_message: string, _since: number) => {};
+/** Sunucudan yanıt alınamadı. `since`: isteğin başladığı an. */
+export const onMiss = (fn: typeof miss) => { miss = fn; };
+let misses = 0;
+/** Tek bir kopma mobil ağda olağandır; arka arkaya ikincisi haber verilir. */
+const missed = (message: string, since: number) => { if (++misses > 1) miss(message, since); };
 
 let token: string | null = null;
 let onSessionEnd = () => {};
 export const setToken = (t: string | null) => { token = t; };
 export const onUnauthorized = (fn: () => void) => { onSessionEnd = fn; };
-export const authHeaders = (): Record<string, string> => (token ? { authorization: `Bearer ${token}` } : {});
+export const authHeaders = (): Record<string, string> => ({ 'x-telafi-surum': expo.version, ...(token ? { authorization: `Bearer ${token}` } : {}) });
 
-function parse<T>(status: number, body: string, sentToken: string | null): T {
+function parse<T>(status: number, body: string, sentToken: string | null, since: number): T {
+  misses = 0;
   let json: unknown;
-  try { json = JSON.parse(body); } catch { throw new ApiFail('server', status); }
+  try { json = JSON.parse(body); } catch {
+    miss(`Sunucu yanıtı okunamadı (${status})`, since);
+    throw new ApiFail('server', status);
+  }
   if (status >= 200 && status < 300) return json as T;
   const code = (json as ApiError | null)?.error ?? 'server';
   // Yanıt gelene kadar başka bir hesaba girilmiş olabilir; yalnızca hâlâ geçerli olan oturum kapatılır.
@@ -30,7 +49,7 @@ function parse<T>(status: number, body: string, sentToken: string | null): T {
 }
 
 async function call<T>(method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE', path: string, body?: unknown, timeout = 20_000): Promise<T> {
-  const sent = token;
+  const sent = token, since = Date.now();
   const abort = new AbortController();
   const timer = setTimeout(() => abort.abort(), timeout);
   let status: number;
@@ -45,11 +64,12 @@ async function call<T>(method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE', path
     status = r.status;
     text = await r.text();
   } catch {
+    missed(abort.signal.aborted ? 'Zaman aşımı' : 'Bağlantı kurulamadı', since);
     throw new ApiFail('offline');
   } finally {
     clearTimeout(timer);
   }
-  return parse<T>(status, text, sent);
+  return parse<T>(status, text, sent, since);
 }
 
 type Profile = { timeZone?: string; exam?: Me['exam'] & string; track?: string | null };
@@ -83,9 +103,9 @@ export const api = {
 
 /** Arka plan oturumu: uygulamadan çıkılsa da başlamış yükleme sürer. */
 async function sendPhoto(path: string, photo: File, parameters: Record<string, string> = {}): Promise<Question> {
-  const sent = token;
+  const sent = token, since = Date.now();
   const r = await photo
     .upload(`${API_URL}${path}`, { uploadType: UploadType.MULTIPART, sessionType: 'background', fieldName: 'photo', mimeType: 'image/jpeg', parameters, headers: authHeaders() })
-    .catch(() => { throw new ApiFail('offline'); });
-  return parse<Question>(r.status, r.body, sent);
+    .catch(() => { missed('Fotoğraf gönderilemedi', since); throw new ApiFail('offline'); });
+  return parse<Question>(r.status, r.body, sent, since);
 }

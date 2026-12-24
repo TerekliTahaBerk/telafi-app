@@ -3,6 +3,7 @@ import { PAGES } from '@telafi/shared';
 import { afterEach, describe, expect, it } from 'vitest';
 import { env } from '../src/env.ts';
 import { BACKUP_DAYS, LEGAL, LEGAL_KINDS, legalPage } from '../src/legal.ts';
+import { PROBLEM_DAYS } from '../src/problems.ts';
 import { oldPlus } from '../src/users.ts';
 
 const original = { SUPPORT_EMAIL: env.SUPPORT_EMAIL, SELLER_NAME: env.SELLER_NAME };
@@ -51,6 +52,12 @@ describe('hukuki sayfalar', () => {
       expect(html).toContain('RevenueCat, Inc.');
       expect(html).toContain('<time datetime="2026-12-25">');
     }
+  });
+
+  it('hata kaydında ne olduğu ve süresi iki metinde de yazar', () => {
+    for (const k of ['privacy', 'notice'] as const) expect(legalPage(k)).toContain(`Hata kayıtları: ${PROBLEM_DAYS} gün.`);
+    expect(legalPage('privacy')).toContain('hatanın teknik metni, çıktığı ekran, uygulama ve iOS sürümü');
+    expect(legalPage('notice')).toContain('Uygulamada ve sunucuda çıkan hataların teknik kaydı');
   });
 
   it('kullanım saati ölçümü ve süresi iki metinde de yazar', () => {

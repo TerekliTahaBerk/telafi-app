@@ -9,7 +9,7 @@ import { PickRow, SettingRow, SwitchRow } from '@/components/rows';
 import { Screen } from '@/components/screen';
 import { StateView } from '@/components/state-view';
 import { Head, Txt } from '@/components/txt';
-import { api } from '@/data/api';
+import { api, failCode } from '@/data/api';
 import { kv } from '@/data/db';
 import { useNotebook } from '@/data/notebook';
 import { refreshMe, useMe } from '@/data/session';
@@ -43,7 +43,7 @@ export function PdfScreen() {
   const send = () => void run(async () => {
     const job = await api.createPdf({ topicIds: picked.map((k) => k.path.topic.id), answerKey, workSpace });
     kv.set('booklet', { id: job.id, count: job.count, createdAt: job.createdAt });
-    void refreshMe().catch(() => {});
+    void refreshMe().catch(failCode);
     router.push({ pathname: '/booklet/[id]', params: { id: job.id, n: job.count } });
   }, (code) => {
     if (code !== 'quota_pdf') return false;

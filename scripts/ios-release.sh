@@ -56,7 +56,9 @@ BUILD=$(date -u +%Y%m%d%H%M)
 echo "Commit $COMMIT, derleme numarası $BUILD"
 
 rm -rf "$SRC" "$ARCHIVE" "$OUT/export"
-mkdir -p "$SRC"
+# Panelin Hatalar sekmesindeki kod satırını kaynağa çevirir: npx metro-symbolicate tmp/ios-release/harita/<derleme>.map 1 <sayı>
+MAPS=$OUT/harita
+mkdir -p "$SRC" "$MAPS"
 git archive HEAD | tar -x -C "$SRC"
 
 echo "1/4 Paketler kuruluyor"
@@ -82,7 +84,7 @@ xcodebuild archive \
   -workspace "$SRC/apps/mobile/ios/Telafi.xcworkspace" -scheme Telafi -configuration Release \
   -destination 'generic/platform=iOS' -derivedDataPath "$OUT/derived" -archivePath "$ARCHIVE" \
   -jobs "${JOBS:-6}" -quiet \
-  CURRENT_PROJECT_VERSION="$BUILD" DEVELOPMENT_TEAM="$TEAM" CODE_SIGNING_ALLOWED=NO ${SMALL[@]+"${SMALL[@]}"} \
+  CURRENT_PROJECT_VERSION="$BUILD" DEVELOPMENT_TEAM="$TEAM" CODE_SIGNING_ALLOWED=NO SOURCEMAP_FILE="$MAPS/$BUILD.map" ${SMALL[@]+"${SMALL[@]}"} \
   >"$OUT/3-archive.log" 2>&1 || fail "arşiv başarısız: $OUT/3-archive.log"
 
 /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $BUILD" "$APP/Info.plist"

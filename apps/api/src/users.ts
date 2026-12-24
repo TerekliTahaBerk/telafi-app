@@ -6,6 +6,7 @@ import { env } from './env.ts';
 import { ApiFail } from './errors.ts';
 import { limit } from './limit.ts';
 import { log } from './log.ts';
+import { reportCaught } from './problems.ts';
 import { enqueue } from './queue.ts';
 import { storage, userPrefix } from './storage.ts';
 
@@ -63,6 +64,7 @@ export async function deleteAccount(userId: string) {
     await enqueue('purge-files', { prefix });
   } catch (e) {
     log('error', 'purge_enqueue', { message: (e as Error).message });
+    await reportCaught('job', e, { place: 'purge-files' });
     await storage.removePrefix(prefix);
   }
   log('info', 'account_deleted');

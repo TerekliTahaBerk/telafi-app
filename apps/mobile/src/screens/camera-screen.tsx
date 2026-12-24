@@ -14,6 +14,7 @@ import { LiveCamera, type LiveCameraRef } from '@/components/live-camera';
 import { buzz, Enter, useMotion, WaitDots } from '@/components/motion';
 import { Shutter } from '@/components/shutter';
 import { Txt } from '@/components/txt';
+import { failCode } from '@/data/api';
 import { useDark } from '@/data/appearance';
 import { kv } from '@/data/db';
 import { cropPhoto, discard, keepFull } from '@/data/photos';
@@ -98,7 +99,8 @@ export function CameraScreen() {
       router.push({ pathname: '/capture/[id]', params: { id } });
       setPicked(null);
       setFrame(area && startFrame(area));
-    } catch {
+    } catch (e) {
+      failCode(e);
       setFailed(true);
     } finally {
       setBusy(false);

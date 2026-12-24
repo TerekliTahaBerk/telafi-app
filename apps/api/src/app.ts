@@ -1,11 +1,12 @@
-import { type ApiError, isTrackOf, PAGES, zAttempt, zConfirm, zEmail, zExam, zPdfRequest, zPurchase } from '@telafi/shared';
+import { APP_PROBLEMS, type ApiError, isTrackOf, PAGES, PROBLEMS_PER_REPORT, zAttempt, zConfirm, zEmail, zExam, zPdfRequest, zPurchase } from '@telafi/shared';
 import { type Context, Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
+import { routePath } from 'hono/route';
 import { secureHeaders } from 'hono/secure-headers';
 import { z } from 'zod';
 import { touch } from './activity.ts';
 import { logout, requestCode, sessionUser, verifyCode } from './auth.ts';
-import { keyState, verifyFileUrl } from './crypto.ts';
+import { hash, keyState, verifyFileUrl } from './crypto.ts';
 import { one, pool } from './db.ts';
 import { env } from './env.ts';
 import { ApiFail } from './errors.ts';
@@ -18,8 +19,9 @@ import { limit } from './limit.ts';
 import { log } from './log.ts';
 import { mailReady } from './mail.ts';
 import { getPdf, openPdfLink, requestPdf } from './pdf.ts';
+import { appVersion, report, reportCaught } from './problems.ts';
 import { addAttempts, confirmQuestion, deleteQuestion, getQuestion, replacePhoto, retryQuestion, syncQuestions, uploadQuestion, writeQuestion } from './questions.ts';
-import { assertPanel, overview, userDetail, userList, zOverview, zUser, zUsers } from './stats.ts';
+import { assertPanel, overview, problemDetail, problemList, userDetail, userList, zOverview, zProblem, zUser, zUsers } from './stats.ts';
 import { storage } from './storage.ts';
 import { addPurchase, storeNotification } from './store.ts';
 import { deleteAccount, me, setAiConsent } from './users.ts';
@@ -34,16 +36,26 @@ export async function body<T extends z.ZodType>(c: Ctx, schema: T): Promise<z.in
 }
 /** Traefik gerçek adresi listenin sonuna ekler; öncekileri istemci uydurabilir. */
 const ip = (c: Ctx) => c.req.header('x-forwarded-for')?.split(',').at(-1)?.trim() || 'yerel';
+const tokenOf = (c: Ctx) => c.req.header('authorization')?.match(/^Bearer ([\w-]{20,100})$/)?.[1];
 const zTimeZone = z.string().max(60).refine((tz) => {
   try { return Boolean(new Intl.DateTimeFormat('en', { timeZone: tz })); } catch { return false; }
 });
 
+const version = (c: Ctx) => appVersion(c.req.header('x-telafi-surum'), c.req.header('user-agent'));
+/** Yol içinde numara ya da bağlantı anahtarı olabilir; yalnızca eşleşen kalıp yazılır. */
+const where = (c: Ctx) => ({ place: `${c.req.method} ${routePath(c, -1)}`, userId: c.get('userId'), version: version(c) });
+/** Bunları uygulama kendisi doğru göndermeliydi; oturumlu bir istekte görülmesi uygulamada bir hata demektir. */
+const OUR_FAULT = ['bad_request', 'photo_invalid'];
+
 export const app = new Hono<Env>();
 app.use(secureHeaders({ contentSecurityPolicy: { defaultSrc: ["'none'"], styleSrc: ["'unsafe-inline'"], imgSrc: ["'self'", 'data:'], fontSrc: ["'self'"], formAction: ["'self'"], frameAncestors: ["'none'"], baseUri: ["'none'"] } }));
-app.onError((e, c) => {
-  if (e instanceof ApiFail) return c.json({ error: e.code, message: e.message } satisfies ApiError, e.status as 400);
-  // Yol içinde bağlantı anahtarı olabilir; yalnızca eşleşen kalıp yazılır.
+app.onError(async (e, c) => {
+  if (e instanceof ApiFail) {
+    if (c.get('userId') && OUR_FAULT.includes(e.code)) await report({ source: 'server', kind: 'rejected', message: e.message, ...where(c) });
+    return c.json({ error: e.code, message: e.message } satisfies ApiError, e.status as 400);
+  }
   log('error', 'unhandled', { method: c.req.method, message: e.message, stack: e.stack?.split('\n').slice(1, 4).join(' | ') });
+  await reportCaught('request', e, where(c));
   return c.json({ error: 'server' } satisfies ApiError, 500);
 });
 app.notFound((c) => c.json({ error: 'not_found' } satisfies ApiError, 404));
@@ -124,11 +136,28 @@ const forPanel = <T extends z.ZodType>(path: string, schema: T, answer: (b: z.in
 forPanel('/yonetim/ozet', zOverview, (b) => overview(b.days));
 forPanel('/yonetim/kullanicilar', zUsers, userList);
 forPanel('/yonetim/kullanici', zUser, (b) => userDetail(b.id, b.days));
+forPanel('/yonetim/hatalar', zOverview, (b) => problemList(b.days));
+forPanel('/yonetim/hata', zProblem, (b) => problemDetail(b.id, b.days));
+
+const zReported = z.object({
+  kind: z.enum(APP_PROBLEMS), place: z.string().regex(/^[\w()[\]/.-]{1,80}$/).catch(''), message: z.string().min(1).max(4000), stack: z.string().max(20_000).catch(''),
+  at: z.iso.datetime({ offset: true }).optional().catch(undefined), n: z.int().min(1).max(1000).catch(1),
+});
+/** Uygulamanın bildirdiği hatalar. Giriş ekranında da hata çıkabilir; bu yüzden oturum şart değildir. */
+app.post('/v1/errors', small, async (c) => {
+  await limit(`hata:${hash('rate', ip(c))}`, 30, 3600);
+  const b = await body(c, z.object({ os: z.string().regex(/^[\w. ]{1,30}$/).catch(''), errors: z.array(z.unknown()).min(1).max(PROBLEMS_PER_REPORT) }));
+  const token = tokenOf(c), userId = token ? await sessionUser(token) : undefined;
+  for (const raw of b.errors) {
+    const { data } = zReported.safeParse(raw);
+    if (data) await report({ ...data, source: 'app', at: data.at ? new Date(data.at) : undefined, userId, version: version(c), os: b.os });
+  }
+  return c.json({ ok: true });
+});
 
 /** Buradan sonraki her /v1 yolu oturum ister. */
 app.use('/v1/*', async (c, next) => {
-  const token = c.req.header('authorization')?.match(/^Bearer ([\w-]{20,100})$/)?.[1];
-  const userId = token && (await sessionUser(token));
+  const token = tokenOf(c), userId = token && (await sessionUser(token));
   if (!userId) throw new ApiFail('unauthorized');
   c.set('userId', userId);
   c.set('token', token);
@@ -227,7 +256,11 @@ app.post('/v1/attempts', async (c) => {
   const b = await body(c, z.object({ attempts: z.array(z.unknown()).min(1).max(200) }));
   // Uygulama, reddedilen paketteki bütün cevapları telefondan siler; tek bozuk kayıt sağlamları götürmesin.
   const attempts = b.attempts.flatMap((a) => zAttempt.safeParse(a).data ?? []);
-  if (attempts.length < b.attempts.length) log('warn', 'attempts_dropped', { n: b.attempts.length - attempts.length });
+  const dropped = b.attempts.length - attempts.length;
+  if (dropped) {
+    log('warn', 'attempts_dropped', { n: dropped });
+    if (attempts.length) await report({ source: 'server', kind: 'rejected', message: 'attempts', n: dropped, ...where(c) });
+  }
   if (!attempts.length) throw new ApiFail('bad_request', 'attempts');
   return c.json({ questions: await addAttempts(c.get('userId'), attempts) });
 });

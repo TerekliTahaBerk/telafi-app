@@ -6,6 +6,7 @@ import { env, isProd } from './env.ts';
 import { ApiFail } from './errors.ts';
 import { esc, mailButton, mailHtml, mailNote, mailP, mailRows } from './html.ts';
 import { log } from './log.ts';
+import { reportCaught } from './problems.ts';
 import type { SaleEvent, Summary } from './summary.ts';
 import { t } from './texts.ts';
 
@@ -39,6 +40,7 @@ export async function sendMail(m: Mail) {
     await transport(m);
   } catch (e) {
     log('error', 'mail_failed', { message: (e as Error).message });
+    await reportCaught('mail', e);
     throw new ApiFail('mail_failed');
   }
 }

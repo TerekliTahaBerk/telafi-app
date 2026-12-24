@@ -1,4 +1,4 @@
-import type { AttemptInput, Insight, Me, Question } from '@telafi/shared';
+import type { AttemptInput, Insight, Me, ProblemReport, Question } from '@telafi/shared';
 import { openDatabaseSync } from 'expo-sqlite';
 import type { QueueState } from '@/lib/access';
 import type { Booklet } from '@/lib/booklet';
@@ -25,6 +25,8 @@ type Values = {
   drafts: Record<string, Unsaved>;
   /** Son istenen kitapçık; PDF sekmesinden yeniden açılır. */
   booklet: Booklet;
+  /** Sunucuya gönderilmeyi bekleyen hata kayıtları. */
+  problems: ProblemReport[];
 };
 /** Otomatik çekim telefonun tercihi; çıkışta yalnızca o kalır. */
 const KEPT: (keyof Values)[] = ['autoShoot'];

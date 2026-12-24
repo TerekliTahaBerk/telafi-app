@@ -1,8 +1,10 @@
 import { forgetActivity } from './activity.ts';
 import { migrate, pool } from './db.ts';
+import { ApiFail } from './errors.ts';
 import { insightJob } from './insight.ts';
 import { log } from './log.ts';
 import { cleanPdfs, pdfJob, pdfMailJob } from './pdf.ts';
+import { forgetProblems, reportCaught, reportCrashes } from './problems.ts';
 import { explainJob, failStuck, readJob } from './questions.ts';
 import { type JobName, type Jobs, startQueue, stopQueue } from './queue.ts';
 import { keepListsWarm } from './reading.ts';
@@ -29,6 +31,7 @@ export const HANDLERS: { [N in JobName]: Handler<N> } = {
     await pool.query('delete from sessions where expires_at < now()');
     await forgetNotifications();
     await forgetActivity();
+    await forgetProblems();
     await cleanPdfs();
   },
   warm: () => keepListsWarm(),
@@ -48,6 +51,8 @@ export async function startWorker() {
           await handler(job.data);
         } catch (e) {
           log('error', 'job_failed', { job: name, id: job.id, message: (e as Error).message });
+          // Gönderilemeyen mail kendi hatasını yazmıştır.
+          if (!(e instanceof ApiFail)) await reportCaught('job', e, { place: name });
           throw e;
         }
       }
@@ -59,6 +64,7 @@ export async function startWorker() {
 }
 
 if (import.meta.main) {
+  reportCrashes('worker');
   await migrate();
   await startWorker();
   for (const sig of ['SIGTERM', 'SIGINT'] as const)

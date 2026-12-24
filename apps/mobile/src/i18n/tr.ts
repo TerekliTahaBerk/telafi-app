@@ -12,6 +12,10 @@ export const tr = {
   'support': 'Destek ekibine yaz',
   'to.notebook': 'Deftere dön',
 
+  'broken.title': 'Bu ekran açılamadı',
+  'broken.body': 'Sorun bizde. Hatayı kaydettik, defterin ve cevapların duruyor.',
+  'broken.home': 'Baştan başla',
+
   'opening.by': 'Telafi bir Kökten Matematik ürünüdür',
 
   'tab.notebook': 'Defter',

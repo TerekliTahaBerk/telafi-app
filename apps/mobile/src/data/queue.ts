@@ -90,7 +90,7 @@ export async function drop(clientId: string) {
 export async function dropLater(clientId: string, wait = 600) {
   store.set({ leaving: [...store.get().leaving, clientId] });
   await new Promise((r) => setTimeout(r, wait));
-  await drop(clientId).catch(() => {});
+  await drop(clientId).catch(failCode);
   store.set({ leaving: store.get().leaving.filter((id) => id !== clientId) });
 }
 
@@ -134,7 +134,7 @@ export async function runQueue(retryBlocked = false) {
   } finally {
     running = false;
   }
-  if (stale) void refreshMe().catch(() => {});
+  if (stale) void refreshMe().catch(failCode);
 }
 
 let known = getMe();

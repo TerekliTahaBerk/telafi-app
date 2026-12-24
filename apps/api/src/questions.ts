@@ -6,13 +6,14 @@ import {
 import type { PoolClient } from 'pg';
 import sharp from 'sharp';
 import { assertAiAllowed } from './access.ts';
-import { aiCallsLeft } from './ai.ts';
+import { aiCallsLeft, jobFailed } from './ai.ts';
 import { signedFileUrl } from './crypto.ts';
 import { type Db, lockUser, one, pool, rows, tx } from './db.ts';
 import { ApiFail } from './errors.ts';
 import { renderMath } from './latex.ts';
 import { log } from './log.ts';
 import { normalizePhoto, PHOTO_EDGE } from './photo.ts';
+import { reportCaught, type ServerProblem } from './problems.ts';
 import { enqueue } from './queue.ts';
 import { explainQuestion, progressOf, readPhoto } from './reading.ts';
 import { storage, userPrefix } from './storage.ts';
@@ -163,6 +164,7 @@ export async function readJob(questionId: string) {
     });
   } catch (e) {
     log('error', 'read_failed', { question: questionId, message: (e as Error).message });
+    await jobFailed('read', e, q.user_id);
     await fail('temporary');
   }
 }
@@ -243,15 +245,20 @@ export async function explainJob(questionId: string) {
     await save('ready', r.explanation.trim().slice(0, 600), r.hint.trim().slice(0, 300));
   } catch (e) {
     log('error', 'explain_failed', { question: questionId, message: (e as Error).message });
+    await jobFailed('explain', e, q.user_id);
     await save('failed', null, null);
   }
 }
 
 /** Süreç yarıda ölürse ya da kuyruğa yazılamazsa iş sonsuza dek beklemesin; kullanıcı yeniden deneyebilsin. */
 export async function failStuck() {
-  await pool.query("update questions set status = 'failed', failure = 'temporary', updated_at = now() where status in ('queued','reading') and updated_at < now() - interval '30 minutes'");
-  await pool.query("update questions set explanation_status = 'failed', updated_at = now() where explanation_status = 'pending' and updated_at < now() - interval '30 minutes'");
-  await pool.query("update pdf_jobs set status = 'failed' where status = 'queued' and created_at < now() - interval '30 minutes'");
+  const old = "< now() - interval '30 minutes'";
+  const stuck: [ServerProblem, string][] = [
+    ['read', `update questions set status = 'failed', failure = 'temporary', updated_at = now() where status in ('queued','reading') and updated_at ${old} returning user_id`],
+    ['explain', `update questions set explanation_status = 'failed', updated_at = now() where explanation_status = 'pending' and updated_at ${old} returning user_id`],
+    ['pdf', `update pdf_jobs set status = 'failed' where status = 'queued' and created_at ${old} returning user_id`],
+  ];
+  for (const [kind, sql] of stuck) for (const r of await rows(pool, sql)) await reportCaught(kind, 'Yarım kaldı, 30 dakikada bitmedi', { userId: r.user_id });
 }
 
 export async function deleteQuestion(userId: string, id: string) {

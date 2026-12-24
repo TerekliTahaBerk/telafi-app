@@ -2,7 +2,7 @@ import type { Me } from '@telafi/shared';
 import * as SecureStore from 'expo-secure-store';
 import { getCalendars } from 'expo-localization';
 import { keepsPhoneData } from '@/lib/access';
-import { api, onUnauthorized, setToken } from './api';
+import { api, failCode, onUnauthorized, setToken } from './api';
 import { kv, local } from './db';
 import { createStore } from './store';
 
@@ -50,7 +50,7 @@ export const onSignOut = (fn: () => void | Promise<void>) => void cleaners.push(
 async function clearPhone() {
   local.clear();
   // Biri hata verse de kalanlar temizlenir.
-  for (const fn of cleaners) await (async () => fn())().catch(() => {});
+  for (const fn of cleaners) await (async () => fn())().catch(failCode);
 }
 
 async function endSession() {

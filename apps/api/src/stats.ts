@@ -24,6 +24,7 @@ export function assertPanel(path: string, body: string, at: string | undefined, 
 const days = z.int().min(1).max(366);
 export const zOverview = z.object({ days });
 export const zUser = z.object({ id: z.uuid(), days });
+export const zProblem = zUser;
 export const zUsers = z.object({
   days,
   filter: z.enum(['all', 'plus', 'free', 'full', 'active', 'quiet']).default('all'),
@@ -45,6 +46,8 @@ const MEASURED = `(select ${dayOf('at')} from migrations where name = '008_kulla
 const SOLVED = 'answer is not null';
 /** Öğrencinin onaylayıp defterine aldığı ve silmediği soru. */
 const SAVED = "status = 'active' and confirmed_at is not null";
+/** Hatanın sayılmayan, sabit alanları. */
+const PROBLEM = 'e.id, e.source, e.kind, e.place, e.message';
 const PEOPLE = 'join users u on u.id = x.user_id and not u.is_reviewer';
 
 export type Plan = 'plus' | 'free' | 'test';
@@ -88,7 +91,7 @@ const full = (p: Person) => p.used >= p.limit;
 const count = <T>(list: T[], fn: (x: T) => unknown) => list.filter(fn).length;
 
 export async function overview(n: number) {
-  const [all, users, active, questions, saved, answers, pdfs, daily, hours, ai, aiSums, sales, month, dates] = await Promise.all([
+  const [all, users, active, questions, saved, answers, pdfs, daily, hours, ai, aiSums, sales, month, dates, errors] = await Promise.all([
     people(n),
     one(pool, `select count(*) filter (where created_at >= ${at(START)})::int as added, count(*) filter (where created_at >= ${at(BEFORE)} and created_at < ${at(START)})::int as "addedBefore"
       from users where not is_reviewer`, [n]),
@@ -125,6 +128,7 @@ export async function overview(n: number) {
     rows<{ event: SaleEvent; n: number; paid: number }>(pool, `select event, sum(n)::int as n, sum(paid)::float8 / 1000 as paid from store_days where day >= ${START} group by 1`, [n]),
     one(pool, `select coalesce(sum(paid), 0)::float8 / 1000 as paid from store_days where day >= date_trunc('month', ${TODAY})::date`),
     one(pool, `select ${TODAY} as "to", ${START} as "from", ${MEASURED} as measured`, [n]),
+    one(pool, `select coalesce(sum(n), 0)::int as period, count(distinct user_id)::int as people from error_hits where day >= ${START}`, [n]),
   ]);
   const plus = all.filter((p) => p.plan === 'plus');
   const exams = [...Map.groupBy(all, (p) => p.exam)].map(([exam, list]) => ({ exam, n: list.length })).sort((x, y) => y.n - x.n || Number(x.exam === null) - Number(y.exam === null));
@@ -135,7 +139,7 @@ export async function overview(n: number) {
       total: all.length, ...users, plus: plus.length, monthly: count(plus, (p) => p.product === 'monthly'), yearly: count(plus, (p) => p.product === 'yearly'),
       renewing: count(plus, (p) => p.renewing), testPlus: count(all, (p) => p.plan === 'test'),
     },
-    active, questions, saved, answers, pdfs, daily, hours, exams,
+    active, questions, saved, answers, pdfs, daily, hours, exams, errors,
     quota: { full: count(all, full), near: count(all, (p) => !full(p) && p.used >= p.limit * 0.8) },
     funnel: {
       joined: all.length, exam: count(all, (p) => p.exam), consent: count(all, (p) => p.consent), question: count(all, (p) => p.questionsTotal),
@@ -175,7 +179,7 @@ export async function userList({ days: n, filter, sort, q, page, size }: z.infer
 export async function userDetail(id: string, n: number) {
   const [p] = await people(n, id);
   if (!p) throw new ApiFail('not_found');
-  const [daily, hours, notebook, kinds, extra] = await Promise.all([
+  const [daily, hours, notebook, kinds, extra, errors] = await Promise.all([
     rows(pool, `select d.day::date as day, h.day is not null as active, coalesce(q.n, 0) as questions, coalesce(k.n, 0) as saved, coalesce(t.n, 0) as answers, coalesce(c.n, 0) as "aiCalls"
       from generate_series(${START}::timestamp, ${TODAY}::timestamp, interval '1 day') d(day)
       left join (select distinct day from activity_hours where user_id = $2) h on h.day = d.day::date
@@ -191,9 +195,50 @@ export async function userDetail(id: string, n: number) {
     rows(pool, `select kind, count(*)::int as calls, count(*) filter (where ok)::int as ok, sum(cost_usd)::float8 as cost from ai_calls where user_id = $2 and at >= ${at(START)} group by 1 order by cost desc`, [n, id]),
     one(pool, `select (select count(*)::int from usage_events where user_id = $1 and kind = 'pdf' and at >= ${MONTH_START}) as pdfs,
       (date_trunc('month', now() at time zone 'Europe/Istanbul') + interval '1 month')::date as resets, ${MEASURED} as measured`, [id]),
+    rows(pool, `select ${PROBLEM}, sum(h.n)::int as n, max(h.last_at) as "lastAt" from error_hits h join errors e on e.id = h.error_id
+      where h.user_id = $2 and h.day >= ${START} group by e.id order by max(h.last_at) desc limit 20`, [n, id]),
   ]);
   return {
     ...p, aiConsent: p.consent, pdfs: extra!.pdfs, pdfLimit: LIMITS[p.plan === 'free' ? 'free' : 'plus'].pdfPerMonth, resetsOn: extra!.resets, measuredFrom: extra!.measured,
-    daily, hours: hours.map((h) => h.n), notebook, ai: kinds,
+    daily, hours: hours.map((h) => h.n), notebook, ai: kinds, errors,
   };
+}
+
+const newestFirst = (list: string[]) => list.filter(Boolean).sort((a, b) => b.localeCompare(a, 'en', { numeric: true }));
+/** İnceleme hesabının yaşadığı hata da görünür: uygulamadaki sorun herkes için aynıdır. */
+export async function problemList(n: number) {
+  const [list, total, daily, versions, photos] = await Promise.all([
+    rows(pool, `select ${PROBLEM}, e.first_at as "firstAt", max(h.last_at) as "lastAt", sum(h.n)::int as n, count(distinct h.user_id)::int as people, array_agg(distinct h.version) as versions
+      from error_hits h join errors e on e.id = h.error_id where h.day >= ${START} group by e.id order by people desc, n desc, max(h.last_at) desc limit 200`, [n]),
+    one(pool, `select coalesce(sum(n) filter (where day >= ${START}), 0)::int as n, coalesce(sum(n) filter (where day >= ${START} and source = 'app'), 0)::int as app,
+        coalesce(sum(n) filter (where day >= ${START} and source = 'server'), 0)::int as server, count(distinct user_id) filter (where day >= ${START})::int as people,
+        coalesce(sum(n) filter (where day < ${START}), 0)::int as before
+      from error_hits h join errors e on e.id = h.error_id where day >= ${BEFORE}`, [n]),
+    rows(pool, `select d.day::date as day, coalesce(sum(h.n) filter (where e.source = 'app'), 0)::int as app, coalesce(sum(h.n) filter (where e.source = 'server'), 0)::int as server
+      from generate_series(${START}::timestamp, ${TODAY}::timestamp, interval '1 day') d(day) left join error_hits h on h.day = d.day::date left join errors e on e.id = h.error_id group by 1 order by 1`, [n]),
+    rows(pool, `select version, sum(n)::int as n, count(distinct user_id)::int as people from error_hits where day >= ${START} and version <> '' group by 1`, [n]),
+    // Fotoğrafın son durumu sayılır: yeniden çekilip okunan soru okunmuştur.
+    one(pool, `select count(*) filter (where status in ('review', 'active') or (status = 'failed' and failure <> 'temporary'))::int as reads,
+        ${['unreadable', 'not_question', 'multiple', 'temporary'].map((f) => `count(*) filter (where status = 'failed' and failure = '${f}')::int as ${f}`).join(', ')}
+      from questions x ${PEOPLE} where photo_key is not null and x.created_at >= ${at(START)}`, [n]),
+  ]);
+  const order = newestFirst(versions.map((v) => v.version));
+  return {
+    now: new Date(), total, daily, photos, versions: order.map((v) => versions.find((x) => x.version === v)!),
+    rows: list.map((r) => ({ ...r, versions: newestFirst(r.versions) })),
+  };
+}
+
+export async function problemDetail(id: string, n: number) {
+  const problem = await one(pool, `select ${PROBLEM}, e.stack, e.first_at as "firstAt", e.last_at as "lastAt" from errors e where e.id = $1`, [id]);
+  if (!problem) throw new ApiFail('not_found');
+  const [daily, versions, who, sums] = await Promise.all([
+    rows(pool, `select d.day::date as day, coalesce(sum(h.n), 0)::int as n from generate_series(${START}::timestamp, ${TODAY}::timestamp, interval '1 day') d(day)
+      left join error_hits h on h.day = d.day::date and h.error_id = $2 group by 1 order by 1`, [n, id]),
+    rows(pool, `select version, os, sum(n)::int as n, count(distinct user_id)::int as people from error_hits where error_id = $2 and day >= ${START} group by 1, 2 order by n desc limit 20`, [n, id]),
+    rows(pool, `select u.id, u.email, u.is_reviewer as reviewer, sum(h.n)::int as n, max(h.last_at) as "lastAt" from error_hits h join users u on u.id = h.user_id
+      where h.error_id = $2 and h.day >= ${START} group by u.id order by n desc limit 50`, [n, id]),
+    one(pool, `select coalesce(sum(n), 0)::int as n, count(distinct user_id)::int as affected from error_hits where error_id = $2 and day >= ${START}`, [n, id]),
+  ]);
+  return { ...problem, ...sums, daily, versions, people: who.map((p) => ({ ...p, email: mask(p.email) })) };
 }

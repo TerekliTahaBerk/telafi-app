@@ -3,7 +3,7 @@ import {
 } from '@telafi/shared';
 import { z } from 'zod';
 import { assertAiAllowed } from './access.ts';
-import { askModel } from './ai.ts';
+import { askModel, jobFailed } from './ai.ts';
 import { chartsOf } from './charts.ts';
 import { type Db, one, pool, rows } from './db.ts';
 import { env } from './env.ts';
@@ -134,5 +134,6 @@ export async function insightJob(userId: string) {
       [userId, weekStart, clean(r.sentence, 180), JSON.stringify(list)]);
   } catch (e) {
     log('error', 'insight_failed', { message: (e as Error).message });
+    await jobFailed('insight', e, userId);
   }
 }

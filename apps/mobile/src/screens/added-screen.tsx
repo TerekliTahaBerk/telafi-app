@@ -9,6 +9,7 @@ import { Drop, Enter } from '@/components/motion';
 import { RichText } from '@/components/rich-text';
 import { Screen } from '@/components/screen';
 import { Head, Lead, Txt } from '@/components/txt';
+import { failCode } from '@/data/api';
 import { useNotebook } from '@/data/notebook';
 import { canAskReminder } from '@/data/reminders';
 import { refreshMe, useMe } from '@/data/session';
@@ -30,7 +31,7 @@ export function AddedScreen() {
   const topic = useMemo(() => topicSummaries(questions).find((k) => k.path.topic.id === question?.topicId), [questions, question?.topicId]);
   const capture = useCapture('dismissTo');
 
-  useEffect(() => { void refreshMe().catch(() => {}); }, []);
+  useEffect(() => { void refreshMe().catch(failCode); }, []);
   if (!question || !topic || !me) return <Redirect href="/" />;
 
   const enough = () => void canAskReminder().catch(() => false).then((ask) => (ask ? router.replace({ pathname: '/reminder', params: { from: 'added' } }) : router.dismissTo('/')));

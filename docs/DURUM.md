@@ -21,9 +21,10 @@ Son güncelleme: 2026-12-25
 | 11. Uygulama taraması | Bütün bulgular düzeltildi, simülatörde denendi (`docs/TARAMA.md`). Hepsi 1.0.2'de, sunucu tarafı canlıda. Gerçek telefonda hiçbiri denenmedi. |
 | 12. Sosyal medya tasarımı | Tasarım anlayışı 7 panoda, 27 örnek kare (gönderi, hikâye, Reels kapağı, profil) ve metinleri hazır (`sosyal/README.md`). Dört haftalık günlük plan (`sosyal/PLAN.md`, `sosyal/TAKVIM.md`) ve 28 reels videosu hazır: her soru 5 saniye, ElevenLabs seslendirmesi (`video/out/reels/`, yalnızca bu Mac'te); soruların cevapları `sosyal/dogrula.py` ile yeniden hesaplandı. Gerçek telefonda bakılmadı; seslendirme yazıya döktürülerek denetlendi, kulakla dinlenmedi. Eski hesaplar boşaltıldı; Facebook Telafi'ye çevrildi, TikTok'un yalnızca adı eksik, Instagram'da yeni hesap hazır (`telafi.app`), Facebook sayfasına bağlı; ilk gönderi ve ilk reels 24 Aralık'ta ikisinde de çıktı (`sosyal/PLAN.md`, "Başlamadan önce"). |
 | 13. Yönetim istatistikleri | Canlıda (25 Aralık 00.51). Sunucu `apps/api/src/stats.ts` ve `activity.ts`, veritabanı değişikliği `008_kullanim_saati.sql`; ekranlar koktenmat.com yönetim panelinde, Site analitiği'nin altında (online-dershanem `da2a056c`). Yerelde uydurma 64 kullanıcıyla sayılar veritabanıyla karşılaştırıldı; canlıda altı sayfa, kişi sayfası ve rapor gerçek verilerle açıldı, imzasız istek 401 aldı. Yayından sonra uygulamayı henüz kimse açmadı, yeni açılış kaydının canlıda yazıldığı görülmedi. |
+| 14. Hata izleme | Yazıldı, yayınlanmadı. Uygulamadaki ve sunucudaki hatalar `errors` tablosunda toplanır (`009_hatalar.sql`, `apps/api/src/problems.ts`), panelde "Hatalar" sekmesinde görünür (online-dershanem `feat/telafi-hatalar`, gönderilmedi). Simülatörde bilerek çıkarılan dört hata (kapanma, açılamayan ekran, yakalanmayan söz, işlem hatası) yerel sunucuya ulaştı; panel yerelde uydurma 9 hatayla iki genişlikte denendi. Uygulama tarafı ancak yeni derlemeyle gelir; şimdiki sürümlerden yalnızca sunucuda görülen hatalar gelir. iOS'un kendisinin kapattığı uygulama burada görünmez, App Store Connect'tedir. |
 
 ## Testler
-`bash scripts/check.sh`: tip denetimi, ortak kod 8, API 124, mobil 147 test, anahtar taraması. CI her push'ta aynısını çalıştırır.
+`bash scripts/check.sh`: tip denetimi, ortak kod 8, API 142, mobil 157 test, anahtar taraması. CI her push'ta aynısını çalıştırır.
 
 ## Yerelde çalıştırma
 - `npm run db:local` bu projeye ait Postgres'i 5544 portunda açar (veriler `tmp/pg`).
@@ -39,6 +40,9 @@ Son güncelleme: 2026-12-25
 
 ## İstatistik bağlantısı
 Panel her isteği imzalar, sunucu `STATS_PUBLIC_KEY` ile doğrular (Coolify, `telafi-app`). Panelde "Telafi henüz bağlı değil" yazarsa altında girilecek değer durur: onu `STATS_PUBLIC_KEY` yap, yeniden yayınla. Kökten'in `NEXTAUTH_SECRET` değeri değişirse bu değer de değişir.
+
+## Hata yığınını okumak
+Paneldeki teknik ayrıntıda `main.jsbundle:1:1722086` gibi yerler yazar. `scripts/ios-release.sh` her derlemenin haritasını `tmp/ios-release/harita/<derleme>.map` olarak saklar (yalnızca bu Mac'te; gerçek arşivde henüz denenmedi). Kaynaktaki satır: `npx metro-symbolicate tmp/ios-release/harita/<derleme>.map 1 1722086`. Eski derlemelerin haritası yok.
 
 ## Plus 300 soru
 Fiyatlar App Store Connect'te 25 Aralık 2026'ya kondu: aylık 119,99, yıllık 719,99 TL. Önceki aboneler 99,99 ve 599,99'da kalır. Uygulama fiyatı mağazadan okur, derleme gerekmez.

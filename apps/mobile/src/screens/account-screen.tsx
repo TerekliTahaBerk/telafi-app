@@ -7,7 +7,7 @@ import { Dot } from '@/components/circles';
 import { SettingRow } from '@/components/rows';
 import { Screen } from '@/components/screen';
 import { Head, Txt } from '@/components/txt';
-import { pageUrl } from '@/data/api';
+import { failCode, pageUrl } from '@/data/api';
 import { useLook } from '@/data/appearance';
 import { useNotebook } from '@/data/notebook';
 import { manageSubscription } from '@/data/purchases';
@@ -32,7 +32,7 @@ export function AccountScreen() {
   const [leaving, setLeaving] = useState(false);
   // Bildirim izni uygulamanın dışında, Ayarlar'da değişmiş olabilir.
   useFocusEffect(useCallback(() => {
-    const look = () => void readPermission().catch(() => {});
+    const look = () => void readPermission().catch(failCode);
     look();
     const s = AppState.addEventListener('change', (state) => { if (state === 'active') look(); });
     return () => s.remove();

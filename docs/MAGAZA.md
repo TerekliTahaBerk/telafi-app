@@ -65,12 +65,16 @@ Tanımlar: [App privacy details](https://developer.apple.com/app-store/app-priva
 | Purchase History | Abonelik işlem numarası, ürün, tutar, bitiş tarihi | App Functionality, Analytics |
 | Product Interaction | Soru ekleme, tekrar çözme ve PDF tarihleri; uygulamanın kullanıldığı gün ve saat | App Functionality, Analytics |
 | Other Data Types | Sınav ve alan, saat dilimi, IP adresinin özeti | App Functionality |
+| Crash Data | Uygulama kapandığında ya da ekran açılamadığında hatanın teknik metni | App Functionality |
+| Other Diagnostic Data | Öteki hataların teknik metni, ekranı, uygulama ve iOS sürümü | App Functionality |
 
-Toplanmayanlar: ad, telefon, konum, rehber, sağlık, ödeme bilgisi, reklam kimliği, arama geçmişi, çökme ve performans verisi.
+Son iki satır hata izlemeyle geldi (25 Aralık 2026), App Store Connect'e **henüz girilmedi**. Sunucu yayınlanmadan önce girilir.
+
+Toplanmayanlar: ad, telefon, konum, rehber, sağlık, ödeme bilgisi, reklam kimliği, arama geçmişi, performans verisi.
 
 Her sürümden önce bakılacaklar:
 - Apple, saklanan IP adresinin kullanım amacına göre beyan edilmesini istiyor, özetlenmiş IP için ayrıca bir şey yazmıyor. Biz IP'nin özetini giriş denemelerini sınırlamak için en çok 3 gün tutuyoruz; bu yüzden Other Data Types altına yazdık.
-- `apps/mobile/package.json` içinde analitik, reklam ya da çökme raporu paketi bulunmamalı. 22 Aralık 2026'da yoktu.
+- `apps/mobile/package.json` içinde analitik, reklam ya da çökme raporu paketi bulunmamalı. 25 Aralık 2026'da yoktu; hataları kendi kodumuz kendi sunucumuza gönderir (`apps/mobile/src/data/problems.ts`).
 - Etikette var olan bir veri türüne yeni amaç eklenince form "kimlikle ilişkili: Yes" gösterse de yeni amacı "ilişkili değil" diye kaydediyor. Yayından sonra önizlemede "Data Not Linked to You" kutusu çıkarsa türü yeniden açıp "Yes"i elle seç.
 - Bildirimler yalnızca telefonda kurulmalı. Uzak bildirim eklenirse Device ID de beyan edilir.
 

@@ -1,6 +1,7 @@
 import { PgBoss } from 'pg-boss';
 import { env } from './env.ts';
 import { log } from './log.ts';
+import { reportCaught } from './problems.ts';
 
 export type Jobs = {
   read: { questionId: string };
@@ -27,7 +28,10 @@ let boss: PgBoss | undefined;
 export async function startQueue() {
   if (boss) return boss;
   const b = new PgBoss({ connectionString: env.DATABASE_URL, max: 4 });
-  b.on('error', (e: Error) => log('error', 'queue', { message: e.message }));
+  b.on('error', (e: Error) => {
+    log('error', 'queue', { message: e.message });
+    void reportCaught('job', e, { place: 'kuyruk' });
+  });
   await b.start();
   for (const name of JOB_NAMES)
     await b.createQueue(name, { retryLimit: 3, retryDelay: 5, retryBackoff: true, expireInSeconds: 300, deleteAfterSeconds: 86400, ...PATIENT[name] });

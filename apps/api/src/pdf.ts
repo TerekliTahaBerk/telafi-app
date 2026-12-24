@@ -10,6 +10,7 @@ import { esc, page } from './html.ts';
 import { log } from './log.ts';
 import { pdfMail, sendMail } from './mail.ts';
 import { cleanPhoto } from './photo.ts';
+import { reportCaught } from './problems.ts';
 import { enqueue } from './queue.ts';
 import { storage, userPrefix } from './storage.ts';
 import { t } from './texts.ts';
@@ -92,6 +93,7 @@ export async function pdfJob(pdfId: string) {
     await enqueue('pdf-mail', { pdfId });
   } catch (e) {
     log('error', 'pdf_failed', { message: (e as Error).message });
+    await reportCaught('pdf', e, { userId: job.user_id });
     await pool.query("update pdf_jobs set status = 'failed' where id = $1 and status = 'queued'", [pdfId]);
   }
 }

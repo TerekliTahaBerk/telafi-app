@@ -8,8 +8,10 @@ import '@/data/files';
 import '@/data/insight';
 import '@/data/photos';
 import '@/data/reminders';
+import { failCode } from '@/data/api';
 import { onReconnect } from '@/data/network';
 import { sync, useNotebook } from '@/data/notebook';
+import { note } from '@/data/problems';
 import { startPurchases } from '@/data/purchases';
 import { runQueue } from '@/data/queue';
 import { refreshMe } from '@/data/session';
@@ -17,7 +19,7 @@ import { refreshMe } from '@/data/session';
 function refreshAll() {
   void sync();
   void runQueue(true);
-  void refreshMe().catch(() => {});
+  void refreshMe().catch(failCode);
 }
 
 const FAST = 2000;
@@ -52,7 +54,7 @@ export function useAppServices(ready: boolean) {
   useEffect(() => {
     if (!ready) return;
     refreshAll();
-    void startPurchases().catch(() => {});
+    void startPurchases().catch((e) => note('purchase', e));
     const app = AppState.addEventListener('change', (s) => { if (s === 'active') refreshAll(); });
     const network = onReconnect(refreshAll);
     return () => { app.remove(); network(); };

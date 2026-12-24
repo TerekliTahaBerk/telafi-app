@@ -4,7 +4,9 @@ import type { z } from 'zod';
 import { assertAiAllowed } from './access.ts';
 import { type Db, one, pool } from './db.ts';
 import { env } from './env.ts';
+import { ApiFail } from './errors.ts';
 import { log } from './log.ts';
+import { reportCaught, type ServerProblem } from './problems.ts';
 import { plan } from './users.ts';
 
 /** 1M token başına dolar: girdi, çıktı, önbellek okuma, önbellek yazma. platform.claude.com fiyat sayfası, 2026-12-22. */
@@ -84,6 +86,9 @@ const record = (userId: string | null, kind: AiKind | 'warm', model: string, u: 
    select $1::uuid, $2, $3, $4, $5, $6, $7, $8, $9 where $1::uuid is null or exists (select 1 from users where id = $1::uuid)`,
   [userId, kind, model, u.input, u.output, u.cacheRead, u.cacheWrite, costUsd(model, u), ok]);
 
+/** Modelin hata metni isteğin içeriğini taşıyabilir; yalnızca türü ve durum kodu kullanılır. */
+const nameOf = (e: unknown) => [(e as Error).name, (e as { status?: number }).status].filter(Boolean).join(' ');
+
 /** Yönergeyi önbellekte tutmak için bir tokenlik istek. Kullanıcı verisi taşımaz, yanıtı kullanılmaz. */
 export async function touchCache(req: Pick<ModelRequest, 'model' | 'system' | 'schema' | 'effort' | 'keepHour'>): Promise<boolean> {
   try {
@@ -92,6 +97,7 @@ export async function touchCache(req: Pick<ModelRequest, 'model' | 'system' | 's
     return true;
   } catch (e) {
     log('warn', 'cache_touch', { model: req.model, status: (e as { status?: number }).status, name: (e as Error).name });
+    await reportCaught('ai', nameOf(e), { place: 'warm' });
     return false;
   }
 }
@@ -102,20 +108,30 @@ export async function touchCache(req: Pick<ModelRequest, 'model' | 'system' | 's
  */
 export async function askModel<S extends z.ZodType>(userId: string, kind: AiKind, req: Omit<ModelRequest, 'schema'> & { schema: S }): Promise<z.infer<S>> {
   await assertAiAllowed(pool, userId);
-  if (!(await aiCallsLeft(pool, userId))) throw new AiFail('limit');
+  if (!(await aiCallsLeft(pool, userId))) {
+    await reportCaught('ai', 'Kullanıcı aylık istek tavanına ulaştı', { place: kind, userId });
+    throw new AiFail('limit');
+  }
   let reply: ModelReply;
   try {
     reply = await transport(req);
   } catch (e) {
     // İçerik değil yalnızca hata türü yazılır.
     log('error', 'ai_request', { kind, model: req.model, status: (e as { status?: number }).status, name: (e as Error).name });
+    await reportCaught('ai', nameOf(e), { place: kind, userId });
     throw new AiFail('request');
   }
   const parsed = reply.stop === 'end_turn' ? req.schema.safeParse(reply.output) : undefined;
   await record(userId, kind, req.model, reply.usage, Boolean(parsed?.success));
   if (!parsed?.success) {
     log('warn', 'ai_output', { kind, model: req.model, stop: reply.stop });
+    await reportCaught('ai', `Yanıt kullanılamadı (${reply.stop})`, { place: kind, userId });
     throw new AiFail('output');
   }
   return parsed.data as z.infer<S>;
 }
+
+/** Modelin hatasını `askModel` zaten yazar; izin geri çekildiyse ortada hata yoktur. */
+export const jobFailed = async (kind: ServerProblem, e: unknown, userId: string) => {
+  if (!(e instanceof AiFail || e instanceof ApiFail)) await reportCaught(kind, e, { userId });
+};

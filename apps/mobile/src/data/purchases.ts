@@ -6,6 +6,8 @@ import {
 import { Platform } from 'react-native';
 import type { Key } from '@/i18n';
 import { api, failCode } from './api';
+import { isOnline } from './network';
+import { note } from './problems';
 import { getMe, onSignOut, setMe } from './session';
 import { createStore } from './store';
 
@@ -51,6 +53,8 @@ async function submit(purchase: Purchase, quiet: boolean): Promise<boolean> {
     return true;
   } catch (e) {
     const code = failCode(e);
+    // Ödeme alındı ama hak verilmedi: en önemli hata budur.
+    if (code !== 'offline') note('purchase', `Satın alma işlenmedi: ${code}`);
     if (!quiet) store.set({ step: 'idle', message: code === 'purchase_other_account' ? 'plus.other' : code === 'purchase_invalid' ? 'plus.failed' : 'plus.unverified' });
     return false;
   } finally {
@@ -68,6 +72,7 @@ export async function startPurchases() {
     purchaseErrorListener((e) => {
       const quiet = e.code === ErrorCode.UserCancelled;
       const pending = e.code === ErrorCode.DeferredPayment || e.code === ErrorCode.Pending;
+      if (!quiet && !pending) note('purchase', `${e.code}: ${e.message}`);
       store.set({ step: 'idle', message: quiet ? null : pending ? 'plus.pending' : 'plus.failed' });
     });
   }
@@ -87,8 +92,10 @@ export async function loadOffers() {
     const monthly = list.find((p) => p.id === PRODUCTS.monthly);
     const yearly = list.find((p) => p.id === PRODUCTS.yearly);
     if (monthly && yearly) store.set({ offers: { monthly: toOffer(monthly), yearly: toOffer(yearly) } });
-  } catch {
+    else if (isOnline()) note('purchase', `Mağazadan fiyat gelmedi (${list.length} ürün)`);
+  } catch (e) {
     // `offers` boş kalır, ekran "mağazaya ulaşamadık" der.
+    if (isOnline()) note('purchase', e);
   } finally {
     store.set({ loading: false });
   }
@@ -106,6 +113,8 @@ export async function buy(period: Period) {
     release();
   } catch (e) {
     const code = (e as { code?: string }).code;
+    // Mağazanın hatası dinleyiciye de gelir, orada yazılır.
+    if (!code) note('purchase', e);
     if (store.get().step === 'store') store.set({ step: 'idle', message: code === ErrorCode.UserCancelled ? null : store.get().message ?? 'plus.failed' });
   }
 }
@@ -122,7 +131,9 @@ export async function restore() {
     if (ok) store.set({ step: 'idle', message: 'plus.restored' });
     else if (!mine.length) store.set({ step: 'idle', message: 'plus.nothing' });
   } catch (e) {
-    store.set({ message: (e as { code?: string }).code === ErrorCode.UserCancelled ? null : 'plus.store.title' });
+    const cancelled = (e as { code?: string }).code === ErrorCode.UserCancelled;
+    if (!cancelled) note('purchase', e);
+    store.set({ message: cancelled ? null : 'plus.store.title' });
   } finally {
     store.set({ step: 'idle' });
   }

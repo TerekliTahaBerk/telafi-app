@@ -10,6 +10,7 @@ import { one, pool, tx } from './db.ts';
 import { env } from './env.ts';
 import { ApiFail } from './errors.ts';
 import { log } from './log.ts';
+import { reportCaught } from './problems.ts';
 import { enqueue } from './queue.ts';
 import { countSale } from './summary.ts';
 
@@ -48,6 +49,7 @@ async function verified<T>(jws: string, decode: (v: SignedDataVerifier) => Promi
   } catch (err) {
     const status = err instanceof VerificationException ? err.status : undefined;
     log('warn', 'apple_verify', { status, environment: e });
+    await reportCaught('apple', `Satın alma doğrulanamadı (${status === undefined ? 'bilinmiyor' : VerificationStatus[status]})`, { place: e });
     // Apple'ın iptal listesine ulaşılamadıysa imza yanlış demek değil; istemci ve Apple yeniden dener.
     throw new ApiFail(status === VerificationStatus.RETRYABLE_VERIFICATION_FAILURE ? 'server' : 'purchase_invalid');
   }
@@ -95,6 +97,7 @@ async function latest(t: JWSTransactionDecodedPayload) {
     };
   } catch (err) {
     log('warn', 'apple_status', { message: (err as Error).name });
+    await reportCaught('apple', `Abonelik durumu sorulamadı (${(err as Error).name})`, { place: e });
   }
 }
 
