@@ -68,7 +68,7 @@ Sık gelecek sorulara cevap:
 2. **Hesapların kimliğini tamamla.** Yeni hesap açılmadı, eski hesaplar 24 Aralık'ta boşaltılıp Telafi'ye çevrildi. Kullanıcı adı Instagram'da `telafi.app`, TikTok ve Facebook'ta `telafidefteri`. Her yerde ad "Telafi, yanlış defteri" (aramada çıksın diye), kategori Eğitim, biyografi "Yanlış defterin cebinde. YKS, LGS, ALES ve KPSS için. iPhone'da."
    - TikTok: kullanıcı adı, logo ve biyografi tamam. Ad 25 Aralık'tan sonra değişebiliyor; kullanıcı adı 23 Ocak 2027'den sonra `telafi.app` yapılabilir.
    - Facebook: tamam (`facebook.com/telafidefteri`). `telafi.app` orada alınamıyor.
-   - Instagram: biyografi tamam. Ad, kullanıcı adı (`telafi.app`), logo ve bağlantı yalnızca telefondaki uygulamadan değişiyor.
+   - Instagram: biyografi ve logo tamam. Kullanıcı adı (`telafi.app`) ve bağlantı telefondaki uygulamadan değişiyor. Ad 14 günde iki kez değişebiliyor; son ikisi 13 ve 16 Aralık'ta yapıldığı için 27 Aralık'ta açılması bekleniyor. Mavi tik yüzünden ad incelemeye girer, eskisine benzemediği için reddedilebilir ([Meta](https://www.meta.com/help/subscriptions/1504793311189792/)).
 3. **Instagram'da bağlantıya App Store adresini koy.** Hesap zaten profesyonel, izlenme verisi "Pano" içinde.
 4. **TikTok'ta İşletme hesabı** seç. Müzik kitaplığı ticari kullanıma açık olanla sınırlanır, bizim videolar kendi sesiyle geldiği için bu bir şey kaybettirmez. Profil bağlantısı için TikTok'un kendi sayfaları farklı koşul yazıyor (doğrulanmış işletme ya da 1.000 takipçi); açılmazsa "App Store'da: telafi yanlış defteri" yazısı yeter.
 5. **Kampanya bağlantısı al.** App Store Connect, App Analytics içinden biri `instagram`, biri `tiktok` adıyla. İndirmenin nereden geldiği ancak böyle görünür.
