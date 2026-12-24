@@ -1,6 +1,7 @@
 import React from 'react'
 import { Composition } from 'remotion'
 import { Kapak } from './Kapak'
+import { Reels } from './reels/Reels'
 import { Video, type Son } from './Video'
 
 const FPS = 60
@@ -11,5 +12,6 @@ export const Kok: React.FC = () => (
     <Composition id="Telafi" component={Video} width={1080} height={1920} fps={FPS} durationInFrames={SURE * FPS} defaultProps={{ son: 'appstore' as Son }} />
     <Composition id="TelafiYakinda" component={Video} width={1080} height={1920} fps={FPS} durationInFrames={SURE * FPS} defaultProps={{ son: 'yakinda' as Son }} />
     <Composition id="Kapak" component={Kapak} width={1080} height={1920} fps={FPS} durationInFrames={170} />
+    <Reels />
   </>
 )

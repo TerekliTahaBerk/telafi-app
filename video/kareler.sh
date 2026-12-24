@@ -2,7 +2,7 @@
 # Seçilen anların karelerini tek levhada toplar: ./kareler.sh 0.5 1.9 4.2
 cd "$(dirname "$0")"
 C="$HOME/Library/Caches/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-mac-arm64/chrome-headless-shell"
-liste=$(python3 -c "import sys;print(','.join(str(round(float(a)*60)) for a in sys.argv[1:]))" "$@")
+liste=$(python3 -c "import sys;print(','.join(str(round(float(a)*${KARE:-60})) for a in sys.argv[1:]))" "$@")
 D="out/kare-${AD:-levha}"
 mkdir -p "$D"; find "$D" -name '*.jpeg' -delete
 npx remotion render "${KOMP:-Telafi}" "$D" --sequence --frames="$liste" --image-format=jpeg --scale="${OLCEK:-0.35}" --concurrency="${ESZ:-3}" --browser-executable="$C" --log=error < /dev/null || exit 1

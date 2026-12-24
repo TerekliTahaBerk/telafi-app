@@ -100,8 +100,9 @@ export const posts = (img) => [
     strip(462, 384, 2, Array.from({ length: 40 }, (_, i) => box(50 + (i % 10) * 88, 34 + Math.floor(i / 10) * 82, 62, 62, `border-radius:50%;${i < 34 ? `background:${R.navy}` : `border:7px solid ${R.red}`}`)).join(''))),
   { id: 'takvim', w: W, h: H, bg: R.yellow, title: 'Beş kez', html:
     head('Aynı\nsoru,\nbeş\nkez', 84, 90, 172, R.navy, full(R.navy)) + text('Doğru çözdükçe arası açılır.', 84, 1010, 440, 50, R.navy) +
-    Array.from({ length: 30 }, (_, i) => box(690, 126 + i * 38, 44, 4, `background:${R.navy};opacity:0.35`)).join('') +
-    [[1, 'yarın'], [3, '3. gün'], [7, '7. gün'], [15, '15. gün'], [30, '30. gün']].map(([d, t]) => box(682, 98 + (d - 1) * 38, 60, 60, `border-radius:50%;background:${R.navy}`) + head(t, 772, 98 + (d - 1) * 38, 58, R.navy, '', 'h2')).join('') + sign(H, R.navy, R.navy) },
+    Array.from({ length: 56 }, (_, i) => box(626, 120 + i * 20.4, 36, 4, `background:${R.navy};opacity:0.35`)).join('') +
+    // Aralık bir önceki doğrudan sayılır (packages/shared/src/srs.ts): 1, 4, 11, 26 ve 56. gün.
+    [[1, 'yarın'], [4, '3 gün sonra'], [11, '7 gün sonra'], [26, '15 gün sonra'], [56, '30 gün sonra']].map(([d, t]) => box(620, 98 + (d - 1) * 20.4, 48, 48, `border-radius:50%;background:${R.navy}`) + head(t, 700, 98 + (d - 1) * 20.4, 48, R.navy, '', 'h2')).join('') + sign(H, R.navy, R.navy) },
 
   // C. Deneme akşamı
   { id: 'biliyordum', w: W, h: H, bg: R.blue, title: 'Biliyordum', html:

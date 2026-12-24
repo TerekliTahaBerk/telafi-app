@@ -10,4 +10,13 @@ Dikey (1080×1920), 60 kare/sn, 34,5 saniye. Remotion ile çizilir; ekranlar uyg
 - `./ciz.sh Telafi out/telafi-appstore.mp4`: son dosya. `TelafiYakinda` aynı videonun "Çok yakında" ile biten hâlidir.
 - Kapak görseli `Kapak` kompozisyonunun 162. karesidir: `npx remotion still Kapak out/telafi-kapak.png --frame=162`.
 
+## Günlük reels
+
+`src/reels/` altında, 1080×1920, 30 kare/sn. Her gün `sosyal/takvim.json` içinde bir satır; `kalip` hangi sahnenin çizeceğini söyler: `sure`, `hata`, `sozcuk`, `hangisi`, `defter`. Yeni hafta için kod yazılmaz, veri eklenir.
+
+- `./reels.sh h1` bir haftayı, `./reels.sh h2-pzt` tek videoyu `out/reels/` içine çizer. Ses 7 dB yükseltilir, tepe -1,5 dB'de tutulur.
+- `Son.tsx` ortak kapanış: "Yanlış mı yaptın?", ardından "Telafi et."
+- `python3 efekt.py` kısa sesleri üretir (`public/ses/efekt/`). Kalem sesi ElevenLabs kaydından kesilir (`kaynak/efekt/`), ötekiler kodla üretilir.
+- Kare bakmak için: `KOMP=h1-pzt KARE=30 ./kareler.sh 0.5 16 31`.
+
 Kayıtlar, ses dosyaları ve çıktılar depoda değildir; bu Mac'te `video/kaynak`, `video/public` ve `video/out` içinde durur.

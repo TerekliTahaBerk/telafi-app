@@ -1,0 +1,114 @@
+# Günlük plan: Instagram ve TikTok
+
+Amaç tek cümle: **soruyu yanlış yapan öğrenci, yanlışını nereye kaydedeceğini aynı videoda öğrensin.** Etkileşim yoruma yazılan harften, indirme videonun son beş saniyesinden gelir.
+
+Hangi gün ne paylaşılacağı, metni ve sabit yorumu: [TAKVIM.md](TAKVIM.md). Hiçbir şey henüz paylaşılmadı, hesap da açılmadı.
+
+## Haftanın ritmi
+
+Her gün bir dikey video. Aynı dosya Instagram Reels'e ve TikTok'a yüklenir.
+
+| Gün | Video | Kanca | İzleyen ne yazar |
+| --- | --- | --- | --- |
+| Pazartesi | 30 saniyelik problem | "Cevap 72 değil, 30 saniyen var" | Şıkkını |
+| Salı | Hatalı çözüm | "Bu çözümde bir hata var" | Satırın harfini |
+| Çarşamba | Beş sözcük, iki yazım | "Herkes mi, herkez mi" | Doğru sayısını |
+| Perşembe | 15-20 saniyelik soru | "Cevap 100 değil, 15 saniyen var" | Şıkkını |
+| Cuma | Uygulamadan bir özellik | "Yanlış soruyu çözüp geçme" | Sorusunu |
+| Cumartesi | 10 saniyelik işlem | "Cevap 10 değil, 10 saniyen var" | İlk cevabını |
+| Pazar | Deneme akşamı, A'dan E'ye | "Denemeden çıkınca ilk ne diyorsun" | Harfini, bir de arkadaşını |
+
+Haftada altı gün soru ve deneme hâli, bir gün uygulama. Uygulama öteki altı günde yalnızca kapanışta görünür.
+
+Çarşamba Instagram'a bir de kaydırmalı gider (TikTok'ta fotoğraf gönderisi), hepsi `gonderi/` içinde hazır: 1. hafta `neden-1`…`5`, 2. hafta `soru-lgs`…`3`, 3. hafta `takvim`, 4. hafta `soru-1`…`4`. Sonuncusu ilk günün sorusu: "Bunu üç hafta önce sormuştuk. Şimdi yapabiliyor musun?"
+
+## Bir video nasıl işler
+
+1. **İlk kare:** soru ve şıklar baştan ekranda. Kanca bir merak bırakır: tanıdık bir cevap söylenir ve çizilir. "Cevap 72 değil" doğru bir cümledir: 72, kalanın değil bütünün yarısını alanın vardığı sayı. Cevabı söylemez, kimsenin ne işaretlediğine dair söz de vermez.
+2. **Süre:** yuvarlaklar her saniye boşalır. Yarıda ipucu gelir, son beş saniyede "şıkkını yaz".
+3. **Tuzak:** "72 mi dedin?" Şık kırmızı kalemle çizilir, neden oraya düşüldüğü tek cümleyle yazılır.
+4. **Çözüm:** en çok üç satır, doğru şık sarıya döner.
+5. **Kapanış, 4,6 saniye:** "Yanlış mı yaptın?" Son yuvarlak çizilir, beş yuvarlak toplanıp logo olur, kırmızı sarıya döner: **"Telafi et."** Altında "Soruyu çek, kaydet. Yarın yeniden sorsun." ve "App Store'da: Telafi".
+
+Kapanışın sorusu güne göre değişir, cevabı hep aynıdır:
+
+| Video | Soru | Cevap |
+| --- | --- | --- |
+| Süreli soru | Yanlış mı yaptın? | Telafi et. |
+| Hatalı çözüm | Sen de mi kaçırdın? | Telafi et. |
+| Sözcük | Takıldığın oldu mu? | Telafi et. |
+| Deneme akşamı | Bakmadıysan / Netin düştüyse | Telafi et. |
+| Uygulama | Sıradaki yanlışını | Telafi et. |
+
+Videolar sessiz izlense de anlaşılır. Tik ve zil kodla üretildi, kalem sesi ElevenLabs'in ücretli planından; hazır müzik ve seslendirme yok.
+
+## Günde 15 dakika
+
+1. **Yükle (5 dk).** Videoyu ve `TAKVIM.md` içindeki metni koy. Kapak: videonun ilk saniyesi. İstersen uygulamanın kendi kitaplığından, çok kısık bir müzik ekle.
+2. **Sabitle (1 dk).** Sabit yorumu yaz ve sabitle.
+3. **Cevapla (8 dk).** İlk yorumlara tek tek. "D" yazana "D'ye götüren adım şu: …" de; yalnızca emoji bırakma.
+4. **Ertesi gün hikâye (1 dk).** Dünkü soruyu hikâyeye koy, üstüne test çıkartması. Pazar günü `hikaye-form`.
+
+Sık gelecek sorulara cevap:
+
+- *Android var mı?* "Şimdilik yalnızca iPhone. Android'i yazarsak ilk burada söyleriz."
+- *Ücretli mi?* "Ayda 20 soru ve 1 kitapçık ücretsiz. Fazlası için Plus var."
+- *Cevap yanlış!* Önce soruyu yeniden çöz. Haklıysa "Haklısın, bizim yanlışımız" yaz, sabitle, ertesi gün düzeltmesini paylaş. Markaya en çok yakışan gönderi bu olur.
+
+## Başlamadan önce
+
+1. **1.0.2 yayına çıksın.** Videolardaki ekranlar yeni sürümden; mağazada hâlâ 1.0.0 var.
+2. **Hesapları sen açarsın.** İki yerde aynı kullanıcı adı. Ad alanı "Telafi, yanlış defteri" (aramada çıksın diye), kategori Eğitim. Biyografi: "Yanlış defterin cebinde. YKS, LGS, ALES ve KPSS için. iPhone'da."
+3. **Instagram'da profesyonel hesap** seç: izlenme verisi orada. Bağlantıya App Store adresini koy.
+4. **TikTok'ta İşletme hesabı** seç. Müzik kitaplığı ticari kullanıma açık olanla sınırlanır, bizim videolar kendi sesiyle geldiği için bu bir şey kaybettirmez. Profil bağlantısı için TikTok'un kendi sayfaları farklı koşul yazıyor (doğrulanmış işletme ya da 1.000 takipçi); açılmazsa "App Store'da: telafi yanlış defteri" yazısı yeter.
+5. **Kampanya bağlantısı al.** App Store Connect, App Analytics içinden biri `instagram`, biri `tiktok` adıyla. İndirmenin nereden geldiği ancak böyle görünür.
+6. **Profil boş durmasın.** İlk videodan önce `appstore`, `soru-1` serisi ve `neden-1` serisini yükle. Profil resmi ve öne çıkanlar `gonderi/` içinde.
+7. İlk videoyu paylaşmadan kendi telefonunda aç: yazılar düğmelerin altında kalıyor mu, ses fazla mı?
+
+Takvim 28 Aralık Pazartesi'ye göre yazıldı. Geç başlarsan sıra olduğu gibi kayar, yine bir pazartesi başla. Tarihe bağlı iki video var: "Karne geldi" 22 Ocak'ta, "15 tatil planın hangisi" 24 Ocak'ta anlamlı.
+
+## Neye bakıp neyi değiştireceğiz
+
+Her pazar akşamı, her video için beş sayı yazılır: ortalama izlenme yüzdesi, gönderme, kaydetme, yorum ve profil ziyareti. Yanına App Store'dan o haftanın sayfa görüntülemesi ve indirmesi.
+
+| Ne görürsek | Ne yaparız |
+| --- | --- |
+| Çoğu ilk 3 saniyede gidiyor | Kancayı değiştir, soruyu değiştirme |
+| Süre bitmeden gidiyorlar | 30'u 20'ye, 20'yi 15'e indir |
+| Cevaptan sonra gidiyorlar | Kapanışı 4,6 saniyeden 3'e indir |
+| İzleniyor, profil ziyareti yok | Metnin ilk satırına uygulamayı al |
+| Profil ziyareti var, indirme yok | Sorun mağaza sayfasında, videoda değil |
+
+İki deneme takvimin içinde duruyor:
+
+- **Süre:** aynı hafta 30, 15-20 ve 10 saniyelik sorular var. Dört hafta sonra en çok sonuna kadar izlenen kalır.
+- **Saat:** tek haftalar 18.30, çift haftalar 21.00. Aynı günün iki saati karşılaştırılır. "En iyi saat" listelerine bakmıyoruz, bizim takipçimiz ne zaman bakıyorsa o.
+
+İkinci haftanın sonunda en iyi kalıp haftada iki güne çıkar, en zayıfı bir hafta daha denenir, yine zayıfsa düşer. İlk hedef takipçi sayısı değil: bir videonun, takipçimiz olmayanlara gösterilmesi. Dört haftadan önce sayı hedefi koymuyoruz, elimizde karşılaştıracak veri yok.
+
+## Dört haftadan sonra
+
+- Yorumda en çok düşülen şık, sonraki haftanın sorusu olur: "Geçen hafta D diyenler, buraya."
+- Takipçinin gönderdiği soru ancak bizim yeniden yazdığımız hâliyle ve izniyle kullanılır. Adını yazmak için ayrıca sorulur.
+- Sıradaki tarihler: yarıyıl tatili 25 Ocak – 5 Şubat, ikinci dönem 8 Şubat, YKS başvurusu 4 Şubat – 2 Mart, LGS 13 Haziran, YKS 19-20 Haziran 2027.
+
+## Kurallar
+
+Dil ve görsel kuralları `README.md` içinde. Bu plana özel olanlar:
+
+- Kullanıcı sayısı, "çoğu kişi yanlış yapıyor" gibi ölçmediğimiz bir söz ya da net vaadi yazılmaz.
+- Her sorunun cevabı `python3 sosyal/dogrula.py` ile yeniden hesaplanır. Yayından önce bir kişi daha çözer.
+- İzleyenlerin çoğu 18 yaşından küçük olabilir: yorumda ya da mesajda ad, okul, telefon istenmez, çekiliş için kişisel bilgi toplanmaz.
+- Çıkmış soru, yayınevi sorusu, ÖSYM ve MEB adı kullanılmaz.
+
+## Yeni hafta eklemek
+
+1. `takvim.json` içine günleri yaz (kalıplar: `sure`, `hata`, `sozcuk`, `hangisi`, `defter`).
+2. Soruların hesabını `dogrula.py` içine ekle ve çalıştır.
+3. `node sosyal/takvim.mjs` metinleri, `cd video && ./reels.sh h5` videoları çizer (bir hafta yaklaşık iki dakika).
+
+## Kaynaklar
+
+- YKS 2027 takvimi: [memurlar.net](https://www.memurlar.net/haber/1182361/osym-2027-sinav-takvimi-aciklandi-yks-ags-ve-kpss-tarihleri.html). LGS: [sabah.com.tr](https://www.sabah.com.tr/egitim/lgs-13-haziranda-yapilacak-7691869). Karne ve tatil: [meb.gov.tr](https://www.meb.gov.tr/2026-2027-egitim-ogretim-yili-calisma-takvimi-aciklandi/haber/41057/tr).
+- TikTok İşletme hesabı: [müzik](https://ads.tiktok.com/help/article/how-to-use-the-commercial-music-library), [özellikler](https://ads.us.tiktok.com/help/article/tiktok-business-account-features?lang=en), [profil bağlantısı](https://www.tiktok.com/support/faq_detail?id=7598614283081030165&category=web_account).
+- Instagram'da izlenme süresi ve göndermenin öne çıktığını sosyal medya araçlarının yazıları söylüyor ([Hootsuite](https://blog.hootsuite.com/instagram-algorithm/), [Socialpilot](https://www.socialpilot.co/blog/instagram-reels-algorithm)), Meta'nın kendi belgesinden doğrulanmadı.

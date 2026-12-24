@@ -4,6 +4,8 @@ Fikir tek cümle: **akış bir deneme, her gönderi bir soru.** Gönderi bir yan
 
 Panolar `kilavuz/`, örnek gönderiler `gonderi/`, altlarına yazılacak metinler `metinler.json` içinde. Hiçbiri henüz paylaşılmadı.
 
+**Günlük plan [PLAN.md](PLAN.md), dört haftanın metinleri [TAKVIM.md](TAKVIM.md).** Soruların kaynağı `takvim.json`; reels videoları ondan çizilir (`video/reels.sh`), cevaplarını `dogrula.py` yeniden hesaplar.
+
 ## Dört parça
 
 | Parça | Kural |
@@ -28,6 +30,8 @@ Başlık Bricolage Grotesque, anlatım Figtree, soru ve işlem STIX Two Text. Ü
 | C | Deneme akşamı | Pazar | Tek kare | `biliyordum`, `ayni-d` |
 | D | Defterden | Cuma | Tek kare, Reels | `gece`, `kitapcik`, `appstore`, `reels-kapak` |
 | E | Boya, paylaş | Hafta sonu | Hikâye | `hikaye-form`, `hikaye-soru` |
+
+Bu tablo gönderiler için. Reels her gün çıkar, hangi gün hangi kalıp olduğu `PLAN.md` içinde: soru günleri A, Çarşamba B, Pazar C, Cuma D, Cumartesi E.
 
 Profildeki öne çıkanlar da bir cevap satırı: A Başla, B Sorular, C Yöntem, D Defter, E Destek. Akışta aynı zemin yan yana düşmez.
 
@@ -54,4 +58,4 @@ Kısa cümle, sen dili. Önce olan biteni söyler, sonra ne yapacağını. "Opti
 node sosyal/ciz.mjs
 ```
 
-Tek kare için adı yazılır: `node sosyal/ciz.mjs soru-1`. Yeni kare `kareler.mjs` içindeki listeye eklenir. Uygulama ekranları `store/gorsel/ekran/` içinden gelir.
+Tek kare için adı yazılır: `node sosyal/ciz.mjs soru-1`. Plan panoları (`plan/`) videolardan alınmış karelerle çizilir; kareler `plan/kare/` içinde. Yeni kare `kareler.mjs` içindeki listeye eklenir. Uygulama ekranları `store/gorsel/ekran/` içinden gelir.

@@ -1,0 +1,971 @@
+[
+ {
+  "id": "h1-pzt",
+  "hafta": 1,
+  "gun": "Pzt",
+  "tarih": "2026-12-28",
+  "seri": "A",
+  "kalip": "sure",
+  "zemin": "lacivert",
+  "sure": 30,
+  "ders": "TYT Matematik",
+  "kanca": "Cevap ~72~ değil,\n30 saniyen var",
+  "ipucu": "İpucu: kalanın\nyarısı ne kadar",
+  "soru": "Bir top kumaşın önce üçte biri, sonra kalanın yarısı satılıyor. Geriye 12 metre kaldı. Kumaşın tamamı kaç metre?",
+  "siklar": [
+   "24",
+   "36",
+   "48",
+   "72",
+   "96"
+  ],
+  "dogru": "B",
+  "tuzak": "D",
+  "tuzakSoru": "72 mi dedin?",
+  "neden": "Bütünün yarısını aldın. Soruda satılan, kalanın yarısı.",
+  "cozum": [
+   "Kalan: 1 − ⅓ = ⅔",
+   "Yarısı satıldı, geriye ⅓",
+   "3 × 12 = 36"
+  ],
+  "metin": "Kalanın yarısı mı, bütünün yarısı mı? Tek sözcük, 36 metre fark. Sen hangi şıkta durdun?",
+  "etiket": [
+   "#tyt",
+   "#yks2027",
+   "#tytmatematik",
+   "#problemler"
+  ]
+ },
+ {
+  "id": "h1-sal",
+  "hafta": 1,
+  "gun": "Sal",
+  "tarih": "2026-12-29",
+  "seri": "A",
+  "kalip": "hata",
+  "zemin": "kirmizi",
+  "sure": 12,
+  "ders": "TYT Matematik",
+  "kanca": "Bu çözümde\nbir hata var",
+  "soru": "2(x + 3) − (x − 4) = 15",
+  "satirlar": [
+   "2x + 6 − (x − 4) = 15",
+   "2x + 6 − x [− 4] = 15",
+   "x + 2 = 15",
+   "x = 13"
+  ],
+  "yer": "B",
+  "dogru": "+ 4",
+  "neden": "Eksi, parantezin içindeki her terimin işaretini değiştirir.",
+  "sonuc": "x = 5",
+  "metin": "Dört satır, bir hata. Harfini yaz, sonra videoyu bitir. Bu eksiyi kaçıran arkadaşını etiketle.",
+  "etiket": [
+   "#tyt",
+   "#yks2027",
+   "#denklemler",
+   "#işlemhatası"
+  ]
+ },
+ {
+  "id": "h1-car",
+  "hafta": 1,
+  "gun": "Çar",
+  "tarih": "2026-12-30",
+  "seri": "B",
+  "kalip": "sozcuk",
+  "zemin": "sari",
+  "ders": "Türkçe",
+  "kanca": "Herkes mi,\nherkez mi",
+  "ciftler": [
+   [
+    "herkez",
+    "herkes",
+    "B"
+   ],
+   [
+    "yalnız",
+    "yanlız",
+    "A"
+   ],
+   [
+    "bir çok",
+    "birçok",
+    "B"
+   ],
+   [
+    "kirpik",
+    "kiprik",
+    "A"
+   ],
+   [
+    "orjinal",
+    "orijinal",
+    "B"
+   ]
+  ],
+  "metin": "5 sözcük. Kaçını doğru yazıyorsun? Sayını yaz, 5’te 5 yapanı görelim.",
+  "etiket": [
+   "#lgs2027",
+   "#lgstürkçe",
+   "#yazımkuralları",
+   "#tyttürkçe"
+  ]
+ },
+ {
+  "id": "h1-per",
+  "hafta": 1,
+  "gun": "Per",
+  "tarih": "2026-12-31",
+  "seri": "A",
+  "kalip": "sure",
+  "zemin": "mavi",
+  "sure": 15,
+  "ders": "TYT Matematik",
+  "kanca": "Cevap ~100~ değil,\n15 saniyen var",
+  "ipucu": "İpucu: indirim\nhangi fiyata",
+  "soru": "100 liralık ürüne önce %20 zam, sonra %20 indirim yapılıyor. Son fiyat kaç lira?",
+  "siklar": [
+   "80",
+   "96",
+   "100",
+   "104",
+   "120"
+  ],
+  "dogru": "B",
+  "tuzak": "C",
+  "tuzakSoru": "100 mü dedin?",
+  "neden": "İkinci %20, zamlı fiyattan düşer. İkisi aynı para değil.",
+  "cozum": [
+   "100 + 20 = 120",
+   "120’nin %20’si 24",
+   "120 − 24 = 96"
+  ],
+  "metin": "Zam ve indirim aynı oranda, fiyat aynı değil. Sen kaç dedin?",
+  "etiket": [
+   "#tyt",
+   "#yks2027",
+   "#yüzdeproblemleri",
+   "#kpss"
+  ]
+ },
+ {
+  "id": "h1-cum",
+  "hafta": 1,
+  "gun": "Cum",
+  "tarih": "2027-01-01",
+  "seri": "D",
+  "kalip": "defter",
+  "zemin": "gece",
+  "kanca": "Yanlış soruyu\nçözüp geçme",
+  "ekran": "cek",
+  "metin": "Yanlış yaptığın soruyu çek, Telafi okusun, yarın önüne getirsin. Galerinde kaç soru fotoğrafı var?",
+  "etiket": [
+   "#yks2027",
+   "#lgs2027",
+   "#yanlışdefteri",
+   "#derscalisma"
+  ]
+ },
+ {
+  "id": "h1-cmt",
+  "hafta": 1,
+  "gun": "Cmt",
+  "tarih": "2027-01-02",
+  "seri": "E",
+  "kalip": "sure",
+  "zemin": "buz",
+  "sure": 10,
+  "ders": "TYT Matematik",
+  "kanca": "Cevap ~10~ değil,\n10 saniyen var",
+  "ipucu": "Yarıma bölmek\nne demek",
+  "soru": "10 ÷ ½ + 5 = ?",
+  "siklar": [
+   "7",
+   "10",
+   "15",
+   "25",
+   "30"
+  ],
+  "dogru": "D",
+  "tuzak": "B",
+  "tuzakSoru": "10 mu dedin?",
+  "neden": "10’un yarısını aldın. Soru, 10’da kaç yarım var diyor.",
+  "cozum": [
+   "10 ÷ ½ = 10 × 2 = 20",
+   "20 + 5 = 25"
+  ],
+  "metin": "Yarısını almak başka, yarıma bölmek başka. İlk cevabın kaçtı?",
+  "etiket": [
+   "#tyt",
+   "#yks2027",
+   "#tytmatematik",
+   "#problemler"
+  ]
+ },
+ {
+  "id": "h1-paz",
+  "hafta": 1,
+  "gun": "Paz",
+  "tarih": "2027-01-03",
+  "seri": "C",
+  "kalip": "hangisi",
+  "zemin": "gul",
+  "kanca": "Denemeden çıkınca\nilk ne diyorsun",
+  "secenekler": [
+   [
+    "“Bunu biliyordum”",
+    "Optik öyle demiyor."
+   ],
+   [
+    "“Süre yetmedi”",
+    "Zor soruda çok kalmışsın."
+   ],
+   [
+    "“İki şıkta kaldım”",
+    "Konuya bir daha dön."
+   ],
+   [
+    "“Kaydırmışım”",
+    "Beşer beşer işaretle."
+   ],
+   [
+    "“Evde bakarım”",
+    "Bakmadın."
+   ]
+  ],
+  "son": "Bakmadıysan",
+  "metin": "A, B, C, D, E. Harfini yaz, denemeden birlikte çıktığın arkadaşını etiketle.",
+  "etiket": [
+   "#yks2027",
+   "#lgs2027",
+   "#deneme",
+   "#yksöğrencileri"
+  ]
+ },
+ {
+  "id": "h2-pzt",
+  "hafta": 2,
+  "gun": "Pzt",
+  "tarih": "2027-01-04",
+  "seri": "A",
+  "kalip": "sure",
+  "zemin": "lacivert",
+  "sure": 30,
+  "ders": "TYT Matematik",
+  "kanca": "Cevap ~9~ değil,\n30 saniyen var",
+  "ipucu": "İpucu: bir günde\nne kadar biter",
+  "soru": "Bir işi Ali 6 günde, Ece 12 günde bitiriyor. İkisi birlikte kaç günde bitirir?",
+  "siklar": [
+   "3",
+   "4",
+   "6",
+   "9",
+   "18"
+  ],
+  "dogru": "B",
+  "tuzak": "D",
+  "tuzakSoru": "9 mu dedin?",
+  "neden": "İki sayının ortalamasını aldın. İkisi birlikte, Ali’den hızlıdır.",
+  "cozum": [
+   "Bir günde: 1/6 + 1/12",
+   "Toplam: 3/12 = 1/4",
+   "4 günde biter"
+  ],
+  "metin": "İki kişi birlikte çalışınca iş uzar mı? 9 diyen bir daha baksın. Sen kaç dedin?",
+  "etiket": [
+   "#tyt",
+   "#yks2027",
+   "#tytmatematik",
+   "#problemler"
+  ]
+ },
+ {
+  "id": "h2-sal",
+  "hafta": 2,
+  "gun": "Sal",
+  "tarih": "2027-01-05",
+  "seri": "A",
+  "kalip": "hata",
+  "zemin": "kirmizi",
+  "sure": 12,
+  "ders": "TYT Matematik",
+  "kanca": "Bu çözümde\nbir hata var",
+  "soru": "3² + √(9 + 16)",
+  "satirlar": [
+   "9 + √(9 + 16)",
+   "9 + [√9 + √16]",
+   "9 + 3 + 4",
+   "16"
+  ],
+  "yer": "B",
+  "dogru": "√25",
+  "neden": "Kök, toplamaya dağılmaz. Önce içerisi toplanır.",
+  "sonuc": "14",
+  "metin": "Dört satır, bir hata. Harfini yaz. Bu kökü dağıtan arkadaşına gönder.",
+  "etiket": [
+   "#tyt",
+   "#yks2027",
+   "#köklüsayılar",
+   "#işlemhatası"
+  ]
+ },
+ {
+  "id": "h2-car",
+  "hafta": 2,
+  "gun": "Çar",
+  "tarih": "2027-01-06",
+  "seri": "B",
+  "kalip": "sozcuk",
+  "zemin": "sari",
+  "ders": "Türkçe",
+  "kanca": "Süpriz mi,\nsürpriz mi",
+  "ciftler": [
+   [
+    "süpriz",
+    "sürpriz",
+    "B"
+   ],
+   [
+    "şoför",
+    "şöför",
+    "A"
+   ],
+   [
+    "eşortman",
+    "eşofman",
+    "B"
+   ],
+   [
+    "hiçbir",
+    "hiç bir",
+    "A"
+   ],
+   [
+    "labaratuar",
+    "laboratuvar",
+    "B"
+   ]
+  ],
+  "metin": "Bu beşi yıllardır yanlış yazılıyor. Kaç doğrun var?",
+  "etiket": [
+   "#lgs2027",
+   "#lgstürkçe",
+   "#yazımkuralları",
+   "#tyttürkçe"
+  ]
+ },
+ {
+  "id": "h2-per",
+  "hafta": 2,
+  "gun": "Per",
+  "tarih": "2027-01-07",
+  "seri": "A",
+  "kalip": "sure",
+  "zemin": "mavi",
+  "sure": 20,
+  "ders": "TYT Matematik",
+  "kanca": "Cevap ~20~ değil,\n20 saniyen var",
+  "ipucu": "İpucu: 12 kişi\nyüzde kaç",
+  "soru": "Bir sınıfın %60’ı kız. Sınıftaki erkek sayısı 12 ise sınıfta kaç kişi var?",
+  "siklar": [
+   "18",
+   "20",
+   "30",
+   "32",
+   "48"
+  ],
+  "dogru": "C",
+  "tuzak": "B",
+  "tuzakSoru": "20 mi dedin?",
+  "neden": "12’yi %60’a böldün. 12 kişi erkekler, yani %40.",
+  "cozum": [
+   "Erkekler: %100 − %60 = %40",
+   "%40’ı 12 ise %10’u 3",
+   "%100’ü 30"
+  ],
+  "metin": "12 kişi kim? Soruyu bir daha oku. Şıkkını yaz.",
+  "etiket": [
+   "#tyt",
+   "#yks2027",
+   "#yüzdeproblemleri",
+   "#ales"
+  ]
+ },
+ {
+  "id": "h2-cum",
+  "hafta": 2,
+  "gun": "Cum",
+  "tarih": "2027-01-08",
+  "seri": "D",
+  "kalip": "defter",
+  "zemin": "gece",
+  "kanca": "Yanlışlarından\ndeneme yap",
+  "ekran": "kitapcik",
+  "metin": "Konuları seç, yanlışların kitapçık olarak mailine gelsin. Bu kitapçıkta bildiğin soru yok.",
+  "etiket": [
+   "#yks2027",
+   "#lgs2027",
+   "#yanlışdefteri",
+   "#derscalisma"
+  ]
+ },
+ {
+  "id": "h2-cmt",
+  "hafta": 2,
+  "gun": "Cmt",
+  "tarih": "2027-01-09",
+  "seri": "E",
+  "kalip": "sure",
+  "zemin": "buz",
+  "sure": 10,
+  "ders": "Mantık",
+  "kanca": "Cevap ~0~ değil,\n10 saniyen var",
+  "ipucu": "Akrep de\nyürüyor",
+  "soru": "Saat 3’ü 15 geçiyor. Akrep ile yelkovan arasında kaç derece var?",
+  "siklar": [
+   "0",
+   "7,5",
+   "15",
+   "22,5",
+   "30"
+  ],
+  "dogru": "B",
+  "tuzak": "A",
+  "tuzakSoru": "0 mı dedin?",
+  "neden": "Akrep 3’ün üstünde durmaz. 15 dakikada o da ilerler.",
+  "cozum": [
+   "Akrep 1 saatte 30 derece",
+   "15 dakikada 7,5 derece"
+  ],
+  "metin": "Akrebin yerinde durduğunu sanan yalnız sen değilsin. İlk cevabın neydi?",
+  "etiket": [
+   "#ales",
+   "#kpss",
+   "#mantıksoruları",
+   "#zekasorusu"
+  ]
+ },
+ {
+  "id": "h2-paz",
+  "hafta": 2,
+  "gun": "Paz",
+  "tarih": "2027-01-10",
+  "seri": "C",
+  "kalip": "hangisi",
+  "zemin": "gul",
+  "kanca": "Yanlış soruyla\nne yapıyorsun",
+  "secenekler": [
+   [
+    "Fotoğrafını çekiyorum",
+    "Galeride kaç tane oldu?"
+   ],
+   [
+    "Cevaba bakıp “haa” diyorum",
+    "Yarın bir daha sor kendine."
+   ],
+   [
+    "Arkadaşıma atıyorum",
+    "O da çözemedi."
+   ],
+   [
+    "Kesip yapıştırıyorum",
+    "Yarım saat, bir soru."
+   ],
+   [
+    "Yeniden çözüyorum",
+    "Doğrusu bu."
+   ]
+  ],
+  "son": "E değilsen",
+  "metin": "Dürüst ol, harfini yaz. E diyen gerçekten yapıyor mu?",
+  "etiket": [
+   "#yks2027",
+   "#lgs2027",
+   "#deneme",
+   "#yksöğrencileri"
+  ]
+ },
+ {
+  "id": "h3-pzt",
+  "hafta": 3,
+  "gun": "Pzt",
+  "tarih": "2027-01-11",
+  "seri": "A",
+  "kalip": "sure",
+  "zemin": "lacivert",
+  "sure": 30,
+  "ders": "TYT Matematik",
+  "kanca": "Cevap ~50~ değil,\n30 saniyen var",
+  "ipucu": "İpucu: yolda geçen\nsüreler eşit mi",
+  "soru": "Bir araç bir yolu saatte 60 km hızla gidip 40 km hızla dönüyor. Ortalama hızı saatte kaç km?",
+  "siklar": [
+   "45",
+   "48",
+   "50",
+   "52",
+   "55"
+  ],
+  "dogru": "B",
+  "tuzak": "C",
+  "tuzakSoru": "50 mi dedin?",
+  "neden": "Hızların ortalamasını aldın. Yavaş gittiği yolda daha çok zaman geçti.",
+  "cozum": [
+   "Yol 120 km olsun: 2 + 3 saat",
+   "Toplam yol 240 km",
+   "240 ÷ 5 = 48"
+  ],
+  "metin": "Dönüş daha uzun sürdü, ortalama 50 olmaz. Kim 50 dedi?",
+  "etiket": [
+   "#tyt",
+   "#yks2027",
+   "#tytmatematik",
+   "#problemler"
+  ]
+ },
+ {
+  "id": "h3-sal",
+  "hafta": 3,
+  "gun": "Sal",
+  "tarih": "2027-01-12",
+  "seri": "A",
+  "kalip": "hata",
+  "zemin": "kirmizi",
+  "sure": 12,
+  "ders": "TYT Matematik",
+  "kanca": "Bu çözümde\nbir hata var",
+  "soru": "7 − 2x > 1",
+  "satirlar": [
+   "−2x > 1 − 7",
+   "−2x > −6",
+   "x [>] 3"
+  ],
+  "yer": "C",
+  "dogru": "<",
+  "neden": "Eksi sayıya bölünce eşitsizlik yön değiştirir.",
+  "sonuc": "x < 3",
+  "metin": "Üç satır, bir hata. Harfini yaz, sonra sona kadar izle.",
+  "etiket": [
+   "#tyt",
+   "#yks2027",
+   "#eşitsizlikler",
+   "#işlemhatası"
+  ]
+ },
+ {
+  "id": "h3-car",
+  "hafta": 3,
+  "gun": "Çar",
+  "tarih": "2027-01-13",
+  "seri": "B",
+  "kalip": "sozcuk",
+  "zemin": "sari",
+  "ders": "Türkçe",
+  "kanca": "Sen de mi,\nsende mi",
+  "ciftler": [
+   [
+    "Sende gel",
+    "Sen de gel",
+    "B"
+   ],
+   [
+    "Bende kalsın",
+    "Ben de kalsın",
+    "A"
+   ],
+   [
+    "Oda biliyor",
+    "O da biliyor",
+    "B"
+   ],
+   [
+    "Evde yokum",
+    "Ev de yokum",
+    "A"
+   ],
+   [
+    "Yada",
+    "Ya da",
+    "B"
+   ]
+  ],
+  "metin": "Ayrı mı, bitişik mi? Cümleden çıkarınca anlam bozulmuyorsa ayrı yazılır. Kaç doğrun var?",
+  "etiket": [
+   "#lgs2027",
+   "#lgstürkçe",
+   "#yazımkuralları",
+   "#tyttürkçe"
+  ]
+ },
+ {
+  "id": "h3-per",
+  "hafta": 3,
+  "gun": "Per",
+  "tarih": "2027-01-14",
+  "seri": "A",
+  "kalip": "sure",
+  "zemin": "mavi",
+  "sure": 15,
+  "ders": "Mantık",
+  "kanca": "Cevap ~20~ değil,\n15 saniyen var",
+  "ipucu": "İpucu: herkes\naynı anda çözer",
+  "soru": "5 öğrenci 5 soruyu 5 dakikada çözüyor. Aynı hızla 20 öğrenci 20 soruyu kaç dakikada çözer?",
+  "siklar": [
+   "1",
+   "4",
+   "5",
+   "20",
+   "100"
+  ],
+  "dogru": "C",
+  "tuzak": "D",
+  "tuzakSoru": "20 mi dedin?",
+  "neden": "Soru sayısı arttı ama öğrenci de arttı.",
+  "cozum": [
+   "1 öğrenci, 1 soru: 5 dakika",
+   "20 öğrenci aynı anda çözer",
+   "Yine 5 dakika"
+  ],
+  "metin": "Herkes kendi sorusunu çözüyor. İlk cevabın kaçtı?",
+  "etiket": [
+   "#ales",
+   "#kpss",
+   "#mantıksoruları",
+   "#zekasorusu"
+  ]
+ },
+ {
+  "id": "h3-cum",
+  "hafta": 3,
+  "gun": "Cum",
+  "tarih": "2027-01-15",
+  "seri": "D",
+  "kalip": "defter",
+  "zemin": "gece",
+  "kanca": "Aynı soru\nbeş kez",
+  "ekran": "tekrar",
+  "metin": "Yarın, sonra 3, 7, 15 ve 30 gün arayla. Doğru yaptıkça arası açılır, beşinci doğruda soru kapanır.",
+  "etiket": [
+   "#yks2027",
+   "#lgs2027",
+   "#yanlışdefteri",
+   "#derscalisma"
+  ]
+ },
+ {
+  "id": "h3-cmt",
+  "hafta": 3,
+  "gun": "Cmt",
+  "tarih": "2027-01-16",
+  "seri": "E",
+  "kalip": "sure",
+  "zemin": "buz",
+  "sure": 10,
+  "ders": "TYT Matematik",
+  "kanca": "Cevap ~15~ değil,\n10 saniyen var",
+  "ipucu": "Geriye doğru\nçöz",
+  "soru": "Bir sayının yarısının üçte biri 5’tir. Bu sayı kaç?",
+  "siklar": [
+   "10",
+   "15",
+   "25",
+   "30",
+   "60"
+  ],
+  "dogru": "D",
+  "tuzak": "B",
+  "tuzakSoru": "15 mi dedin?",
+  "neden": "15’te durdun. O, sayının yarısıydı.",
+  "cozum": [
+   "Üçte biri 5 ise yarısı 15",
+   "Yarısı 15 ise sayı 30"
+  ],
+  "metin": "Bir adım kala durmak da yanlış sayılıyor. Kaç dedin?",
+  "etiket": [
+   "#tyt",
+   "#yks2027",
+   "#tytmatematik",
+   "#problemler"
+  ]
+ },
+ {
+  "id": "h3-paz",
+  "hafta": 3,
+  "gun": "Paz",
+  "tarih": "2027-01-17",
+  "seri": "C",
+  "kalip": "hangisi",
+  "zemin": "gul",
+  "kanca": "Netin düşünce\nne yapıyorsun",
+  "secenekler": [
+   [
+    "Kitap değiştiriyorum",
+    "Soru aynı soru."
+   ],
+   [
+    "“Deneme zordu”",
+    "Herkese zordu."
+   ],
+   [
+    "Bir hafta ara veriyorum",
+    "Takvim vermiyor."
+   ],
+   [
+    "Program yapıyorum",
+    "Rengârenk, değil mi?"
+   ],
+   [
+    "Yanlışlara bakıyorum",
+    "İşte bu."
+   ]
+  ],
+  "son": "Netin düştüyse",
+  "metin": "Harfini yaz. D diyenler programın fotoğrafını hikâyede paylaşsın.",
+  "etiket": [
+   "#yks2027",
+   "#lgs2027",
+   "#deneme",
+   "#yksöğrencileri"
+  ]
+ },
+ {
+  "id": "h4-pzt",
+  "hafta": 4,
+  "gun": "Pzt",
+  "tarih": "2027-01-18",
+  "seri": "A",
+  "kalip": "sure",
+  "zemin": "lacivert",
+  "sure": 30,
+  "ders": "TYT Matematik",
+  "kanca": "Cevap ~18~ değil,\n30 saniyen var",
+  "ipucu": "İpucu: yıllar\nikisine de eklenir",
+  "soru": "Babanın yaşı, oğlunun yaşının 4 katı. 6 yıl sonra 3 katı olacak. Oğlu bugün kaç yaşında?",
+  "siklar": [
+   "6",
+   "8",
+   "12",
+   "18",
+   "24"
+  ],
+  "dogru": "C",
+  "tuzak": "D",
+  "tuzakSoru": "18 mi dedin?",
+  "neden": "18, oğlunun altı yıl sonraki yaşı. Soru bugünü soruyor.",
+  "cozum": [
+   "4x + 6 = 3(x + 6)",
+   "4x + 6 = 3x + 18",
+   "x = 12"
+  ],
+  "metin": "Doğru çözüp yanlış yeri işaretlemek: en can sıkıcı yanlış. Sana da oldu mu?",
+  "etiket": [
+   "#tyt",
+   "#yks2027",
+   "#tytmatematik",
+   "#problemler"
+  ]
+ },
+ {
+  "id": "h4-sal",
+  "hafta": 4,
+  "gun": "Sal",
+  "tarih": "2027-01-19",
+  "seri": "A",
+  "kalip": "hata",
+  "zemin": "kirmizi",
+  "sure": 12,
+  "ders": "TYT Matematik",
+  "kanca": "Bu çözümde\nbir hata var",
+  "soru": "2³ · 2⁴ + 2⁰",
+  "satirlar": [
+   "2⁷ + 2⁰",
+   "2⁷ + [0]",
+   "128 + 0",
+   "128"
+  ],
+  "yer": "B",
+  "dogru": "1",
+  "neden": "Sıfırdan farklı her sayının sıfırıncı kuvveti 1’dir.",
+  "sonuc": "129",
+  "metin": "Dört satır, bir hata. Harfini yaz. 129 bulan var mı?",
+  "etiket": [
+   "#tyt",
+   "#yks2027",
+   "#üslüsayılar",
+   "#işlemhatası"
+  ]
+ },
+ {
+  "id": "h4-car",
+  "hafta": 4,
+  "gun": "Çar",
+  "tarih": "2027-01-20",
+  "seri": "B",
+  "kalip": "sozcuk",
+  "zemin": "sari",
+  "ders": "Türkçe",
+  "kanca": "Benimki mi,\nbenim ki mi",
+  "ciftler": [
+   [
+    "Benim ki",
+    "Benimki",
+    "B"
+   ],
+   [
+    "Bilmem ki",
+    "Bilmemki",
+    "A"
+   ],
+   [
+    "Evde ki",
+    "Evdeki",
+    "B"
+   ],
+   [
+    "Mademki",
+    "Madem ki",
+    "A"
+   ],
+   [
+    "Çünki",
+    "Çünkü",
+    "B"
+   ]
+  ],
+  "metin": "“Ki” ne zaman ayrı? Kaç doğrun var, sayını yaz.",
+  "etiket": [
+   "#lgs2027",
+   "#lgstürkçe",
+   "#yazımkuralları",
+   "#tyttürkçe"
+  ]
+ },
+ {
+  "id": "h4-per",
+  "hafta": 4,
+  "gun": "Per",
+  "tarih": "2027-01-21",
+  "seri": "A",
+  "kalip": "sure",
+  "zemin": "mavi",
+  "sure": 20,
+  "ders": "TYT Matematik",
+  "kanca": "Cevap ~9/25~ değil,\n20 saniyen var",
+  "ipucu": "İpucu: ikincide\nkaç top var",
+  "soru": "Torbada 3 kırmızı, 2 mavi top var. Geri koymadan iki top çekiliyor. İkisinin de kırmızı olma olasılığı kaç?",
+  "siklar": [
+   "1/5",
+   "3/10",
+   "9/25",
+   "2/5",
+   "3/5"
+  ],
+  "dogru": "B",
+  "tuzak": "C",
+  "tuzakSoru": "9/25 mi dedin?",
+  "neden": "İlk topu geri koydun. Soru “geri koymadan” diyor.",
+  "cozum": [
+   "İlk çekiş: 3/5",
+   "İkinci çekiş: 2/4",
+   "3/5 · 2/4 = 3/10"
+  ],
+  "metin": "“Geri koymadan” iki sözcük, bir şık fark ediyor. Şıkkını yaz.",
+  "etiket": [
+   "#yks2027",
+   "#aytmatematik",
+   "#olasılık",
+   "#tyt"
+  ]
+ },
+ {
+  "id": "h4-cum",
+  "hafta": 4,
+  "gun": "Cum",
+  "tarih": "2027-01-22",
+  "seri": "D",
+  "kalip": "defter",
+  "zemin": "gece",
+  "kanca": "Karne geldi,\nyanlışlar duruyor",
+  "ekran": "icgoru",
+  "metin": "En çok hangi konuda, hangi nedenle kaçırıyorsun? İçgörü ekranı kendi cevaplarından çıkarır.",
+  "etiket": [
+   "#yks2027",
+   "#lgs2027",
+   "#yanlışdefteri",
+   "#derscalisma"
+  ]
+ },
+ {
+  "id": "h4-cmt",
+  "hafta": 4,
+  "gun": "Cmt",
+  "tarih": "2027-01-23",
+  "seri": "E",
+  "kalip": "sure",
+  "zemin": "buz",
+  "sure": 10,
+  "ders": "TYT Matematik",
+  "kanca": "İkisi de tanıdık,\n10 saniyen var",
+  "ipucu": "Hesapla,\ntahmin etme",
+  "soru": "100’ün %20’si mi büyük, 20’nin %100’ü mü?",
+  "siklar": [
+   "İlki",
+   "İkincisi",
+   "Eşit"
+  ],
+  "dogru": "C",
+  "tuzak": "A",
+  "tuzakSoru": "İlki mi dedin?",
+  "neden": "100 büyük göründü, ama ondan yalnız %20 aldın.",
+  "cozum": [
+   "100’ün %20’si = 20",
+   "20’nin %100’ü = 20"
+  ],
+  "metin": "Göz karar mı, hesap mı? İlk cevabını yaz.",
+  "etiket": [
+   "#tyt",
+   "#yks2027",
+   "#tytmatematik",
+   "#problemler"
+  ]
+ },
+ {
+  "id": "h4-paz",
+  "hafta": 4,
+  "gun": "Paz",
+  "tarih": "2027-01-24",
+  "seri": "C",
+  "kalip": "hangisi",
+  "zemin": "gul",
+  "kanca": "15 tatil planın\nhangisi",
+  "secenekler": [
+   [
+    "Her gün 8 saat",
+    "Salıya kadar."
+   ],
+   [
+    "Önce bir dinleneyim",
+    "16 gün sürdü."
+   ],
+   [
+    "Konuları bitireceğim",
+    "Hangisinden başlıyorsun?"
+   ],
+   [
+    "Dizi bitireceğim",
+    "O bitti işte."
+   ],
+   [
+    "Eski yanlışları çözeceğim",
+    "Günde beş soru yeter."
+   ]
+  ],
+  "son": "Tatil bitmeden",
+  "metin": "Harfini yaz, tatil bitince buraya dönüp bakalım.",
+  "etiket": [
+   "#yks2027",
+   "#lgs2027",
+   "#deneme",
+   "#yksöğrencileri"
+  ]
+ }
+]
