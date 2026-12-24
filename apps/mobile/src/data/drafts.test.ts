@@ -20,6 +20,10 @@ it('defterdeki sorunun kaydedilmemiş düzeltmesi sonraki açılışa kalmaz', a
   (await reopen()).setDraft('q', unsaved(true));
   expect((await reopen()).getDraft('q')).toBeUndefined();
 });
+it('henüz gönderilmemiş elle yazılan soru da kalmaz: bir daha açılacağı yer yoktur', async () => {
+  (await reopen()).setDraft('q', { ...unsaved(false), fresh: true });
+  expect((await reopen()).getDraft('q')).toBeUndefined();
+});
 it('kaydedilen ya da silinen sorunun taslağı telefondan da silinir', async () => {
   const { setDraft, dropDraft } = await reopen();
   setDraft('q', unsaved(false));

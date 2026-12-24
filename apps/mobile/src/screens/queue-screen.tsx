@@ -13,11 +13,11 @@ import type { QueueItem } from '@/data/db';
 import { getDraft } from '@/data/drafts';
 import { useOnline } from '@/data/network';
 import { useNotebook } from '@/data/notebook';
-import { queueFile, useQueue } from '@/data/queue';
+import { queueFile, useWaiting } from '@/data/queue';
 import { useNow } from '@/hooks/use-now';
 import { type Key, t } from '@/i18n';
 import { clock, deviceDay, takenAgo } from '@/lib/dates';
-import { dueQuestions, unfinished } from '@/lib/notebook';
+import { dueQuestions } from '@/lib/notebook';
 import { queueOrder } from '@/lib/queue-order';
 import { photoSource } from '@/lib/reading';
 import { C } from '@/theme';
@@ -43,9 +43,10 @@ export function QueueScreen() {
   // Kontrol ekranından dönünce satırların durumu yenilenir.
   useIsFocused();
   const { questions } = useNotebook();
-  const items = useQueue().map((i) => fromQueue(i, online));
+  const waiting = useWaiting();
+  const items = waiting.items.map((i) => fromQueue(i, online));
   const away = !online && items.some((e) => !e.ready);
-  const list = queueOrder([...items, ...unfinished(questions).map(fromQuestion)], away);
+  const list = queueOrder([...items, ...waiting.open.map(fromQuestion)], away);
   const stored = list.filter((e) => e.stored && !e.ready);
   const due = dueQuestions(questions, deviceDay()).length;
 

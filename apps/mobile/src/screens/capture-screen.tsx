@@ -18,7 +18,7 @@ import { getDraft } from '@/data/drafts';
 import { useOnline } from '@/data/network';
 import { putQuestions, sync, useNotebook } from '@/data/notebook';
 import { cropPhoto, fullPhoto, keepFull } from '@/data/photos';
-import { drop, queueFile, recrop, useQueue } from '@/data/queue';
+import { dropLater, queueFile, recrop, useQueue } from '@/data/queue';
 import { useMe } from '@/data/session';
 import { useAction } from '@/hooks/use-action';
 import { type Key, t } from '@/i18n';
@@ -28,8 +28,6 @@ import { ReviewScreen } from './review-screen';
 
 /** Okuma sürerken sunucuya bakma aralığı. */
 const LOOK = 800;
-/** Ekran kapandıktan sonra siler; yoksa kapanırken "bu soru artık yok" görünür. Silinemeyen soru sırada görünmeyi sürdürür. */
-const dropLater = (clientId: string) => void setTimeout(() => void drop(clientId).catch(() => {}), 600);
 const pending = (q: Question | undefined) => q?.status === 'queued' || q?.status === 'reading';
 
 /** Çekilen fotoğrafın yüklenmesinden onaya kadar olan her hali. `id`, telefonda verilen numara ya da soru numarasıdır. */
@@ -98,7 +96,7 @@ export function CaptureScreen() {
     return (
       <ReviewScreen
         key={question.id} question={question} onLater={later} onBack={() => setManual(false)} onRetake={retake}
-        onDiscard={() => { later(); dropLater(clientId); }}
+        onDiscard={() => { later(); void dropLater(clientId); }}
       />
     );
   if (!loaded || syncing) return <Screen><StateView title={t('loading')} tone="later" main={{ label: t('to.notebook'), onPress: home }} /></Screen>;
@@ -126,7 +124,7 @@ function Reading({ item, question, fix, onNext, onHome, onCheck }: { item?: Queu
 
   const leave = () => Alert.alert(t('read.leave.title'), t(ready ? 'read.leave.ready' : 'read.leave.body'), [
     { text: t(ready ? 'read.leave.later' : 'read.leave.keep'), onPress: onHome },
-    { text: t('read.discard'), style: 'destructive', onPress: () => { onHome(); dropLater(question?.clientId ?? item!.clientId); } },
+    { text: t('read.discard'), style: 'destructive', onPress: () => { onHome(); void dropLater(question?.clientId ?? item!.clientId); } },
     { text: t('close'), style: 'cancel' },
   ]);
   return (
@@ -163,7 +161,7 @@ function Blocked({ item, onRetake }: { item: QueueItem; onRetake: () => void }) 
       <Photo source={{ uri: queueFile(item).uri }} />
       <StateView
         title={t(why.title)} body={t(why.body)} main={{ label: t(why.label), onPress: why.go }}
-        others={item.state === 'rejected' ? [] : [{ label: t('read.discard'), onPress: () => { home(); dropLater(item.clientId); } }]}
+        others={item.state === 'rejected' ? [] : [{ label: t('read.discard'), onPress: () => { home(); void dropLater(item.clientId); } }]}
       />
     </Screen>
   );
@@ -206,7 +204,7 @@ function Failed({ question, fix, onManual, onRetake }: FailedProps) {
   const home = () => router.dismissTo('/');
   const retake = { label: t('read.again'), onPress: onRetake };
   const retry = { label: t('read.retry'), busy, onPress: () => void run(async () => { putQuestions([await api.retry(question.id)]); void sync(); }) };
-  const discard = { label: t('read.discard'), onPress: () => { home(); dropLater(question.clientId); } };
+  const discard = { label: t('read.discard'), onPress: () => { home(); void dropLater(question.clientId); } };
   const manual = { label: t('read.manual'), onPress: onManual };
   // Kadraj düzeltilebiliyorsa aynı fotoğrafı olduğu gibi yeniden okutmaktan iyidir.
   const again = fix ?? retry;

@@ -2,7 +2,7 @@ import { findTopic } from '@telafi/shared';
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 import { t } from '@/i18n';
-import { planReminders, type Reminder, type ReminderTime } from '@/lib/reminder-plan';
+import { type Permission, planReminders, type Reminder, reminderStatus, type ReminderTime } from '@/lib/reminder-plan';
 import { kv } from './db';
 import { getNotebook, onNotebookChange } from './notebook';
 import { getMe, onSignOut } from './session';
@@ -11,8 +11,19 @@ import { createStore } from './store';
 export const DEFAULT_TIME: ReminderTime = { hour: 19, minute: 30 };
 const CHANNEL = 'tekrar';
 
-const store = createStore<{ time: ReminderTime | 'off' }>({ time: kv.get('reminder') ?? DEFAULT_TIME });
+const store = createStore<{ time: ReminderTime | 'off'; permission: Permission | null }>({ time: kv.get('reminder') ?? DEFAULT_TIME, permission: null });
 export const useReminder = () => store.use().time;
+export function useReminderStatus() {
+  const { time, permission } = store.use();
+  return reminderStatus(time, permission);
+}
+/** iOS'un sorusu bir kez çıkar; reddedilirse izin yalnızca Ayarlar'dan açılır. */
+export async function readPermission(): Promise<Permission> {
+  const p = await Notifications.getPermissionsAsync();
+  const permission: Permission = p.granted ? 'granted' : p.canAskAgain ? 'ask' : 'denied';
+  if (permission !== store.get().permission) store.set({ permission });
+  return permission;
+}
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({ shouldShowBanner: true, shouldShowList: true, shouldPlaySound: false, shouldSetBadge: false }),
@@ -28,11 +39,11 @@ let version = 0;
 /** Kurulu hatırlatmaları defterin son haliyle değiştirir. İzin yoksa hiçbir şey kurmaz. */
 export async function scheduleReminders() {
   const mine = ++version;
-  const { granted } = await Notifications.getPermissionsAsync();
+  const permission = await readPermission();
   if (mine !== version) return;
   await Notifications.cancelAllScheduledNotificationsAsync();
   const { time } = store.get();
-  if (!granted || time === 'off' || !getMe()) return;
+  if (permission !== 'granted' || time === 'off' || !getMe()) return;
   if (Platform.OS === 'android') await Notifications.setNotificationChannelAsync(CHANNEL, { name: t('reminder.title'), importance: Notifications.AndroidImportance.DEFAULT });
   for (const r of planReminders(getNotebook().questions, time, new Date())) {
     if (mine !== version) return;
@@ -49,14 +60,12 @@ export function setReminder(time: ReminderTime | 'off') {
   void scheduleReminders().catch(() => {});
 }
 
-/** iOS'un sorusu bir kez çıkar; reddedilirse yalnızca Ayarlar'dan açılır. */
 export async function askReminderPermission(): Promise<boolean> {
-  const p = await Notifications.getPermissionsAsync();
-  if (p.granted) return true;
-  if (!p.canAskAgain) return false;
-  const r = await Notifications.requestPermissionsAsync({ ios: { allowAlert: true, allowSound: true, allowBadge: false } });
-  if (r.granted) await scheduleReminders().catch(() => {});
-  return r.granted;
+  const permission = await readPermission();
+  if (permission !== 'ask') return permission === 'granted';
+  const { granted } = await Notifications.requestPermissionsAsync({ ios: { allowAlert: true, allowSound: true, allowBadge: false } });
+  await scheduleReminders().catch(() => {});
+  return granted;
 }
 
 let timer: ReturnType<typeof setTimeout> | undefined;
@@ -76,11 +85,5 @@ onSignOut(async () => {
   await Notifications.dismissAllNotificationsAsync();
 });
 /** Sorulmadıysa ilk soru eklenince hatırlatma ekranı bir kez açılır. */
-export const canAskReminder = async () => {
-  const p = await Notifications.getPermissionsAsync();
-  return !p.granted && p.canAskAgain;
-};
-export const reminderAllowed = async () => {
-  const p = await Notifications.getPermissionsAsync();
-  return p.granted || p.canAskAgain;
-};
+export const canAskReminder = async () => (await readPermission()) === 'ask';
+export const reminderAllowed = async () => (await readPermission()) !== 'denied';

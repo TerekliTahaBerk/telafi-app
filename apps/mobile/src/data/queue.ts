@@ -1,11 +1,12 @@
-import type { ErrorCode } from '@telafi/shared';
+import type { ErrorCode, Question } from '@telafi/shared';
 import { randomUUID } from 'expo-crypto';
 import { Directory, File, Paths } from 'expo-file-system';
 import { opensUploads, queueStateFor, retryDelay } from '@/lib/access';
+import { unfinished } from '@/lib/notebook';
 import { api, failCode } from './api';
 import { local, type QueueItem } from './db';
 import { dropDraft } from './drafts';
-import { dropQuestion, findQuestion, putQuestions } from './notebook';
+import { dropQuestion, findQuestion, putQuestions, useNotebook } from './notebook';
 import { getMe, onSessionChange, onSignOut, refreshMe } from './session';
 import { createStore } from './store';
 
@@ -13,8 +14,17 @@ import { createStore } from './store';
 const folder = () => new Directory(Paths.document, 'sira');
 export const queueFile = (item: Pick<QueueItem, 'file'>) => new File(folder(), item.file);
 
-const store = createStore<{ items: QueueItem[] }>({ items: local.queue() });
+/** `leaving`: silinmekte olan soruların numaraları. */
+const store = createStore<{ items: QueueItem[]; leaving: string[] }>({ items: local.queue(), leaving: [] });
 export const useQueue = () => store.use().items;
+export const isLeaving = (clientId: string) => store.get().leaving.includes(clientId);
+
+/** Kullanıcıdan ya da bağlantıdan bir şey bekleyenler: yüklenmemiş fotoğraflar ve deftere eklenmemiş sorular. */
+export function useWaiting(): { items: QueueItem[]; open: Question[] } {
+  const { items } = store.use();
+  const { questions } = useNotebook();
+  return { items: items.filter((i) => !isLeaving(i.clientId)), open: unfinished(questions).filter((q) => !isLeaving(q.clientId)) };
+}
 
 function save(item: QueueItem) {
   local.saveQueueItem(item);
@@ -74,6 +84,14 @@ export async function drop(clientId: string) {
   dropDraft(q.id);
 }
 
+/** Soru sıradan hemen çıkar, kendisi ekran kapandıktan sonra silinir; yoksa kapanırken "bu soru artık yok" görünürdü. Silinemezse sıraya geri döner. */
+export async function dropLater(clientId: string, wait = 600) {
+  store.set({ leaving: [...store.get().leaving, clientId] });
+  await new Promise((r) => setTimeout(r, wait));
+  await drop(clientId).catch(() => {});
+  store.set({ leaving: store.get().leaving.filter((id) => id !== clientId) });
+}
+
 const uploads = new Map<string, Promise<unknown>>();
 let running = false;
 let timer: ReturnType<typeof setTimeout> | undefined;
@@ -127,7 +145,7 @@ onSessionChange(() => {
 
 onSignOut(() => {
   clearTimeout(timer);
-  store.set({ items: [] });
+  store.set({ items: [], leaving: [] });
   const dir = folder();
   if (dir.exists) dir.delete();
 });

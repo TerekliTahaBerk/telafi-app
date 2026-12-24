@@ -55,6 +55,8 @@ export const PALETTE = {
   /** Kullanılan hak ve sırası gelmemiş yuvarlak. */
   used: pair('#16204A', '#D5DAE8'),
   later: pair('#DCE1EF', '#2C3449'),
+  /** Tekrar turunda boş geçilen soru. */
+  passed: pair('#9099BA', '#6B7794'),
   /** Seçili yuvarlağın çevresi. */
   halo: pair('rgba(22,32,74,0.12)', 'rgba(245,246,250,0.12)'),
 

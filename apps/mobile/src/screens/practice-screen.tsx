@@ -18,7 +18,7 @@ import { type Key, t } from '@/i18n';
 import { deviceDay } from '@/lib/dates';
 import { activeOnes, dueQuestions, inCell } from '@/lib/notebook';
 import { TIME } from '@/lib/motion';
-import { type Answers, passQuestion, roundResult } from '@/lib/round';
+import { addAnswer, type Answers, type Mark, passQuestion, resumeOrder, roundMarks } from '@/lib/round';
 import { C, EDGE, SHADE } from '@/theme';
 import { RoundDone } from './round-done';
 
@@ -28,7 +28,7 @@ type Params = { due?: string; topic?: string; question?: string; subject?: strin
 function pickRound({ due, topic, question, subject, reason }: Params): Question[] {
   const { questions } = getNotebook();
   if (question) return questions.filter((q) => q.id === question);
-  if (due) return dueQuestions(questions, deviceDay());
+  if (due) return dueQuestions(questions, deviceDay(), subject);
   if (subject && reason) return inCell(questions, subject, reason);
   const list = activeOnes(questions).filter((q) => q.topicId === topic);
   const open = list.filter((q) => !q.filled);
@@ -54,7 +54,8 @@ export function PracticeScreen() {
   const question = round.find((q) => q.id === order[index]);
   if (!question || ended) {
     const again = (ids: string[]) => { setTour(begin(usable(getNotebook().questions.filter((q) => ids.includes(q.id))))); setAnswers(new Map()); setEnded(false); };
-    return <RoundDone round={round} answers={answers} onAgain={again} />;
+    const resume = () => { setTour({ ...tour, order: resumeOrder(order, index, answers), index: 0 }); setEnded(false); };
+    return <RoundDone round={round} answers={answers} due={!!params.due} onAgain={again} onResume={resume} />;
   }
 
   const alone = round.length === 1;
@@ -66,19 +67,18 @@ export function PracticeScreen() {
     if (index + 1 === longer.length) return end();
     setTour({ ...tour, order: longer, index: index + 1 });
   };
-  const { solved } = roundResult(round, answers);
   return (
     <Turn
       key={index} question={question} count={t('solve.count', { i: round.indexOf(question) + 1, n: round.length })} last={index === order.length - 1}
       passed={order.indexOf(question.id) < index} onEnd={end} onNext={next} onPass={alone ? undefined : pass}
-      onAnswer={(letter) => setAnswers((a) => new Map(a).set(question.id, letter))}
-      dots={round.map((q) => ({ done: solved.includes(q.id), now: q.id === question.id }))}
+      onAnswer={(letter) => setAnswers((a) => addAnswer(a, question.id, letter))}
+      marks={roundMarks(round, order, index, answers)} now={round.indexOf(question)}
     />
   );
 }
 
-function Turn({ question: q, count, last, passed, dots, onEnd, onNext, onPass, onAnswer }: {
-  question: Question; count: string; last: boolean; passed: boolean; dots: { done: boolean; now: boolean }[];
+function Turn({ question: q, count, last, passed, marks, now, onEnd, onNext, onPass, onAnswer }: {
+  question: Question; count: string; last: boolean; passed: boolean; marks: Mark[]; now: number;
   onEnd: () => void; onNext: () => void; onPass?: () => void; onAnswer: (letter: Letter | null) => void;
 }) {
   const { width } = useWindowDimensions();
@@ -86,6 +86,9 @@ function Turn({ question: q, count, last, passed, dots, onEnd, onNext, onPass, o
   const [checked, setChecked] = useState(false);
   const [shown, setShown] = useState(false);
   const [sheet, setSheet] = useState(0);
+  const [asked, setAsked] = useState(false);
+  // Şekilli soruda fotoğraf hep görünür; ötekilerde isteyen bakar, metin yanlış okunmuş olabilir.
+  const photo = asked || q.hasFigure || q.options.some((o) => !o.text);
   const right = checked && chosen === q.correctAnswer;
   const wrong = checked && !right;
 
@@ -110,13 +113,15 @@ function Turn({ question: q, count, last, passed, dots, onEnd, onNext, onPass, o
       </>}>
         <View style={styles.top}>
           <View style={styles.side}><TextLink label={t('solve.end')} onPress={onEnd} size={16} color={C.soft} /></View>
-          <Progress dots={dots} />
+          <Progress marks={marks} now={now} />
           <Txt weight={600} color={C.soft} style={[styles.side, styles.count]}>{count}</Txt>
         </View>
         {passed && <Txt size={15} color={C.soft} style={styles.passed}>{t('solve.passed')}</Txt>}
         <RichText text={q.text} math={q.math} size={22} style={passed ? styles.figure : styles.question} />
-        {(q.hasFigure || q.options.some((o) => !o.text)) && q.photoUrl && <View style={styles.figure}><QuestionPhoto question={q} height={180} /></View>}
-        <View style={styles.options} accessibilityRole="radiogroup">
+        {q.photoUrl && (photo
+          ? <View style={styles.figure}><QuestionPhoto question={q} height={180} /></View>
+          : <View style={styles.photo}><TextLink label={t('solve.photo')} onPress={() => setAsked(true)} /></View>)}
+        <View style={[styles.options, !!q.photoUrl && !photo && styles.close]} accessibilityRole="radiogroup">
           {q.options.map((o) => {
             const on = o.letter === chosen;
             const answerShown = shown && checked && o.letter === q.correctAnswer;
@@ -135,14 +140,14 @@ function Turn({ question: q, count, last, passed, dots, onEnd, onNext, onPass, o
 }
 
 /** Turdaki sorular. Uzun turda yuvarlaklar küçülür; sığmazsa yalnızca sayı kalır. */
-function Progress({ dots }: { dots: { done: boolean; now: boolean }[] }) {
+function Progress({ marks, now }: { marks: Mark[]; now: number }) {
   const { width } = useWindowDimensions();
-  const gap = dots.length > 10 ? 3 : 8;
-  const size = Math.min(13, Math.floor((width - EDGE * 2 - 130 - (dots.length - 1) * gap) / dots.length));
+  const gap = marks.length > 10 ? 3 : 8;
+  const size = Math.min(13, Math.floor((width - EDGE * 2 - 130 - (marks.length - 1) * gap) / marks.length));
   if (size < 4) return null;
   return (
     <View style={[styles.dots, { gap }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      {dots.map(({ done, now }, i) => <Dot key={i} size={size} border={size < 8 ? 1 : 2} tone={done ? 'made' : 'open'} light={done && now ? TIME.lightWait : undefined} />)}
+      {marks.map((mark, i) => <Dot key={i} size={size} border={size < 8 ? 1 : 2} tone={mark} light={mark === 'made' && i === now ? TIME.lightWait : undefined} />)}
     </View>
   );
 }
@@ -193,7 +198,9 @@ const styles = StyleSheet.create({
   question: { marginTop: 26 },
   passed: { marginTop: 16 },
   figure: { marginTop: 14 },
+  photo: { marginTop: 6, alignItems: 'flex-start' },
   options: { marginTop: 24, gap: 8 },
+  close: { marginTop: 6 },
   option: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 54, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 27, backgroundColor: C.card },
   optionOn: { backgroundColor: C.chosen },
   optionText: { flex: 1 },

@@ -5,6 +5,11 @@ import { groupBy } from './group';
 export type ReminderTime = { hour: number; minute: number };
 export type Reminder = { at: Date; count: number; topics: { id: string; n: number }[] };
 
+export type Permission = 'granted' | 'ask' | 'denied';
+/** Hesap ekranında yazan durum. İzin yokken saat yazmak, bildirim gelecekmiş gibi gösterir. İzin daha okunmadıysa null. */
+export const reminderStatus = (time: ReminderTime | 'off', permission: Permission | null): 'on' | 'off' | 'blocked' | null =>
+  time === 'off' || permission === 'ask' ? 'off' : permission === 'granted' ? 'on' : permission && 'blocked';
+
 /** iOS en çok 64 bekleyen bildirim tutar. */
 const MAX = 40;
 const DAYS = 60;

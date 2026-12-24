@@ -1,7 +1,7 @@
-import { useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { openBrowserAsync } from 'expo-web-browser';
-import { useState } from 'react';
-import { Alert, Pressable, StyleSheet, View } from 'react-native';
+import { useCallback, useState } from 'react';
+import { Alert, AppState, Pressable, StyleSheet, View } from 'react-native';
 import { Card, Rows } from '@/components/card';
 import { Dot } from '@/components/circles';
 import { SettingRow } from '@/components/rows';
@@ -12,7 +12,7 @@ import { useLook } from '@/data/appearance';
 import { useNotebook } from '@/data/notebook';
 import { manageSubscription } from '@/data/purchases';
 import { useQueue } from '@/data/queue';
-import { useReminder } from '@/data/reminders';
+import { readPermission, useReminder, useReminderStatus } from '@/data/reminders';
 import { signOut, useMe } from '@/data/session';
 import { phrases } from '@/i18n/phrases';
 import { t } from '@/i18n';
@@ -26,9 +26,17 @@ export function AccountScreen() {
   const router = useRouter();
   const me = useMe();
   const reminder = useReminder();
+  const status = useReminderStatus();
   const look = useLook();
   const unsent = useQueue().length + useNotebook().pending.length;
   const [leaving, setLeaving] = useState(false);
+  // Bildirim izni uygulamanın dışında, Ayarlar'da değişmiş olabilir.
+  useFocusEffect(useCallback(() => {
+    const look = () => void readPermission().catch(() => {});
+    look();
+    const s = AppState.addEventListener('change', (state) => { if (state === 'active') look(); });
+    return () => s.remove();
+  }, []));
   if (!me) return null;
 
   const plus = me.plan === 'plus';
@@ -38,6 +46,7 @@ export function AccountScreen() {
     { text: t('account.signout'), style: 'destructive', onPress: () => { setLeaving(true); void signOut(); } },
   ]);
   const guardian = me.guardian.status;
+  const reminding = status === 'on' && reminder !== 'off' ? t('account.reminder.at', { time: clock(reminder.hour, reminder.minute) }) : status === 'blocked' ? t('account.reminder.blocked') : status ? t('account.off') : undefined;
 
   return (
     <Screen tabs>
@@ -60,7 +69,7 @@ export function AccountScreen() {
       </Pressable>
       <Rows style={styles.rows}>
         <SettingRow label={t('account.exam')} value={phrases.exam(me)} onPress={() => router.push('/exam')} />
-        <SettingRow label={t('account.reminder')} value={reminder === 'off' ? t('account.off') : t('account.reminder.at', { time: clock(reminder.hour, reminder.minute) })} onPress={() => router.push('/reminder')} />
+        <SettingRow label={t('account.reminder')} value={reminding} onPress={() => router.push('/reminder')} />
         <SettingRow label={t('look.title')} value={t(`look.${look}`)} onPress={() => router.push('/appearance')} />
         <SettingRow label={t('account.pdf')} value={me.email} />
       </Rows>

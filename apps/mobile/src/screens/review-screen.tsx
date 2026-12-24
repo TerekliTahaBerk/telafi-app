@@ -1,5 +1,5 @@
 import { findTopic, hasMath, lettersFor, LOW_CONFIDENCE, type Question } from '@telafi/shared';
-import { useIsFocused, useNavigation, useRouter } from 'expo-router';
+import { useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Alert, StyleSheet, View } from 'react-native';
 import { BackLink, Button, TextLink } from '@/components/buttons';
@@ -16,18 +16,23 @@ import { api } from '@/data/api';
 import { dropDraft, getDraft, setDraft as saveDraft } from '@/data/drafts';
 import { getNotebook } from '@/data/notebook';
 import { useMe } from '@/data/session';
+import { useLeave } from '@/hooks/use-leave';
 import { type Key, t } from '@/i18n';
 import { blankOptions, type Draft, draftOf, type DraftProblem, draftProblem, sameDraft, withExam } from '@/lib/options';
 import { letterList } from '@/lib/reading';
 import { C, EDGE } from '@/theme';
 
-/** Okunan soruyu denetleme, okunamayanı elle yazma ve defterdeki soruyu düzeltme aynı ekran. */
-export function ReviewScreen({ question, onLater, onBack, onRetake, onDiscard }: { question: Question; onLater: () => void; onBack: () => void; onRetake: () => void; onDiscard: () => void }) {
+type Props = { question: Question; onLater: () => void; onBack: () => void; onRetake: () => void; onDiscard: () => void; fresh?: false } | { question: Question; /** Fotoğrafsız yazılan, sunucunun henüz bilmediği soru. */ fresh: true };
+
+/** Okunan soruyu denetleme, okunamayanı ya da yenisini elle yazma ve defterdeki soruyu düzeltme aynı ekran. */
+export function ReviewScreen(props: Props) {
+  const { question } = props;
+  const fresh = !!props.fresh;
   const router = useRouter();
-  const navigation = useNavigation();
-  const focused = useIsFocused();
   const me = useMe();
   const active = question.status === 'active';
+  /** Yarım hali saklanmaz; çıkarken sorulur. */
+  const own = active || fresh;
   const kept = getDraft(question.id);
   // Başka bir cihazda deftere eklendiyse eski taslak onun düzeltmesi sayılmaz.
   const saved = kept?.wasActive === active ? kept : undefined;
@@ -48,7 +53,7 @@ export function ReviewScreen({ question, onLater, onBack, onRetake, onDiscard }:
     // Bağlantı yoksa formül kendi metniyle görünür; kaydedince sunucu yine çizer.
     await api.math(texts).then((r) => setMath((old) => ({ ...old, ...r.math })), () => {});
   };
-  const keep = () => saveDraft(question.id, { draft, math, reason: saved?.reason ?? question.reason, note: saved?.note ?? question.note, wasActive: active });
+  const keep = () => saveDraft(question.id, { draft, math, reason: saved?.reason ?? question.reason, note: saved?.note ?? question.note, wasActive: active, fresh });
   const next = () => {
     const p = draftProblem(draft, question);
     if (p) return setProblem(p);
@@ -56,31 +61,23 @@ export function ReviewScreen({ question, onLater, onBack, onRetake, onDiscard }:
     router.push({ pathname: '/reason/[id]', params: { id: question.id } });
   };
 
-  // Defterdeki soruda kaydedilmemiş değişiklik sorulmadan gitmez; kenardan kaydırma da o sırada kapanır.
-  const changed = active && (!sameDraft(draft, draftOf(question, draft.exam)) || (!!saved && (saved.reason !== question.reason || saved.note !== question.note)));
-  useEffect(() => { if (focused) navigation.setOptions({ gestureEnabled: !changed }); }, [navigation, focused, changed]);
+  const leave = useLeave(own && (!sameDraft(draft, draftOf(question, draft.exam)) || (!!saved && (saved.reason !== question.reason || saved.note !== question.note))));
   // Eklenmemiş soru hangi yoldan bırakılırsa bırakılsın yarım hali durur, sıradan açılınca kaldığı yerden sürer.
   // Fotoğrafı değişen soru yeniden okunuyordur; eski metni saklanmaz.
   const closing = useRef(() => {});
   useEffect(() => {
     closing.current = () => {
       const now = getNotebook().questions.find((q) => q.id === question.id)?.status;
-      if (active) dropDraft(question.id);
+      if (own) dropDraft(question.id);
       else if (now === 'review' || now === 'failed') keep();
     };
   });
   useEffect(() => () => closing.current(), []);
-  const later = () => { keep(); onLater(); };
-  const leave = () => {
-    if (!changed) return router.back();
-    Alert.alert(t('review.leave.title'), t('review.leave.body'), [
-      { text: t('review.leave.no'), style: 'cancel' },
-      { text: t('review.leave.yes'), style: 'destructive', onPress: () => router.back() },
-    ]);
-  };
+  const later = () => { keep(); if (!props.fresh) props.onLater(); };
+  const back = () => { keep(); if (!props.fresh) props.onBack(); };
   const discard = () => Alert.alert(t('question.delete.title'), t('read.discard.body'), [
     { text: t('cancel'), style: 'cancel' },
-    { text: t('question.delete.yes'), style: 'destructive', onPress: onDiscard },
+    { text: t('question.delete.yes'), style: 'destructive', onPress: () => { if (!props.fresh) props.onDiscard(); } },
   ]);
   const review = question.status === 'review';
 
@@ -95,15 +92,15 @@ export function ReviewScreen({ question, onLater, onBack, onRetake, onDiscard }:
       <ErrorText text={problem && t(`review.problem.${problem}`, { letters: letterList(blankOptions(draft, question)) })} />
       <Button label={t('continue')} onPress={next} />
     </>}>
-      <BackLink label={t(review ? 'read.leave.later' : 'back')} onPress={active ? leave : review ? later : () => { keep(); onBack(); }} />
+      <BackLink label={t(review ? 'read.leave.later' : 'back')} onPress={own ? leave : review ? later : back} />
       <Head size={30} style={styles.title}>{t(active ? 'review.title.edit' : question.status !== 'failed' ? 'review.title' : question.missing?.length ? 'review.title.missing' : 'review.title.manual')}</Head>
       {/* Baştan elle yazarken okunmuş bir metin yok, denetlenecek rakam da. */}
       {!!question.text && <Txt leading={1.45} color={C.soft} style={styles.body}>{t(doubt ? 'review.unsure' : 'review.body')}</Txt>}
       {!active && !doubt && question.confidence !== null && question.confidence < LOW_CONFIDENCE && <Marked size={16} leading={1.6} weight={600} style={styles.body}>{t('review.low')}</Marked>}
       {question.photoUrl && <View style={styles.photo}><QuestionPhoto question={question} height={132} /></View>}
-      {review && (
+      {review && !props.fresh && (
         <View style={styles.photoLinks}>
-          <TextLink label={t('read.again')} onPress={onRetake} />
+          <TextLink label={t('read.again')} onPress={props.onRetake} />
           <TextLink label={t('read.discard')} onPress={discard} color={C.wrong} />
         </View>
       )}
@@ -138,7 +135,7 @@ export function ReviewScreen({ question, onLater, onBack, onRetake, onDiscard }:
         <LetterRow label={t('review.right')} letters={letters} value={draft.correctAnswer} tone="right" onChange={(correctAnswer) => change({ correctAnswer })} />
         <Txt size={14} color={C.soft}>{t('review.blank')}</Txt>
         {/* Yer sabit kalır; şık işaretlenince sayfa parmağın altında kaymaz. */}
-        {!active && <View style={styles.later}>{!draft.correctAnswer && <TextLink label={t('review.later')} onPress={later} />}</View>}
+        {!own && <View style={styles.later}>{!draft.correctAnswer && <TextLink label={t('review.later')} onPress={later} />}</View>}
       </View>
 
       {picking && (

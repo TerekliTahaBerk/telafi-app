@@ -1,7 +1,7 @@
 import { addDays } from '@telafi/shared';
 import { describe, expect, it } from 'vitest';
 import { deviceDay } from './dates';
-import { planReminders } from './reminder-plan';
+import { planReminders, reminderStatus } from './reminder-plan';
 import { OTHER_TOPIC, question, TOPIC } from './test-data';
 
 const now = new Date(2026, 11, 22, 12, 0);
@@ -30,4 +30,9 @@ describe('hatırlatma planı', () => {
     const list = [question({ topicId: OTHER_TOPIC, dueOn: '2026-12-23' }), question({ dueOn: '2026-12-23' }), question({ dueOn: '2026-12-23' }), question({ topicId: OTHER_TOPIC, dueOn: '2026-12-30' })];
     expect(planReminders(list, time, now)[0]!.topics).toEqual([{ id: TOPIC, n: 2 }, { id: OTHER_TOPIC, n: 1 }]);
   });
+});
+
+it('izin yoksa hatırlatma kurulu görünmez', () => {
+  expect((['granted', 'denied', 'ask', null] as const).map((p) => reminderStatus(time, p))).toEqual(['on', 'blocked', 'off', null]);
+  expect((['granted', 'denied', null] as const).map((p) => reminderStatus('off', p))).toEqual(['off', 'off', 'off']);
 });

@@ -128,3 +128,16 @@ it('silinen sorunun düzeltmesi de silinir', async () => {
   await drop('foto');
   expect(fake.dropDraft.mock.calls).toEqual([['soru']]);
 });
+
+it('silinen soru sunucuyu beklemeden sıradan çıkar, silinemezse geri gelir', async () => {
+  const { dropLater, isLeaving, removeFromQueue } = await start(student('approved'), photo('waiting', null));
+  removeFromQueue('foto');
+  fake.questions.push(read);
+  fake.deleteQuestion.mockRejectedValueOnce(new Error('offline'));
+  const failed = dropLater('foto', 0);
+  expect(isLeaving('foto')).toBe(true);
+  await failed;
+  expect([isLeaving('foto'), fake.questions]).toEqual([false, [read]]);
+  await dropLater('foto', 0);
+  expect([isLeaving('foto'), fake.questions]).toEqual([false, []]);
+});

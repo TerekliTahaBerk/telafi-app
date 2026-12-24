@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { EXAMS, LETTERS, REASONS } from './exams.ts';
+import { PDF_MAX_QUESTIONS } from './limits.ts';
 
 export const zExam = z.enum(EXAMS);
 export const zLetter = z.enum(LETTERS);
@@ -122,7 +123,8 @@ export type Insight = {
 };
 
 export const zPdfRequest = z.object({
-  topicIds: z.array(z.string().max(120)).min(1).max(60),
+  /** Her konuda en az bir soru vardır; soru sınırı kadar konu seçilebilir. */
+  topicIds: z.array(z.string().max(120)).min(1).max(PDF_MAX_QUESTIONS),
   answerKey: z.boolean().default(true),
   workSpace: z.boolean().default(true),
 });
@@ -137,6 +139,6 @@ export const PAGES = { privacy: '/gizlilik', notice: '/aydinlatma', terms: '/kos
  * Uçlar (hepsi oturum ister, /v1/auth/* dışında):
  * GET/PATCH/DELETE /v1/me · POST /v1/me/guardian · PUT /v1/me/ai-consent · GET /v1/me/export (zip) · POST /v1/logout
  * GET /v1/questions?since= · POST /v1/questions (multipart: clientId, photo) · GET/PUT/DELETE /v1/questions/:id · POST /v1/questions/:id/retry · POST /v1/questions/:id/photo (multipart: photo)
- * POST /v1/attempts · POST /v1/math · GET /v1/insight
+ * PUT /v1/questions/manual/:clientId (elle yazılan yeni soru) · POST /v1/attempts (bozuk kayıtlar atlanır, hepsi bozuksa bad_request) · POST /v1/math · GET /v1/insight
  * POST /v1/pdfs · GET /v1/pdfs/:id · POST /v1/purchases (Me döner)
  */

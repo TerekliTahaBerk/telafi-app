@@ -10,18 +10,21 @@ import { Grow, LogoDots, useMotion } from '@/components/motion';
 import { Bleed, Screen } from '@/components/screen';
 import { StateView } from '@/components/state-view';
 import { Head, Lead, Txt } from '@/components/txt';
-import { api } from '@/data/api';
+import { api, ApiFail } from '@/data/api';
+import { kv } from '@/data/db';
 import { openPdf } from '@/data/files';
 import { useMe } from '@/data/session';
 import { useAction } from '@/hooks/use-action';
 import { t } from '@/i18n';
 import { phrases } from '@/i18n/phrases';
+import { bookletEnds } from '@/lib/booklet';
 import { C, SHADE } from '@/theme';
 
 export function BookletScreen() {
   const router = useRouter();
   const me = useMe();
-  const { id, n } = useLocalSearchParams<{ id: string; n: string }>();
+  /** `from`: hazırlanırken değil, sonradan PDF sekmesinden açıldı. */
+  const { id, n, from } = useLocalSearchParams<{ id: string; n: string; from?: string }>();
   const [job, setJob] = useState<PdfJob | null>(null);
   /** Kitapçık hazır ama mail bir süredir gitmiyor. */
   const [late, setLate] = useState(false);
@@ -37,6 +40,7 @@ export function BookletScreen() {
       const next = await api.pdf(id).catch(() => null);
       if (stopped) return;
       if (next) setJob(next);
+      if (next?.status === 'failed') kv.remove('booklet');
       // Kitapçık hazır olduktan sonra mailin gittiğini görmek için birkaç kez daha bakılır.
       const waiting = !next || next.status === 'queued' || (!next.emailedAt && next.status === 'done' && mailTries++ < 15);
       if (waiting && tries++ < 260) timer = setTimeout(() => void look(), next?.status === 'queued' ? 700 : 2000);
@@ -52,11 +56,13 @@ export function BookletScreen() {
 
   const count = job?.count ?? Number(n);
   const email = me?.email ?? '';
-  const state = job?.status !== 'done' ? 'preparing' : job.emailedAt ? 'sent' : 'ready';
+  const old = from === 'pdf';
+  const state = job ? (job.status !== 'done' ? 'preparing' : !job.emailedAt ? 'ready' : old ? 'saved' : 'sent') : old ? 'saved' : 'preparing';
   const open = () => void run(async () => {
     const fresh = await api.pdf(id);
     setJob(fresh);
-    if (fresh.url) await openPdf(fresh.url);
+    if (!fresh.url) throw new ApiFail('not_found');
+    await openPdf(fresh.url);
   });
   const ready = job?.ready ?? 0;
   if (state === 'preparing')
@@ -82,8 +88,8 @@ export function BookletScreen() {
       <LinkButton label={t('to.notebook')} onPress={home} />
     </>}>
       <Paper done={BLOCKS} />
-      <Head style={styles.title} accessibilityLiveRegion="polite">{t(`booklet.${state}`, { n: count })}</Head>
-      <Lead style={styles.body}>{t(state === 'ready' && late ? 'booklet.late.body' : `booklet.${state}.body`, { email })}</Lead>
+      <Head style={styles.title} accessibilityLiveRegion="polite">{t(state === 'saved' ? 'booklet.ready' : `booklet.${state}`, { n: count })}</Head>
+      <Lead style={styles.body}>{state === 'saved' ? job && t('booklet.saved.body', { email, date: phrases.full(bookletEnds(job).toISOString()) }) : t(state === 'ready' && late ? 'booklet.late.body' : `booklet.${state}.body`, { email })}</Lead>
     </Screen>
   );
 }

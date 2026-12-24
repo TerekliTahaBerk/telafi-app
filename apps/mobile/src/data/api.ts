@@ -66,6 +66,8 @@ export const api = {
   questions: (since: string | null) => call<QuestionSync>('GET', `/v1/questions${since ? `?since=${encodeURIComponent(since)}` : ''}`, undefined, 30_000),
   question: (id: string) => call<Question>('GET', `/v1/questions/${id}`),
   confirm: (id: string, input: ConfirmInput) => call<Question>('PUT', `/v1/questions/${id}`, input),
+  /** Elle yazılan yeni soru. Aynı numarayla yeniden gönderilirse ikinci soru açılmaz. */
+  write: (clientId: string, input: ConfirmInput) => call<Question>('PUT', `/v1/questions/manual/${clientId}`, input),
   retry: (id: string) => call<Question>('POST', `/v1/questions/${id}/retry`),
   deleteQuestion: (id: string) => call<{ ok: true }>('DELETE', `/v1/questions/${id}`),
   attempts: (attempts: AttemptInput[]) => call<{ questions: Question[] }>('POST', '/v1/attempts', { attempts }),

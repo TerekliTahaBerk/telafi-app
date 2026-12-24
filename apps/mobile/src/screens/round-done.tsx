@@ -12,23 +12,28 @@ import { phrases } from '@/i18n/phrases';
 import { t } from '@/i18n';
 import { deviceDay } from '@/lib/dates';
 import { lightDelay } from '@/lib/motion';
+import { dueQuestions } from '@/lib/notebook';
 import { type Answers, nextReviews, roundResult } from '@/lib/round';
 import { C } from '@/theme';
 
 const SHOWN = 20;
 const MAX_DOTS = 6;
 
-export function RoundDone({ round, answers, onAgain }: { round: Question[]; answers: Answers; onAgain: (ids: string[]) => void }) {
+type Props = { round: Question[]; answers: Answers; /** Bugünün tekrarları çözülüyordu. */ due: boolean; onAgain: (ids: string[]) => void; onResume: () => void };
+export function RoundDone({ round, answers, due, onAgain, onResume }: Props) {
   const router = useRouter();
-  const { answered, solved, missed, left } = roundResult(round, answers);
+  const { questions } = useNotebook();
+  const { answered, solved, second, missed, left } = roundResult(round, answers);
+  const today = due ? dueQuestions(questions, deviceDay()).length : 0;
   const ids = new Set(round.filter((q) => answers.has(q.id)).map((q) => q.id));
-  const next = nextReviews(useNotebook().questions.filter((q) => ids.has(q.id)), deviceDay()).slice(0, 4);
+  const next = nextReviews(questions.filter((q) => ids.has(q.id)), deviceDay()).slice(0, 4);
   const circles = [...solved.map(() => true), ...missed.map(() => false)];
   const home = () => router.dismissTo('/');
   return (
     <Screen footer={<>
-      <Button label={t('to.notebook')} onPress={home} />
+      {left > 0 ? <Button label={t('solve.done.resume')} onPress={onResume} /> : <Button label={t('to.notebook')} onPress={home} />}
       {missed.length > 0 && <LinkButton label={t('solve.done.wrong', { n: missed.length })} onPress={() => onAgain(missed)} />}
+      {left > 0 && <LinkButton label={t('to.notebook')} onPress={home} />}
     </>}>
       <Pressable accessibilityRole="button" accessibilityLabel={t('close')} onPress={home} style={styles.close}><Icon name="close" /></Pressable>
       <View accessible accessibilityLabel={t('circles.label', { filled: solved.length, open: missed.length })} style={styles.circles}>
@@ -36,8 +41,9 @@ export function RoundDone({ round, answers, onAgain }: { round: Question[]; answ
         {circles.length > SHOWN && <Txt size={17} weight={600} color={C.soft}>+{circles.length - SHOWN}</Txt>}
       </View>
       <Head size={38} style={styles.title}>{solved.length ? t('solve.done.title', { n: answered, part: phrases.partObject(solved.length) }) : t('solve.done.none')}</Head>
-      <Lead style={styles.body}>{!missed.length ? t('solve.done.all') : solved.length ? t('solve.done.some', { n: missed.length }) : t('solve.done.body')}</Lead>
-      {left > 0 && <Txt color={C.soft} style={styles.body}>{t('solve.done.left', { n: left })}</Txt>}
+      {(missed.length > 0 || !second.length) && <Lead style={styles.body}>{!missed.length ? t('solve.done.all') : solved.length ? t('solve.done.some', { n: missed.length }) : t('solve.done.body')}</Lead>}
+      {second.length > 0 && <Lead style={styles.body}>{t('solve.done.second', { n: second.length })}</Lead>}
+      {(today > 0 || (!due && left > 0)) && <Txt color={C.soft} style={styles.body}>{due ? t('solve.done.today', { n: today }) : t('solve.done.left', { n: left })}</Txt>}
       {next.length > 0 && (
         <>
           <Title>{t('solve.done.next')}</Title>

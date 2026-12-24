@@ -9,7 +9,7 @@ import { api } from '@/data/api';
 import { setMe, useMe } from '@/data/session';
 import { useAction } from '@/hooks/use-action';
 import { t } from '@/i18n';
-import { captureRoute } from '@/lib/access';
+import { captureRoute, writeRoute } from '@/lib/access';
 import { C } from '@/theme';
 
 export function AiConsentScreen() {
@@ -31,7 +31,11 @@ export function AiConsentScreen() {
       <ErrorText text={error} />
       {granted
         ? <Button label={t('ai.revoke')} onPress={() => set(false)} busy={busy} />
-        : <><Button label={t('ai.allow')} onPress={() => set(true)} busy={busy} /><LinkButton label={t('ai.later')} onPress={() => router.back()} /></>}
+        : <>
+            <Button label={t('ai.allow')} onPress={() => set(true)} busy={busy} />
+            {me && from !== 'account' && <LinkButton label={t('ai.write')} onPress={() => router.replace(writeRoute(me, 0))} />}
+            <LinkButton label={t('ai.later')} onPress={() => router.back()} />
+          </>}
     </>}>
       <BackLink onPress={() => router.back()} />
       <Head style={styles.title}>{t('ai.title')}</Head>

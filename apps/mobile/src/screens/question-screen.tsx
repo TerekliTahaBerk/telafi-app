@@ -14,28 +14,33 @@ import { Screen } from '@/components/screen';
 import { StateView } from '@/components/state-view';
 import { Txt } from '@/components/txt';
 import { api } from '@/data/api';
+import { setDraft } from '@/data/drafts';
 import { dropQuestion, putQuestions, useNotebook } from '@/data/notebook';
 import { useMe } from '@/data/session';
 import { useAction } from '@/hooks/use-action';
 import { phrases } from '@/i18n/phrases';
 import { t } from '@/i18n';
 import { guardianBlocks } from '@/lib/access';
+import { draftOf } from '@/lib/options';
 import { C, EDGE } from '@/theme';
 
 export function QuestionScreen() {
   const router = useRouter();
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, from } = useLocalSearchParams<{ id: string; from?: string }>();
   const question = useNotebook().questions.find((q) => q.id === id);
   if (!question || question.status !== 'active')
     return <Screen><StateView title={t('read.gone.title')} body={t('read.gone.body')} tone="later" main={{ label: t('to.notebook'), onPress: () => router.dismissTo('/') }} /></Screen>;
-  return <Detail question={question} />;
+  return <Detail question={question} searched={from === 'search'} />;
 }
 
-function Detail({ question: q }: { question: Question }) {
+function Detail({ question: q, searched }: { question: Question; searched: boolean }) {
   const router = useRouter();
   const [tab, setTab] = useState<'text' | 'photo'>('text');
   const { run, busy, error } = useAction();
   const reason = q.reason ? t(`reason.${q.reason}`) : t('review.none');
+  const [shown, setShown] = useState(false);
+  // Cevabı görüp hemen çözmek tekrar sayılırdı; günü gelen soruda cevap istenince açılır.
+  const hidden = !shown && !!q.dueOn && phrases.daysTo(q.dueOn) <= 0;
 
   const remove = () => Alert.alert(t('question.delete.title'), t('question.delete.body'), [
     { text: t('cancel'), style: 'cancel' },
@@ -46,6 +51,10 @@ function Detail({ question: q }: { question: Question }) {
     }) },
   ]);
   const edit = () => router.push({ pathname: '/capture/[id]', params: { id: q.id } });
+  const rethink = () => {
+    setDraft(q.id, { draft: draftOf(q, q.exam ?? 'YKS'), math: q.math, reason: q.reason, note: q.note, wasActive: true });
+    router.push({ pathname: '/reason/[id]', params: { id: q.id, from: 'question' } });
+  };
 
   return (
     <Screen footer={<>
@@ -56,7 +65,9 @@ function Detail({ question: q }: { question: Question }) {
         <LinkButton label={t('question.delete')} onPress={remove} disabled={busy} color={C.wrong} />
       </View>
     </>}>
-      <BackLink label={findTopic(q.topicId)?.topic.name} onPress={() => (q.topicId ? router.dismissTo({ pathname: '/topic/[id]', params: { id: q.topicId } }) : router.back())} />
+      {searched || !q.topicId
+        ? <BackLink onPress={() => router.back()} />
+        : <BackLink label={findTopic(q.topicId)?.topic.name} onPress={() => router.dismissTo({ pathname: '/topic/[id]', params: { id: q.topicId! } })} />}
       {q.photoUrl && <Segments items={(['text', 'photo'] as const).map((id) => ({ id, label: t(`question.${id}`) }))} value={tab} onChange={setTab} />}
       {q.photoUrl && tab === 'photo' ? <View style={styles.top}><QuestionPhoto question={q} height={260} /></View> : (
         <View style={styles.top}>
@@ -66,8 +77,8 @@ function Detail({ question: q }: { question: Question }) {
       )}
       <View style={styles.options}>
         {q.options.map((o) => {
-          const yours = o.letter === q.yourAnswer;
-          const right = o.letter === q.correctAnswer;
+          const yours = !hidden && o.letter === q.yourAnswer;
+          const right = !hidden && o.letter === q.correctAnswer;
           return (
             <View key={o.letter} style={styles.option}>
               <LetterCircle letter={o.letter} size={30} tone={yours ? 'wrong' : right ? 'right' : 'plain'} />
@@ -78,13 +89,15 @@ function Detail({ question: q }: { question: Question }) {
         })}
       </View>
       <Card style={styles.what}>
-        <Txt weight={700} accessibilityRole="header">{t('question.what')}</Txt>
-        <Explanation question={q} onEdit={edit} />
+        {hidden
+          ? <View><Txt leading={1.45}>{t('question.hidden')}</Txt><TextLink label={t('question.show')} onPress={() => setShown(true)} size={16} /></View>
+          : <><Txt weight={700} accessibilityRole="header">{t('question.what')}</Txt><Explanation question={q} onEdit={edit} /></>}
       </Card>
-      {q.note ? <Txt size={15} leading={1.4} style={styles.note}><Txt weight={700}>{t('question.note')}: </Txt>{q.note}</Txt> : null}
+      {q.note && !hidden ? <Txt size={15} leading={1.4} style={styles.note}><Txt weight={700}>{t('question.note')}: </Txt>{q.note}</Txt> : null}
       <Txt size={15} leading={1.4} color={C.soft} style={styles.note}>
         {!q.dueOn ? t('question.finished', { reason }) : phrases.daysTo(q.dueOn) <= 0 ? t('question.next.now', { reason }) : t('question.next', { reason, when: phrases.when(q.dueOn) })}
       </Txt>
+      <View style={styles.rethink}><TextLink label={t('question.reason')} onPress={rethink} /></View>
     </Screen>
   );
 }
@@ -122,5 +135,6 @@ const styles = StyleSheet.create({
   note: { marginTop: 12, marginHorizontal: 4 },
   pending: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   busy: { alignSelf: 'flex-start', marginVertical: 12 },
+  rethink: { marginHorizontal: 4, alignItems: 'flex-start' },
   links: { flexDirection: 'row', justifyContent: 'center', gap: 16 },
 });

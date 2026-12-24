@@ -5,7 +5,7 @@ import {
 } from '@telafi/shared';
 import type { PoolClient } from 'pg';
 import sharp from 'sharp';
-import { assertAiAllowed } from './access.ts';
+import { assertAiAllowed, assertMayAdd } from './access.ts';
 import { aiCallsLeft } from './ai.ts';
 import { signedFileUrl } from './crypto.ts';
 import { type Db, lockUser, one, pool, rows, tx } from './db.ts';
@@ -175,8 +175,20 @@ export async function replay(c: PoolClient, userId: string, id: string) {
   await c.query('update questions set stage = $2, filled = $3, due_on = $4, updated_at = now() where id = $1', [id, s.stage, s.filled, s.dueOn]);
 }
 
-/** İlk onay ve sonraki düzeltmeler aynı yoldan geçer. */
-export async function confirmQuestion(userId: string, id: string, input: ConfirmInput) {
+/** Okunan sorunun onayı ve defterdeki sorunun düzeltmesi. */
+export const confirmQuestion = (userId: string, id: string, input: ConfirmInput) =>
+  saveQuestion(userId, input, (c) => one(c, 'select * from questions where id = $1 and user_id = $2', [id, userId]));
+
+/** Fotoğrafı olmayan soru; yapay zekâ izni istemez. Aynı kayıt yeniden gelirse ikinci soru açılmaz. */
+export async function writeQuestion(userId: string, clientId: string, input: ConfirmInput) {
+  await assertMayAdd(pool, userId);
+  return saveQuestion(userId, input, async (c) =>
+    (await one(c, 'select * from questions where user_id = $1 and client_id = $2', [userId, clientId]))
+    ?? one(c, "insert into questions (user_id, client_id, exam, status) values ($1, $2, $3, 'failed') returning *", [userId, clientId, input.exam]));
+}
+
+/** `find` kullanıcının kilidi altında çalışır; kayıt tutmazsa açtığı soru da geri alınır. */
+async function saveQuestion(userId: string, input: ConfirmInput, find: (c: PoolClient) => Promise<Row | undefined>) {
   const path = findTopic(input.topicId);
   const letters = lettersFor(input.exam);
   if (path?.exam !== input.exam) throw new ApiFail('bad_request', 'topicId');
@@ -185,15 +197,17 @@ export async function confirmQuestion(userId: string, id: string, input: Confirm
   if (input.yourAnswer === input.correctAnswer) throw new ApiFail('bad_request', 'yourAnswer');
   const math = renderMath([input.text, ...input.options.map((o) => o.text)]);
   const explain = await assertAiAllowed(pool, userId).then(() => aiCallsLeft(pool, userId), () => false);
-  const needs = await tx(async (c) => {
+  const { id, needs } = await tx(async (c) => {
     await lockUser(c, userId);
-    const q = await one(c, 'select * from questions where id = $1 and user_id = $2', [id, userId]);
+    const q = await find(c);
     if (!q) throw new ApiFail('not_found');
+    const id: string = q.id;
     if (!['review', 'failed', 'active'].includes(q.status)) throw new ApiFail('not_editable');
     // Okunamayan soruyu elle yazmak da deftere bir soru ekler.
     if (q.status === 'failed') { await assertQuestionQuota(c, userId, id); await useQuestion(c, userId, id); }
+    // Neden değişince açıklama yeniden yazılır; yazılamayacaksa eskisi durur.
     const same = q.status === 'active' && q.text === input.text && sameOptions(q.options, input.options)
-      && q.correct_answer === input.correctAnswer && q.your_answer === input.yourAnswer && q.reason === input.reason && q.explanation_status === 'ready';
+      && q.correct_answer === input.correctAnswer && q.your_answer === input.yourAnswer && (q.reason === input.reason || !explain) && q.explanation_status === 'ready';
     // Kullanıcı metni baştan sona gördü; düzelttiği metin artık onun onayıdır.
     const touched = q.text !== input.text || !sameOptions(q.options, input.options);
     await c.query(`update questions set status = 'active', failure = null, missing = '[]', unsure = '[]', exam = $2, topic_id = $3, text = $4, options = $5, math = $6,
@@ -204,7 +218,7 @@ export async function confirmQuestion(userId: string, id: string, input: Confirm
         touched && input.options.every((o) => o.text), LOW_CONFIDENCE, same, same ? 'ready' : explain ? 'pending' : 'none']);
     await c.query('update attempts set correct = coalesce(answer = $2, false) where question_id = $1', [id, input.correctAnswer]);
     await replay(c, userId, id);
-    return !same && explain;
+    return { id, needs: !same && explain };
   });
   if (needs) await enqueue('explain', { questionId: id });
   return getQuestion(pool, userId, id);

@@ -8,11 +8,12 @@ import { C } from '@/theme';
 
 const CORNERS = [{ left: 0, top: 0, borderLeftWidth: 5, borderTopWidth: 5 }, { right: 0, top: 0, borderRightWidth: 5, borderTopWidth: 5 }, { left: 0, bottom: 0, borderLeftWidth: 5, borderBottomWidth: 5 }, { right: 0, bottom: 0, borderRightWidth: 5, borderBottomWidth: 5 }];
 
-export function CameraDenied({ onBack, onPick }: { onBack: () => void; onPick: () => void }) {
+export function CameraDenied({ onBack, onPick, onWrite }: { onBack: () => void; onPick: () => void; onWrite?: () => void }) {
   return (
     <Screen footer={<>
       <Button label={t('camera.settings')} onPress={() => void Linking.openSettings()} />
       <LinkButton label={t('camera.pick')} onPress={onPick} />
+      {onWrite && <LinkButton label={t('read.manual')} onPress={onWrite} />}
     </>}>
       <BackLink onPress={onBack} />
       <View style={styles.area} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">

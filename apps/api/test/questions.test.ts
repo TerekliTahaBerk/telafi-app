@@ -372,6 +372,18 @@ describe('onay ve tekrar', () => {
     expect(r).toMatchObject({ correctAnswer: 'B', filled: false, stage: 0 });
     expect((await pool.query('select answer, correct from attempts where question_id = $1', [q.id])).rows).toEqual([{ answer: null, correct: false }]);
   });
+  it('tek bozuk kayıt yanındaki cevapları götürmez', async () => {
+    const u = await ready('bozuk-cevap@telafi.test');
+    const q = await addQuestion(u.token);
+    const good = { questionId: q.id, clientId: crypto.randomUUID(), answer: 'C', at: new Date().toISOString() };
+    const send = (attempts: unknown[]) => call('POST', '/v1/attempts', { token: u.token, json: { attempts } });
+    const r = await send([{ ...good, clientId: 'bozuk' }, good, { ...good, clientId: crypto.randomUUID(), answer: 'Z' }]);
+    expect(r.status).toBe(200);
+    expect(r.json.questions).toMatchObject([{ id: q.id, filled: true }]);
+    expect((await pool.query('select client_id from attempts where question_id = $1', [q.id])).rows).toEqual([{ client_id: good.clientId }]);
+    expect((await send([{ ...good, clientId: 'bozuk' }])).json.error).toBe('bad_request');
+    expect((await send([])).json.error).toBe('bad_request');
+  });
   it('eşitleme yalnızca değişeni ve kalan kimlikleri verir', async () => {
     const u = await ready('esitle@telafi.test');
     const a = await addQuestion(u.token);
@@ -384,6 +396,52 @@ describe('onay ve tekrar', () => {
     await call('DELETE', `/v1/questions/${a.id}`, { token: u.token });
     expect((await call('GET', `/v1/questions?since=${since}`, { token: u.token })).json.ids).toEqual([b.id]);
     expect(jobs.at(-1)).toEqual({ name: 'purge-files', data: { prefix: `u/${u.id}/q/${a.id}/` } });
+  });
+});
+
+describe('yalnızca nedeni değişen soru', () => {
+  it('izin kapalıyken hazır açıklamasını kaybetmez, cevabı değişince kaybeder', async () => {
+    const u = await ready('neden@telafi.test');
+    const q = await addQuestion(u.token);
+    model.reply = () => ({ output: { solved: 'C', explanation: 'Dörtte üçü 12 ise tamamı 16.', hint: 'Önce dörtte birini bul.' } });
+    await explainJob(q.id);
+    const change = (json: object) => call('PUT', `/v1/questions/${q.id}`, { token: u.token, json: { ...goodConfirm, ...json } });
+    await call('PUT', '/v1/me/ai-consent', { token: u.token, json: { granted: false } });
+    expect((await change({ reason: 'dikkat', note: 'acele' })).json).toMatchObject({ reason: 'dikkat', note: 'acele', explanationStatus: 'ready', hint: 'Önce dörtte birini bul.' });
+    expect((await change({ reason: 'dikkat', yourAnswer: 'B' })).json).toMatchObject({ explanationStatus: 'none', explanation: null });
+  });
+});
+
+describe('elle yazılan soru', () => {
+  const write = (token: string, clientId: string, json: object = goodConfirm) => call('PUT', `/v1/questions/manual/${clientId}`, { token, json });
+  const used = async (token: string) => (await call('GET', '/v1/me', { token })).json.usage.questions;
+  it('yapay zekâ izni olmadan eklenir, modele hiçbir şey gitmez ve haktan bir kez düşer', async () => {
+    const u = await signIn('elle@telafi.test', { birthYear: 2000, exam: 'YKS' });
+    const id = crypto.randomUUID();
+    const r = await write(u.token, id);
+    expect(r.status).toBe(200);
+    expect(r.json).toMatchObject({ clientId: id, status: 'active', text: goodConfirm.text, correctAnswer: 'C', photoUrl: null, explanationStatus: 'none', stage: 0, filled: false });
+    // Yanıt yolda kaybolur da uygulama yeniden gönderirse ikinci soru açılmaz.
+    expect((await write(u.token, id)).json.id).toBe(r.json.id);
+    expect([await used(u.token), asked.length, jobs.length]).toEqual([1, 0, 0]);
+    expect((await call('GET', '/v1/questions', { token: u.token })).json.ids).toEqual([r.json.id]);
+  });
+  it('izin varsa açıklaması yazılır', async () => {
+    const u = await ready('elle-izinli@telafi.test');
+    const r = await write(u.token, crypto.randomUUID());
+    expect(r.json.explanationStatus).toBe('pending');
+    expect(jobs).toEqual([{ name: 'explain', data: { questionId: r.json.id } }]);
+  });
+  it('eksik ya da hakkı dolmuş soru geride yarım kayıt bırakmaz', async () => {
+    const u = await signIn('elle-dolu@telafi.test', { birthYear: 2000, exam: 'YKS' });
+    expect((await write(u.token, crypto.randomUUID(), { ...goodConfirm, yourAnswer: 'C' })).json.error).toBe('bad_request');
+    await pool.query("insert into usage_events (user_id, kind, ref) select $1, 'question', gen_random_uuid() from generate_series(1, 20)", [u.id]);
+    expect((await write(u.token, crypto.randomUUID())).json.error).toBe('quota_questions');
+    expect((await pool.query('select 1 from questions where user_id = $1', [u.id])).rowCount).toBe(0);
+  });
+  it('18 altında veli onayı olmadan eklenmez', async () => {
+    const u = await signIn('elle-kucuk@telafi.test', { birthYear: new Date().getUTCFullYear() - 15, exam: 'LGS' });
+    expect((await write(u.token, crypto.randomUUID())).json.error).toBe('guardian_required');
   });
 });
 

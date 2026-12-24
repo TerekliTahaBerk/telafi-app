@@ -17,7 +17,7 @@ import { limit } from './limit.ts';
 import { log } from './log.ts';
 import { mailReady } from './mail.ts';
 import { getPdf, openPdfLink, requestPdf } from './pdf.ts';
-import { addAttempts, confirmQuestion, deleteQuestion, getQuestion, replacePhoto, retryQuestion, syncQuestions, uploadQuestion } from './questions.ts';
+import { addAttempts, confirmQuestion, deleteQuestion, getQuestion, replacePhoto, retryQuestion, syncQuestions, uploadQuestion, writeQuestion } from './questions.ts';
 import { storage } from './storage.ts';
 import { addPurchase, storeNotification } from './store.ts';
 import { deleteAccount, me, requestGuardian, setAiConsent } from './users.ts';
@@ -165,13 +165,14 @@ app.put('/v1/me/ai-consent', async (c) => {
   return c.json(await me(pool, c.get('userId')));
 });
 
-const id = (c: Ctx) => {
-  const r = z.uuid().safeParse(c.req.param('id'));
+const id = (c: Ctx, name = 'id') => {
+  const r = z.uuid().safeParse(c.req.param(name));
   if (!r.success) throw new ApiFail('not_found');
   return r.data;
 };
 app.use('/v1/questions/:id', small);
 app.use('/v1/questions/:id/retry', small);
+app.use('/v1/questions/manual/:clientId', small);
 app.use('/v1/attempts', small);
 app.use('/v1/math', small);
 app.use('/v1/pdfs', small);
@@ -197,6 +198,11 @@ app.put('/v1/questions/:id', async (c) => {
   await limit(`confirm:${c.get('userId')}`, 200, 3600);
   return c.json(await confirmQuestion(c.get('userId'), id(c), b));
 });
+app.put('/v1/questions/manual/:clientId', async (c) => {
+  const b = await body(c, zConfirm);
+  await limit(`confirm:${c.get('userId')}`, 200, 3600);
+  return c.json(await writeQuestion(c.get('userId'), id(c, 'clientId'), b));
+});
 app.post('/v1/questions/:id/photo', photoLimit, async (c) => {
   await limit(`upload:${c.get('userId')}`, 120, 3600);
   const photo = (await c.req.formData().catch(() => undefined))?.get('photo');
@@ -212,8 +218,12 @@ app.delete('/v1/questions/:id', async (c) => {
   return c.json({ ok: true });
 });
 app.post('/v1/attempts', async (c) => {
-  const b = await body(c, z.object({ attempts: z.array(zAttempt).min(1).max(200) }));
-  return c.json({ questions: await addAttempts(c.get('userId'), b.attempts) });
+  const b = await body(c, z.object({ attempts: z.array(z.unknown()).min(1).max(200) }));
+  // Uygulama, reddedilen paketteki bütün cevapları telefondan siler; tek bozuk kayıt sağlamları götürmesin.
+  const attempts = b.attempts.flatMap((a) => zAttempt.safeParse(a).data ?? []);
+  if (attempts.length < b.attempts.length) log('warn', 'attempts_dropped', { n: b.attempts.length - attempts.length });
+  if (!attempts.length) throw new ApiFail('bad_request', 'attempts');
+  return c.json({ questions: await addAttempts(c.get('userId'), attempts) });
 });
 /** Onay ekranında düzeltilen metnin matematiğini çizer. Modele gitmez. */
 app.post('/v1/math', async (c) => {

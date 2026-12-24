@@ -20,10 +20,14 @@ export async function access(db: Db, userId: string, now = new Date()): Promise<
   return { exists: true, ageKnown: r.birth_year !== null, minor, guardian: { status, email: minor ? r.guardian_email : null }, aiConsent: r.ai };
 }
 
-/** Fotoğraf yüklemeden ve modele her istekten hemen önce çağrılır. */
-export async function assertAiAllowed(db: Db, userId: string) {
+/** Yeni soru eklemeden önce: 18 altında veli onayı gerekir. */
+export async function assertMayAdd(db: Db, userId: string) {
   const a = await access(db, userId);
   if (!a.exists) throw new ApiFail('not_found');
   if (a.guardian.status !== 'not_needed' && a.guardian.status !== 'approved') throw new ApiFail('guardian_required');
-  if (!a.aiConsent) throw new ApiFail('ai_consent_required');
+  return a;
+}
+/** Fotoğraf yüklemeden ve modele her istekten hemen önce çağrılır. */
+export async function assertAiAllowed(db: Db, userId: string) {
+  if (!(await assertMayAdd(db, userId)).aiConsent) throw new ApiFail('ai_consent_required');
 }

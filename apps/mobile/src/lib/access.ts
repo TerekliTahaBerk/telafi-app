@@ -22,6 +22,12 @@ export function captureRoute(me: Me, waiting: number): '/guardian-status' | '/ai
   return '/camera';
 }
 
+/** Elle yazmaya giden yol: yapay zekâ izni istemez, veli onayı ve aylık hak yine gerekir. */
+export function writeRoute(me: Me, waiting: number) {
+  const route = captureRoute({ ...me, aiConsent: true }, waiting);
+  return route === '/camera' ? '/write' : route;
+}
+
 /** Yeni hesap bilgisi fotoğraf yüklemenin önündeki bir engeli kaldırdı mı: veli onayı, yapay zekâ izni ya da aylık hak. */
 export const opensUploads = (before: Me, after: Me) =>
   (guardianBlocks(before) && !guardianBlocks(after)) || (!before.aiConsent && after.aiConsent) || after.usage.questionLimit > before.usage.questionLimit;

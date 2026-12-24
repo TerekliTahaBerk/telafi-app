@@ -1,6 +1,6 @@
 import { REASONS } from '@telafi/shared';
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { BackLink, Button } from '@/components/buttons';
 import { ErrorText, Field } from '@/components/field';
@@ -11,29 +11,42 @@ import { api } from '@/data/api';
 import { dropDraft, getDraft, setDraft } from '@/data/drafts';
 import { putQuestions } from '@/data/notebook';
 import { useAction } from '@/hooks/use-action';
+import { useLeave } from '@/hooks/use-leave';
 import { t } from '@/i18n';
 import { toConfirm } from '@/lib/options';
 import { C } from '@/theme';
 
 export function ReasonScreen() {
   const router = useRouter();
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, from } = useLocalSearchParams<{ id: string; from?: string }>();
+  /** Soru ekranından yalnızca neden ve not için açıldı; önünde düzeltme ekranı yok. */
+  const alone = from === 'question';
   const [saved] = useState(() => getDraft(id));
   const [reason, setReason] = useState(saved?.reason ?? null);
   const [note, setNote] = useState(saved?.note ?? '');
   const [missing, setMissing] = useState(false);
   const { run, busy, error } = useAction();
+  const leave = useLeave(alone && !!saved && (reason !== saved.reason || note !== saved.note));
+  useEffect(() => () => { if (alone) dropDraft(id); }, [alone, id]);
   if (!saved) return <Redirect href="/" />;
 
-  const back = () => { setDraft(id, { ...saved, reason, note }); router.back(); };
+  const back = () => {
+    if (alone) return leave();
+    setDraft(id, { ...saved, reason, note });
+    router.back();
+  };
   const save = () => {
     if (!reason) return setMissing(true);
     void run(async () => {
-      putQuestions([await api.confirm(id, toConfirm(saved.draft, reason, note))]);
+      const input = toConfirm(saved.draft, reason, note);
+      const q = await (saved.fresh ? api.write(id, input) : api.confirm(id, input));
+      putQuestions([q]);
       dropDraft(id);
       // Düzeltme nereden açıldıysa oraya dönülür: soru ekranı ya da tekrar turu.
-      if (saved.wasActive) router.dismiss(2);
-      else router.replace({ pathname: '/added/[id]', params: { id } });
+      if (saved.wasActive) return router.dismiss(alone ? 1 : 2);
+      // Elle yazma ekranı altta kalmasın; geri dönülünce aynı soru yeniden yazılıyor gibi görünürdü.
+      if (saved.fresh) router.dismiss(1);
+      router.replace({ pathname: '/added/[id]', params: { id: q.id } });
     }, (code) => {
       if (code !== 'quota_questions') return false;
       router.push('/limit');

@@ -63,7 +63,7 @@ export type Cell = { n: number; /** O hücrede en çok sorusu olan konu. */ topi
 export type Row = { id: string; label: string; total: number; cells: Record<Reason, Cell> };
 
 export function matrixOf(questions: Question[]) {
-  const rows = subjectSummaries(questions).filter((s) => s.open).map((s): Row => {
+  const rows = subjectSummaries(questions).filter((s) => s.open).sort((a, b) => b.open - a.open).map((s): Row => {
     const cell = (reason: Reason): Cell => {
       const counts = s.topics.map((k) => ({ name: k.path.topic.name, n: k.questions.filter((q) => !q.filled && q.reason === reason).length }));
       const most = counts.reduce<(typeof counts)[number] | null>((a, b) => (b.n > (a?.n ?? 0) ? b : a), null);

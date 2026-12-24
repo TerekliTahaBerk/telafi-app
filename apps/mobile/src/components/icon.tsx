@@ -17,6 +17,7 @@ const PATHS = {
   account: ['M4.5 20.5c.6-4 3.7-6 7.5-6s6.9 2 7.5 6z'],
   lock: ['M6.5 11h11a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1z', 'M8 11V8a4 4 0 0 1 8 0v3'],
   check: ['M5 12.5l4.5 4.5L19 7.5'],
+  search: ['M16 16l4.5 4.5'],
   clock: ['M12 7v5l3 2'],
   offline: ['M3 9a14 14 0 0 1 5-3M12 5c3.5 0 6.7 1.4 9 4M6 13a9 9 0 0 1 3-2M15 11.5a9 9 0 0 1 3 1.5M12 18.5v.01M4 3l16 17'],
 } as const;
@@ -28,6 +29,7 @@ export function Icon({ name, size = 24, color = C.text, width = 2, fill = 'none'
       {PATHS[name].map((d) => <Path key={d} d={d} />)}
       {(name === 'camera' || name === 'cameraOff') && <Circle cx={12} cy={13.2} r={3.4} />}
       {name === 'account' && <Circle cx={12} cy={8} r={4} />}
+      {name === 'search' && <Circle cx={10.5} cy={10.5} r={6.5} />}
       {name === 'clock' && <Circle cx={12} cy={12} r={9} />}
     </Drawing>
   );

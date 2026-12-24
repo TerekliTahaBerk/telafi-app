@@ -1,12 +1,12 @@
 import { findTopic } from '@telafi/shared';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useMemo } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { BackLink, Button } from '@/components/buttons';
 import { Card, Rows } from '@/components/card';
 import { Circles } from '@/components/circles';
 import { Grow } from '@/components/motion';
-import { QuestionLine } from '@/components/rich-text';
+import { QuestionRow } from '@/components/question-row';
 import { Screen } from '@/components/screen';
 import { Head, Lead, Txt } from '@/components/txt';
 import { useNotebook } from '@/data/notebook';
@@ -51,12 +51,7 @@ export function TopicScreen() {
             </Card>
           )}
           <Rows style={styles.list}>
-            {list.map((q) => (
-              <Pressable key={q.id} accessibilityRole="button" onPress={() => router.push({ pathname: '/question/[id]', params: { id: q.id } })} style={({ pressed }) => [styles.item, pressed && styles.pressed]}>
-                <QuestionLine text={q.text} />
-                <Txt size={14} color={C.soft}>{phrases.added(q)}</Txt>
-              </Pressable>
-            ))}
+            {list.map((q) => <QuestionRow key={q.id} question={q} detail={phrases.added(q)} onPress={() => router.push({ pathname: '/question/[id]', params: { id: q.id } })} />)}
           </Rows>
         </>
       ) : (
@@ -82,8 +77,6 @@ const styles = StyleSheet.create({
   fill: { height: 12, borderRadius: 6, backgroundColor: C.bar },
   rest: { backgroundColor: C.barRest },
   list: { marginTop: 12 },
-  item: { minHeight: 60, justifyContent: 'center', gap: 3, paddingVertical: 8 },
   alone: { marginTop: 4 },
   empty: { marginTop: 14 },
-  pressed: { opacity: 0.7 },
 });

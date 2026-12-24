@@ -16,14 +16,12 @@ import { Shutter } from '@/components/shutter';
 import { Txt } from '@/components/txt';
 import { useDark } from '@/data/appearance';
 import { kv } from '@/data/db';
-import { useNotebook } from '@/data/notebook';
 import { cropPhoto, discard, keepFull } from '@/data/photos';
-import { addPhoto, queueFile, recrop, useQueue } from '@/data/queue';
+import { addPhoto, queueFile, recrop, useWaiting } from '@/data/queue';
 import { getMe } from '@/data/session';
 import { t } from '@/i18n';
 import type { Rect, Size } from '@/lib/crop';
 import { findQuestion, markTaken, start, step, type TextLine, toScreen, type Watch } from '@/lib/find-question';
-import { unfinished } from '@/lib/notebook';
 import { photoSource } from '@/lib/reading';
 import { C, EDGE } from '@/theme';
 import { CameraDenied } from './camera-denied';
@@ -131,7 +129,7 @@ export function CameraScreen() {
         onUse={(view, rect) => void use(async () => picked.uri, view, rect, 'contain')}
       />
     );
-  if (denied) return <CameraDenied onBack={() => router.back()} onPick={() => void pick()} />;
+  if (denied) return <CameraDenied onBack={() => router.back()} onPick={() => void pick()} onWrite={again ? undefined : () => router.replace('/write')} />;
 
   const found = area && seen.found ? around(seen.found.rect, area) : null;
   const shown = found ?? frame;
@@ -150,7 +148,7 @@ export function CameraScreen() {
         )}
         <View style={[styles.top, { top: insets.top + 3 }]}>
           <RoundButton label={t('close')} onPress={() => router.back()}><Icon name="close" color={C.onCamera} /></RoundButton>
-          <Pressable accessibilityRole="switch" accessibilityState={{ checked: auto }} accessibilityLabel={t('camera.auto.on')} onPress={toggle} style={({ pressed }) => [styles.auto, pressed && styles.pressed]}>
+          <Pressable accessibilityRole="switch" accessibilityState={{ checked: auto }} accessibilityLabel={t('camera.auto')} onPress={toggle} style={({ pressed }) => [styles.auto, pressed && styles.pressed]}>
             <View style={[styles.dot, auto && styles.dotOn]} />
             <Txt size={15} weight={600} color={C.onCamera} style={styles.shrink}>{t(auto ? 'camera.auto.on' : 'camera.auto.off')}</Txt>
           </Pressable>
@@ -175,8 +173,7 @@ const Sheet = () => <View style={styles.paper}>{[0, 1, 2, 3].map((i) => <View ke
 
 /** Çekilip deftere girmemiş sorular: en son çekilenin küçük resmi ve sayısı. */
 function Waiting({ onPress }: { onPress: () => void }) {
-  const queue = useQueue();
-  const open = unfinished(useNotebook().questions);
+  const { items: queue, open } = useWaiting();
   const n = queue.length + open.length;
   if (!n) return <View style={styles.side} />;
   const last = queue.at(-1);

@@ -1,10 +1,10 @@
 import { useRouter } from 'expo-router';
-import { type ReactNode, useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { type ReactNode, useMemo, useRef, useState } from 'react';
+import { Pressable, ScrollView, type ScrollViewInstance, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Button, TextLink } from '@/components/buttons';
 import { Card } from '@/components/card';
 import { Circles } from '@/components/circles';
-import { LogoMark } from '@/components/icon';
+import { Icon, LogoMark } from '@/components/icon';
 import { OfflinePill } from '@/components/offline-pill';
 import { NoticeRow } from '@/components/rows';
 import { Bleed, Screen } from '@/components/screen';
@@ -12,12 +12,12 @@ import { Head, Txt } from '@/components/txt';
 import { useInsight } from '@/data/insight';
 import { useOnline } from '@/data/network';
 import { useNotebook } from '@/data/notebook';
-import { useQueue } from '@/data/queue';
+import { useWaiting } from '@/data/queue';
 import { useMe } from '@/data/session';
 import { phrases } from '@/i18n/phrases';
 import { t } from '@/i18n';
 import { deviceDay } from '@/lib/dates';
-import { dueQuestions, type SubjectSummary, subjectHint, subjectSummaries, unfinished } from '@/lib/notebook';
+import { busiest, dueQuestions, type SubjectSummary, subjectHint, subjectSummaries } from '@/lib/notebook';
 import { C, EDGE } from '@/theme';
 import { NotebookEmpty, NotebookFailed, NotebookLoading } from './notebook-states';
 
@@ -25,12 +25,17 @@ export function NotebookScreen() {
   const router = useRouter();
   const me = useMe();
   const { questions, loaded, error } = useNotebook();
-  const waiting = useQueue().length + unfinished(questions).length;
+  const { items, open } = useWaiting();
+  const waiting = items.length + open.length;
   const online = useOnline();
   const subjects = useMemo(() => subjectSummaries(questions), [questions]);
-  const due = useMemo(() => dueQuestions(questions, deviceDay()).length, [questions]);
   const [chosen, setChosen] = useState<string | null>(null);
-  const subject = subjects.find((s) => s.id === chosen) ?? subjects[0];
+  /** Açılışta seçili gelen ders. Sorular çözüldükçe başka derse atlamaz. */
+  const [opened, setOpened] = useState<string | null>(null);
+  const subject = subjects.find((s) => s.id === (chosen ?? opened)) ?? busiest(subjects);
+  if (subject && !opened) setOpened(subject.id);
+  const due = useMemo(() => dueQuestions(questions, deviceDay()).length, [questions]);
+  const here = useMemo(() => (subject ? dueQuestions(questions, deviceDay(), subject.id).length : 0), [questions, subject]);
 
   if (!subject && !loaded) return error ? <NotebookFailed error={error} /> : <NotebookLoading />;
 
@@ -48,9 +53,12 @@ export function NotebookScreen() {
           <LogoMark />
           <Head size={20} accessibilityRole="text" style={styles.brand}>Telafi</Head>
         </View>
-        {me?.exam && <TextLink label={phrases.exam(me)} color={C.soft} onPress={() => router.push('/exam')} />}
+        <View style={styles.right}>
+          {me?.exam && <TextLink label={phrases.exam(me)} color={C.soft} onPress={() => router.push('/exam')} />}
+          {subject && <Pressable accessibilityRole="button" accessibilityLabel={t('search.title')} onPress={() => router.push('/search')} style={({ pressed }) => [styles.search, pressed && styles.pressed]}><Icon name="search" size={22} color={C.soft} /></Pressable>}
+        </View>
       </View>
-      {subject ? <Subject subject={subject} subjects={subjects} first={chosen === null} onChoose={setChosen} due={due} notices={notices} /> : <NotebookEmpty notices={notices} />}
+      {subject ? <Subject subject={subject} subjects={subjects} first={chosen === null} onChoose={setChosen} due={due} here={here} notices={notices} /> : <NotebookEmpty notices={notices} />}
     </Screen>
   );
 }
@@ -60,12 +68,13 @@ const NAME = 118;
 const DOT = 10;
 const GAP = 4;
 
-type SubjectProps = { subject: SubjectSummary; subjects: SubjectSummary[]; /** Ekran yeni açıldı; yuvarlaklar yalnızca o zaman sırayla yanar. */ first: boolean; onChoose: (id: string) => void; due: number; notices: ReactNode };
-function Subject({ subject, subjects, first, onChoose, due, notices }: SubjectProps) {
+type SubjectProps = { subject: SubjectSummary; subjects: SubjectSummary[]; /** Ekran yeni açıldı; yuvarlaklar yalnızca o zaman sırayla yanar. */ first: boolean; onChoose: (id: string) => void; /** Bugünün tekrarları: bütün dersler ve yalnızca bu ders. */ due: number; here: number; notices: ReactNode };
+function Subject({ subject, subjects, first, onChoose, due, here, notices }: SubjectProps) {
   const router = useRouter();
   const { width, fontScale } = useWindowDimensions();
   // Büyük yazıda konu adı dar sütuna sığmaz, kelime ortasından bölünür; o zaman yuvarlaklar adın altına iner.
   const stacked = fontScale > 1.3;
+  const tabs = useRef<ScrollViewInstance>(null);
   const saved = useInsight();
   const written = saved?.subjects.find((s) => s.subjectId === subject.id)?.sentence;
   const hint = written ? null : subjectHint(subject);
@@ -76,11 +85,15 @@ function Subject({ subject, subjects, first, onChoose, due, notices }: SubjectPr
   return (
     <>
       <Bleed>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabs} accessibilityRole="tablist">
+        <ScrollView ref={tabs} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabs} accessibilityRole="tablist">
           {subjects.map((s) => {
             const on = s.id === subject.id;
             return (
-              <Pressable key={s.id} accessibilityRole="tab" accessibilityState={{ selected: on }} onPress={() => onChoose(s.id)} style={[styles.tab, on && styles.tabOn]}>
+              <Pressable
+                key={s.id} accessibilityRole="tab" accessibilityState={{ selected: on }} onPress={() => onChoose(s.id)} style={[styles.tab, on && styles.tabOn]}
+                // Açılışta seçili ders ekranın dışında kalmasın.
+                onLayout={on && first ? (e) => tabs.current?.scrollTo({ x: Math.max(0, e.nativeEvent.layout.x - EDGE * 2), animated: false }) : undefined}
+              >
                 <Txt weight={600} color={on ? C.text : C.soft}>{s.label}</Txt>
               </Pressable>
             );
@@ -111,6 +124,7 @@ function Subject({ subject, subjects, first, onChoose, due, notices }: SubjectPr
         ))}
       </Card>
       {due > 0 && <Button label={t('main.solve', { n: due })} onPress={() => router.push({ pathname: '/practice', params: { due: '1' } })} style={styles.solve} />}
+      {here > 0 && here < due && <Button kind="quiet" label={t('main.solve.subject', { subject: subject.label, n: here })} onPress={() => router.push({ pathname: '/practice', params: { due: '1', subject: subject.id } })} style={styles.here} />}
       <View style={styles.notices}>{notices}</View>
     </>
   );
@@ -120,6 +134,8 @@ const styles = StyleSheet.create({
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, minHeight: 44 },
   logo: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   brand: { lineHeight: 26 },
+  right: { flexDirection: 'row', alignItems: 'center', gap: 4, flexShrink: 1 },
+  search: { width: 44, height: 44, marginEnd: -10, alignItems: 'center', justifyContent: 'center' },
   tabs: { gap: 4, paddingHorizontal: EDGE - 6, paddingTop: 6, paddingBottom: 14 },
   tab: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 15, borderRadius: 22 },
   tabOn: { backgroundColor: C.chosen },
@@ -134,6 +150,7 @@ const styles = StyleSheet.create({
   dots: { flex: 1 },
   count: { fontVariant: ['tabular-nums'] },
   solve: { marginTop: 12 },
+  here: { marginTop: 8 },
   notices: { marginTop: 8 },
   pressed: { opacity: 0.7 },
 });

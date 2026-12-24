@@ -75,3 +75,13 @@ Geri alınabilir kararlar, en yenisi altta. Her satır: tarih, karar, neden.
 - Deftere eklenmemiş sorunun yarım kalan düzeltmesi telefonda saklanır, uygulama kapansa da durur. Defterdeki sorunun yarım düzeltmesi saklanmaz, çıkarken sorulur.
 - Boş şık yalnızca sonradan silindiyse ya da elle hiç yazılmadıysa engellenir. Şıkkı resim olan soruda okuma o şıkkı bilerek boş bırakır; böyle soru kaydedilir ve çözerken fotoğrafı görünür.
 - 1.0.0 onaylandığı için yeni derleme 1.0.1: Apple, onaylanmış sürüm numarasıyla yeni derleme almaz. Mağaza güncellemesi de aynı derlemeyle gönderildi, 1.0.0 gibi onaydan sonra kendiliğinden yayına çıkar.
+- Tekrar turunda yuvarlaklar dört hal gösterir: telafi edilen, yanlış, boş geçilen, gelmemiş. Sonuçta son cevap sayılır; ilk denemede olmayan soru ayrıca söylenir ve yarın yeniden gelir.
+- Tek dersin tekrarı ikinci düğmedir, asıl düğme bütün derslerin tekrarı olarak kalır. Ders sekmeleri konu listesinin sırasında durur, açılışta açık sorusu en çok olan ders seçili gelir.
+- Tekrar günü gelen soruda cevap, açıklama ve not kapalıdır, "Cevabı göster" ile açılır. Cevaba bakmak tekrarı iptal etmez; yalnızca kazara görmeyi önler.
+- Fotoğraf, tekrar çözerken istenince açılır. Şekilli soruda her zaman görünür.
+- Elle yazma yapay zekâ izni istemez ama aylık soru hakkından düşer ve veli onayı ister. İzin yoksa metin sağlayıcıya gitmez, sorunun açıklaması olmaz.
+- Yalnızca nedeni değişen soru, açıklama yeniden yazılamıyorsa eskisini korur.
+- Sunucu geçersiz bir cevap kaydını atlar ve günlüğe sayısını yazar. İsteği ancak kayıtların hepsi geçersizse reddeder.
+- Arama telefondaki defterde yapılır, sunucuya sorgu gitmez. En çok 40 sonuç gösterir.
+- PDF sekmesi yalnızca son kitapçığı ve yalnızca istendiği telefonda hatırlar. Bağlantı süresi (7 gün) dolunca satır kalkar.
+- Bildirim izni kapalıyken Hesap saat yazmaz, "İzin kapalı" yazar.

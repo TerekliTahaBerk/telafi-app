@@ -1,6 +1,7 @@
 import type { AttemptInput, Insight, Me, Question } from '@telafi/shared';
 import { openDatabaseSync } from 'expo-sqlite';
 import type { QueueState } from '@/lib/access';
+import type { Booklet } from '@/lib/booklet';
 import type { ReminderTime } from '@/lib/reminder-plan';
 import type { Unsaved } from './drafts';
 
@@ -22,6 +23,8 @@ type Values = {
   autoShoot: boolean;
   /** Okunmuş ama deftere eklenmemiş soruların yarım kalan hali. */
   drafts: Record<string, Unsaved>;
+  /** Son istenen kitapçık; PDF sekmesinden yeniden açılır. */
+  booklet: Booklet;
 };
 /** Otomatik çekim telefonun tercihi; çıkışta yalnızca o kalır. */
 const KEPT: (keyof Values)[] = ['autoShoot'];

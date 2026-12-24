@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { captureRoute, keepsPhoneData, nextStep, queueStateFor, retryDelay } from './access';
+import { captureRoute, keepsPhoneData, nextStep, queueStateFor, retryDelay, writeRoute } from './access';
+import { keptBooklet } from './booklet';
 import { cropRect, dragCorner, MIN_FRAME, shownRect, photoPart, viewPart } from './crop';
 import { linesOf, markRects } from './mark-lines';
 import { mathFlow, runs } from './math-flow';
@@ -36,9 +37,24 @@ describe('kayıt ve izinler', () => {
     expect(captureRoute(me({ usage }), 2)).toBe('/limit');
     expect(captureRoute(me({ usage }), 1)).toBe('/camera');
   });
+  it('elle yazmak yapay zekâ izni istemez, veli onayı ve hak yine gerekir', () => {
+    const usage = { questions: 20, questionLimit: 20, pdfs: 0, pdfLimit: 1, resetsOn: '2027-01-01' };
+    expect(writeRoute(me({ aiConsent: false }), 0)).toBe('/write');
+    expect(writeRoute(me({ aiConsent: false, usage }), 0)).toBe('/limit');
+    expect(writeRoute(me({ isMinor: true, guardian: { status: 'pending', email: 'v@b.test' } }), 0)).toBe('/guardian-status');
+  });
   it('yüklenemeyen fotoğraf nedenine göre bekler, durur ya da geri çevrilir', () => {
     expect((['offline', 'server', 'quota_questions', 'photo_invalid'] as const).map(queueStateFor)).toEqual(['waiting', 'waiting', 'blocked', 'rejected']);
     expect([0, 1, 20].map(retryDelay)).toEqual([2000, 4000, 300_000]);
+  });
+});
+
+describe('son kitapçık', () => {
+  const booklet = { id: 'k', count: 12, createdAt: '2026-12-24T09:00:00.000Z' };
+  it('dosyası sunucuda durduğu sürece gösterilir', () => {
+    expect(keptBooklet(booklet, new Date('2026-12-31T08:00:00.000Z'))).toBe(booklet);
+    expect(keptBooklet(booklet, new Date('2026-12-31T10:00:00.000Z'))).toBeNull();
+    expect(keptBooklet(null, new Date())).toBeNull();
   });
 });
 

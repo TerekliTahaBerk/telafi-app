@@ -16,6 +16,8 @@ const TONES = {
   used: { borderColor: C.used, backgroundColor: C.used },
   next: { borderColor: C.nextRing, backgroundColor: C.next },
   later: { borderColor: C.later, backgroundColor: C.later },
+  wrong: { borderColor: C.wrong, backgroundColor: C.wrong },
+  passed: { borderColor: C.passed, backgroundColor: C.passed },
 };
 export type Tone = keyof typeof TONES;
 

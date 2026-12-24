@@ -42,7 +42,7 @@ export default function RootLayout() {
           <Stack.Screen name="camera" options={{ gestureEnabled: false, animation: 'fade', statusBarStyle: 'light', contentStyle: { backgroundColor: C.camera } }} />
           <Stack.Screen name="added/[id]" options={{ gestureEnabled: false }} />
           <Stack.Screen name="plus" options={{ presentation: 'modal' }} />
-          {['ai-consent', 'guardian-status', 'guardian', 'exam', 'queue', 'capture/[id]', 'reason/[id]', 'topic/[id]', 'question/[id]', 'practice', 'booklet/[id]', 'limit', 'reminder', 'appearance', 'data', 'delete-account']
+          {['ai-consent', 'guardian-status', 'guardian', 'exam', 'queue', 'search', 'write', 'capture/[id]', 'reason/[id]', 'topic/[id]', 'question/[id]', 'practice', 'booklet/[id]', 'limit', 'reminder', 'appearance', 'data', 'delete-account']
             .map((name) => <Stack.Screen key={name} name={name} />)}
         </Stack.Protected>
         <Stack.Protected guard={!!me && !ready} redirectTo={start}>

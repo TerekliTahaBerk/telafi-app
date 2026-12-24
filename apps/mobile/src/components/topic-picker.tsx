@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { FlatList, Modal, Pressable, StyleSheet, View } from 'react-native';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { t } from '@/i18n';
+import { fold } from '@/lib/fold';
 import { C, EDGE } from '@/theme';
 import { TextLink } from './buttons';
 import { Field } from './field';
@@ -11,8 +12,6 @@ import { Head, Txt } from './txt';
 export type Level = 'exam' | 'subject' | 'topic';
 type Item = { id: string; name: string; detail?: string; go: () => void };
 type Props = { level: Level; exam: Exam; topicId: string | null; onExam: (e: Exam) => void; onTopic: (id: string) => void; onClose: () => void };
-
-const fold = (s: string) => s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
 
 export function TopicPicker(props: Props) {
   return (
