@@ -10,13 +10,13 @@
       "duration": "1 year",
       "level": 1,
       "displayName": "Yıllık Plus",
-      "description": "Ayda 500 soru, ders ders içgörü, PDF",
+      "description": "Ayda 300 soru, ders ders içgörü, PDF",
       "price": {
         "territory": "TUR",
         "currency": "TRY",
         "amount": "599.99"
       },
-      "reviewNote": "Unlocks Telafi Plus: 500 questions a month, a separate weekly insight for each subject, and up to 10 PDF booklets a day (100 a month). Open Account, then the Plus screen."
+      "reviewNote": "Unlocks Telafi Plus: 300 questions a month, a separate weekly insight for each subject, and up to 10 PDF booklets a day (100 a month). Open Account, then the Plus screen."
     },
     {
       "productId": "com.digiones.telafi.plus.aylik",
@@ -24,13 +24,13 @@
       "duration": "1 month",
       "level": 1,
       "displayName": "Aylık Plus",
-      "description": "Ayda 500 soru, ders ders içgörü, PDF",
+      "description": "Ayda 300 soru, ders ders içgörü, PDF",
       "price": {
         "territory": "TUR",
         "currency": "TRY",
         "amount": "99.99"
       },
-      "reviewNote": "Unlocks Telafi Plus: 500 questions a month, a separate weekly insight for each subject, and up to 10 PDF booklets a day (100 a month). Open Account, then the Plus screen."
+      "reviewNote": "Unlocks Telafi Plus: 300 questions a month, a separate weekly insight for each subject, and up to 10 PDF booklets a day (100 a month). Open Account, then the Plus screen."
     }
   ]
 }

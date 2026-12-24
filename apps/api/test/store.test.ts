@@ -8,6 +8,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { keyState, pemKey } from '../src/crypto.ts';
 import { env } from '../src/env.ts';
 import { setAppleRoots } from '../src/store.ts';
+import { oldPlus } from '../src/users.ts';
 import { call, pool, ready } from './helpers.ts';
 
 /** Apple'ınkiyle aynı yapıda bir sertifika zinciri: imza denetimi gerçekten çalışsın diye. */
@@ -56,6 +57,25 @@ describe('satın alma', () => {
     const { appAccountToken } = await me(u.token);
     const r = await buy(u.token, sign(transaction(appAccountToken)));
     expect(r.json).toMatchObject({ plan: 'plus', planAutoRenew: true, usage: { questionLimit: 500, pdfLimit: 100 } });
+  });
+  it('500 soruluk eski Plus, değişiklikten önce başlayan dönemin sonuna kadar sürer', async () => {
+    const limit = async (name: string, over: object) => {
+      const u = await ready(`${name}@telafi.test`);
+      return (await buy(u.token, sign(transaction((await me(u.token)).appAccountToken, over)))).json.usage.questionLimit;
+    };
+    const yearly = { productId: PRODUCTS.yearly };
+    const before = oldPlus.until;
+    try {
+      oldPlus.until = new Date(Date.now() + DAY);
+      expect(await limit('gun-gelmedi', {})).toBe(500);
+      oldPlus.until = new Date(Date.now() - 5 * DAY);
+      expect(await limit('eski-aylik', { expiresDate: Date.now() + 20 * DAY })).toBe(500);
+      expect(await limit('eski-yillik', { ...yearly, expiresDate: Date.now() + 300 * DAY })).toBe(500);
+      expect(await limit('yeni-aylik', { expiresDate: Date.now() + 31 * DAY })).toBe(300);
+      expect(await limit('yeni-yillik', { ...yearly, expiresDate: Date.now() + 366 * DAY })).toBe(300);
+    } finally {
+      oldPlus.until = before;
+    }
   });
   it('imza, uygulama, ürün ya da ortam yanlışsa açılmaz', async () => {
     const u = await ready('sahte@telafi.test');

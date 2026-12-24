@@ -20,7 +20,7 @@ Son güncelleme: 2026-12-24, 10:50
 | 11. Uygulama taraması | Bütün bulgular düzeltildi, simülatörde denendi (`docs/TARAMA.md`). İlk altısı ve 8. bulgu 1.0.1'de. Kalanların sunucu tarafı canlıda, uygulama tarafı hiçbir derlemede yok: yeni derleme 1.0.2 olmalı. Gerçek telefonda hiçbiri denenmedi. |
 
 ## Testler
-`bash scripts/check.sh`: tip denetimi, ortak kod 9, API 102, mobil 147 test, anahtar taraması. CI her push'ta aynısını çalıştırır.
+`bash scripts/check.sh`: tip denetimi, ortak kod 9, API 104, mobil 147 test, anahtar taraması. CI her push'ta aynısını çalıştırır.
 
 ## Yerelde çalıştırma
 - `npm run db:local` bu projeye ait Postgres'i 5544 portunda açar (veriler `tmp/pg`).
@@ -33,6 +33,12 @@ Son güncelleme: 2026-12-24, 10:50
 - Geliştirme ağı HTTPS'i kendi sertifikasıyla yeniden imzalıyorsa simülatör ona güvenmez: uygulama simülatörde canlıya doğrudan bağlanamaz (-1200, çevrimdışı görünür). Canlı deneme için `localhost` üzerinden bir aktarıcı kullanıldı; güven ayarı değiştirilmedi.
 - Ortamdaki öteki yedi kaynağa dokunulmaz.
 - `yedek` servisi günde bir yedek alır ve geçici bir Postgres'e geri yükleyerek dener. Yedek aynı sunucuda durur.
+
+## Plus 300 soru
+Uygulama ve `store/` metinleri 300 yazıyor. Sunucu, `apps/api/src/users.ts` içindeki `oldPlus.until` boş olduğu sürece herkese 500 verir. 1.0.2 mağazaya çıkarken sırayla:
+1. App Store Connect'te iki aboneliğin açıklamasını ve inceleme görüntüsünü (`store/screenshots/plus-inceleme.png`, şu an 500 yazıyor) yenile. Apple bunları incelemeye alabilir.
+2. 1.0.2 yayına çıkınca `until` için birkaç gün sonrasını yaz: eski sürümler güncellensin. Aynı anda `TERMS_VERSION` tarihini yenile, sunucuyu yayınla.
+3. O gün süren bir Plus varsa koşullardaki söz gereği değişikliği uygulamada duyur. Dönemi bitene kadar 500'de kalır.
 
 ## Kullanıcıyı bekleyenler
 Açık kararlar. Tam liste `docs/SABAH.md` içinde. İnceleme hesabı canlı denemeden sonra silindi; ilk girişte sunucu örnek sorularla yeniden kurar.

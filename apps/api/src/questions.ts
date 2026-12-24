@@ -54,7 +54,7 @@ async function assertQuestionQuota(c: PoolClient, userId: string, exceptId?: str
   const n = await one<{ n: number }>(c, `select
     (select count(*) from usage_events where user_id = $1 and kind = 'question' and at >= ${MONTH_START} and ref is distinct from $2::uuid)::int
     + (select count(*) from questions where user_id = $1 and status in ('queued','reading') and id is distinct from $2::uuid)::int as n`, [userId, exceptId ?? null]);
-  if (n!.n >= LIMITS[p.plan].questionsPerMonth) throw new ApiFail('quota_questions');
+  if (n!.n >= p.questions) throw new ApiFail('quota_questions');
 }
 const useQuestion = (c: PoolClient, userId: string, id: string) =>
   c.query("insert into usage_events (user_id, kind, ref) values ($1, 'question', $2) on conflict (kind, ref) do nothing", [userId, id]);

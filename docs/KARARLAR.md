@@ -85,3 +85,4 @@ Geri alınabilir kararlar, en yenisi altta. Her satır: tarih, karar, neden.
 - Arama telefondaki defterde yapılır, sunucuya sorgu gitmez. En çok 40 sonuç gösterir.
 - PDF sekmesi yalnızca son kitapçığı ve yalnızca istendiği telefonda hatırlar. Bağlantı süresi (7 gün) dolunca satır kalkar.
 - Bildirim izni kapalıyken Hesap saat yazmaz, "İzin kapalı" yazar.
+- Plus ayda 300 soru (kullanıcının kararı, 24 Aralık); ücretsiz 20 kaldı. Mağazadaki sürümler 500 sattığı için sınır tarihe bağlı: tarihten önce başlayan dönem bitene kadar 500'de kalır. Dönemin başı bitişten bir ay ya da bir yıl geri sayılarak bulunur, yeni sütun açılmadı.

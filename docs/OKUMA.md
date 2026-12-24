@@ -43,6 +43,8 @@ App Store Connect'teki fiyat ekranından, 22 Aralık 2026. Vergi ve Apple komisy
 
 %15, abonenin ikinci yılında ya da Small Business Program'a kabul edilince geçerli.
 
+Aylık 99,99 TL'nin yolu, kendi hesabımız (toplam Apple'ın yazdığıyla kuruşu kuruşuna aynı): 16,66 TL KDV (%20), 4,17 TL ikinci bir vergi (%5, dijital hizmet vergisi olmalı), 23,75 TL Apple komisyonu (%30), kalan 55,41 TL.
+
 ## Soru başına bedel
 
 Kur 51,35 TL (TCMB, 21 Aralık 2026 alış). Bir soru, bir okuma ve bir açıklama demek. İkinci ölçümde sayılan ortalama: okuma 1.663 girdi ve 208 çıktı tokeni, açıklama 462 girdi ve 545 çıktı tokeni. YKS konu listesi 14.745 token.
@@ -66,8 +68,14 @@ Sunucu, mail, içgörü cümlesi ve başarısız okumalar bu hesapta yok.
 ## Ne anlama geliyor
 
 - **Sonnet 5.6 bu fiyatla 500 soruda zarar ettirir**, okumada kazandırdığı da az. Varsayılan Haiku 5.5 kaldı.
-- **500 soruyu dolduran aylık abone:** ayda yaklaşık 36 TL kâr.
-- **500 soruyu her ay dolduran yıllık abone:** ayda yaklaşık 9 TL kâr.
-- Kaç kişinin 500'e ulaşacağını bilmiyoruz.
+Plus hakkı 24 Aralık 2026'da 500'den 300'e indirildi. Hakkını sonuna kadar kullanan aboneden kalan, sunucu, mail ve kendi gelir vergimiz düşülmeden:
+
+| | 500 soru | 300 soru |
+|---|---|---|
+| Yapay zekâ gideri | 19 TL | 11 TL |
+| Aylık abone | ayda 36 TL | ayda 44 TL |
+| Yıllık abone | ayda 9 TL | ayda 16 TL |
+
+- Kaç kişinin sınıra ulaşacağını bilmiyoruz.
 
 Karar senin: ilk aylarda üst sınıra yakın kalırsak yıllık fiyatı artırmak ya da aylık soru hakkını düşürmek gerekebilir. Small Business Program'a başvurmak da geliri yaklaşık beşte bir artırır. Koddan yapılabilecek ilk iş YKS konu listesini kısaltmak; üst sınırın çoğu ondan geliyor. Doğruluğu etkileyebileceği için dokunmadım.

@@ -3,9 +3,10 @@ import { PAGES } from '@telafi/shared';
 import { afterEach, describe, expect, it } from 'vitest';
 import { env } from '../src/env.ts';
 import { BACKUP_DAYS, LEGAL, LEGAL_KINDS, legalPage } from '../src/legal.ts';
+import { oldPlus } from '../src/users.ts';
 
 const original = { SUPPORT_EMAIL: env.SUPPORT_EMAIL, SELLER_NAME: env.SELLER_NAME };
-afterEach(() => { Object.assign(env, original); });
+afterEach(() => { Object.assign(env, original); oldPlus.until = null; });
 
 describe('hukuki sayfalar', () => {
   it.each(LEGAL_KINDS)('%s üretilir', (k) => {
@@ -35,6 +36,13 @@ describe('hukuki sayfalar', () => {
     }
     env.SUPPORT_EMAIL = 'destek@ornek.test';
     for (const k of LEGAL_KINDS) expect(legalPage(k)).toContain('href="mailto:destek@ornek.test"');
+  });
+
+  it('koşullar, o gün Plus alana verilen soru hakkını yazar', () => {
+    oldPlus.until = new Date(Date.now() + 86400e3);
+    expect(legalPage('terms')).toContain('ayda 500 soru');
+    oldPlus.until = new Date(Date.now() - 86400e3);
+    expect(legalPage('terms')).toContain('ayda 300 soru');
   });
 
   it('yedek süresi yedek betiğiyle uyuşur', () => {

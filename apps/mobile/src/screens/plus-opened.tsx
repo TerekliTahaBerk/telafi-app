@@ -12,7 +12,8 @@ import { C } from '@/theme';
 
 /** Satın alma ya da geri yükleme biter bitmez bir kez görünür. */
 export function PlusOpened({ me, onCapture, onInsight }: { me: Me; onCapture: () => void; onInsight: () => void }) {
-  const { questionsPerMonth: n, pdfPerDay: day, pdfPerMonth: pdf } = LIMITS.plus;
+  const { pdfPerDay: day, pdfPerMonth: pdf } = LIMITS.plus;
+  const n = me.usage.questionLimit;
   const rows: [Key, string][] = [['plus.add', t('plus.month', { n })], ['plus.insight', t('plus.insight.plus')], ['plus.pdf', t('plus.pdf.plus', { day, n: pdf })]];
   return (
     <Screen sheet footer={<>

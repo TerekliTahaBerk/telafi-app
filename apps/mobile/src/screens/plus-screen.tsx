@@ -36,7 +36,7 @@ export function PlusScreen() {
     return (
       <Screen sheet>
         <StateView
-          tone="made" title={t('plus.active.title')} body={t('plus.active.body', { n: LIMITS.plus.questionsPerMonth, day: LIMITS.plus.pdfPerDay, pdf: LIMITS.plus.pdfPerMonth })}
+          tone="made" title={t('plus.active.title')} body={t('plus.active.body', { n: me.usage.questionLimit, day: LIMITS.plus.pdfPerDay, pdf: LIMITS.plus.pdfPerMonth })}
           main={{ label: t('done'), onPress: close }} others={[{ label: t('delete.manage'), onPress: () => void manageSubscription() }]}
         />
       </Screen>

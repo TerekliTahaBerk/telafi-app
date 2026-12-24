@@ -1,4 +1,4 @@
-import { AI_CONSENT_VERSION, GUARDIAN_VERSION, LIMITS, type Me } from '@telafi/shared';
+import { AI_CONSENT_VERSION, GUARDIAN_VERSION, LIMITS, type Me, PRODUCTS } from '@telafi/shared';
 import { access } from './access.ts';
 import { hash, newToken } from './crypto.ts';
 import { type Db, lockUser, one, pool, tx } from './db.ts';
@@ -13,10 +13,22 @@ import { storage, userPrefix } from './storage.ts';
 /** Aylık haklar Türkiye saatine göre ayın birinde yenilenir. */
 export const MONTH_START = "(date_trunc('month', now() at time zone 'Europe/Istanbul') at time zone 'Europe/Istanbul')";
 
+/**
+ * 1.0.0 ve 1.0.1 Plus'ı ayda 500 soru diye satıyor. `until` gününden önce başlayan dönem, bitene kadar 500'de kalır.
+ * null: 300 soruluk sürüm daha mağazada değil, herkes 500 alır. Ne zaman ve nasıl konacağı docs/DURUM.md içinde.
+ */
+export const oldPlus: { questionsPerMonth: number; until: Date | null } = { questionsPerMonth: 500, until: null };
+export const plusQuestions = (periodStart: Date) =>
+  !oldPlus.until || periodStart < oldPlus.until ? oldPlus.questionsPerMonth : LIMITS.plus.questionsPerMonth;
+
 export async function plan(db: Db, userId: string) {
-  const s = await one(db, `select expires_at, auto_renew from subscriptions
-    where user_id = $1 and revoked_at is null and expires_at > now() order by expires_at desc limit 1`, [userId]);
-  return { plan: s ? ('plus' as const) : ('free' as const), until: (s?.expires_at as Date | undefined) ?? null, autoRenew: Boolean(s?.auto_renew) };
+  const s = await one<{ expires_at: Date; auto_renew: boolean; started: Date }>(db, `select expires_at, auto_renew,
+      expires_at - case when product_id = $2 then interval '1 year' else interval '1 month' end as started
+    from subscriptions where user_id = $1 and revoked_at is null and expires_at > now() order by expires_at desc limit 1`, [userId, PRODUCTS.yearly]);
+  return {
+    plan: s ? ('plus' as const) : ('free' as const), questions: s ? plusQuestions(s.started) : LIMITS.free.questionsPerMonth,
+    until: s?.expires_at ?? null, autoRenew: Boolean(s?.auto_renew),
+  };
 }
 
 export async function me(db: Db, userId: string): Promise<Me> {
@@ -30,7 +42,7 @@ export async function me(db: Db, userId: string): Promise<Me> {
     id: u.id, email: u.email, exam: u.exam, track: u.track, birthYear: u.birth_year,
     isMinor: a.minor, guardian: a.guardian, aiConsent: a.aiConsent,
     plan: p.plan, planUntil: p.until?.toISOString() ?? null, planAutoRenew: p.autoRenew, appAccountToken: u.app_account_token,
-    usage: { questions: usage!.q, questionLimit: LIMITS[p.plan].questionsPerMonth, pdfs: usage!.p, pdfLimit: LIMITS[p.plan].pdfPerMonth, resetsOn: usage!.resets },
+    usage: { questions: usage!.q, questionLimit: p.questions, pdfs: usage!.p, pdfLimit: LIMITS[p.plan].pdfPerMonth, resetsOn: usage!.resets },
   };
 }
 

@@ -4,6 +4,7 @@ import {
 import { env } from './env.ts';
 import { esc, page } from './html.ts';
 import LEGAL from './legal/tr.ts';
+import { plusQuestions } from './users.ts';
 
 export type LegalKind = keyof typeof PAGES;
 /** Metin: paragraf. Dizi: liste. mail: yalnızca destek adresi tanımlıysa görünen paragraf. */
@@ -19,7 +20,7 @@ export const BACKUP_DAYS = 16;
 const VERSIONS: Record<LegalKind, string | null> = { privacy: AI_CONSENT_VERSION, notice: GUARDIAN_VERSION, terms: TERMS_VERSION, support: null };
 /** Sayılar tek yerden gelir: sınır değişirse sayfa da değişir. */
 const VALUES: Record<string, string | number> = {
-  freeQuestions: LIMITS.free.questionsPerMonth, freePdf: LIMITS.free.pdfPerMonth, plusQuestions: LIMITS.plus.questionsPerMonth,
+  freeQuestions: LIMITS.free.questionsPerMonth, freePdf: LIMITS.free.pdfPerMonth,
   pdfDay: LIMITS.plus.pdfPerDay, pdfMonth: LIMITS.plus.pdfPerMonth, linkDays: PDF_LINK_DAYS, codeMinutes: CODE_MINUTES, backupDays: BACKUP_DAYS,
 };
 
@@ -30,7 +31,8 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line)}footer 
 /** Önce değerler yerleşir, sonra kaçış, en son [metin](adres) bağlantıları. Adres yalnızca https ya da kendi sayfamız olabilir. */
 function text(s: string) {
   const email = env.SUPPORT_EMAIL;
-  const filled = s.replace(/\{(\w+)\}/g, (all, k: string) => (k === 'email' ? '\u0001' : k === 'seller' ? env.SELLER_NAME : k in VALUES ? String(VALUES[k]) : all));
+  const values: Record<string, string | number> = { ...VALUES, email: '\u0001', seller: env.SELLER_NAME, plusQuestions: plusQuestions(new Date()) };
+  const filled = s.replace(/\{(\w+)\}/g, (all, k: string) => (k in values ? String(values[k]) : all));
   return esc(filled)
     .replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+|\/[a-z]+)\)/g, (_, label: string, to: string) => `<a href="${to}">${label}</a>`)
     .replaceAll('\u0001', email ? `<a href="mailto:${esc(encodeURI(email))}">${esc(email)}</a>` : '');
