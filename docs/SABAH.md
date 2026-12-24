@@ -7,6 +7,7 @@
 **Son değişiklikler** (25 Aralık):
 - Veli onayı ve doğum yılı adımı kalktı. Sunucu tarafı eski sürümlerde de adımları atlatır, yeni derleme beklemez.
 - Mailler `telafi@koktenmat.com` adresinden gider.
+- Kullanıcı, soru, harcama ve Plus sayıları koktenmat.com yönetim panelinde, "Telafi İstatistikleri" bölümünde.
 - Açılışta "Telafi bir Kökten Matematik ürünüdür" imzası var. Telefonlara yalnızca yeni derlemeyle gelir; derleme yüklenmedi. Mağaza açıklamasındaki "velinin onayı gerekir" cümlesi de yeni sürümle birlikte kalkar.
 
 ## Nerede denendi

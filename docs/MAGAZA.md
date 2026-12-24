@@ -52,7 +52,7 @@ Grup: Telafi Plus. Yıllık ve aylık ürün aynı düzeyde (level 1), çünkü 
 
 Açıklamada "sınırsız PDF" demiyoruz, çünkü sınır var: günde 10, ayda 100. İçgörünün Gidişat sekmesi ücretsiz, Nedenler ve Konular Plus'ta; açıklama da böyle ayırıyor.
 
-## Gizlilik etiketi (22 Aralık 2026'da yayınlandı, 24 Aralık'ta RevenueCat için güncellendi)
+## Gizlilik etiketi (22 Aralık 2026'da yayınlandı, 24 Aralık'ta RevenueCat, 25 Aralık'ta istatistikler için güncellendi)
 
 Tanımlar: [App privacy details](https://developer.apple.com/app-store/app-privacy-details/). İzleme (tracking): hayır. Aşağıdakilerin hepsi "kullanıcıyla ilişkili".
 
@@ -63,10 +63,8 @@ Tanımlar: [App privacy details](https://developer.apple.com/app-store/app-priva
 | Other User Content | Soru metni, cevaplar, neden, not, açıklama | App Functionality, Product Personalization |
 | User ID | Hesap kimliği, satın almayı eşleştiren rastgele numara | App Functionality, Analytics |
 | Purchase History | Abonelik işlem numarası, ürün, tutar, bitiş tarihi | App Functionality, Analytics |
-| Product Interaction | Soru ekleme, tekrar çözme ve PDF tarihleri | App Functionality |
+| Product Interaction | Soru ekleme, tekrar çözme ve PDF tarihleri; uygulamanın kullanıldığı gün ve saat | App Functionality, Analytics |
 | Other Data Types | Sınav ve alan, saat dilimi, IP adresinin özeti | App Functionality |
-
-Eklenecek: Product Interaction türüne Analytics amacı. İstatistik bölümü canlıya alınırken, kullanıcının onayıyla girilir; o ana kadar tablo yayındaki etiketi gösterir.
 
 Toplanmayanlar: ad, telefon, konum, rehber, sağlık, ödeme bilgisi, reklam kimliği, arama geçmişi, çökme ve performans verisi.
 
