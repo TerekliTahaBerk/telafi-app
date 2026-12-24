@@ -67,7 +67,7 @@ Sık gelecek sorulara cevap:
 1. **1.0.2 yayına çıksın.** Videolardaki ekranlar yeni sürümden; mağazada hâlâ 1.0.0 var.
 2. **Hesapların kimliğini tamamla.** Yeni hesap açılmadı, eski hesaplar 24 Aralık'ta boşaltılıp Telafi'ye çevrildi. Her yerde kullanıcı adı `telafidefteri`, ad "Telafi, yanlış defteri" (aramada çıksın diye), kategori Eğitim, biyografi "Yanlış defterin cebinde. YKS, LGS, ALES ve KPSS için. iPhone'da."
    - TikTok: kullanıcı adı, logo ve biyografi tamam. Ad 25 Aralık'tan sonra değişebiliyor.
-   - Facebook: ad, logo, kapak, biyografi ve App Store bağlantısı tamam. Kullanıcı adı hesap sahibinin parolasını bekliyor.
+   - Facebook: tamam (`facebook.com/telafidefteri`).
    - Instagram: biyografi tamam. Ad, kullanıcı adı, logo ve bağlantı yalnızca telefondaki uygulamadan değişiyor.
 3. **Instagram'da bağlantıya App Store adresini koy.** Hesap zaten profesyonel, izlenme verisi "Pano" içinde.
 4. **TikTok'ta İşletme hesabı** seç. Müzik kitaplığı ticari kullanıma açık olanla sınırlanır, bizim videolar kendi sesiyle geldiği için bu bir şey kaybettirmez. Profil bağlantısı için TikTok'un kendi sayfaları farklı koşul yazıyor (doğrulanmış işletme ya da 1.000 takipçi); açılmazsa "App Store'da: telafi yanlış defteri" yazısı yeter.
