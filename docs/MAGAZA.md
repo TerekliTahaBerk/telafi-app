@@ -37,7 +37,7 @@ Uygulama yalnızca Türkçe (kullanıcının kararı, 22 Aralık 2026). App Stor
 | Abonelik açıklaması | 45 karakter | aynı sayfa |
 | Abonelik grubu adı | Apple belgesinde bir uzunluk sınırı bulunamadı. "Telafi Plus" 11 karakter. | |
 
-- "Yenilikler" alanı ilk sürümde yoktur. `whatsNew` ikinci sürümden önce yeniden yazılmalı.
+- "Yenilikler" alanı ilk sürümde yoktur. 1.0.1 için yazıldı; her sürümden önce yenilenmeli.
 - Apple, abonelikli uygulamaların mağaza bilgilerinde kullanım koşulları ve gizlilik bağlantısı istiyor ([kaynak](https://developer.apple.com/app-store/subscriptions/)). İkisi de açıklamanın sonunda.
 - Fiyat metinlere yazılmaz. `store/subscriptions.json` içindeki fiyatlar yalnızca App Store Connect'e girmek içindir.
 
