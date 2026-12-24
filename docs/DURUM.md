@@ -17,7 +17,7 @@ Son güncelleme: 2026-12-24, 10:50
 | 8. Hukuki sayfalar, mağaza | Uygulama, sayfalar ve mağaza yalnızca Türkçe. App Store Connect'teki öteki beş dil 22 Aralık'ta kaldırıldı; Türkçe metin, inceleme notu, 7'şer ekran görüntüsü ve aboneliklerin inceleme görüntüsü yeni ekranlara göre yenilendi. Gizlilik etiketi yayınlandı; yaş sınıfı (4+), içerik hakları ve destek adresi girildi. İnceleme iletişim bilgisi, güncel not ve inceleme hesabının adresi girildi, geri okunup doğrulandı. Giriş şifresi de girildi, sunucudaki kodla aynı. |
 | 9. Derleme ve yükleme | `8b6dff5` imzalandı, yüklendi (202612221440), 1.0.0 sürümüne ve TestFlight'taki "İç test" grubuna bağlandı (yalnızca hesap sahibi). İlk abonelik Apple'ın kuralı gereği web sitesinden, abonelik grubu ve sürümle aynı gönderimde yollanır; API ile yollanamaz. Kullanıcının isteğiyle 22 Aralık 19.44'te dört öğe birlikte gönderildi, onaylandı ve 24 Aralık 02.00'de Türkiye mağazasında kendiliğinden yayına çıktı. İki abonelik de onaylı. `5f9f967` 1.0.1 olarak yüklendi (202612240635), TestFlight'ta. Kullanıcının isteğiyle 24 Aralık 10.14'te App Review'a gönderildi, durum "Waiting for Review"; onaydan sonra kendiliğinden yayına çıkar. |
 | 10. Tanıtım videosu | Bitti, paylaşılmadı. İki dosya `video/out` içinde (yalnızca bu Mac'te); nasıl yeniden çizileceği `video/README.md` içinde. |
-| 11. Uygulama taraması | Bütün bulgular düzeltildi, simülatörde denendi (`docs/TARAMA.md`). İlk altısı ve 8. bulgu 1.0.1'de. Kalanlar kodda, hiçbir derlemede yok: yeni derleme 1.0.2 olmalı ve ondan önce sunucu yayınlanmalı. Gerçek telefonda hiçbiri denenmedi. |
+| 11. Uygulama taraması | Bütün bulgular düzeltildi, simülatörde denendi (`docs/TARAMA.md`). İlk altısı ve 8. bulgu 1.0.1'de. Kalanların sunucu tarafı canlıda, uygulama tarafı hiçbir derlemede yok: yeni derleme 1.0.2 olmalı. Gerçek telefonda hiçbiri denenmedi. |
 
 ## Testler
 `bash scripts/check.sh`: tip denetimi, ortak kod 9, API 102, mobil 147 test, anahtar taraması. CI her push'ta aynısını çalıştırır.
@@ -28,7 +28,7 @@ Son güncelleme: 2026-12-24, 10:50
 - `bash scripts/ios-release.sh --arsiv` imzasız arşiv alır. Seçeneksiz hâli yükler ama incelemeye göndermez. Disk doluysa `AZ_YER=1` ile çalıştır; yine de 6 GB kadar boş yer olsun.
 
 ## Yayın
-- Coolify'da yula.co / production içindeki `telafi-app`. Kendiliğinden yayınlamaz, Redeploy düğmesi gerekir. Her yayında 20–60 saniye kesinti olur (son yayın `c059b51`, 24 Aralık 01.10, 50 saniye; `006_bos_cevap.sql` uygulandı).
+- Coolify'da yula.co / production içindeki `telafi-app`. Kendiliğinden yayınlamaz, Redeploy düğmesi gerekir. Her yayında 20–60 saniye kesinti olur (son yayın `25fe648`, 24 Aralık 10.47, 45 saniye; yeni veritabanı değişikliği yok).
 - `gh workflow run canli`: sertifika, Apple bağlantı kuralları ve `/health`, bu ağın dışındaki bir Mac'ten denetlenir. En son 22 Aralık 20.49'da geçti; 24 Aralık'ta iki kez istendi, GitHub boş Mac bulamadığı için hiç başlamadı.
 - Geliştirme ağı HTTPS'i kendi sertifikasıyla yeniden imzalıyorsa simülatör ona güvenmez: uygulama simülatörde canlıya doğrudan bağlanamaz (-1200, çevrimdışı görünür). Canlı deneme için `localhost` üzerinden bir aktarıcı kullanıldı; güven ayarı değiştirilmedi.
 - Ortamdaki öteki yedi kaynağa dokunulmaz.

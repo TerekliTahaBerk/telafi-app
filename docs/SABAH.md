@@ -4,6 +4,8 @@
 
 Taramadan çıkan düzeltmeler (boş geçme, doğrusunu görme, yeniden çekme, yarım kalan soru) 1.0.1'de. 24 Aralık 10.14'te App Review'a gönderildi; onaylanınca güncelleme **kendiliğinden yayına çıkar**. O zamana kadar mağazada 1.0.0 var.
 
+Taramanın kalan bulguları da düzeltildi (sürdürme, soru arama, elle yazma, son kitapçık ve ötekiler). Bunlar yalnızca kodda; telefona 1.0.2 derlemesiyle gelir.
+
 ## Nerede denendi
 | | Ne |
 | --- | --- |
