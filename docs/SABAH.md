@@ -9,7 +9,7 @@ Taramadan çıkan düzeltmelerin hepsi 1.0.2'de. TestFlight'ta hazır. Yeni mağ
 | --- | --- |
 | Senin telefonunda, **eski** derlemeyle | Giriş maili, bir soru, bir PDF ve maili, aylık Plus (TestFlight, para çekilmedi) |
 | Yalnızca simülatörde | Yeni ekranların tamamı iki temada, tema seçimi ve açılış, navbar, animasyonlar, Reduce Motion, otomatik çekim (kamera yerine örnek sayfa), okuma adımları, içgörü grafikleri, VoiceOver metinleri, karanlıktayken istenen PDF'in açık çıkması |
-| Hiç denenmedi | **Yeni tasarım gerçek telefonda.** 60 fps, karanlıktaki ışıklarla kaydırma, titreşimler, gerçek kamerayla soruyu bulma, telefonla çekilmiş fotoğrafın okunma doğruluğu. Yıllık Plus, yenilenme, iptal ve iade gerçek Apple bildirimiyle |
+| Hiç denenmedi | **Yeni tasarım gerçek telefonda.** 60 fps, karanlıktaki ışıklarla kaydırma, titreşimler, gerçek kamerayla soruyu bulma, telefonla çekilmiş fotoğrafın okunma doğruluğu. Yıllık Plus, iptal ve iade gerçek Apple bildirimiyle |
 
 ## TestFlight'taki yeni sürümde telefonunda bakman iyi olur
 1. Kitaptan bir soru çek: çerçeve soruya oturuyor mu, kendiliğinden çekiyor mu?
@@ -28,6 +28,7 @@ Taramadan çıkan düzeltmelerin hepsi 1.0.2'de. TestFlight'ta hazır. Yeni mağ
 - Telefonun kendi açılış ekranı iOS'un ayarını izler, uygulamadaki seçimi bilemez. Uygulamanın kendi ilk karesinden itibaren tema doğru.
 - Yapay zekâ 57 örnek sorunun 56-57'sini birebir okudu, 46-49'unda konuyu doğru buldu. Konu onay ekranında değiştirilebilir. Ayrıntı: `docs/OKUMA.md`.
 - Plus 500'den 300 soruya iniyor (`docs/DURUM.md`, "Plus 300 soru"). 300 soru ayda yaklaşık 11 TL tutar. 25 Aralık'tan itibaren aylık Plus 119,99, yıllık 719,99 TL; elimize aylıkta 68 TL, yıllıkta ayda 34 TL geçer. Apple'ın %15 komisyon programına (Small Business Program) 24 Aralık'ta başvuruldu, cevap e-postayla gelecek; onaylanırsa aylıkta 83, yıllıkta ayda 41 TL olur. İndirim, onayın geldiği mali ay bittikten 15 gün sonra başlar. Konu listesini önbellekte sıcak tutmak, kullanıcı sayısından bağımsız, hepsi için ayda en çok 22 TL kadar ekler.
+- **Satışları iki yerden görürsün:** her sabah 9'da gelen özet maili ve RevenueCat'teki Telafi projesi (TestFlight alımları yalnızca "Sandbox data" açıkken görünür). Kesin para App Store Connect'te.
 - **Hukuki metinleri hiçbir avukat görmedi.** Fotoğrafların yurt dışındaki modele gitmesi için KVKK 9. madde işlemleri yapılmadı.
 - **Uygulama yayında, Claude anahtarı ve sunucunun ürettiği sırlar hâlâ yenilenmedi:** bir ekran görüntüsünde okunur çıktılar. Yenilerini kişisel bir cihazdan ve ağdan gir.
 - `~/.config/telafi` klasörünü yedekle: Apple'ın bir kez indirttiği iki anahtar ve imza sertifikası orada.
