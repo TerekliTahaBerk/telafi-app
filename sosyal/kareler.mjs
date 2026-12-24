@@ -145,6 +145,9 @@ export const posts = (img) => [
 
 export const profile = () => [
   { id: 'profil-resmi', w: W, h: W, bg: R.blue, title: 'Profil resmi', html: logo(182, 182, 218, 249, '#fff', R.yellow) },
+  // Facebook telefonda kapağın yanlarını kırpar: yazı ve satır ortadaki 1080 pikselde durur.
+  { id: 'facebook-kapak', w: 1640, h: 624, bg: R.blue, title: 'Facebook kapağı', html:
+    head('Yanlış defterin\ncebinde', 280, 56, 146, '#fff', full(R.yellow)) + [...'ABCDE'].map((k, i) => bubble(k, 280 + i * 232, 412, 152, k === 'B' ? fill(R.yellow, R.navy) : k === 'D' ? fill('#fff', R.navy) : empty('#fff', 152))).join('') + cross(280 + 3 * 232 - 12, 402, 176, 172, 18) },
   ...[...'ABCDE'].map((k, i) => ({ id: `one-cikan-${k.toLowerCase()}`, w: W, h: W, bg: R.white, title: ['A Başla', 'B Sorular', 'C Yöntem', 'D Defter', 'E Destek'][i], html: bubble(k, 90, 90, 900, i === 0 ? fill(R.yellow, R.navy) : empty(R.navy, 900)) })),
 ];
 

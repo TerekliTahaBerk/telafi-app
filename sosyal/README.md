@@ -2,7 +2,7 @@
 
 Fikir tek cümle: **akış bir deneme, her gönderi bir soru.** Gönderi bir yanlışla açılır, telafisiyle kapanır.
 
-Panolar `kilavuz/`, örnek gönderiler `gonderi/`, altlarına yazılacak metinler `metinler.json` içinde. Hiçbiri henüz paylaşılmadı.
+Panolar `kilavuz/`, örnek gönderiler `gonderi/`, altlarına yazılacak metinler `metinler.json` içinde. Gönderilerin hiçbiri henüz paylaşılmadı; profil resmi ile Facebook kapağı hesaplarda kullanılıyor.
 
 **Günlük plan [PLAN.md](PLAN.md), dört haftanın metinleri [TAKVIM.md](TAKVIM.md).** Soruların kaynağı `takvim.json`; reels videoları ondan çizilir (`video/reels.sh`), cevaplarını `dogrula.py` yeniden hesaplar.
 
@@ -40,6 +40,7 @@ Profildeki öne çıkanlar da bir cevap satırı: A Başla, B Sorular, C Yöntem
 - Gönderi 1080 × 1350, kenar boşluğu 84. Profil ızgarası 3:4 kestiği için yanlardan 34'er piksel gider.
 - Hikâye ve Reels kapağı 1080 × 1920. Hikâyede yazı 250 ile 1550. piksel arasında, Reels kapağında başlık ortadaki 3:4 bölümde.
 - Profil resmi ve öne çıkanlar 1080 × 1080, yuvarlak kesilir.
+- Facebook kapağı 1640 × 624 (`facebook-kapak`). Telefon yanları kırptığı için yazı ve cevap satırı ortadaki 1080 pikselde.
 
 Izgara ve güvenli alan ölçüleri sosyal medya araçlarının yazılarından alındı, Meta'nın kendi belgesinden değil. İlk paylaşımda telefonda bir bakmak gerekir.
 
