@@ -10,6 +10,7 @@ import { one, pool, tx } from './db.ts';
 import { env } from './env.ts';
 import { ApiFail } from './errors.ts';
 import { log } from './log.ts';
+import { enqueue } from './queue.ts';
 import { countSale } from './summary.ts';
 
 const cert = (name: string) => readFileSync(new URL(`../certs/${name}.cer`, import.meta.url));
@@ -127,6 +128,8 @@ export async function storeNotification(signedPayload: string) {
     const owner = await ownerOf(c, t);
     if (owner) await save(c, owner.id, t, r);
   });
+  // Kuyruğa giremezse hata döner, Apple bildirimi yeniden yollar; yukarıdaki işler ikinci kez yapılmaz.
+  if (env.REVENUECAT_APPLE_URL) await enqueue('revenuecat', { signedPayload });
   log('info', 'store_notification', { type: n.notificationType, subtype: n.subtype });
 }
 export const forgetNotifications = () => pool.query("delete from store_notifications where received_at < now() - interval '180 days'");

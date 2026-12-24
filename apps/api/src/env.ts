@@ -35,6 +35,8 @@ const schema = z.object({
   APPLE_IAP_KEY: opt,
   APPLE_IAP_KEY_ID: opt,
   APPLE_ISSUER_ID: opt,
+  /** RevenueCat'in uygulama ayarlarında yazan "Apple Server Notification URL". Boşsa bildirimler iletilmez. */
+  REVENUECAT_APPLE_URL: opt,
   /** Yalnızca simülatördeki StoreKit test dosyası için. Üretimde açılamaz. */
   ALLOW_XCODE_IAP: opt.transform((v) => v === '1'),
   /** App Review hesabı. İkisi birden doluysa sabit kod çalışır; silinince kapanır. */

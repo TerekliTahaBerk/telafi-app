@@ -5,6 +5,7 @@ import { cleanPdfs, pdfJob, pdfMailJob } from './pdf.ts';
 import { explainJob, failStuck, readJob } from './questions.ts';
 import { type JobName, type Jobs, startQueue, stopQueue } from './queue.ts';
 import { keepListsWarm } from './reading.ts';
+import { revenuecatJob } from './revenuecat.ts';
 import { storage } from './storage.ts';
 import { forgetNotifications } from './store.ts';
 import { summaryJob } from './summary.ts';
@@ -30,6 +31,7 @@ export const HANDLERS: { [N in JobName]: Handler<N> } = {
   },
   warm: () => keepListsWarm(),
   summary: () => summaryJob(),
+  revenuecat: ({ signedPayload }) => revenuecatJob(signedPayload),
 };
 
 /** Okuma beklenen iş; aynı anda birkaç öğrenci sırada takılmasın. */

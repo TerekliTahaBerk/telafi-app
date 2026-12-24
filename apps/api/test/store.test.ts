@@ -9,7 +9,7 @@ import { keyState, pemKey } from '../src/crypto.ts';
 import { env } from '../src/env.ts';
 import { setAppleRoots } from '../src/store.ts';
 import { oldPlus } from '../src/users.ts';
-import { call, pool, ready } from './helpers.ts';
+import { call, jobs, pool, ready } from './helpers.ts';
 
 /** Apple'ınkiyle aynı yapıda bir sertifika zinciri: imza denetimi gerçekten çalışsın diye. */
 const dir = mkdtempSync(join(tmpdir(), 'telafi-apple-'));
@@ -202,6 +202,23 @@ describe('App Store bildirimleri', () => {
     const noHeader = oneLine.replace(/-----[A-Z ]+-----/g, '');
     for (const v of [pem, oneLine, noHeader, noHeader.replaceAll('\\n', '')]) expect(createPrivateKey(pemKey(v)).export({ type: 'pkcs8', format: 'pem' })).toBe(pem);
     expect([keyState(undefined), keyState(noHeader), keyState(noHeader.slice(0, 60))]).toEqual(['missing', 'ready', 'invalid']);
+  });
+  it('doğrulanan bildirim olduğu gibi RevenueCat kuyruğuna girer; sahte olan ve adres boşken gelen girmez', async () => {
+    const queued = () => jobs.filter((j) => j.name === 'revenuecat');
+    const body = (chain = 'apple') => ({ signedPayload: sign({ notificationType: 'TEST', notificationUUID: randomUUID(), version: '2.0', signedDate: Date.now(),
+      data: { bundleId: 'com.digiones.telafi', environment: 'Sandbox' } }, chain) });
+    jobs.length = 0;
+    try {
+      expect((await call('POST', '/apple/bildirim', { json: body() })).status).toBe(200);
+      expect(queued()).toEqual([]);
+      env.REVENUECAT_APPLE_URL = 'https://revenuecat.test/apple/abc';
+      const json = body();
+      expect((await call('POST', '/apple/bildirim', { json })).status).toBe(200);
+      expect((await call('POST', '/apple/bildirim', { json: body('sahte') })).status).not.toBe(200);
+      expect(queued()).toEqual([{ name: 'revenuecat', data: json }]);
+    } finally {
+      env.REVENUECAT_APPLE_URL = undefined;
+    }
   });
   it('sahte bildirim reddedilir', async () => {
     const u = await ready('sahte-bildirim@telafi.test');

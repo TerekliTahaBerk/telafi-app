@@ -136,4 +136,4 @@ Hepsi png, saydamlık yok ([ekran görüntüsü ölçüleri](https://developer.a
 - [x] Yaş sınıfı ve içerik hakları girildi
 - [x] Gizlilik etiketi tamamlandı ve yayınlandı
 - [ ] Şifreleme cevabı onaylandı (derlemede "muaf olmayan şifreleme yok" yazıyor)
-- [ ] Hetzner, Anthropic ve Resend ile veri işleme sözleşmeleri ve KVKK m. 9'daki yurt dışı aktarım yükümlülüğü bir avukatla konuşuldu
+- [ ] Hetzner, Anthropic, Resend ve RevenueCat ile veri işleme sözleşmeleri ve KVKK m. 9'daki yurt dışı aktarım yükümlülüğü bir avukatla konuşuldu

@@ -15,9 +15,13 @@ export type Jobs = {
   warm: Record<string, never>;
   /** Dünün abonelik özetini uygulamanın sahibine gönderir. */
   summary: Record<string, never>;
+  /** Apple'ın imzalı abonelik bildirimi, geldiği gibi. */
+  revenuecat: { signedPayload: string };
 };
 export type JobName = keyof Jobs;
-export const JOB_NAMES: JobName[] = ['read', 'explain', 'insight', 'pdf', 'pdf-mail', 'purge-files', 'cleanup', 'warm', 'summary'];
+export const JOB_NAMES: JobName[] = ['read', 'explain', 'insight', 'pdf', 'pdf-mail', 'purge-files', 'cleanup', 'warm', 'summary', 'revenuecat'];
+/** RevenueCat saatlerce kapalı kalsa da bildirim kaybolmasın: 30 saniyeden başlayıp katlanarak en az 8 saat dener. */
+const PATIENT: Partial<Record<JobName, { retryLimit: number; retryDelay: number }>> = { revenuecat: { retryLimit: 10, retryDelay: 30 } };
 
 let boss: PgBoss | undefined;
 export async function startQueue() {
@@ -26,7 +30,7 @@ export async function startQueue() {
   b.on('error', (e: Error) => log('error', 'queue', { message: e.message }));
   await b.start();
   for (const name of JOB_NAMES)
-    await b.createQueue(name, { retryLimit: 3, retryDelay: 5, retryBackoff: true, expireInSeconds: 300, deleteAfterSeconds: 86400 });
+    await b.createQueue(name, { retryLimit: 3, retryDelay: 5, retryBackoff: true, expireInSeconds: 300, deleteAfterSeconds: 86400, ...PATIENT[name] });
   boss = b;
   return b;
 }

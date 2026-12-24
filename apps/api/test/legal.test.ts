@@ -45,6 +45,14 @@ describe('hukuki sayfalar', () => {
     expect(legalPage('terms')).toContain('ayda 300 soru');
   });
 
+  it('abonelik bildiriminin gittiği şirket iki metinde de yazar', () => {
+    for (const k of ['privacy', 'notice'] as const) {
+      const html = legalPage(k);
+      expect(html).toContain('RevenueCat, Inc.');
+      expect(html).toContain('<time datetime="2026-12-24">');
+    }
+  });
+
   it('yedek süresi yedek betiğiyle uyuşur', () => {
     const days = Number(readFileSync(new URL('../../../deploy/yedek.sh', import.meta.url), 'utf8').match(/-mtime \+(\d+)/)![1]);
     // find +N, N+1 günü dolmuş dosyayı bulur; tur günde bir döndüğü için bir gün daha eklenir.
