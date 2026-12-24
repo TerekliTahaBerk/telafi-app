@@ -2,6 +2,40 @@
 
 `takvim.json` dosyasından üretilir, elle değiştirme. Her günün metni ve sabitlenecek yorumu kopyalanmaya hazır. Neden böyle: [PLAN.md](PLAN.md).
 
+## Açılış, 24 Aralık – 27 Aralık, yalnızca Instagram
+
+### 24 Aralık Perşembe: App Store duyurusu
+
+Görsel `appstore.png`. [Paylaşıldı](https://www.instagram.com/p/DhVON8UzkGh/).
+
+```text
+Yanlış defterin cebinde. YKS, LGS, ALES ve KPSS için, iPhone’da. App Store’da ara: telafi yanlış defteri.
+```
+
+### 25 Aralık Cuma: Kumaş sorusu
+
+Görsel `soru-1.png`, `soru-2.png`, `soru-3.png`, `soru-4.png`, bu sırayla kaydırmalı.
+
+```text
+Kalanın yarısı mı, bütünün yarısı mı? Soruda tek sözcük, cevapta 36 metre fark. Sen hangi şıkkı işaretledin?
+```
+
+### 26 Aralık Cumartesi: Aynı soru, aynı D
+
+Görsel `ayni-d.png`.
+
+```text
+Yanlışı bir kez görmek yetmiyor, yeniden çözmek gerekiyor. Defterine aldığın soruyu Telafi ertesi gün önüne getirir.
+```
+
+### 27 Aralık Pazar: Bunu biliyordum
+
+Görsel `biliyordum.png`.
+
+```text
+Bu akşam bu cümleyi kim kurdu? Etiketle, yalnız olmadığını bilsin.
+```
+
 ## 1. hafta, 28 Aralık – 3 Ocak, saat 18.30
 
 ### 28 Aralık Pazartesi: Cevap 100 değil, 5 saniyen var

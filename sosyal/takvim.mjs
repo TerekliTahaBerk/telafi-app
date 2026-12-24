@@ -51,8 +51,23 @@ export const anlar = (r) => {
 }
 export const sure = (r) => Math.round(anlar(r).boy)
 
+/** Videolardan önceki dört gün: hazır gönderiler, yalnızca Instagram. Metinleri `metinler.json` içinde. */
+const ACILIS = [
+  { tarih: '2026-12-24', gun: 'Per', ad: 'App Store duyurusu', metin: 'appstore', kareler: ['appstore'], adres: 'https://www.instagram.com/p/DhVON8UzkGh/' },
+  { tarih: '2026-12-25', gun: 'Cum', ad: 'Kumaş sorusu', metin: 'soru-1', kareler: ['soru-1', 'soru-2', 'soru-3', 'soru-4'] },
+  { tarih: '2026-12-26', gun: 'Cmt', ad: 'Aynı soru, aynı D', metin: 'ayni-d', kareler: ['ayni-d'] },
+  { tarih: '2026-12-27', gun: 'Paz', ad: 'Bunu biliyordum', metin: 'biliyordum', kareler: ['biliyordum'] },
+]
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const METIN = JSON.parse(readFileSync(yol('./metinler.json'), 'utf8'))
   let m = '# Dört haftalık takvim\n\n`takvim.json` dosyasından üretilir, elle değiştirme. Her günün metni ve sabitlenecek yorumu kopyalanmaya hazır. Neden böyle: [PLAN.md](PLAN.md).\n'
+  m += `\n## Açılış, ${tarih(ACILIS[0].tarih)} – ${tarih(ACILIS.at(-1).tarih)}, yalnızca Instagram\n`
+  for (const a of ACILIS) {
+    m += `\n### ${tarih(a.tarih)} ${GUN[a.gun]}: ${a.ad}\n\n`
+    m += `Görsel ${a.kareler.map((k) => `\`${k}.png\``).join(', ')}${a.kareler.length > 1 ? ', bu sırayla kaydırmalı' : ''}.${a.adres ? ` [Paylaşıldı](${a.adres}).` : ''}\n\n`
+    m += '```text\n' + METIN[a.metin] + '\n```\n'
+  }
   for (const h of [1, 2, 3, 4]) {
     const g = gunler.filter((r) => r.hafta === h)
     m += `\n## ${h}. hafta, ${tarih(g[0].tarih)} – ${tarih(g[6].tarih)}, saat ${saat(g[0])}\n`
@@ -65,5 +80,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     }
   }
   writeFileSync(yol('./TAKVIM.md'), m)
-  console.log('TAKVIM.md', gunler.length, 'gün')
+  console.log('TAKVIM.md', ACILIS.length + gunler.length, 'gün')
 }

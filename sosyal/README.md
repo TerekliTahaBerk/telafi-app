@@ -2,7 +2,7 @@
 
 Fikir tek cümle: **akış bir deneme, her gönderi bir soru.** Gönderi bir yanlışla açılır, telafisiyle kapanır.
 
-Panolar `kilavuz/`, örnek gönderiler `gonderi/`, altlarına yazılacak metinler `metinler.json` içinde. Gönderilerin hiçbiri henüz paylaşılmadı; profil resmi ile Facebook kapağı hesaplarda kullanılıyor.
+Panolar `kilavuz/`, örnek gönderiler `gonderi/`, altlarına yazılacak metinler `metinler.json` içinde. Paylaşılanlar `TAKVIM.md` içinde bağlantısıyla işaretli; profil resmi ile Facebook kapağı hesaplarda kullanılıyor.
 
 **Günlük plan [PLAN.md](PLAN.md), dört haftanın metinleri [TAKVIM.md](TAKVIM.md).** Soruların kaynağı `takvim.json`; reels videoları ondan çizilir (`video/reels.sh`), cevaplarını `dogrula.py` yeniden hesaplar.
 
