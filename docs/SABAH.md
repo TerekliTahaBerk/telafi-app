@@ -1,6 +1,8 @@
-# Durum raporu, 22 Aralık 2026
+# Durum raporu, 24 Aralık 2026
 
-**Yeni tasarım ve karanlık tema bitti. Mağaza yalnızca Türkçe, yeni görüntüler yüklü. Yeni derleme (202612221440) 1.0.0 sürümüne ve TestFlight'a bağlı, bütün alanlar dolu.** 22 Aralık 19.44'te App Review'a gönderildi: sürüm, abonelik grubu ve iki abonelik aynı gönderimde.
+**Telafi yayında.** Apple 1.0.0'ı ve iki aboneliği onayladı, uygulama 24 Aralık 02.00'den beri Türkiye App Store'unda: https://apps.apple.com/tr/app/id6850419592
+
+Taramadan çıkan düzeltmeler (boş geçme, doğrusunu görme, yeniden çekme, yarım kalan soru) 1.0.1'de. Mağazadaki sürümde henüz yoklar.
 
 ## Nerede denendi
 | | Ne |
@@ -13,10 +15,12 @@
 1. Kitaptan bir soru çek: çerçeve soruya oturuyor mu, kendiliğinden çekiyor mu?
 2. Karanlık temada defteri hızlıca kaydır: takılıyor mu?
 3. Hesap > Görünüm'den temayı değiştir, uygulamayı kapatıp aç.
+4. Tekrarda "Boş geç" ve "Bilemedim"i dene. Bir soruyu yarıda bırakıp uygulamayı kapat, açınca kaldığı yerden devam ediyor mu?
 
 ## Senin yapacakların
-1. Apple'dan gelen maili bekle (48 saate kadar sürebilir diyor). Ret gelirse nedenini bana ilet.
-2. Onay gelince uygulama **kendiliğinden yayına çıkar**. Vazgeçersen onaydan önce söyle.
+1. **İlk gerçek satın almayı dene.** Gerçek parayla Plus hiç alınmadı. Apple gerçek ortamı yayınla birlikte açtı, anahtarımızı tanıyor.
+2. Claude anahtarını ve sunucunun ürettiği sırları yenile (aşağıda).
+3. TestFlight'ta 1.0.1'i dene. Beğenirsen "mağazaya gönder" de, incelemeye ben gönderirim.
 
 ## Bilmen gerekenler
 - **Yalnızca Türkçe.** Görevdeki "5 dil" ve "Arapça" satırlarını, sonradan "sadece Türkçe olsun" dediğin için uygulamadım. App Store Connect'teki öteki beş dili kaldırdım.
@@ -24,10 +28,10 @@
 - Yapay zekâ 57 örnek sorunun 56-57'sini birebir okudu, 46-49'unda konuyu doğru buldu. Konu onay ekranında değiştirilebilir. Ayrıntı: `docs/OKUMA.md`.
 - 500 soru ayda yaklaşık 19 TL tutar. Elimize aylık abonede 55 TL, yıllıkta ayda 28 TL geçer. Konu listesini önbellekte sıcak tutmak, kullanıcı sayısından bağımsız, hepsi için ayda en çok 22 TL kadar ekler.
 - **Hukuki metinleri hiçbir avukat görmedi.** Fotoğrafların yurt dışındaki modele gitmesi için KVKK 9. madde işlemleri yapılmadı.
-- Yayından önce Claude anahtarı ve sunucunun ürettiği sırlar yenilenmeli: bir ekran görüntüsünde okunur çıktılar. Yenilerini kişisel bir cihazdan ve ağdan gir.
+- **Uygulama yayında, Claude anahtarı ve sunucunun ürettiği sırlar hâlâ yenilenmedi:** bir ekran görüntüsünde okunur çıktılar. Yenilerini kişisel bir cihazdan ve ağdan gir.
 - `~/.config/telafi` klasörünü yedekle: Apple'ın bir kez indirttiği iki anahtar ve imza sertifikası orada.
 - Destek adresi `telafi@kirmaba.resend.app`. Gelen mail Resend'de "Receiving" altında görünür, sana bildirim gelmez.
-- Mağazadan gerçek para ile alınan Plus, taklit Apple imzasıyla testten geçti. Apple gerçek ortamı yayından önce açmıyor (401), bu yüzden ilk gerçek satın almayı yayın günü sen dene.
+- Mağazadan gerçek para ile alınan Plus yalnızca taklit Apple imzasıyla test edildi.
 - Yalnızca Türkiye'de satışta. Avrupa Birliği için satıcı (DSA) beyanı gerekir.
 - Yedekler aynı sunucuda duruyor. Her yayında 20–60 saniye kesinti olur.
 - ALES, KPSS Türkçe/Matematik/Güncel ve YDT konu adları resmî listeden değil, çıkarım.
