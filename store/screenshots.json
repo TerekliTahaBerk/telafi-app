@@ -4,37 +4,85 @@
     {
       "id": "kamera",
       "screen": "Fotoğrafta tek soruyu seçme",
-      "caption": "Yanlışını çek"
+      "lines": [
+        "Yanlışını",
+        "çek"
+      ]
     },
     {
-      "id": "onay",
-      "screen": "Okunan sorunun kontrolü",
-      "caption": "Metni kontrol et, deftere ekle"
+      "id": "okundu",
+      "screen": "Okunan soru: metin, şıklar, konu",
+      "lines": [
+        "Metni hazır,",
+        "konusu belli"
+      ]
+    },
+    {
+      "id": "takvim",
+      "screen": "Deftere eklendi, tekrar günleri",
+      "lines": [
+        "Yarın sorar,",
+        "3. gün sorar,",
+        "7. gün sorar"
+      ]
+    },
+    {
+      "id": "tekrar",
+      "screen": "Tekrar çözme, doğru cevap",
+      "lines": [
+        "Günü gelince",
+        "yeniden çöz"
+      ]
     },
     {
       "id": "defter",
       "screen": "Ana ekran, konular ve yuvarlaklar",
-      "caption": "Konularına göre dizilsin"
-    },
-    {
-      "id": "tekrar",
-      "screen": "Tekrar çözme",
-      "caption": "Günü gelince yeniden çöz"
+      "lines": [
+        "Yanlışların",
+        "konu konu"
+      ]
     },
     {
       "id": "icgoru",
       "screen": "İçgörü, Gidişat sekmesi (ücretsiz planda da var)",
-      "caption": "Haftadan haftaya gidişatını gör"
+      "lines": [
+        "Gidişatını",
+        "her hafta gör"
+      ]
     },
     {
       "id": "pdf",
       "screen": "PDF için konu seçimi ya da kitapçık sayfası",
-      "caption": "PDF olarak al, yazdır"
+      "lines": [
+        "Yanlışlarından",
+        "kitapçık yap"
+      ]
     },
     {
       "id": "karanlik",
       "screen": "Ana ekran, karanlık tema",
-      "caption": "Gece çalışana karanlık tema"
+      "lines": [
+        "Gece çalışana",
+        "karanlık tema"
+      ]
+    }
+  ],
+  "banners": [
+    {
+      "id": "baslik",
+      "screen": "Ürün sayfasının tepesi (21:9)",
+      "lines": [
+        "Her yanlışın telafisi var"
+      ]
+    },
+    {
+      "id": "arama",
+      "screen": "Arama sonucu (3:2)",
+      "lines": [
+        "Yanlış",
+        "defterin",
+        "cebinde"
+      ]
     }
   ]
 }

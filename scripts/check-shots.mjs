@@ -1,5 +1,5 @@
-/** Mağaza ekran görüntülerinin boyutunu, biçimini ve saydamlığını denetler: `node scripts/check-shots.mjs`. */
-import { existsSync, readdirSync } from 'node:fs';
+/** Mağaza ekran görüntülerinin ve banner'ların boyutunu, biçimini ve saydamlığını denetler: `node scripts/check-shots.mjs`. */
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import sharp from 'sharp';
 
 const SIZES = { '6.3': [1206, 2622], '6.9': [1320, 2868] };
@@ -18,5 +18,16 @@ for (const lang of ['tr'])
     }
     if (files.length) console.log(`${lang}/${size}: ${files.join(', ')}`);
   }
-console.log(bad ? `${bad} sorun var.` : 'Ekran görüntüleri yüklenebilir.');
+const { screens } = JSON.parse(readFileSync(new URL('../store/screenshots.json', import.meta.url), 'utf8'));
+const want = screens.map((s, i) => `${String(i + 1).padStart(2, '0')}-${s.id}.png`).join();
+for (const size of Object.keys(SIZES)) {
+  const have = existsSync(`${root}tr/${size}`) ? readdirSync(`${root}tr/${size}`).filter((f) => f.endsWith('.png')).sort().join() : '';
+  if (have !== want) fail(`tr/${size}: dosyalar screenshots.json sırasıyla aynı değil`);
+}
+// Apple'ın ölçüleri: ürün sayfasının tepesi 21:9, arama sonucu 3:2. İkisi de saydamlık olmadan.
+for (const [f, w, h] of [['baslik', 3840, 1646], ['arama', 3840, 2560]]) {
+  const m = await sharp(new URL(`../store/banner/${f}.png`, import.meta.url).pathname).metadata();
+  if (m.width !== w || m.height !== h || m.hasAlpha) fail(`banner/${f}.png: ${m.width}x${m.height}${m.hasAlpha ? ', saydam' : ''}, beklenen ${w}x${h}`);
+}
+console.log(bad ? `${bad} sorun var.` : 'Görseller yüklenebilir.');
 process.exit(bad ? 1 : 0);

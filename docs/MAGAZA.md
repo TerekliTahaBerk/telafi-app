@@ -108,9 +108,21 @@ Uygulama iletişimde HTTPS'i, oturum anahtarını saklamak için de Keychain'i k
 - Bunun için `apps/mobile/app.json` içinde `ios.config.usesNonExemptEncryption: false` olmalı. Bu satır eklendi.
 - Apple, muaf kullanımda da ABD'ye yıl sonu bildirimi gerekebileceğini yazıyor. Bunun gerekip gerekmediğini kontrol etmedik.
 
-## Ekran görüntüleri
+## Görseller
 
-Başlıklar ve sıra `store/screenshots.json` içinde. Apple 1-10 görüntü istiyor, png ya da jpg, saydamlık olmadan. Zorunlu olan orta boy ekran: 1206×2622 ya da 1179×2556. Büyük ekran seti (1320×2868) verilmezse 6,5 inç seti istenir, bu yüzden ikisini de hazırlıyoruz; orta boy set `node scripts/shrink-shots.mjs` ile büyük setten üretilir ([kaynak](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications)). Uygulama iPad'i de desteklerse iPad görüntüsü de gerekir.
+Hepsini `node store/gorsel/ciz.mjs` çizer; başlıklar ve sıra `store/screenshots.json` içinde. Telefonun içindeki ekranlar 1.0.2'den alınmış gerçek simülatör çekimleri (`store/gorsel/ekran/`), üstlerinde oynama yok. Yalnız `kamera.png` 1.0.0'dan; o ekran 1.0.2'de aynı. Öne çıkan kartlar aynı çekimin büyütülmüş parçası. Başlığın noktası optik yuvarlak: yanlışken açık, telafi edilince dolu, karanlıkta ışıklı.
+
+| Ne | Dosya | Apple'ın ölçüsü |
+| --- | --- | --- |
+| Ekran görüntüleri, 6,9 inç | `store/screenshots/tr/6.9/` | 1320×2868, 1-10 adet |
+| Ekran görüntüleri, 6,3 inç | `node scripts/shrink-shots.mjs` üretir, commit edilmez | 1206×2622 |
+| Ürün sayfasının tepesi (Header) | `store/banner/baslik.png` | 3840×1646, güvenli alan 1646×661 |
+| Arama sonucu (Search Results) | `store/banner/arama.png` | 3840×2560, güvenli alan 2168×1030 |
+
+Hepsi png, saydamlık yok ([ekran görüntüsü ölçüleri](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications)). Denetim: `node scripts/check-store.mjs`, `node scripts/check-shots.mjs`.
+
+- Başlıkta fiyat, "ücretsiz", ÖSYM/MEB adı ya da başarı vaadi geçmez.
+- Ekran görüntüleri yalnızca sürüm düzenlenebilirken değişir (Prepare for Submission, Rejected, Developer Rejected). Banner'lar sürümden ayrı incelemeye gidebilir ve iOS 27'den itibaren görünür; arama banner'ı orada ekran görüntülerinin yerine geçer.
 
 ## İncelemeye göndermeden önce
 

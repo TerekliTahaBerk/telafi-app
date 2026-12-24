@@ -89,3 +89,5 @@ Geri alınabilir kararlar, en yenisi altta. Her satır: tarih, karar, neden.
 - Aylık Plus 119,99, yıllık 719,99 TL (kullanıcının kararı; Apple'da tam 120,00 basamağı yok). Yıllık, aylığın yarı fiyatına gelir. Apple onaylı abonelikte hemen değişikliği kabul etmediği için ertesi güne kondu. Fiyat artışı mevcut abonelere uygulanmaz.
 - 1.0.1 incelemeye girmeden geri çekildi, yerine 1.0.2 gönderildi: Apple aynı anda tek sürüm alıyor, 1.0.1'dekilerin hepsi 1.0.2'de var.
 - İki aboneliğin 300 soruluk açıklaması 1.0.2 ile aynı gönderimde. Eski açıklama onaya kadar yayında kalır, satış durmaz. İnceleme görüntüsü bugünkü karanlık temalı denemeden, büyütülerek alındı; simülatör yeniden açılmadı.
+- Mağaza görselleri kodla çiziliyor (`store/gorsel/ciz.mjs`), ekranlar gerçek çekim. Sıra kullanım sırası: çek, okunsun, takvime girsin, yeniden çöz; ilk üçü arama sonucunda göründüğü için uygulamayı tek başına anlatıyor. Başlıkta fiyat ve "ücretsiz" yazmaz.
+- Arama banner'ı telefon ekranı, ürün sayfası banner'ı yalnız optik form: aramada ne olduğu, sayfada akılda kalan görünsün.

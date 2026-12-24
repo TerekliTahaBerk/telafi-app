@@ -44,10 +44,14 @@ for (const p of subs.products) {
   check(!PRICE.test(n + d) && !HYPE.test(n + d), `${p.productId}: fiyat ya da tutulamayacak söz`);
 }
 
-const { screens } = json('screenshots.json');
+const { screens, banners } = json('screenshots.json');
 check(screens.length >= 1 && screens.length <= 10, 'ekran görüntüsü sayısı 1-10 olmalı');
-// Bu sınır Apple'ın değil bizim: başlık iki satıra sığsın.
-for (const s of screens) check(chars(s.caption) >= 2 && chars(s.caption) <= 34, `ekran ${s.id}: ${chars(s.caption)} karakter`);
+for (const s of [...screens, ...banners]) {
+  // Bu sınırlar Apple'ın değil bizim: başlık küçük resimde de okunsun.
+  check(s.lines.length <= 3 && s.lines.every((l) => chars(l) >= 2 && chars(l) <= 26), `görsel ${s.id}: başlık en çok 3 satır, satır 2-26 karakter`);
+  // Mağaza görselinde fiyat ya da "ücretsiz" yazmaz (App Review 2.3.7).
+  check(!/₺|\bTL\b|ücretsiz|bedava|%/i.test(s.lines.join(' ')), `görsel ${s.id}: başlıkta fiyat ifadesi var`);
+}
 
 const notes = read('review-notes.md').split(/<!-- paste:(?:start|end) -->/)[1]?.trim() ?? '';
 check(notes && bytes(notes) <= 4000, `inceleme notu: ${bytes(notes)} bayt, sınır 4000`);
