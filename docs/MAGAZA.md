@@ -123,6 +123,7 @@ Hepsi png, saydamlık yok ([ekran görüntüsü ölçüleri](https://developer.a
 
 - Başlıkta fiyat, "ücretsiz", ÖSYM/MEB adı ya da başarı vaadi geçmez.
 - Ekran görüntüleri yalnızca sürüm düzenlenebilirken değişir (Prepare for Submission, Rejected, Developer Rejected). Banner'lar sürümden ayrı incelemeye gidebilir ve iOS 27'den itibaren görünür; arama banner'ı orada ekran görüntülerinin yerine geçer.
+- Banner görsel kitaplığına yüklenip sürümün Türkçe sayfasına yerleştirilir (`appAssetLibraryPlacements`); sürüm gönderilince onunla incelemeye girer, ayrı öğe eklenmez. Sürüm geri çekilince abonelik taslakları gönderimden düşer, yeni gönderime yeniden eklenmeleri gerekir.
 
 ## İncelemeye göndermeden önce
 

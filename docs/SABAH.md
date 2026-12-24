@@ -2,7 +2,7 @@
 
 **Telafi yayında.** Apple 1.0.0'ı ve iki aboneliği onayladı, uygulama 24 Aralık 02.00'den beri Türkiye App Store'unda: https://apps.apple.com/tr/app/id6850419592
 
-Taramadan çıkan düzeltmelerin hepsi 1.0.2'de. TestFlight'ta hazır, 24 Aralık 11.53'te App Review'a gönderildi; onaylanınca güncelleme **kendiliğinden yayına çıkar**. O zamana kadar mağazada 1.0.0 var. 1.0.1 incelemeye girmeden geri çekildi, içindekiler 1.0.2'de de var.
+Taramadan çıkan düzeltmelerin hepsi 1.0.2'de. TestFlight'ta hazır. Yeni mağaza görselleri ve banner'lar için geri çekilip 24 Aralık 12.35'te App Review'a yeniden gönderildi; onaylanınca güncelleme **kendiliğinden yayına çıkar**. O zamana kadar mağazada 1.0.0 var. 1.0.1 incelemeye girmeden geri çekildi, içindekiler 1.0.2'de de var.
 
 ## Nerede denendi
 | | Ne |
