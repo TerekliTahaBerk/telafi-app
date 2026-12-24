@@ -72,7 +72,7 @@ Sık gelecek sorulara cevap:
 3. **Instagram bağlantısı hazır.** App Store adresi profilde. Hesap işletme profili, izlenme verisi "Pano" içinde.
 4. **TikTok'ta İşletme hesabı** seç. Müzik kitaplığı ticari kullanıma açık olanla sınırlanır, bizim videolar kendi sesiyle geldiği için bu bir şey kaybettirmez. Profil bağlantısı için TikTok'un kendi sayfaları farklı koşul yazıyor (doğrulanmış işletme ya da 1.000 takipçi); açılmazsa "App Store'da: telafi yanlış defteri" yazısı yeter.
 5. **Kampanya bağlantısı al.** App Store Connect, App Analytics içinden biri `instagram`, biri `tiktok` adıyla. İndirmenin nereden geldiği ancak böyle görünür.
-6. **Profil boş durmasın.** İlk videodan önce `appstore`, `soru-1` serisi ve `neden-1` serisini yükle. Profil resmi ve öne çıkanlar `gonderi/` içinde.
+6. **Profil boş durmasın.** İlk videodan önce `appstore` ve `soru-1` serisini yükle; `neden-1` serisi ilk çarşambanın gönderisi, açılışta kullanılmaz. Profil resmi ve öne çıkanlar `gonderi/` içinde.
 7. İlk videoyu paylaşmadan kendi telefonunda aç: yazılar düğmelerin altında kalıyor mu, ses fazla mı?
 
 Takvim 28 Aralık Pazartesi'ye göre yazıldı. Geç başlarsan sıra olduğu gibi kayar, yine bir pazartesi başla. Tarihe bağlı iki video var: "Karne geldi" 22 Ocak'ta, "15 tatil planın hangisi" 24 Ocak'ta anlamlı.
