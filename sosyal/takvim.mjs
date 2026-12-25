@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 const yol = (f) => fileURLToPath(new URL(f, import.meta.url))
-/** Bütün videolar. `ek: true` olanlar aynı günün ikinci videosu (öğle), saati kendi `saat` alanında. Business Suite'te zamanlanınca `plan` (saat), paylaşılınca `adres` (Instagram), TikTok'a da gidince `tiktok` yazılır. */
+/** Bütün videolar. `ek: true` olanlar aynı günün ikinci videosu (öğle), saati kendi `saat` alanında. Business Suite'te zamanlanınca `plan` (saat), paylaşılınca `adres` (Instagram), TikTok Studio'da zamanlanınca `tiktokPlan` (saat), orada çıkınca `tiktok` yazılır. */
 export const hepsi = JSON.parse(readFileSync(yol('./takvim.json'), 'utf8'))
 export const gunler = hepsi.filter((r) => !r.ek)
 export const ekler = hepsi.filter((r) => r.ek)
@@ -62,23 +62,23 @@ export const ACILIS_FILMI = { ad: 'Açılış filmi, 31 saniye', dosya: 'acilis'
 export const YERINE = { 'h1-per': 'h4-per' }
 /** Açılış günlerine öne alınan soru reels'leri. Paylaşılınca `adres`, Business Suite'te zamanlanınca `plan` (saat) yazılır; videonun kendi günü boşalır. */
 export const ONE_ALINAN = [
-  { tarih: '2026-12-25', id: 'h2-per', plan: '18.30' },
-  { tarih: '2026-12-26', id: 'h3-per', plan: '18.30' },
-  { tarih: '2026-12-27', id: 'h4-cmt', plan: '18.30' },
+  { tarih: '2026-12-25', id: 'h2-per', plan: '18.30', tiktokPlan: '18.30' },
+  { tarih: '2026-12-26', id: 'h3-per', plan: '18.30', tiktokPlan: '18.30' },
+  { tarih: '2026-12-27', id: 'h4-cmt', plan: '18.30', tiktokPlan: '18.30' },
 ]
-const durum = (x) => (x.adres ? ` [Paylaşıldı](${x.adres}).` : x.plan ? ` Business Suite'te ${x.plan} için zamanlandı.` : '') + (x.tiktok ? ` [TikTok](${x.tiktok}).` : '')
+const durum = (x) => (x.adres ? ` [Paylaşıldı](${x.adres}).` : x.plan ? ` Business Suite'te ${x.plan} için zamanlandı.` : '') + (x.tiktok ? ` [TikTok](${x.tiktok}).` : x.tiktokPlan ? ` TikTok'ta ${x.tiktokPlan} için zamanlandı.` : '')
 export const ACILIS = [
   { tarih: '2026-12-24', gun: 'Per', ad: 'App Store duyurusu', metin: 'appstore', kareler: ['appstore'], adres: 'https://www.instagram.com/p/DhVON8UzkGh/', tiktok: 'https://www.tiktok.com/@telafidefteri/photo/7723200270691306759' },
   { tarih: '2026-12-25', gun: 'Cum', ad: 'Kumaş sorusu', metin: 'soru-1', kareler: ['soru-1', 'soru-2', 'soru-3', 'soru-4'], adres: 'https://www.instagram.com/p/DhXdZgVjb_j/', tiktok: 'https://www.tiktok.com/@telafidefteri/photo/7723201470157344020' },
-  { tarih: '2026-12-26', gun: 'Cmt', ad: 'Aynı soru, aynı D', metin: 'ayni-d', kareler: ['ayni-d'], plan: '12.30' },
-  { tarih: '2026-12-27', gun: 'Paz', ad: 'Bunu biliyordum', metin: 'biliyordum', kareler: ['biliyordum'], plan: '12.30' },
+  { tarih: '2026-12-26', gun: 'Cmt', ad: 'Aynı soru, aynı D', metin: 'ayni-d', kareler: ['ayni-d'], plan: '12.30', tiktokPlan: '12.30' },
+  { tarih: '2026-12-27', gun: 'Paz', ad: 'Bunu biliyordum', metin: 'biliyordum', kareler: ['biliyordum'], plan: '12.30', tiktokPlan: '12.30' },
 ]
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const ikinci = (gun) => ekler.filter((x) => x.tarih === gun).map((x) => `\n${x.saat < '15' ? 'Öğlen' : 'Akşam'}, saat ${saat(x)}, \`${x.id}.mp4\`, ${sure(x)} saniye: ${baslik(x)}.${durum(x)} ${x.soru}\n\nCevap: ${cevap(x)}\n\n\`\`\`text\n${paylasim(x)}\n\`\`\`\n\nSabit yorum: ${sabit(x)}\n`).join('')
   const METIN = JSON.parse(readFileSync(yol('./metinler.json'), 'utf8'))
   let m = '# Dört haftalık takvim\n\n`takvim.json` dosyasından üretilir, elle değiştirme. Her günün metni ve sabitlenecek yorumu kopyalanmaya hazır. Neden böyle: [PLAN.md](PLAN.md).\n'
-  m += `\n## Açılış, ${tarih(ACILIS[0].tarih)} – ${tarih(ACILIS.at(-1).tarih)}, Instagram ve Facebook\n`
+  m += `\n## Açılış, ${tarih(ACILIS[0].tarih)} – ${tarih(ACILIS.at(-1).tarih)}, Instagram, Facebook ve TikTok\n`
   for (const a of ACILIS) {
     m += `\n### ${tarih(a.tarih)} ${GUN[a.gun]}: ${a.ad}\n\n`
     m += `Görsel ${a.kareler.map((k) => `\`${k}.png\``).join(', ')}${a.kareler.length > 1 ? ', bu sırayla kaydırmalı' : ''}.${durum(a)}\n\n`

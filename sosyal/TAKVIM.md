@@ -2,7 +2,7 @@
 
 `takvim.json` dosyasından üretilir, elle değiştirme. Her günün metni ve sabitlenecek yorumu kopyalanmaya hazır. Neden böyle: [PLAN.md](PLAN.md).
 
-## Açılış, 24 Aralık – 27 Aralık, Instagram ve Facebook
+## Açılış, 24 Aralık – 27 Aralık, Instagram, Facebook ve TikTok
 
 ### 24 Aralık Perşembe: App Store duyurusu
 
@@ -46,7 +46,7 @@ Görsel `soru-1.png`, `soru-2.png`, `soru-3.png`, `soru-4.png`, bu sırayla kayd
 Kalanın yarısı mı, bütünün yarısı mı? Soruda tek sözcük, cevapta 36 metre fark. Sen hangi şıkkı işaretledin?
 ```
 
-Reels `h2-per.mp4`, 20 saniye, saat 18.30: Cevap 1 değil, 5 saniyen var. Business Suite'te 18.30 için zamanlandı. 8 ÷ 2 × (2 + 2) = ?
+Reels `h2-per.mp4`, 20 saniye, saat 18.30: Cevap 1 değil, 5 saniyen var. Business Suite'te 18.30 için zamanlandı. TikTok'ta 18.30 için zamanlandı. 8 ÷ 2 × (2 + 2) = ?
 
 Cevap: D) 16. Tuzak A: Önce çarptın. Bölme ile çarpmada sıra soldan sağadır.
 
@@ -60,7 +60,7 @@ Yanlış yaptıysan kaydet, yarın yeniden sorsun: Telafi, App Store’da.
 
 Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım.
 
-Akşam, saat 21.00, `e0-cum.mp4`, 21 saniye: Cevap 12 değil, 5 saniyen var. Business Suite'te 21.00 için zamanlandı. Salyangoz 12 m’lik kuyuda. Gündüz 3 m çıkıyor, gece 2 m kayıyor. Kaçıncı gün çıkar?
+Akşam, saat 21.00, `e0-cum.mp4`, 21 saniye: Cevap 12 değil, 5 saniyen var. Business Suite'te 21.00 için zamanlandı. TikTok'ta 21.00 için zamanlandı. Salyangoz 12 m’lik kuyuda. Gündüz 3 m çıkıyor, gece 2 m kayıyor. Kaçıncı gün çıkar?
 
 Cevap: C) 10. Tuzak E: Son gün kaymıyor. 9 metreden 3 metre çıkınca kuyu bitiyor.
 
@@ -76,13 +76,13 @@ Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım
 
 ### 26 Aralık Cumartesi: Aynı soru, aynı D
 
-Görsel `ayni-d.png`. Business Suite'te 12.30 için zamanlandı.
+Görsel `ayni-d.png`. Business Suite'te 12.30 için zamanlandı. TikTok'ta 12.30 için zamanlandı.
 
 ```text
 Yanlışı bir kez görmek yetmiyor, yeniden çözmek gerekiyor. Defterine aldığın soruyu Telafi ertesi gün önüne getirir.
 ```
 
-Reels `h3-per.mp4`, 20 saniye, saat 18.30: Cevap 20 değil, 5 saniyen var. Business Suite'te 18.30 için zamanlandı. 5 öğrenci 5 soruyu 5 dakikada çözüyor. 20 öğrenci 20 soruyu kaç dakikada çözer?
+Reels `h3-per.mp4`, 20 saniye, saat 18.30: Cevap 20 değil, 5 saniyen var. Business Suite'te 18.30 için zamanlandı. TikTok'ta 18.30 için zamanlandı. 5 öğrenci 5 soruyu 5 dakikada çözüyor. 20 öğrenci 20 soruyu kaç dakikada çözer?
 
 Cevap: C) 5. Tuzak D: Soru sayısı arttı ama öğrenci de arttı.
 
@@ -98,13 +98,13 @@ Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım
 
 ### 27 Aralık Pazar: Bunu biliyordum
 
-Görsel `biliyordum.png`. Business Suite'te 12.30 için zamanlandı.
+Görsel `biliyordum.png`. Business Suite'te 12.30 için zamanlandı. TikTok'ta 12.30 için zamanlandı.
 
 ```text
 Bugün bu cümleyi kim kurdu? Etiketle, yalnız olmadığını bilsin.
 ```
 
-Reels `h4-cmt.mp4`, 18 saniye, saat 18.30: Hangisi büyük, 5 saniyen var. Business Suite'te 18.30 için zamanlandı. 100’ün %20’si mi büyük, 20’nin %100’ü mü?
+Reels `h4-cmt.mp4`, 18 saniye, saat 18.30: Hangisi büyük, 5 saniyen var. Business Suite'te 18.30 için zamanlandı. TikTok'ta 18.30 için zamanlandı. 100’ün %20’si mi büyük, 20’nin %100’ü mü?
 
 Cevap: C) Eşit. Tuzak A: 100 büyük göründü, ama ondan yalnız %20 aldın.
 
@@ -122,7 +122,7 @@ Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım
 
 ### 28 Aralık Pazartesi: Cevap 100 değil, 5 saniyen var
 
-Video `h1-pzt.mp4`, 23 saniye. Business Suite'te 18.30 için zamanlandı. TYT Matematik: 100 liralık ürüne önce %20 zam, sonra %20 indirim. Kaç lira oldu?
+Video `h1-pzt.mp4`, 23 saniye. Business Suite'te 18.30 için zamanlandı. TikTok'ta 18.30 için zamanlandı. TYT Matematik: 100 liralık ürüne önce %20 zam, sonra %20 indirim. Kaç lira oldu?
 
 Cevap: B) 96. Tuzak C: İndirim, zamlı fiyattan düşer. İkisi aynı para değil.
 
@@ -136,7 +136,7 @@ Yanlış yaptıysan kaydet, yarın yeniden sorsun: Telafi, App Store’da.
 
 Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım.
 
-Öğlen, saat 12.30, `e1-pzt.mp4`, 22 saniye: Cevap 15 değil, 5 saniyen var. Business Suite'te 12.30 için zamanlandı. Yosun her gün 2 katına çıkıyor. Gölü 30 günde kaplarsa yarısını kaç günde kaplar?
+Öğlen, saat 12.30, `e1-pzt.mp4`, 22 saniye: Cevap 15 değil, 5 saniyen var. Business Suite'te 12.30 için zamanlandı. TikTok'ta 12.30 için zamanlandı. Yosun her gün 2 katına çıkıyor. Gölü 30 günde kaplarsa yarısını kaç günde kaplar?
 
 Cevap: E) 29. Tuzak B: Göl son gün ikiye katlandı. Bir gün önce yarısı doluydu.
 
@@ -152,7 +152,7 @@ Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım
 
 ### 29 Aralık Salı: Bu çözümde bir hata var
 
-Video `h1-sal.mp4`, 21 saniye. Business Suite'te 18.30 için zamanlandı.
+Video `h1-sal.mp4`, 21 saniye. Business Suite'te 18.30 için zamanlandı. TikTok'ta 18.30 için zamanlandı.
 
 Cevap: A satırı. Eksi, parantezin içindeki her terimin işaretini değiştirir. Doğrusu x = 6.
 
@@ -166,7 +166,7 @@ Yanlış yaptıysan kaydet, yarın yeniden sorsun: Telafi, App Store’da.
 
 Sabit yorum: Hangi satır dedin? Hatayı bulan, doğrusunu da yazsın.
 
-Öğlen, saat 12.30, `e1-sal.mp4`, 21 saniye: Cevap 6 değil, 5 saniyen var. Business Suite'te 12.30 için zamanlandı. 2³ + 2³ = 2ˣ ise x kaçtır?
+Öğlen, saat 12.30, `e1-sal.mp4`, 21 saniye: Cevap 6 değil, 5 saniyen var. Business Suite'te 12.30 için zamanlandı. TikTok'ta 12.30 için zamanlandı. 2³ + 2³ = 2ˣ ise x kaçtır?
 
 Cevap: B) 4. Tuzak C: Üsler çarpmada toplanır. Burada toplama var.
 
@@ -182,7 +182,7 @@ Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım
 
 ### 30 Aralık Çarşamba: Herkes mi, herkez mi
 
-Video `h1-car.mp4`, 24 saniye. Business Suite'te 18.30 için zamanlandı.
+Video `h1-car.mp4`, 24 saniye. Business Suite'te 18.30 için zamanlandı. TikTok'ta 18.30 için zamanlandı.
 
 Cevap: herkes, yalnız, birçok, kirpik, orijinal
 
@@ -196,7 +196,7 @@ Takıldığın sözcüğü deftere yaz: Telafi, App Store’da.
 
 Sabit yorum: Kaç doğrun var? 5’te 5 yapan, karıştırdığı başka bir sözcüğü yazsın.
 
-Öğlen, saat 12.30, `e1-car.mp4`, 20 saniye: Cevap 1 değil, 5 saniyen var. Business Suite'te 12.30 için zamanlandı. Masada 3 elma var, 2’sini sen aldın. Sende kaç elma var?
+Öğlen, saat 12.30, `e1-car.mp4`, 20 saniye: Cevap 1 değil, 5 saniyen var. Business Suite'te 12.30 için zamanlandı. TikTok'ta 12.30 için zamanlandı. Masada 3 elma var, 2’sini sen aldın. Sende kaç elma var?
 
 Cevap: C) 2. Tuzak B: 1, masada kalan. Soru, sende olanı soruyor.
 
@@ -212,7 +212,7 @@ Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım
 
 ### 31 Aralık Perşembe: Cevap 5 değil, 5 saniyen var
 
-Video `h4-per.mp4`, 21 saniye. Business Suite'te 18.30 için zamanlandı. Mantık: Düz bir ipi 5 parçaya ayırmak için kaç kez kesersin?
+Video `h4-per.mp4`, 21 saniye. Business Suite'te 18.30 için zamanlandı. TikTok'ta 18.30 için zamanlandı. Mantık: Düz bir ipi 5 parçaya ayırmak için kaç kez kesersin?
 
 Cevap: B) 4. Tuzak C: Son kesim iki parça birden verir.
 
@@ -226,7 +226,7 @@ Yanlış yaptıysan kaydet, yarın yeniden sorsun: Telafi, App Store’da.
 
 Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım.
 
-Öğlen, saat 12.30, `e1-per.mp4`, 23 saniye: Cevap 4,5 değil, 5 saniyen var. Business Suite'te 12.30 için zamanlandı. Okula saatte 3 km, dönüşte saatte 6 km hızla yürüdün. Ortalama hızın saatte kaç km?
+Öğlen, saat 12.30, `e1-per.mp4`, 23 saniye: Cevap 4,5 değil, 5 saniyen var. Business Suite'te 12.30 için zamanlandı. TikTok'ta 12.30 için zamanlandı. Okula saatte 3 km, dönüşte saatte 6 km hızla yürüdün. Ortalama hızın saatte kaç km?
 
 Cevap: B) 4. Tuzak C: Yavaş gittiğin yol daha uzun sürdü. İki hız eşit sayılmaz.
 
@@ -242,7 +242,7 @@ Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım
 
 ### 1 Ocak Cuma: Yanlış soruyu çözüp geçme
 
-Video `h1-cum.mp4`, 19 saniye. Business Suite'te 18.30 için zamanlandı.
+Video `h1-cum.mp4`, 19 saniye. Business Suite'te 18.30 için zamanlandı. TikTok'ta 18.30 için zamanlandı.
 
 ```text
 Yanlış yaptığın soruyu çek, Telafi okusun, yarın önüne getirsin. Galerinde kaç soru fotoğrafı var?
@@ -254,7 +254,7 @@ App Store’da “telafi yanlış defteri” diye ara. Şimdilik iPhone’da.
 
 Sabit yorum: Aklına takılanı sor. Ücretsizde ayda 20 soru var, kart istemiyor.
 
-Öğlen, saat 12.30, `e1-cum.mp4`, 21 saniye: Cevap 25 değil, 5 saniyen var. Business Suite'te 12.30 için zamanlandı. 6 yaşındayken kardeşin yarı yaşındaydı. Şimdi 50 yaşındasın, kardeşin kaç yaşında?
+Öğlen, saat 12.30, `e1-cum.mp4`, 21 saniye: Cevap 25 değil, 5 saniyen var. Business Suite'te 12.30 için zamanlandı. TikTok'ta 12.30 için zamanlandı. 6 yaşındayken kardeşin yarı yaşındaydı. Şimdi 50 yaşındasın, kardeşin kaç yaşında?
 
 Cevap: C) 47. Tuzak A: Yarısı o gün doğruydu. Değişmeyen, aradaki 3 yıl.
 
@@ -270,7 +270,7 @@ Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım
 
 ### 2 Ocak Cumartesi: Cevap 0 değil, 5 saniyen var
 
-Video `h1-cmt.mp4`, 21 saniye. Business Suite'te 18.30 için zamanlandı. Mantık: Saat 3.15’te akrep ile yelkovan arası kaç derece?
+Video `h1-cmt.mp4`, 21 saniye. Business Suite'te 18.30 için zamanlandı. TikTok'ta 18.30 için zamanlandı. Mantık: Saat 3.15’te akrep ile yelkovan arası kaç derece?
 
 Cevap: B) 7,5. Tuzak A: Akrep 3’ün üstünde durmaz. 15 dakikada o da ilerler.
 
@@ -284,7 +284,7 @@ Yanlış yaptıysan kaydet, yarın yeniden sorsun: Telafi, App Store’da.
 
 Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım.
 
-Öğlen, saat 12.30, `e1-cmt.mp4`, 22 saniye: Cevap 2/5 değil, 5 saniyen var. Business Suite'te 12.30 için zamanlandı. ½ + ⅓ = ?
+Öğlen, saat 12.30, `e1-cmt.mp4`, 22 saniye: Cevap 2/5 değil, 5 saniyen var. Business Suite'te 12.30 için zamanlandı. TikTok'ta 12.30 için zamanlandı. ½ + ⅓ = ?
 
 Cevap: D) 5/6. Tuzak B: Paydalar toplanmaz, önce eşitlenir.
 
@@ -300,7 +300,7 @@ Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım
 
 ### 3 Ocak Pazar: Denemeden çıkınca ilk ne diyorsun
 
-Video `h1-paz.mp4`, 24 saniye. Business Suite'te 18.30 için zamanlandı.
+Video `h1-paz.mp4`, 24 saniye. Business Suite'te 18.30 için zamanlandı. TikTok'ta 18.30 için zamanlandı.
 
 ```text
 A, B, C, D, E. Harfini yaz, denemeden birlikte çıktığın arkadaşını etiketle.
@@ -312,7 +312,7 @@ Yanlışların denemede kalmasın: Telafi, App Store’da.
 
 Sabit yorum: Harfini yaz. Listede yoksa F şıkkını sen ekle.
 
-Öğlen, saat 12.30, `e1-paz.mp4`, 21 saniye: Cevap 30 değil, 5 saniyen var. Business Suite'te 12.30 için zamanlandı. 20. sayfadan başladın, 50. sayfayı bitirdin. Kaç sayfa okudun?
+Öğlen, saat 12.30, `e1-paz.mp4`, 21 saniye: Cevap 30 değil, 5 saniyen var. Business Suite'te 12.30 için zamanlandı. TikTok'ta 12.30 için zamanlandı. 20. sayfadan başladın, 50. sayfayı bitirdin. Kaç sayfa okudun?
 
 Cevap: C) 31. Tuzak B: Çıkarınca başladığın sayfa gidiyor. Onu da okudun.
 
