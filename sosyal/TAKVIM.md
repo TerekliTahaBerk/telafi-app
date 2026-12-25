@@ -122,7 +122,7 @@ Yanlış yaptıysan kaydet, yarın yeniden sorsun: Telafi, App Store’da.
 
 Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım.
 
-Öğlen, saat 12.30, `e1-pzt.mp4`, 22 saniye: Cevap 15 değil, 5 saniyen var. Yosun her gün 2 katına çıkıyor. Gölü 30 günde kaplarsa yarısını kaç günde kaplar?
+Öğlen, saat 12.30, `e1-pzt.mp4`, 22 saniye: Cevap 15 değil, 5 saniyen var. Business Suite'te 12.30 için zamanlandı. Yosun her gün 2 katına çıkıyor. Gölü 30 günde kaplarsa yarısını kaç günde kaplar?
 
 Cevap: E) 29. Tuzak B: Göl son gün ikiye katlandı. Bir gün önce yarısı doluydu.
 
@@ -152,7 +152,7 @@ Yanlış yaptıysan kaydet, yarın yeniden sorsun: Telafi, App Store’da.
 
 Sabit yorum: Hangi satır dedin? Hatayı bulan, doğrusunu da yazsın.
 
-Öğlen, saat 12.30, `e1-sal.mp4`, 21 saniye: Cevap 6 değil, 5 saniyen var. 2³ + 2³ = 2ˣ ise x kaçtır?
+Öğlen, saat 12.30, `e1-sal.mp4`, 21 saniye: Cevap 6 değil, 5 saniyen var. Business Suite'te 12.30 için zamanlandı. 2³ + 2³ = 2ˣ ise x kaçtır?
 
 Cevap: B) 4. Tuzak C: Üsler çarpmada toplanır. Burada toplama var.
 
@@ -182,7 +182,7 @@ Takıldığın sözcüğü deftere yaz: Telafi, App Store’da.
 
 Sabit yorum: Kaç doğrun var? 5’te 5 yapan, karıştırdığı başka bir sözcüğü yazsın.
 
-Öğlen, saat 12.30, `e1-car.mp4`, 20 saniye: Cevap 1 değil, 5 saniyen var. Masada 3 elma var, 2’sini sen aldın. Sende kaç elma var?
+Öğlen, saat 12.30, `e1-car.mp4`, 20 saniye: Cevap 1 değil, 5 saniyen var. Business Suite'te 12.30 için zamanlandı. Masada 3 elma var, 2’sini sen aldın. Sende kaç elma var?
 
 Cevap: C) 2. Tuzak B: 1, masada kalan. Soru, sende olanı soruyor.
 
@@ -212,7 +212,7 @@ Yanlış yaptıysan kaydet, yarın yeniden sorsun: Telafi, App Store’da.
 
 Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım.
 
-Öğlen, saat 12.30, `e1-per.mp4`, 23 saniye: Cevap 4,5 değil, 5 saniyen var. Okula saatte 3 km, dönüşte saatte 6 km hızla yürüdün. Ortalama hızın saatte kaç km?
+Öğlen, saat 12.30, `e1-per.mp4`, 23 saniye: Cevap 4,5 değil, 5 saniyen var. Business Suite'te 12.30 için zamanlandı. Okula saatte 3 km, dönüşte saatte 6 km hızla yürüdün. Ortalama hızın saatte kaç km?
 
 Cevap: B) 4. Tuzak C: Yavaş gittiğin yol daha uzun sürdü. İki hız eşit sayılmaz.
 
@@ -240,7 +240,7 @@ App Store’da “telafi yanlış defteri” diye ara. Şimdilik iPhone’da.
 
 Sabit yorum: Aklına takılanı sor. Ücretsizde ayda 20 soru var, kart istemiyor.
 
-Öğlen, saat 12.30, `e1-cum.mp4`, 21 saniye: Cevap 25 değil, 5 saniyen var. 6 yaşındayken kardeşin yarı yaşındaydı. Şimdi 50 yaşındasın, kardeşin kaç yaşında?
+Öğlen, saat 12.30, `e1-cum.mp4`, 21 saniye: Cevap 25 değil, 5 saniyen var. Business Suite'te 12.30 için zamanlandı. 6 yaşındayken kardeşin yarı yaşındaydı. Şimdi 50 yaşındasın, kardeşin kaç yaşında?
 
 Cevap: C) 47. Tuzak A: Yarısı o gün doğruydu. Değişmeyen, aradaki 3 yıl.
 
@@ -270,7 +270,7 @@ Yanlış yaptıysan kaydet, yarın yeniden sorsun: Telafi, App Store’da.
 
 Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım.
 
-Öğlen, saat 12.30, `e1-cmt.mp4`, 22 saniye: Cevap 2/5 değil, 5 saniyen var. ½ + ⅓ = ?
+Öğlen, saat 12.30, `e1-cmt.mp4`, 22 saniye: Cevap 2/5 değil, 5 saniyen var. Business Suite'te 12.30 için zamanlandı. ½ + ⅓ = ?
 
 Cevap: D) 5/6. Tuzak B: Paydalar toplanmaz, önce eşitlenir.
 
@@ -298,7 +298,7 @@ Yanlışların denemede kalmasın: Telafi, App Store’da.
 
 Sabit yorum: Harfini yaz. Listede yoksa F şıkkını sen ekle.
 
-Öğlen, saat 12.30, `e1-paz.mp4`, 21 saniye: Cevap 30 değil, 5 saniyen var. 20. sayfadan başladın, 50. sayfayı bitirdin. Kaç sayfa okudun?
+Öğlen, saat 12.30, `e1-paz.mp4`, 21 saniye: Cevap 30 değil, 5 saniyen var. Business Suite'te 12.30 için zamanlandı. 20. sayfadan başladın, 50. sayfayı bitirdin. Kaç sayfa okudun?
 
 Cevap: C) 31. Tuzak B: Çıkarınca başladığın sayfa gidiyor. Onu da okudun.
 

@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 const yol = (f) => fileURLToPath(new URL(f, import.meta.url))
-/** Bütün videolar. `ek: true` olanlar aynı günün ikinci videosu (öğle), saati kendi `saat` alanında. */
+/** Bütün videolar. `ek: true` olanlar aynı günün ikinci videosu (öğle), saati kendi `saat` alanında. Business Suite'te zamanlanınca `plan` (saat), paylaşılınca `adres` yazılır. */
 export const hepsi = JSON.parse(readFileSync(yol('./takvim.json'), 'utf8'))
 export const gunler = hepsi.filter((r) => !r.ek)
 export const ekler = hepsi.filter((r) => r.ek)
@@ -100,7 +100,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const g = gunler.filter((r) => r.hafta === h)
     m += `\n## ${h}. hafta, ${tarih(g[0].tarih)} – ${tarih(g[6].tarih)}, saat ${saat(g[0])}\n`
     for (const yer of g) {
-      const ogle = ekler.filter((x) => x.tarih === yer.tarih).map((x) => `\nÖğlen, saat ${saat(x)}, \`${x.id}.mp4\`, ${sure(x)} saniye: ${baslik(x)}. ${x.soru}\n\nCevap: ${cevap(x)}\n\n\`\`\`text\n${paylasim(x)}\n\`\`\`\n\nSabit yorum: ${sabit(x)}\n`).join('')
+      const ogle = ekler.filter((x) => x.tarih === yer.tarih).map((x) => `\nÖğlen, saat ${saat(x)}, \`${x.id}.mp4\`, ${sure(x)} saniye: ${baslik(x)}.${durum(x)} ${x.soru}\n\nCevap: ${cevap(x)}\n\n\`\`\`text\n${paylasim(x)}\n\`\`\`\n\nSabit yorum: ${sabit(x)}\n`).join('')
       if (Object.values(YERINE).includes(yer.id) || ONE_ALINAN.some((o) => o.id === yer.id)) {
         m += `\n### ${tarih(yer.tarih)} ${GUN[yer.gun]}: yeni video gerekiyor\n\nBu günün videosu (\`${yer.id}.mp4\`) öne alındı.\n` + ogle
         continue
