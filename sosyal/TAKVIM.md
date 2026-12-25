@@ -46,7 +46,7 @@ Görsel `soru-1.png`, `soru-2.png`, `soru-3.png`, `soru-4.png`, bu sırayla kayd
 Kalanın yarısı mı, bütünün yarısı mı? Soruda tek sözcük, cevapta 36 metre fark. Sen hangi şıkkı işaretledin?
 ```
 
-Reels `h2-per.mp4`, 20 saniye, saat 18.30: Cevap 1 değil, 5 saniyen var. Business Suite'te 18.30 için zamanlandı. TikTok'ta 18.30 için zamanlandı. 8 ÷ 2 × (2 + 2) = ?
+Reels `h2-per.mp4`, 20 saniye, saat 18.30: Cevap 1 değil, 5 saniyen var. [Paylaşıldı](https://www.instagram.com/reel/DhYGqgqhVx5/). [TikTok](https://www.tiktok.com/@telafidefteri/video/7723203091822120210). 8 ÷ 2 × (2 + 2) = ?
 
 Cevap: D) 16. Tuzak A: Önce çarptın. Bölme ile çarpmada sıra soldan sağadır.
 

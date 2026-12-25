@@ -62,7 +62,7 @@ export const ACILIS_FILMI = { ad: 'Açılış filmi, 31 saniye', dosya: 'acilis'
 export const YERINE = { 'h1-per': 'h4-per' }
 /** Açılış günlerine öne alınan soru reels'leri. Paylaşılınca `adres`, Business Suite'te zamanlanınca `plan` (saat) yazılır; videonun kendi günü boşalır. */
 export const ONE_ALINAN = [
-  { tarih: '2026-12-25', id: 'h2-per', plan: '18.30', tiktokPlan: '18.30' },
+  { tarih: '2026-12-25', id: 'h2-per', adres: 'https://www.instagram.com/reel/DhYGqgqhVx5/', tiktok: 'https://www.tiktok.com/@telafidefteri/video/7723203091822120210' },
   { tarih: '2026-12-26', id: 'h3-per', plan: '18.30', tiktokPlan: '18.30' },
   { tarih: '2026-12-27', id: 'h4-cmt', plan: '18.30', tiktokPlan: '18.30' },
 ]

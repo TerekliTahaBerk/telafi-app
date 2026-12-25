@@ -52,7 +52,7 @@ Seslendirme ElevenLabs'ten: Gülsu Çağıran, tanıtım videosundaki ses. Büt�
 
 ## Günde 15 dakika
 
-1. **Yükle (5 dk).** Videoyu ve `TAKVIM.md` içindeki metni koy. Kapak: videonun ilk saniyesi. **Yapay zekâ etiketini aç** (Instagram'da "AI info", TikTok'ta "AI-generated content"): ses yapay. Meta Business Suite'in reels ekranında bu etiket yok; Instagram ve Facebook'un kendi ekranından ayrı ayrı yükle. Müzik ekleme, konuşmayı bastırır.
+1. **Yükle (5 dk).** Videoyu ve `TAKVIM.md` içindeki metni koy. Kapak: videonun ilk saniyesi. **Yapay zekâ etiketini aç** (Instagram'da "AI info", TikTok'ta "AI-generated content"): ses yapay. Meta Business Suite'in reels ekranında bu etiket yok; oradan zamanlanan reels yayına çıkınca bilgisayardan eklenir: Instagram'da reels > … > Düzenle > "AI etiketi ekle", Facebook'ta sayfadaki gönderi > … > Edit post > "Add AI label" (hemen altındaki "Boost post" ücretli, kapalı kalsın). Müzik ekleme, konuşmayı bastırır.
 2. **Sabitle (1 dk).** Sabit yorumu yaz ve sabitle.
 3. **Cevapla (8 dk).** İlk yorumlara tek tek. "D" yazana "D'ye götüren adım şu: …" de; yalnızca emoji bırakma.
 4. **Ertesi gün hikâye (1 dk).** Dünkü soruyu hikâyeye koy, üstüne test çıkartması. Pazar günü `hikaye-form`.
