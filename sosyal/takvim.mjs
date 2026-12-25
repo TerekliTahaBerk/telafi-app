@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 
 const yol = (f) => fileURLToPath(new URL(f, import.meta.url))
 export const gunler = JSON.parse(readFileSync(yol('./takvim.json'), 'utf8'))
-const GUN = { Pzt: 'Pazartesi', Sal: 'Salı', Çar: 'Çarşamba', Per: 'Perşembe', Cum: 'Cuma', Cmt: 'Cumartesi', Paz: 'Pazar' }
+export const GUN = { Pzt: 'Pazartesi', Sal: 'Salı', Çar: 'Çarşamba', Per: 'Perşembe', Cum: 'Cuma', Cmt: 'Cumartesi', Paz: 'Pazar' }
 const AY = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık']
 export const tarih = (s) => `${Number(s.slice(8))} ${AY[Number(s.slice(5, 7)) - 1]}`
 const duz = (s) => s.replaceAll('~', '').replace('\n', ' ')
@@ -52,19 +52,19 @@ export const anlar = (r) => {
 export const sure = (r) => Math.round(anlar(r).boy)
 
 /** Videolardan önceki dört gün: hazır gönderiler, bir de ilk günün reels'i. Gönderi metinleri `metinler.json` içinde. */
-const ACILIS_REELS = { id: 'h1-per', tarih: '2026-12-24', gun: 'Per', adres: 'https://www.instagram.com/reel/DhVPKg4zdKP/' }
+export const ACILIS_REELS = { id: 'h1-per', tarih: '2026-12-24', gun: 'Per', adres: 'https://www.instagram.com/reel/DhVPKg4zdKP/' }
 /** Tanıtım filmi (`video/src/acilis/`), ilk günün ikinci reels'i. */
-const ACILIS_FILMI = { ad: 'Açılış filmi, 31 saniye', dosya: 'acilis', metin: 'acilis', adres: 'https://www.instagram.com/reel/DhVWtqkTjPn/' }
+export const ACILIS_FILMI = { ad: 'Açılış filmi, 31 saniye', dosya: 'acilis', metin: 'acilis', adres: 'https://www.instagram.com/reel/DhVWtqkTjPn/' }
 /** Açılışta kullanılan videonun yerine geçen; onun günü boşalır. */
-const YERINE = { 'h1-per': 'h4-per' }
+export const YERINE = { 'h1-per': 'h4-per' }
 /** Açılış günlerine öne alınan soru reels'leri. Paylaşılınca `adres`, Business Suite'te zamanlanınca `plan` (saat) yazılır; videonun kendi günü boşalır. */
-const ONE_ALINAN = [
+export const ONE_ALINAN = [
   { tarih: '2026-12-25', id: 'h2-per', plan: '18.30' },
   { tarih: '2026-12-26', id: 'h3-per' },
   { tarih: '2026-12-27', id: 'h4-cmt' },
 ]
 const durum = (x) => (x.adres ? ` [Paylaşıldı](${x.adres}).` : x.plan ? ` Business Suite'te ${x.plan} için zamanlandı.` : '')
-const ACILIS = [
+export const ACILIS = [
   { tarih: '2026-12-24', gun: 'Per', ad: 'App Store duyurusu', metin: 'appstore', kareler: ['appstore'], adres: 'https://www.instagram.com/p/DhVON8UzkGh/' },
   { tarih: '2026-12-25', gun: 'Cum', ad: 'Kumaş sorusu', metin: 'soru-1', kareler: ['soru-1', 'soru-2', 'soru-3', 'soru-4'], plan: '12.30' },
   { tarih: '2026-12-26', gun: 'Cmt', ad: 'Aynı soru, aynı D', metin: 'ayni-d', kareler: ['ayni-d'] },

@@ -43,3 +43,6 @@ tmp/
 /video/public/
 /video/kaynak/
 /video/out/
+
+# gün gün ayrılmış kopyalar: node sosyal/gunler.mjs
+/sosyal/gunler/

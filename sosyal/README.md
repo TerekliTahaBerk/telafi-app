@@ -4,6 +4,8 @@ Fikir tek cümle: **akış bir deneme, her gönderi bir soru.** Gönderi bir yan
 
 Panolar `kilavuz/`, örnek gönderiler `gonderi/`, altlarına yazılacak metinler `metinler.json` içinde. Paylaşılanlar `TAKVIM.md` içinde bağlantısıyla işaretli; profil resmi ile Facebook kapağı hesaplarda kullanılıyor.
 
+Gün gün bakmak için `node sosyal/gunler.mjs`: her günün görseli, videosu ve metni `sosyal/gunler/2026-12-25 Cuma/` gibi klasörlere ayrılır (yalnızca yerelde). Takvim değişince yeniden çalıştır.
+
 **Günlük plan [PLAN.md](PLAN.md), dört haftanın metinleri [TAKVIM.md](TAKVIM.md).** Soruların kaynağı `takvim.json`; reels videoları ondan çizilir (`video/reels.sh`), cevaplarını `dogrula.py` yeniden hesaplar.
 
 ## Dört parça
