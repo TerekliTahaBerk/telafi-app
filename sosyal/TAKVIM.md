@@ -46,6 +46,20 @@ Görsel `soru-1.png`, `soru-2.png`, `soru-3.png`, `soru-4.png`, bu sırayla kayd
 Kalanın yarısı mı, bütünün yarısı mı? Soruda tek sözcük, cevapta 36 metre fark. Sen hangi şıkkı işaretledin?
 ```
 
+Reels `h2-per.mp4`, 20 saniye, saat 18.30: Cevap 1 değil, 5 saniyen var. 8 ÷ 2 × (2 + 2) = ?
+
+Cevap: D) 16. Tuzak A: Önce çarptın. Bölme ile çarpmada sıra soldan sağadır.
+
+```text
+1 mi, 16 mı? Yorumlarda tartışın, videoda cevabı var.
+
+Yanlış yaptıysan kaydet, yarın yeniden sorsun: Telafi, App Store’da.
+
+#tyt #yks2027 #lgs2027 #işlemhatası
+```
+
+Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım.
+
 ### 26 Aralık Cumartesi: Aynı soru, aynı D
 
 Görsel `ayni-d.png`.
@@ -54,6 +68,20 @@ Görsel `ayni-d.png`.
 Yanlışı bir kez görmek yetmiyor, yeniden çözmek gerekiyor. Defterine aldığın soruyu Telafi ertesi gün önüne getirir.
 ```
 
+Reels `h3-per.mp4`, 20 saniye, saat 18.30: Cevap 20 değil, 5 saniyen var. 5 öğrenci 5 soruyu 5 dakikada çözüyor. 20 öğrenci 20 soruyu kaç dakikada çözer?
+
+Cevap: C) 5. Tuzak D: Soru sayısı arttı ama öğrenci de arttı.
+
+```text
+Herkes aynı hızda, kendi sorusunu çözüyor. İlk cevabın kaçtı?
+
+Yanlış yaptıysan kaydet, yarın yeniden sorsun: Telafi, App Store’da.
+
+#ales #kpss #mantıksoruları #zekasorusu
+```
+
+Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım.
+
 ### 27 Aralık Pazar: Bunu biliyordum
 
 Görsel `biliyordum.png`.
@@ -61,6 +89,20 @@ Görsel `biliyordum.png`.
 ```text
 Bu akşam bu cümleyi kim kurdu? Etiketle, yalnız olmadığını bilsin.
 ```
+
+Reels `h4-cmt.mp4`, 18 saniye, saat 18.30: Hangisi büyük, 5 saniyen var. 100’ün %20’si mi büyük, 20’nin %100’ü mü?
+
+Cevap: C) Eşit. Tuzak A: 100 büyük göründü, ama ondan yalnız %20 aldın.
+
+```text
+Göz kararı mı, hesap mı? İlk cevabını yaz.
+
+Yanlış yaptıysan kaydet, yarın yeniden sorsun: Telafi, App Store’da.
+
+#tyt #yks2027 #yüzdeproblemleri #kpss
+```
+
+Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım.
 
 ## 1. hafta, 28 Aralık – 3 Ocak, saat 18.30
 
@@ -222,21 +264,9 @@ Takıldığın sözcüğü deftere yaz: Telafi, App Store’da.
 
 Sabit yorum: Kaç doğrun var? 5’te 5 yapan, karıştırdığı başka bir sözcüğü yazsın.
 
-### 7 Ocak Perşembe: Cevap 1 değil, 5 saniyen var
+### 7 Ocak Perşembe: yeni video gerekiyor
 
-Video `h2-per.mp4`, 20 saniye. TYT Matematik: 8 ÷ 2 × (2 + 2) = ?
-
-Cevap: D) 16. Tuzak A: Önce çarptın. Bölme ile çarpmada sıra soldan sağadır.
-
-```text
-1 mi, 16 mı? Yorumlarda tartışın, videoda cevabı var.
-
-Yanlış yaptıysan kaydet, yarın yeniden sorsun: Telafi, App Store’da.
-
-#tyt #yks2027 #lgs2027 #işlemhatası
-```
-
-Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım.
+Bu günün videosu (`h2-per.mp4`) öne alındı.
 
 ### 8 Ocak Cuma: Yanlışlarından deneme yap
 
@@ -332,21 +362,9 @@ Takıldığın sözcüğü deftere yaz: Telafi, App Store’da.
 
 Sabit yorum: Kaç doğrun var? 5’te 5 yapan, karıştırdığı başka bir sözcüğü yazsın.
 
-### 14 Ocak Perşembe: Cevap 20 değil, 5 saniyen var
+### 14 Ocak Perşembe: yeni video gerekiyor
 
-Video `h3-per.mp4`, 20 saniye. Mantık: 5 öğrenci 5 soruyu 5 dakikada çözüyor. 20 öğrenci 20 soruyu kaç dakikada çözer?
-
-Cevap: C) 5. Tuzak D: Soru sayısı arttı ama öğrenci de arttı.
-
-```text
-Herkes aynı hızda, kendi sorusunu çözüyor. İlk cevabın kaçtı?
-
-Yanlış yaptıysan kaydet, yarın yeniden sorsun: Telafi, App Store’da.
-
-#ales #kpss #mantıksoruları #zekasorusu
-```
-
-Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım.
+Bu günün videosu (`h3-per.mp4`) öne alındı.
 
 ### 15 Ocak Cuma: Aynı soru beş kez
 
@@ -460,21 +478,9 @@ App Store’da “telafi yanlış defteri” diye ara. Şimdilik iPhone’da.
 
 Sabit yorum: Aklına takılanı sor. Ücretsizde ayda 20 soru var, kart istemiyor.
 
-### 23 Ocak Cumartesi: Hangisi büyük, 5 saniyen var
+### 23 Ocak Cumartesi: yeni video gerekiyor
 
-Video `h4-cmt.mp4`, 18 saniye. TYT Matematik: 100’ün %20’si mi büyük, 20’nin %100’ü mü?
-
-Cevap: C) Eşit. Tuzak A: 100 büyük göründü, ama ondan yalnız %20 aldın.
-
-```text
-Göz kararı mı, hesap mı? İlk cevabını yaz.
-
-Yanlış yaptıysan kaydet, yarın yeniden sorsun: Telafi, App Store’da.
-
-#tyt #yks2027 #yüzdeproblemleri #kpss
-```
-
-Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım.
+Bu günün videosu (`h4-cmt.mp4`) öne alındı.
 
 ### 24 Ocak Pazar: 15 tatil planın hangisi
 

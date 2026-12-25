@@ -57,6 +57,12 @@ const ACILIS_REELS = { id: 'h1-per', tarih: '2026-12-24', gun: 'Per', adres: 'ht
 const ACILIS_FILMI = { ad: 'Açılış filmi, 31 saniye', dosya: 'acilis', metin: 'acilis', adres: 'https://www.instagram.com/reel/DhVWtqkTjPn/' }
 /** Açılışta kullanılan videonun yerine geçen; onun günü boşalır. */
 const YERINE = { 'h1-per': 'h4-per' }
+/** Açılış günlerine öne alınan soru reels'leri. Paylaşılınca `adres` yazılır; videonun kendi günü boşalır. */
+const ONE_ALINAN = [
+  { tarih: '2026-12-25', id: 'h2-per' },
+  { tarih: '2026-12-26', id: 'h3-per' },
+  { tarih: '2026-12-27', id: 'h4-cmt' },
+]
 const ACILIS = [
   { tarih: '2026-12-24', gun: 'Per', ad: 'App Store duyurusu', metin: 'appstore', kareler: ['appstore'], adres: 'https://www.instagram.com/p/DhVON8UzkGh/' },
   { tarih: '2026-12-25', gun: 'Cum', ad: 'Kumaş sorusu', metin: 'soru-1', kareler: ['soru-1', 'soru-2', 'soru-3', 'soru-4'] },
@@ -79,12 +85,18 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       m += `\nReels \`${ACILIS_FILMI.dosya}.mp4\`: ${ACILIS_FILMI.ad}. [Paylaşıldı](${ACILIS_FILMI.adres}).\n\n`
       m += '```text\n' + METIN[ACILIS_FILMI.metin] + '\n```\n'
     }
+    for (const o of ONE_ALINAN.filter((x) => x.tarih === a.tarih)) {
+      const r = gunler.find((x) => x.id === o.id)
+      m += `\nReels \`${r.id}.mp4\`, ${sure(r)} saniye, saat 18.30: ${baslik(r)}.${o.adres ? ` [Paylaşıldı](${o.adres}).` : ''} ${r.soru}\n\n`
+      m += `Cevap: ${cevap(r)}\n\n`
+      m += '```text\n' + paylasim(r) + '\n```\n\n' + `Sabit yorum: ${sabit(r)}\n`
+    }
   }
   for (const h of [1, 2, 3, 4]) {
     const g = gunler.filter((r) => r.hafta === h)
     m += `\n## ${h}. hafta, ${tarih(g[0].tarih)} – ${tarih(g[6].tarih)}, saat ${saat(g[0])}\n`
     for (const yer of g) {
-      if (Object.values(YERINE).includes(yer.id)) {
+      if (Object.values(YERINE).includes(yer.id) || ONE_ALINAN.some((o) => o.id === yer.id)) {
         m += `\n### ${tarih(yer.tarih)} ${GUN[yer.gun]}: yeni video gerekiyor\n\nBu günün videosu (\`${yer.id}.mp4\`) öne alındı.\n`
         continue
       }

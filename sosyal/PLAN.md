@@ -72,7 +72,7 @@ Sık gelecek sorulara cevap:
 3. **Instagram bağlantısı hazır.** App Store adresi profilde. Hesap işletme profili, izlenme verisi "Pano" içinde.
 4. **TikTok'ta İşletme hesabı** seç. Müzik kitaplığı ticari kullanıma açık olanla sınırlanır, bizim videolar kendi sesiyle geldiği için bu bir şey kaybettirmez. Profil bağlantısı için TikTok'un kendi sayfaları farklı koşul yazıyor (doğrulanmış işletme ya da 1.000 takipçi); açılmazsa "App Store'da: telafi yanlış defteri" yazısı yeter.
 5. **Kampanya bağlantısı al.** App Store Connect, App Analytics içinden biri `instagram`, biri `tiktok` adıyla. İndirmenin nereden geldiği ancak böyle görünür.
-6. **Profil boş durmasın.** 24–27 Aralık arası her gün Instagram ile Facebook'a bir gönderi: `appstore`, `soru-1` serisi, `ayni-d`, `biliyordum`. 24'ünde bir de `h1-per` reels'i çıktı; yerine 31 Aralık'ta `h4-per` geçer, 21 Ocak için yeni video gerekir. `h1-per` TikTok'ta henüz yok. TikTok 28 Aralık'taki ilk videoyla başlar; adı o güne kadar değişmiş olmalı. `gece` 1.0.2 yayına çıkana kadar bekler, karanlık tema o sürümde. Profil resmi ve öne çıkanlar `gonderi/` içinde.
+6. **Profil boş durmasın.** 24–27 Aralık arası her gün Instagram ile Facebook'a bir gönderi: `appstore`, `soru-1` serisi, `ayni-d`, `biliyordum`. 24'ünde bir de `h1-per` reels'i çıktı; yerine 31 Aralık'ta `h4-per` geçer. 25, 26 ve 27 Aralık'a da birer soru reels'i öne alındı (`h2-per`, `h3-per`, `h4-cmt`), çünkü ilk günün soru reels'i düz gönderiden kat kat çok izlendi (aşağıda). 7, 14, 21 ve 23 Ocak için dört yeni video gerekir, ilki 6 Ocak'a kadar. `h1-per` TikTok'ta henüz yok. TikTok 28 Aralık'taki ilk videoyla başlar; adı o güne kadar değişmiş olmalı. `gece` 1.0.2 yayına çıkana kadar bekler, karanlık tema o sürümde. Profil resmi ve öne çıkanlar `gonderi/` içinde.
 7. İlk videoyu paylaşmadan kendi telefonunda aç: yazılar düğmelerin altında kalıyor mu, ses fazla mı?
 
 Takvim 24 Aralık'ta gönderilerle açılır, videolar 28 Aralık Pazartesi'ye göre yazıldı. Geç başlarsan sıra olduğu gibi kayar, yine bir pazartesi başla. Tarihe bağlı iki video var: "Karne geldi" 22 Ocak'ta, "15 tatil planın hangisi" 24 Ocak'ta anlamlı.
@@ -88,6 +88,16 @@ Her pazar akşamı, her video için beş sayı yazılır: ortalama izlenme yüzd
 | Cevaptan sonra gidiyorlar | Kapanışı 5,5 saniyeden 3'e indir |
 | İzleniyor, profil ziyareti yok | Metnin ilk satırına uygulamayı al |
 | Profil ziyareti var, indirme yok | Sorun mağaza sayfasında, videoda değil |
+
+İlk ölçüm, 25 Aralık 09.15, Instagram, paylaşımdan yaklaşık 17 saat sonra (hesapta 8 takipçi):
+
+| Gönderi | Görüntülenme | Gören kişi | Beğeni | Paylaşım | Takip |
+| --- | --- | --- | --- | --- | --- |
+| Soru reels'i (`h1-per`) | 1.486 | 1.280 | 11 | 0 | 2 |
+| Açılış filmi | 824 | 737 | 8 | 4 | 0 |
+| App Store duyurusu (tek görsel) | 22 | bakılmadı | bakılmadı | bakılmadı | bakılmadı |
+
+İki reels'i görenlerin neredeyse hepsi takipçi değildi. Tek gün, tek soru: yön gösterir, kural koydurmaz.
 
 Takvimin içinde bir deneme duruyor, **saat:** tek haftalar 18.30, çift haftalar 21.00. Aynı günün iki saati karşılaştırılır. "En iyi saat" listelerine bakmıyoruz, bizim takipçimiz ne zaman bakıyorsa o. Süre bütün ay 5 saniye, karşılaştırmaya karışmasın.
 
