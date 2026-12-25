@@ -40,13 +40,13 @@ iPhone için, App Store’da. Ara: telafi yanlış defteri
 
 ### 25 Aralık Cuma: Kumaş sorusu
 
-Görsel `soru-1.png`, `soru-2.png`, `soru-3.png`, `soru-4.png`, bu sırayla kaydırmalı.
+Görsel `soru-1.png`, `soru-2.png`, `soru-3.png`, `soru-4.png`, bu sırayla kaydırmalı. Business Suite'te 12.30 için zamanlandı.
 
 ```text
 Kalanın yarısı mı, bütünün yarısı mı? Soruda tek sözcük, cevapta 36 metre fark. Sen hangi şıkkı işaretledin?
 ```
 
-Reels `h2-per.mp4`, 20 saniye, saat 18.30: Cevap 1 değil, 5 saniyen var. 8 ÷ 2 × (2 + 2) = ?
+Reels `h2-per.mp4`, 20 saniye, saat 18.30: Cevap 1 değil, 5 saniyen var. Business Suite'te 18.30 için zamanlandı. 8 ÷ 2 × (2 + 2) = ?
 
 Cevap: D) 16. Tuzak A: Önce çarptın. Bölme ile çarpmada sıra soldan sağadır.
 

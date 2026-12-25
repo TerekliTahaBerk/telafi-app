@@ -57,15 +57,16 @@ const ACILIS_REELS = { id: 'h1-per', tarih: '2026-12-24', gun: 'Per', adres: 'ht
 const ACILIS_FILMI = { ad: 'Açılış filmi, 31 saniye', dosya: 'acilis', metin: 'acilis', adres: 'https://www.instagram.com/reel/DhVWtqkTjPn/' }
 /** Açılışta kullanılan videonun yerine geçen; onun günü boşalır. */
 const YERINE = { 'h1-per': 'h4-per' }
-/** Açılış günlerine öne alınan soru reels'leri. Paylaşılınca `adres` yazılır; videonun kendi günü boşalır. */
+/** Açılış günlerine öne alınan soru reels'leri. Paylaşılınca `adres`, Business Suite'te zamanlanınca `plan` (saat) yazılır; videonun kendi günü boşalır. */
 const ONE_ALINAN = [
-  { tarih: '2026-12-25', id: 'h2-per' },
+  { tarih: '2026-12-25', id: 'h2-per', plan: '18.30' },
   { tarih: '2026-12-26', id: 'h3-per' },
   { tarih: '2026-12-27', id: 'h4-cmt' },
 ]
+const durum = (x) => (x.adres ? ` [Paylaşıldı](${x.adres}).` : x.plan ? ` Business Suite'te ${x.plan} için zamanlandı.` : '')
 const ACILIS = [
   { tarih: '2026-12-24', gun: 'Per', ad: 'App Store duyurusu', metin: 'appstore', kareler: ['appstore'], adres: 'https://www.instagram.com/p/DhVON8UzkGh/' },
-  { tarih: '2026-12-25', gun: 'Cum', ad: 'Kumaş sorusu', metin: 'soru-1', kareler: ['soru-1', 'soru-2', 'soru-3', 'soru-4'] },
+  { tarih: '2026-12-25', gun: 'Cum', ad: 'Kumaş sorusu', metin: 'soru-1', kareler: ['soru-1', 'soru-2', 'soru-3', 'soru-4'], plan: '12.30' },
   { tarih: '2026-12-26', gun: 'Cmt', ad: 'Aynı soru, aynı D', metin: 'ayni-d', kareler: ['ayni-d'] },
   { tarih: '2026-12-27', gun: 'Paz', ad: 'Bunu biliyordum', metin: 'biliyordum', kareler: ['biliyordum'] },
 ]
@@ -76,7 +77,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   m += `\n## Açılış, ${tarih(ACILIS[0].tarih)} – ${tarih(ACILIS.at(-1).tarih)}, Instagram ve Facebook\n`
   for (const a of ACILIS) {
     m += `\n### ${tarih(a.tarih)} ${GUN[a.gun]}: ${a.ad}\n\n`
-    m += `Görsel ${a.kareler.map((k) => `\`${k}.png\``).join(', ')}${a.kareler.length > 1 ? ', bu sırayla kaydırmalı' : ''}.${a.adres ? ` [Paylaşıldı](${a.adres}).` : ''}\n\n`
+    m += `Görsel ${a.kareler.map((k) => `\`${k}.png\``).join(', ')}${a.kareler.length > 1 ? ', bu sırayla kaydırmalı' : ''}.${durum(a)}\n\n`
     m += '```text\n' + METIN[a.metin] + '\n```\n'
     if (a.tarih === ACILIS_REELS.tarih) {
       const r = gunler.find((x) => x.id === ACILIS_REELS.id)
@@ -87,7 +88,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     }
     for (const o of ONE_ALINAN.filter((x) => x.tarih === a.tarih)) {
       const r = gunler.find((x) => x.id === o.id)
-      m += `\nReels \`${r.id}.mp4\`, ${sure(r)} saniye, saat 18.30: ${baslik(r)}.${o.adres ? ` [Paylaşıldı](${o.adres}).` : ''} ${r.soru}\n\n`
+      m += `\nReels \`${r.id}.mp4\`, ${sure(r)} saniye, saat 18.30: ${baslik(r)}.${durum(o)} ${r.soru}\n\n`
       m += `Cevap: ${cevap(r)}\n\n`
       m += '```text\n' + paylasim(r) + '\n```\n\n' + `Sabit yorum: ${sabit(r)}\n`
     }
