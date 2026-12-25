@@ -28,7 +28,7 @@ def plan():
     k = {}
     for r in json.load(open('../sosyal/takvim.json')):
         s, kalip, h = r['ses'], r['kalip'], r['hafta']
-        kayit = {'sure': f'sure{h}', 'hangisi': f'hangi{h}'}.get(kalip, kalip)
+        kayit = {'sure': f"{'ogle' if r.get('ek') else 'sure'}{h}", 'hangisi': f'hangi{h}'}.get(kalip, kalip)
         ton = lambda a: {'kanca': KANCA, 'tuzak': TUZAK, 'cevap': CEVAP}.get(a) or ('casually' if a.startswith('soz') else 'deadpan' if a.startswith('cevap') else 'upbeat')
         k.setdefault(kayit, []).extend((f"{r['id']}-{a}", ton(a), m) for a, m in s.items())
     son = [x for ad, ton, soru in SON for x in ((f'son-{ad}-soru', ton, soru), (f'son-{ad}-telafi', '+' + CEVAP, 'Telafi et.'))]

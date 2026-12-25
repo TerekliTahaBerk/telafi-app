@@ -25,7 +25,7 @@ Paylaşılmadı; sahnelerinin bir bölümü açılış filminde kullanılıyor. 
 
 ## Günlük reels
 
-`src/reels/` altında, 1080×1920, 30 kare/sn. Her gün `sosyal/takvim.json` içinde bir satır; `kalip` hangi sahnenin çizeceğini söyler: `sure`, `hata`, `sozcuk`, `hangisi`, `defter`. Yeni hafta için kod yazılmaz, veri eklenir.
+`src/reels/` altında, 1080×1920, 30 kare/sn. Her gün `sosyal/takvim.json` içinde bir satır; `kalip` hangi sahnenin çizeceğini söyler: `sure`, `hata`, `sozcuk`, `hangisi`, `defter`. `"ek": true` aynı günün ikinci videosu, saati `saat` alanında. Yeni hafta için kod yazılmaz, veri eklenir.
 
 - `./reels.sh h1` bir haftayı, `./reels.sh h2-pzt` tek videoyu `out/reels/` içine çizer. Ses 3 dB yükseltilir, tepe -1,5 dB'de tutulur.
 - `Son.tsx` ortak kapanış: "Yanlış mı yaptın?", ardından "Telafi et."

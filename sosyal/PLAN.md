@@ -18,6 +18,8 @@ Her gün bir dikey video. Aynı dosya Instagram Reels'e ve TikTok'a yüklenir.
 | Cumartesi | 5 saniyelik soru | "Cevap 0 değil, 5 saniyen var" | İlk cevabını |
 | Pazar | Deneme akşamı, A'dan E'ye | "Denemeden çıkınca ilk ne diyorsun" | Harfini, bir de arkadaşını |
 
+İlk hafta (28 Aralık – 3 Ocak) her gün 12.30'da bir de ikinci soru reels'i çıkar (`e1-pzt` … `e1-paz`), akşamki video yerinde kalır. Bu bir deneme haftası: 3 Ocak akşamı iki saatin izlenmesi karşılaştırılır. Öğlen videosu akşamkini düşürmüyorsa sürer, düşürüyorsa günde bire dönülür.
+
 Haftada altı gün soru ve deneme hâli, bir gün uygulama. Uygulama öteki altı günde yalnızca kapanışta görünür.
 
 Çarşamba Instagram'a bir de kaydırmalı gider (TikTok'ta fotoğraf gönderisi), hepsi `gonderi/` içinde hazır: 1. hafta `neden-1`…`5`, 2. hafta `soru-lgs`…`3`, 3. hafta `takvim`, 4. hafta `soru-1`…`4`. Sonuncusu profilin açılış sorusu: "Bunu açılışta sormuştuk. Şimdi yapabiliyor musun?"

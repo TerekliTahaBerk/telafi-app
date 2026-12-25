@@ -1126,5 +1126,305 @@
    "#deneme",
    "#yksöğrencileri"
   ]
+ },
+ {
+  "id": "e1-pzt",
+  "ek": true,
+  "saat": "12.30",
+  "hafta": 1,
+  "gun": "Pzt",
+  "tarih": "2026-12-28",
+  "seri": "A",
+  "kalip": "sure",
+  "zemin": "buz",
+  "sure": 5,
+  "ders": "Mantık",
+  "kanca": "Cevap ~15~ değil,\n5 saniyen var",
+  "soru": "Yosun her gün 2 katına çıkıyor. Gölü 30 günde kaplarsa yarısını kaç günde kaplar?",
+  "siklar": [
+   "10",
+   "15",
+   "20",
+   "28",
+   "29"
+  ],
+  "dogru": "E",
+  "tuzak": "B",
+  "tuzakSoru": "15 mi dedin?",
+  "neden": "Göl son gün ikiye katlandı. Bir gün önce yarısı doluydu.",
+  "cozum": [
+   "30. gün gölün tamamı",
+   "1 gün önce yarısı",
+   "30 − 1 = 29"
+  ],
+  "ses": {
+   "kanca": "Cevap 15 değil. 5 saniyen var!",
+   "tuzak": "15 mi dedin? Göl, son gün ikiye katlandı.",
+   "cevap": "Cevap 29! Yarısı doluysa, ertesi gün tamamı dolar."
+  },
+  "metin": "Tek bir çıkarma yetiyor, yine de akla önce yanlış sayı geliyor. İlk cevabın kaçtı?",
+  "etiket": [
+   "#ales",
+   "#kpss",
+   "#mantıksoruları",
+   "#zekasorusu"
+  ]
+ },
+ {
+  "id": "e1-sal",
+  "ek": true,
+  "saat": "12.30",
+  "hafta": 1,
+  "gun": "Sal",
+  "tarih": "2026-12-29",
+  "seri": "A",
+  "kalip": "sure",
+  "zemin": "mavi",
+  "sure": 5,
+  "ders": "TYT Matematik",
+  "kanca": "Cevap ~6~ değil,\n5 saniyen var",
+  "soru": "2³ + 2³ = 2ˣ ise x kaçtır?",
+  "siklar": [
+   "3",
+   "4",
+   "6",
+   "8",
+   "9"
+  ],
+  "dogru": "B",
+  "tuzak": "C",
+  "tuzakSoru": "6 mı dedin?",
+  "neden": "Üsler çarpmada toplanır. Burada toplama var.",
+  "cozum": [
+   "2³ + 2³ = 8 + 8 = 16",
+   "16 = 2⁴",
+   "x = 4"
+  ],
+  "ses": {
+   "kanca": "Cevap 6 değil. 5 saniyen var!",
+   "tuzak": "6 mı dedin? O, çarpmanın kuralı.",
+   "cevap": "Cevap 4! 8 artı 8, 16 eder. O da 2 üssü 4."
+  },
+  "metin": "Toplamada üsler toplanmaz. Bu kuralı karıştıran arkadaşını etiketle.",
+  "etiket": [
+   "#tyt",
+   "#yks2027",
+   "#lgs2027",
+   "#üslüsayılar"
+  ]
+ },
+ {
+  "id": "e1-car",
+  "ek": true,
+  "saat": "12.30",
+  "hafta": 1,
+  "gun": "Çar",
+  "tarih": "2026-12-30",
+  "seri": "A",
+  "kalip": "sure",
+  "zemin": "lacivert",
+  "sure": 5,
+  "ders": "Mantık",
+  "kanca": "Cevap ~1~ değil,\n5 saniyen var",
+  "soru": "Masada 3 elma var, 2’sini sen aldın. Sende kaç elma var?",
+  "siklar": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "5"
+  ],
+  "dogru": "C",
+  "tuzak": "B",
+  "tuzakSoru": "1 mi dedin?",
+  "neden": "1, masada kalan. Soru, sende olanı soruyor.",
+  "cozum": [
+   "Masada 3 elma vardı",
+   "2’sini sen aldın",
+   "Sende 2 elma var"
+  ],
+  "ses": {
+   "kanca": "Cevap 1 değil. 5 saniyen var!",
+   "tuzak": "1 mi dedin? O, masada kalan.",
+   "cevap": "Cevap 2! 2 elmayı alan sensin, 2 elma sende."
+  },
+  "metin": "İstenen başka, bulduğun başka. Soru kökünü kaçıran arkadaşını etiketle.",
+  "etiket": [
+   "#lgs2027",
+   "#tyt",
+   "#mantıksoruları",
+   "#zekasorusu"
+  ]
+ },
+ {
+  "id": "e1-per",
+  "ek": true,
+  "saat": "12.30",
+  "hafta": 1,
+  "gun": "Per",
+  "tarih": "2026-12-31",
+  "seri": "A",
+  "kalip": "sure",
+  "zemin": "gul",
+  "sure": 5,
+  "ders": "TYT Matematik",
+  "kanca": "Cevap ~4,5~ değil,\n5 saniyen var",
+  "soru": "Okula saatte 3 km, dönüşte saatte 6 km hızla yürüdün. Ortalama hızın saatte kaç km?",
+  "siklar": [
+   "3",
+   "4",
+   "4,5",
+   "5",
+   "6"
+  ],
+  "dogru": "B",
+  "tuzak": "C",
+  "tuzakSoru": "4,5 mu dedin?",
+  "neden": "Yavaş gittiğin yol daha uzun sürdü. İki hız eşit sayılmaz.",
+  "cozum": [
+   "Yol 6 km olsun",
+   "2 saat + 1 saat = 3 saat",
+   "12 km ÷ 3 saat = 4"
+  ],
+  "ses": {
+   "kanca": "Cevap 4 buçuk değil. 5 saniyen var!",
+   "tuzak": "4 buçuk mu dedin? Yavaş gittiğin yol, daha uzun sürdü.",
+   "cevap": "Cevap 4! Yol 6 kilometre olsun, 3 saatte 12 kilometre yürüdün."
+  },
+  "metin": "Hızların ortalaması, ortalama hız değil. İlk cevabın kaçtı?",
+  "etiket": [
+   "#tyt",
+   "#yks2027",
+   "#hızproblemleri",
+   "#kpss"
+  ]
+ },
+ {
+  "id": "e1-cum",
+  "ek": true,
+  "saat": "12.30",
+  "hafta": 1,
+  "gun": "Cum",
+  "tarih": "2027-01-01",
+  "seri": "A",
+  "kalip": "sure",
+  "zemin": "buz",
+  "sure": 5,
+  "ders": "TYT Matematik",
+  "kanca": "Cevap ~25~ değil,\n5 saniyen var",
+  "soru": "6 yaşındayken kardeşin yarı yaşındaydı. Şimdi 50 yaşındasın, kardeşin kaç yaşında?",
+  "siklar": [
+   "25",
+   "44",
+   "47",
+   "53",
+   "56"
+  ],
+  "dogru": "C",
+  "tuzak": "A",
+  "tuzakSoru": "25 mi dedin?",
+  "neden": "Yarısı o gün doğruydu. Değişmeyen, aradaki 3 yıl.",
+  "cozum": [
+   "6’nın yarısı 3",
+   "6 − 3 = 3 yıl fark",
+   "50 − 3 = 47"
+  ],
+  "ses": {
+   "kanca": "Cevap 25 değil. 5 saniyen var!",
+   "tuzak": "25 mi dedin? Yarı yaş, yalnız o güne ait.",
+   "cevap": "Cevap 47! Aranızdaki fark, hep 3 yaş."
+  },
+  "metin": "Yeni yıl herkese bir yaş ekler, aradaki farkı değiştirmez. Sen kaç dedin?",
+  "etiket": [
+   "#tyt",
+   "#yks2027",
+   "#yaşproblemleri",
+   "#kpss"
+  ]
+ },
+ {
+  "id": "e1-cmt",
+  "ek": true,
+  "saat": "12.30",
+  "hafta": 1,
+  "gun": "Cmt",
+  "tarih": "2027-01-02",
+  "seri": "A",
+  "kalip": "sure",
+  "zemin": "mavi",
+  "sure": 5,
+  "ders": "TYT Matematik",
+  "kanca": "Cevap ~2/5~ değil,\n5 saniyen var",
+  "soru": "½ + ⅓ = ?",
+  "siklar": [
+   "1/6",
+   "2/5",
+   "2/3",
+   "5/6",
+   "1"
+  ],
+  "dogru": "D",
+  "tuzak": "B",
+  "tuzakSoru": "2/5 mi dedin?",
+  "neden": "Paydalar toplanmaz, önce eşitlenir.",
+  "cozum": [
+   "½ = 3/6,  ⅓ = 2/6",
+   "3/6 + 2/6 = 5/6"
+  ],
+  "ses": {
+   "kanca": "Cevap 2 bölü 5 değil. 5 saniyen var!",
+   "tuzak": "2 bölü 5 mi dedin? Paydalar toplanmaz.",
+   "cevap": "Cevap 5 bölü 6! Paydayı 6’da eşitle, 3 artı 2, 5 eder."
+  },
+  "metin": "2/5, yarımdan bile küçük. Toplayınca nasıl küçülsün? Şıkkını yaz.",
+  "etiket": [
+   "#tyt",
+   "#yks2027",
+   "#lgs2027",
+   "#kesirler"
+  ]
+ },
+ {
+  "id": "e1-paz",
+  "ek": true,
+  "saat": "12.30",
+  "hafta": 1,
+  "gun": "Paz",
+  "tarih": "2027-01-03",
+  "seri": "A",
+  "kalip": "sure",
+  "zemin": "lacivert",
+  "sure": 5,
+  "ders": "TYT Matematik",
+  "kanca": "Cevap ~30~ değil,\n5 saniyen var",
+  "soru": "20. sayfadan başladın, 50. sayfayı bitirdin. Kaç sayfa okudun?",
+  "siklar": [
+   "29",
+   "30",
+   "31",
+   "35",
+   "70"
+  ],
+  "dogru": "C",
+  "tuzak": "B",
+  "tuzakSoru": "30 mu dedin?",
+  "neden": "Çıkarınca başladığın sayfa gidiyor. Onu da okudun.",
+  "cozum": [
+   "50 − 20 = 30",
+   "20. sayfayı da okudun",
+   "30 + 1 = 31"
+  ],
+  "ses": {
+   "kanca": "Cevap 30 değil. 5 saniyen var!",
+   "tuzak": "30 mu dedin? İlk sayfayı saymadın.",
+   "cevap": "Cevap 31! 50’den 20’yi çıkar, ilk sayfayı ekle."
+  },
+  "metin": "Çıkarıp geçme, bir de baştakini say. Bugün kaç sayfa okudun?",
+  "etiket": [
+   "#tyt",
+   "#yks2027",
+   "#lgs2027",
+   "#işlemhatası"
+  ]
  }
 ]

@@ -2,7 +2,7 @@
 // Kopyalar diskte yer tutmaz (APFS). Yalnızca kendi yazdığı dosyaları siler, klasöre sonradan konana dokunmaz.
 import { constants, copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, rmdirSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { ACILIS, ACILIS_FILMI, ACILIS_REELS, GUN, ONE_ALINAN, YERINE, baslik, cevap, gunler, paylasim, saat, sabit } from './takvim.mjs'
+import { ACILIS, ACILIS_FILMI, ACILIS_REELS, GUN, ONE_ALINAN, YERINE, baslik, cevap, ekler, gunler, paylasim, saat, sabit } from './takvim.mjs'
 
 const yol = (f) => fileURLToPath(new URL(f, import.meta.url))
 const METIN = JSON.parse(readFileSync(yol('./metinler.json'), 'utf8'))
@@ -36,6 +36,7 @@ for (const a of ACILIS) {
 }
 const bos = [...Object.values(YERINE), ...ONE_ALINAN.map((o) => o.id)]
 for (const r of gunler) {
+  for (const e of ekler.filter((x) => x.tarih === r.tarih)) ekle(e.tarih, e.gun, reels(e, { plan: saat(e) }, 'Instagram, Facebook ve TikTok'))
   if (bos.includes(r.id)) { ekle(r.tarih, r.gun, { eksik: true }); continue }
   ekle(r.tarih, r.gun, reels(YERINE[r.id] ? bul(YERINE[r.id]) : r, { plan: saat(r) }, 'Instagram, Facebook ve TikTok'))
   if (r.gun === 'Çar') ekle(r.tarih, r.gun, gorsel(CARSAMBA[r.hafta], 'Instagram (TikTok\'ta fotoğraf gönderisi)'))
@@ -48,7 +49,7 @@ for (const [gun, isler] of gunu) {
   isler.forEach((is, i) => {
     const koy = (ad) => { yazilan.push(`${gun}/${ad}`); return `${KOK}${gun}/${ad}` }
     if (is.eksik) return writeFileSync(koy('Yeni video gerekiyor.txt'), 'Bu günün videosu öne alındı, yerine yenisi yapılacak.\n')
-    const on = `${i + 1} ${is.ad}${is.saat ? ` (${is.saat})` : ''}`
+    const on = `${i + 1} ${is.ad.replaceAll('/', ' bölü ')}${is.saat ? ` (${is.saat})` : ''}`
     is.dosyalar.forEach((d, n) => copyFileSync(yol(d), koy(`${on}${is.dosyalar.length > 1 ? ` - ${n + 1}` : ''}.${d.split('.').at(-1)}`), constants.COPYFILE_FICLONE))
     const durum = is.adres ? `Paylaşıldı: ${is.adres}` : is.saat ? `Saat ${is.saat}` : 'Saati belli değil'
     writeFileSync(koy(`${on} - metin.txt`), [`${durum}\nNerede: ${is.nerede}`, `ALTINA YAZILACAK METİN\n\n${is.yazi}`, is.yorum && `İLK YORUM\n\n${is.yorum}`, is.bilgi].filter(Boolean).join('\n\n---\n\n') + '\n')

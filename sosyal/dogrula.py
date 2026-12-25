@@ -15,6 +15,13 @@ hesap={
  'h3-cmt': tek(x for x in range(1,500) if F(x,2)/3==5),
  'h4-pzt': F(2,10)*F(3,10),
  'h4-per': F(5-1),
+ 'e1-pzt': tek(g for g in range(1,31) if F(2)**(g-30)==F(1,2)),
+ 'e1-sal': tek(x for x in range(0,40) if 2**x==2**3+2**3),
+ 'e1-car': F(3-(3-2)),  # masada kalan 1, gerisi sende
+ 'e1-per': F(2)/(F(1,3)+F(1,6)),  # 1 km gidiş, 1 km dönüş
+ 'e1-cum': F(50-(6-F(6,2))),
+ 'e1-cmt': F(1,2)+F(1,3),
+ 'e1-paz': F(len(range(20,50+1))),
 }
 def oku(s): return F(s.replace(',','.').replace('−','-'))
 for k,v in hesap.items():
@@ -31,8 +38,8 @@ assert 2**3*2**4+2**0==129 and 2**7==128
 assert {r['id']:(r['yer'],r['sonuc']) for r in L.values() if r['kalip']=='hata'}=={'h1-sal':('A','x = 6'),'h2-sal':('B','14'),'h3-sal':('C','x < 3'),'h4-sal':('B','129')}
 for r in L.values():  # seslendirme ekrandaki cevabı söylüyor mu
     if r['kalip']=='sure':
-        d=r['siklar']['ABCDE'.index(r['dogru'])].lower().replace('−','eksi ').replace('7,5','7 buçuk'); assert d in r['ses']['cevap'].split('!')[0].lower(), r['id']
-        assert r['ses']['tuzak'].startswith(r['tuzakSoru']) and r['sure']==5, r['id']
+        d=r['siklar']['ABCDE'.index(r['dogru'])].lower().replace('−','eksi ').replace('7,5','7 buçuk').replace('/',' bölü '); assert d in r['ses']['cevap'].split('!')[0].lower(), r['id']
+        assert r['ses']['tuzak'].startswith(r['tuzakSoru'].replace('4,5','4 buçuk').replace('/',' bölü ')) and r['sure']==5, r['id']
     if r['kalip']=='hata': assert r['ses']['tuzak'].startswith(r['yer']+' satırı') and r['sure']==5
 import datetime
 for r in L.values(): assert datetime.date.fromisoformat(r['tarih']).weekday()==['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'].index(r['gun'])

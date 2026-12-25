@@ -3,7 +3,10 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 const yol = (f) => fileURLToPath(new URL(f, import.meta.url))
-export const gunler = JSON.parse(readFileSync(yol('./takvim.json'), 'utf8'))
+/** Bütün videolar. `ek: true` olanlar aynı günün ikinci videosu (öğle), saati kendi `saat` alanında. */
+export const hepsi = JSON.parse(readFileSync(yol('./takvim.json'), 'utf8'))
+export const gunler = hepsi.filter((r) => !r.ek)
+export const ekler = hepsi.filter((r) => r.ek)
 export const GUN = { Pzt: 'Pazartesi', Sal: 'Salı', Çar: 'Çarşamba', Per: 'Perşembe', Cum: 'Cuma', Cmt: 'Cumartesi', Paz: 'Pazar' }
 const AY = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık']
 export const tarih = (s) => `${Number(s.slice(8))} ${AY[Number(s.slice(5, 7)) - 1]}`
@@ -25,7 +28,7 @@ const SABIT = {
 }
 export const paylasim = (r) => `${r.metin}\n\n${KAPANIS[r.kalip]}\n\n${r.etiket.join(' ')}`
 export const sabit = (r) => SABIT[r.kalip]
-export const saat = (r) => (r.hafta % 2 ? '18.30' : '21.00')
+export const saat = (r) => r.saat ?? (r.hafta % 2 ? '18.30' : '21.00')
 export const baslik = (r) => duz(r.kanca)
 export const cevap = (r) =>
   r.kalip === 'sure' ? `${r.dogru}) ${r.siklar['ABCDE'.indexOf(r.dogru)]}. Tuzak ${r.tuzak}: ${r.neden}`
@@ -97,8 +100,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const g = gunler.filter((r) => r.hafta === h)
     m += `\n## ${h}. hafta, ${tarih(g[0].tarih)} – ${tarih(g[6].tarih)}, saat ${saat(g[0])}\n`
     for (const yer of g) {
+      const ogle = ekler.filter((x) => x.tarih === yer.tarih).map((x) => `\nÖğlen, saat ${saat(x)}, \`${x.id}.mp4\`, ${sure(x)} saniye: ${baslik(x)}. ${x.soru}\n\nCevap: ${cevap(x)}\n\n\`\`\`text\n${paylasim(x)}\n\`\`\`\n\nSabit yorum: ${sabit(x)}\n`).join('')
       if (Object.values(YERINE).includes(yer.id) || ONE_ALINAN.some((o) => o.id === yer.id)) {
-        m += `\n### ${tarih(yer.tarih)} ${GUN[yer.gun]}: yeni video gerekiyor\n\nBu günün videosu (\`${yer.id}.mp4\`) öne alındı.\n`
+        m += `\n### ${tarih(yer.tarih)} ${GUN[yer.gun]}: yeni video gerekiyor\n\nBu günün videosu (\`${yer.id}.mp4\`) öne alındı.\n` + ogle
         continue
       }
       const r = YERINE[yer.id] ? gunler.find((x) => x.id === YERINE[yer.id]) : yer
@@ -106,9 +110,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       m += `Video \`${r.id}.mp4\`, ${sure(r)} saniye.`
       m += (r.soru && r.kalip === 'sure' ? ` ${r.ders}: ${r.soru}` : '') + '\n\n'
       if (cevap(r)) m += `Cevap: ${cevap(r)}\n\n`
-      m += '```text\n' + paylasim(r) + '\n```\n\n' + `Sabit yorum: ${sabit(r)}\n`
+      m += '```text\n' + paylasim(r) + '\n```\n\n' + `Sabit yorum: ${sabit(r)}\n` + ogle
     }
   }
   writeFileSync(yol('./TAKVIM.md'), m)
-  console.log('TAKVIM.md', ACILIS.length + gunler.length, 'gün')
+  console.log('TAKVIM.md', ACILIS.length + gunler.length, 'gün,', ekler.length, 'ikinci reels')
 }

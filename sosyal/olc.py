@@ -9,7 +9,7 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 V, K = 'video/out/reels/', 'sosyal/plan/kare/'
 L = json.load(open('sosyal/takvim.json'))
 kos = lambda *a: subprocess.run(a, capture_output=True, text=True, check=True)
-AN = json.loads(kos('node', '-e', "import('./sosyal/takvim.mjs').then(m=>console.log(JSON.stringify(Object.fromEntries(m.gunler.map(r=>[r.id,m.anlar(r)])))))").stdout)
+AN = json.loads(kos('node', '-e', "import('./sosyal/takvim.mjs').then(m=>console.log(JSON.stringify(Object.fromEntries(m.hepsi.map(r=>[r.id,m.anlar(r)])))))").stdout)
 
 
 def kare(id, an, ad):
@@ -23,7 +23,7 @@ def olc(r):
     v, boy, hesap = p['streams'][0], float(p['format']['duration']), AN[r['id']]['boy']
     e = kos('ffmpeg', '-hide_banner', '-nostats', '-i', f, '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-').stderr
     duzey, tepe = float(re.findall(r'I: +(-?[\d.]+) LUFS', e)[-1]), float(re.findall(r'Peak: +(-?[\d.]+)', e)[-1])
-    kare(r['id'], 0.7, r['id'])
+    if not r.get('ek'): kare(r['id'], 0.7, r['id'])
     iyi = (v['width'], v['height'], v['pix_fmt'], v['r_frame_rate']) == (1080, 1920, 'yuv420p', '30/1') and abs(boy - hesap) < 0.15 and -18 < duzey < -13 and tepe <= -1
     return f"{r['id']}  {boy:5.1f} s  {duzey:5.1f} LUFS  tepe {tepe:4.1f}  {int(p['format']['size']) / 1e6:4.1f} MB  {'tamam' if iyi else f'BAK (hesap {hesap:.2f})'}"
 

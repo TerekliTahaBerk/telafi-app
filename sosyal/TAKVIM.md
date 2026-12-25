@@ -122,6 +122,20 @@ Yanlış yaptıysan kaydet, yarın yeniden sorsun: Telafi, App Store’da.
 
 Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım.
 
+Öğlen, saat 12.30, `e1-pzt.mp4`, 22 saniye: Cevap 15 değil, 5 saniyen var. Yosun her gün 2 katına çıkıyor. Gölü 30 günde kaplarsa yarısını kaç günde kaplar?
+
+Cevap: E) 29. Tuzak B: Göl son gün ikiye katlandı. Bir gün önce yarısı doluydu.
+
+```text
+Tek bir çıkarma yetiyor, yine de akla önce yanlış sayı geliyor. İlk cevabın kaçtı?
+
+Yanlış yaptıysan kaydet, yarın yeniden sorsun: Telafi, App Store’da.
+
+#ales #kpss #mantıksoruları #zekasorusu
+```
+
+Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım.
+
 ### 29 Aralık Salı: Bu çözümde bir hata var
 
 Video `h1-sal.mp4`, 21 saniye.
@@ -137,6 +151,20 @@ Yanlış yaptıysan kaydet, yarın yeniden sorsun: Telafi, App Store’da.
 ```
 
 Sabit yorum: Hangi satır dedin? Hatayı bulan, doğrusunu da yazsın.
+
+Öğlen, saat 12.30, `e1-sal.mp4`, 21 saniye: Cevap 6 değil, 5 saniyen var. 2³ + 2³ = 2ˣ ise x kaçtır?
+
+Cevap: B) 4. Tuzak C: Üsler çarpmada toplanır. Burada toplama var.
+
+```text
+Toplamada üsler toplanmaz. Bu kuralı karıştıran arkadaşını etiketle.
+
+Yanlış yaptıysan kaydet, yarın yeniden sorsun: Telafi, App Store’da.
+
+#tyt #yks2027 #lgs2027 #üslüsayılar
+```
+
+Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım.
 
 ### 30 Aralık Çarşamba: Herkes mi, herkez mi
 
@@ -154,6 +182,20 @@ Takıldığın sözcüğü deftere yaz: Telafi, App Store’da.
 
 Sabit yorum: Kaç doğrun var? 5’te 5 yapan, karıştırdığı başka bir sözcüğü yazsın.
 
+Öğlen, saat 12.30, `e1-car.mp4`, 20 saniye: Cevap 1 değil, 5 saniyen var. Masada 3 elma var, 2’sini sen aldın. Sende kaç elma var?
+
+Cevap: C) 2. Tuzak B: 1, masada kalan. Soru, sende olanı soruyor.
+
+```text
+İstenen başka, bulduğun başka. Soru kökünü kaçıran arkadaşını etiketle.
+
+Yanlış yaptıysan kaydet, yarın yeniden sorsun: Telafi, App Store’da.
+
+#lgs2027 #tyt #mantıksoruları #zekasorusu
+```
+
+Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım.
+
 ### 31 Aralık Perşembe: Cevap 5 değil, 5 saniyen var
 
 Video `h4-per.mp4`, 21 saniye. Mantık: Düz bir ipi 5 parçaya ayırmak için kaç kez kesersin?
@@ -166,6 +208,20 @@ Ağaç dikme, merdiven, ip: hepsi aynı tuzak. Sen kaç dedin?
 Yanlış yaptıysan kaydet, yarın yeniden sorsun: Telafi, App Store’da.
 
 #ales #kpss #mantıksoruları #zekasorusu
+```
+
+Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım.
+
+Öğlen, saat 12.30, `e1-per.mp4`, 23 saniye: Cevap 4,5 değil, 5 saniyen var. Okula saatte 3 km, dönüşte saatte 6 km hızla yürüdün. Ortalama hızın saatte kaç km?
+
+Cevap: B) 4. Tuzak C: Yavaş gittiğin yol daha uzun sürdü. İki hız eşit sayılmaz.
+
+```text
+Hızların ortalaması, ortalama hız değil. İlk cevabın kaçtı?
+
+Yanlış yaptıysan kaydet, yarın yeniden sorsun: Telafi, App Store’da.
+
+#tyt #yks2027 #hızproblemleri #kpss
 ```
 
 Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım.
@@ -184,6 +240,20 @@ App Store’da “telafi yanlış defteri” diye ara. Şimdilik iPhone’da.
 
 Sabit yorum: Aklına takılanı sor. Ücretsizde ayda 20 soru var, kart istemiyor.
 
+Öğlen, saat 12.30, `e1-cum.mp4`, 21 saniye: Cevap 25 değil, 5 saniyen var. 6 yaşındayken kardeşin yarı yaşındaydı. Şimdi 50 yaşındasın, kardeşin kaç yaşında?
+
+Cevap: C) 47. Tuzak A: Yarısı o gün doğruydu. Değişmeyen, aradaki 3 yıl.
+
+```text
+Yeni yıl herkese bir yaş ekler, aradaki farkı değiştirmez. Sen kaç dedin?
+
+Yanlış yaptıysan kaydet, yarın yeniden sorsun: Telafi, App Store’da.
+
+#tyt #yks2027 #yaşproblemleri #kpss
+```
+
+Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım.
+
 ### 2 Ocak Cumartesi: Cevap 0 değil, 5 saniyen var
 
 Video `h1-cmt.mp4`, 21 saniye. Mantık: Saat 3.15’te akrep ile yelkovan arası kaç derece?
@@ -196,6 +266,20 @@ Akrebin yerinde durduğunu sanan yalnız sen değilsin. İlk cevabın neydi?
 Yanlış yaptıysan kaydet, yarın yeniden sorsun: Telafi, App Store’da.
 
 #ales #kpss #mantıksoruları #zekasorusu
+```
+
+Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım.
+
+Öğlen, saat 12.30, `e1-cmt.mp4`, 22 saniye: Cevap 2/5 değil, 5 saniyen var. ½ + ⅓ = ?
+
+Cevap: D) 5/6. Tuzak B: Paydalar toplanmaz, önce eşitlenir.
+
+```text
+2/5, yarımdan bile küçük. Toplayınca nasıl küçülsün? Şıkkını yaz.
+
+Yanlış yaptıysan kaydet, yarın yeniden sorsun: Telafi, App Store’da.
+
+#tyt #yks2027 #lgs2027 #kesirler
 ```
 
 Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım.
@@ -213,6 +297,20 @@ Yanlışların denemede kalmasın: Telafi, App Store’da.
 ```
 
 Sabit yorum: Harfini yaz. Listede yoksa F şıkkını sen ekle.
+
+Öğlen, saat 12.30, `e1-paz.mp4`, 21 saniye: Cevap 30 değil, 5 saniyen var. 20. sayfadan başladın, 50. sayfayı bitirdin. Kaç sayfa okudun?
+
+Cevap: C) 31. Tuzak B: Çıkarınca başladığın sayfa gidiyor. Onu da okudun.
+
+```text
+Çıkarıp geçme, bir de baştakini say. Bugün kaç sayfa okudun?
+
+Yanlış yaptıysan kaydet, yarın yeniden sorsun: Telafi, App Store’da.
+
+#tyt #yks2027 #lgs2027 #işlemhatası
+```
+
+Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım.
 
 ## 2. hafta, 4 Ocak – 10 Ocak, saat 21.00
 
