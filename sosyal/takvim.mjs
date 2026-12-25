@@ -75,6 +75,7 @@ export const ACILIS = [
 ]
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const ikinci = (gun) => ekler.filter((x) => x.tarih === gun).map((x) => `\n${x.saat < '15' ? 'Öğlen' : 'Akşam'}, saat ${saat(x)}, \`${x.id}.mp4\`, ${sure(x)} saniye: ${baslik(x)}.${durum(x)} ${x.soru}\n\nCevap: ${cevap(x)}\n\n\`\`\`text\n${paylasim(x)}\n\`\`\`\n\nSabit yorum: ${sabit(x)}\n`).join('')
   const METIN = JSON.parse(readFileSync(yol('./metinler.json'), 'utf8'))
   let m = '# Dört haftalık takvim\n\n`takvim.json` dosyasından üretilir, elle değiştirme. Her günün metni ve sabitlenecek yorumu kopyalanmaya hazır. Neden böyle: [PLAN.md](PLAN.md).\n'
   m += `\n## Açılış, ${tarih(ACILIS[0].tarih)} – ${tarih(ACILIS.at(-1).tarih)}, Instagram ve Facebook\n`
@@ -95,12 +96,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       m += `Cevap: ${cevap(r)}\n\n`
       m += '```text\n' + paylasim(r) + '\n```\n\n' + `Sabit yorum: ${sabit(r)}\n`
     }
+    m += ikinci(a.tarih)
   }
   for (const h of [1, 2, 3, 4]) {
     const g = gunler.filter((r) => r.hafta === h)
     m += `\n## ${h}. hafta, ${tarih(g[0].tarih)} – ${tarih(g[6].tarih)}, saat ${saat(g[0])}\n`
     for (const yer of g) {
-      const ogle = ekler.filter((x) => x.tarih === yer.tarih).map((x) => `\nÖğlen, saat ${saat(x)}, \`${x.id}.mp4\`, ${sure(x)} saniye: ${baslik(x)}.${durum(x)} ${x.soru}\n\nCevap: ${cevap(x)}\n\n\`\`\`text\n${paylasim(x)}\n\`\`\`\n\nSabit yorum: ${sabit(x)}\n`).join('')
+      const ogle = ikinci(yer.tarih)
       if (Object.values(YERINE).includes(yer.id) || ONE_ALINAN.some((o) => o.id === yer.id)) {
         m += `\n### ${tarih(yer.tarih)} ${GUN[yer.gun]}: yeni video gerekiyor\n\nBu günün videosu (\`${yer.id}.mp4\`) öne alındı.\n` + ogle
         continue

@@ -60,6 +60,20 @@ Yanlış yaptıysan kaydet, yarın yeniden sorsun: Telafi, App Store’da.
 
 Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım.
 
+Akşam, saat 21.00, `e0-cum.mp4`, 21 saniye: Cevap 12 değil, 5 saniyen var. Business Suite'te 21.00 için zamanlandı. Salyangoz 12 m’lik kuyuda. Gündüz 3 m çıkıyor, gece 2 m kayıyor. Kaçıncı gün çıkar?
+
+Cevap: C) 10. Tuzak E: Son gün kaymıyor. 9 metreden 3 metre çıkınca kuyu bitiyor.
+
+```text
+Hesap kolay görünüyor, herkes son günü unutuyor. Sen kaç dedin?
+
+Yanlış yaptıysan kaydet, yarın yeniden sorsun: Telafi, App Store’da.
+
+#ales #kpss #mantıksoruları #zekasorusu
+```
+
+Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım.
+
 ### 26 Aralık Cumartesi: Aynı soru, aynı D
 
 Görsel `ayni-d.png`. Business Suite'te 12.30 için zamanlandı.

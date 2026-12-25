@@ -15,6 +15,7 @@ hesap={
  'h3-cmt': tek(x for x in range(1,500) if F(x,2)/3==5),
  'h4-pzt': F(2,10)*F(3,10),
  'h4-per': F(5-1),
+ 'e0-cum': F(next(g for g in range(1,99) if sum([3-2]*(g-1))+3>=12)),  # gündüz sonunda ağza varınca çıkar
  'e1-pzt': tek(g for g in range(1,31) if F(2)**(g-30)==F(1,2)),
  'e1-sal': tek(x for x in range(0,40) if 2**x==2**3+2**3),
  'e1-car': F(3-(3-2)),  # masada kalan 1, gerisi sende

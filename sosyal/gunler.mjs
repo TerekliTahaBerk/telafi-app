@@ -25,6 +25,7 @@ const reels = (r, x, nerede = HESAP) => ({
   bilgi: [r.kalip === 'sure' ? `Soru: ${r.soru}` : '', cevap(r) && `Cevap: ${cevap(r)}`].filter(Boolean).join('\n'), dosyalar: [`../video/out/reels/${r.id}.mp4`],
 })
 const bul = (id) => gunler.find((r) => r.id === id)
+const ikinci = (gun, nerede) => { for (const e of ekler.filter((x) => x.tarih === gun)) ekle(e.tarih, e.gun, { ...reels(e, { plan: saat(e), adres: e.adres }, nerede), zamanli: e.plan }) }
 
 for (const a of ACILIS) {
   ekle(a.tarih, a.gun, gorsel(a))
@@ -33,10 +34,11 @@ for (const a of ACILIS) {
     ekle(a.tarih, a.gun, { ad: 'Reels, Açılış filmi', nerede: HESAP, adres: ACILIS_FILMI.adres, yazi: METIN[ACILIS_FILMI.metin], dosyalar: [`../video/out/reels/${ACILIS_FILMI.dosya}.mp4`] })
   }
   for (const o of ONE_ALINAN.filter((x) => x.tarih === a.tarih)) ekle(a.tarih, a.gun, { ...reels(bul(o.id), { plan: '18.30', ...o }), zamanli: o.plan })
+  ikinci(a.tarih, HESAP)
 }
 const bos = [...Object.values(YERINE), ...ONE_ALINAN.map((o) => o.id)]
 for (const r of gunler) {
-  for (const e of ekler.filter((x) => x.tarih === r.tarih)) ekle(e.tarih, e.gun, { ...reels(e, { plan: saat(e), adres: e.adres }, 'Instagram, Facebook ve TikTok'), zamanli: e.plan })
+  ikinci(r.tarih, 'Instagram, Facebook ve TikTok')
   if (bos.includes(r.id)) { ekle(r.tarih, r.gun, { eksik: true }); continue }
   ekle(r.tarih, r.gun, { ...reels(YERINE[r.id] ? bul(YERINE[r.id]) : r, { plan: saat(r), adres: r.adres }, 'Instagram, Facebook ve TikTok'), zamanli: r.plan })
   if (r.gun === 'Çar') ekle(r.tarih, r.gun, gorsel(CARSAMBA[r.hafta], CARSAMBA[r.hafta].plan ? 'Instagram, Facebook (TikTok\'ta fotoğraf gönderisi)' : 'Instagram (TikTok\'ta fotoğraf gönderisi)'))

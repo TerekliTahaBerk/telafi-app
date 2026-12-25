@@ -1135,6 +1135,50 @@
   ]
  },
  {
+  "id": "e0-cum",
+  "ek": true,
+  "saat": "21.00",
+  "plan": "21.00",
+  "hafta": 0,
+  "gun": "Cum",
+  "tarih": "2026-12-25",
+  "seri": "A",
+  "kalip": "sure",
+  "zemin": "gul",
+  "sure": 5,
+  "ders": "Mantık",
+  "kanca": "Cevap ~12~ değil,\n5 saniyen var",
+  "soru": "Salyangoz 12 m’lik kuyuda. Gündüz 3 m çıkıyor, gece 2 m kayıyor. Kaçıncı gün çıkar?",
+  "siklar": [
+   "6",
+   "9",
+   "10",
+   "11",
+   "12"
+  ],
+  "dogru": "C",
+  "tuzak": "E",
+  "tuzakSoru": "12 mi dedin?",
+  "neden": "Son gün kaymıyor. 9 metreden 3 metre çıkınca kuyu bitiyor.",
+  "cozum": [
+   "Günde 3 − 2 = 1 m",
+   "9 günde 9 m",
+   "10. gün 9 + 3 = 12"
+  ],
+  "ses": {
+   "kanca": "Cevap 12 değil. 5 saniyen var!",
+   "tuzak": "12 mi dedin? Son gün, geri kaymıyor.",
+   "cevap": "Cevap 10! 9 metreden 3 metre çıkınca, kuyu bitiyor."
+  },
+  "metin": "Hesap kolay görünüyor, herkes son günü unutuyor. Sen kaç dedin?",
+  "etiket": [
+   "#ales",
+   "#kpss",
+   "#mantıksoruları",
+   "#zekasorusu"
+  ]
+ },
+ {
   "id": "e1-pzt",
   "ek": true,
   "saat": "12.30",
