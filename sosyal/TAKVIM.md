@@ -60,7 +60,7 @@ Yanlış yaptıysan kaydet, yarın yeniden sorsun: Telafi, App Store’da.
 
 Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım.
 
-Akşam, saat 21.00, `e0-cum.mp4`, 21 saniye: Cevap 12 değil, 5 saniyen var. Business Suite'te 21.00 için zamanlandı. TikTok'ta 21.00 için zamanlandı. Salyangoz 12 m’lik kuyuda. Gündüz 3 m çıkıyor, gece 2 m kayıyor. Kaçıncı gün çıkar?
+Akşam, saat 21.00, `e0-cum.mp4`, 21 saniye: Cevap 12 değil, 5 saniyen var. [Paylaşıldı](https://www.instagram.com/reel/DhYXy_qqSzA/). [TikTok](https://www.tiktok.com/@telafidefteri/video/7723203480264985863). Salyangoz 12 m’lik kuyuda. Gündüz 3 m çıkıyor, gece 2 m kayıyor. Kaçıncı gün çıkar?
 
 Cevap: C) 10. Tuzak E: Son gün kaymıyor. 9 metreden 3 metre çıkınca kuyu bitiyor.
 
