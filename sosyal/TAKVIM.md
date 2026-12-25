@@ -62,13 +62,13 @@ Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım
 
 ### 26 Aralık Cumartesi: Aynı soru, aynı D
 
-Görsel `ayni-d.png`.
+Görsel `ayni-d.png`. Business Suite'te 12.30 için zamanlandı.
 
 ```text
 Yanlışı bir kez görmek yetmiyor, yeniden çözmek gerekiyor. Defterine aldığın soruyu Telafi ertesi gün önüne getirir.
 ```
 
-Reels `h3-per.mp4`, 20 saniye, saat 18.30: Cevap 20 değil, 5 saniyen var. 5 öğrenci 5 soruyu 5 dakikada çözüyor. 20 öğrenci 20 soruyu kaç dakikada çözer?
+Reels `h3-per.mp4`, 20 saniye, saat 18.30: Cevap 20 değil, 5 saniyen var. Business Suite'te 18.30 için zamanlandı. 5 öğrenci 5 soruyu 5 dakikada çözüyor. 20 öğrenci 20 soruyu kaç dakikada çözer?
 
 Cevap: C) 5. Tuzak D: Soru sayısı arttı ama öğrenci de arttı.
 
@@ -84,13 +84,13 @@ Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım
 
 ### 27 Aralık Pazar: Bunu biliyordum
 
-Görsel `biliyordum.png`.
+Görsel `biliyordum.png`. Business Suite'te 12.30 için zamanlandı.
 
 ```text
-Bu akşam bu cümleyi kim kurdu? Etiketle, yalnız olmadığını bilsin.
+Bugün bu cümleyi kim kurdu? Etiketle, yalnız olmadığını bilsin.
 ```
 
-Reels `h4-cmt.mp4`, 18 saniye, saat 18.30: Hangisi büyük, 5 saniyen var. 100’ün %20’si mi büyük, 20’nin %100’ü mü?
+Reels `h4-cmt.mp4`, 18 saniye, saat 18.30: Hangisi büyük, 5 saniyen var. Business Suite'te 18.30 için zamanlandı. 100’ün %20’si mi büyük, 20’nin %100’ü mü?
 
 Cevap: C) Eşit. Tuzak A: 100 büyük göründü, ama ondan yalnız %20 aldın.
 
@@ -108,7 +108,7 @@ Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım
 
 ### 28 Aralık Pazartesi: Cevap 100 değil, 5 saniyen var
 
-Video `h1-pzt.mp4`, 23 saniye. TYT Matematik: 100 liralık ürüne önce %20 zam, sonra %20 indirim. Kaç lira oldu?
+Video `h1-pzt.mp4`, 23 saniye. Business Suite'te 18.30 için zamanlandı. TYT Matematik: 100 liralık ürüne önce %20 zam, sonra %20 indirim. Kaç lira oldu?
 
 Cevap: B) 96. Tuzak C: İndirim, zamlı fiyattan düşer. İkisi aynı para değil.
 
@@ -138,7 +138,7 @@ Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım
 
 ### 29 Aralık Salı: Bu çözümde bir hata var
 
-Video `h1-sal.mp4`, 21 saniye.
+Video `h1-sal.mp4`, 21 saniye. Business Suite'te 18.30 için zamanlandı.
 
 Cevap: A satırı. Eksi, parantezin içindeki her terimin işaretini değiştirir. Doğrusu x = 6.
 
@@ -168,7 +168,7 @@ Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım
 
 ### 30 Aralık Çarşamba: Herkes mi, herkez mi
 
-Video `h1-car.mp4`, 24 saniye.
+Video `h1-car.mp4`, 24 saniye. Business Suite'te 18.30 için zamanlandı.
 
 Cevap: herkes, yalnız, birçok, kirpik, orijinal
 
@@ -198,7 +198,7 @@ Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım
 
 ### 31 Aralık Perşembe: Cevap 5 değil, 5 saniyen var
 
-Video `h4-per.mp4`, 21 saniye. Mantık: Düz bir ipi 5 parçaya ayırmak için kaç kez kesersin?
+Video `h4-per.mp4`, 21 saniye. Business Suite'te 18.30 için zamanlandı. Mantık: Düz bir ipi 5 parçaya ayırmak için kaç kez kesersin?
 
 Cevap: B) 4. Tuzak C: Son kesim iki parça birden verir.
 
@@ -228,7 +228,7 @@ Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım
 
 ### 1 Ocak Cuma: Yanlış soruyu çözüp geçme
 
-Video `h1-cum.mp4`, 19 saniye.
+Video `h1-cum.mp4`, 19 saniye. Business Suite'te 18.30 için zamanlandı.
 
 ```text
 Yanlış yaptığın soruyu çek, Telafi okusun, yarın önüne getirsin. Galerinde kaç soru fotoğrafı var?
@@ -256,7 +256,7 @@ Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım
 
 ### 2 Ocak Cumartesi: Cevap 0 değil, 5 saniyen var
 
-Video `h1-cmt.mp4`, 21 saniye. Mantık: Saat 3.15’te akrep ile yelkovan arası kaç derece?
+Video `h1-cmt.mp4`, 21 saniye. Business Suite'te 18.30 için zamanlandı. Mantık: Saat 3.15’te akrep ile yelkovan arası kaç derece?
 
 Cevap: B) 7,5. Tuzak A: Akrep 3’ün üstünde durmaz. 15 dakikada o da ilerler.
 
@@ -286,7 +286,7 @@ Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım
 
 ### 3 Ocak Pazar: Denemeden çıkınca ilk ne diyorsun
 
-Video `h1-paz.mp4`, 24 saniye.
+Video `h1-paz.mp4`, 24 saniye. Business Suite'te 18.30 için zamanlandı.
 
 ```text
 A, B, C, D, E. Harfini yaz, denemeden birlikte çıktığın arkadaşını etiketle.

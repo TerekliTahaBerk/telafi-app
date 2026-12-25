@@ -10,7 +10,7 @@ const KOK = yol('./gunler/')
 const LISTE = `${KOK}.liste.json`
 /** Çarşambaları videonun yanında Instagram'a giden kaydırmalılar (PLAN.md, "Haftanın ritmi"). */
 const CARSAMBA = {
-  1: { ad: 'Neden yanlış', kareler: ['neden-1', 'neden-2', 'neden-3', 'neden-4', 'neden-5'], yazi: METIN['neden-1'] },
+  1: { ad: 'Neden yanlış', kareler: ['neden-1', 'neden-2', 'neden-3', 'neden-4', 'neden-5'], yazi: METIN['neden-1'], plan: '21.00' },
   2: { ad: 'Yazım sorusu', kareler: ['soru-lgs', 'soru-lgs-2', 'soru-lgs-3'], yazi: METIN['soru-lgs'] },
   3: { ad: 'Tekrar takvimi', kareler: ['takvim'], yazi: METIN.takvim },
   4: { ad: 'Kumaş sorusu, yeniden', kareler: ['soru-1', 'soru-2', 'soru-3', 'soru-4'], yazi: 'Bunu açılışta sormuştuk. Şimdi yapabiliyor musun?' },
@@ -38,8 +38,8 @@ const bos = [...Object.values(YERINE), ...ONE_ALINAN.map((o) => o.id)]
 for (const r of gunler) {
   for (const e of ekler.filter((x) => x.tarih === r.tarih)) ekle(e.tarih, e.gun, { ...reels(e, { plan: saat(e), adres: e.adres }, 'Instagram, Facebook ve TikTok'), zamanli: e.plan })
   if (bos.includes(r.id)) { ekle(r.tarih, r.gun, { eksik: true }); continue }
-  ekle(r.tarih, r.gun, reels(YERINE[r.id] ? bul(YERINE[r.id]) : r, { plan: saat(r) }, 'Instagram, Facebook ve TikTok'))
-  if (r.gun === 'Çar') ekle(r.tarih, r.gun, gorsel(CARSAMBA[r.hafta], 'Instagram (TikTok\'ta fotoğraf gönderisi)'))
+  ekle(r.tarih, r.gun, { ...reels(YERINE[r.id] ? bul(YERINE[r.id]) : r, { plan: saat(r), adres: r.adres }, 'Instagram, Facebook ve TikTok'), zamanli: r.plan })
+  if (r.gun === 'Çar') ekle(r.tarih, r.gun, gorsel(CARSAMBA[r.hafta], CARSAMBA[r.hafta].plan ? 'Instagram, Facebook (TikTok\'ta fotoğraf gönderisi)' : 'Instagram (TikTok\'ta fotoğraf gönderisi)'))
 }
 
 if (existsSync(LISTE)) for (const f of JSON.parse(readFileSync(LISTE, 'utf8'))) rmSync(KOK + f, { force: true })

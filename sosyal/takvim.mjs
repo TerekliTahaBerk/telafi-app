@@ -63,15 +63,15 @@ export const YERINE = { 'h1-per': 'h4-per' }
 /** Açılış günlerine öne alınan soru reels'leri. Paylaşılınca `adres`, Business Suite'te zamanlanınca `plan` (saat) yazılır; videonun kendi günü boşalır. */
 export const ONE_ALINAN = [
   { tarih: '2026-12-25', id: 'h2-per', plan: '18.30' },
-  { tarih: '2026-12-26', id: 'h3-per' },
-  { tarih: '2026-12-27', id: 'h4-cmt' },
+  { tarih: '2026-12-26', id: 'h3-per', plan: '18.30' },
+  { tarih: '2026-12-27', id: 'h4-cmt', plan: '18.30' },
 ]
 const durum = (x) => (x.adres ? ` [Paylaşıldı](${x.adres}).` : x.plan ? ` Business Suite'te ${x.plan} için zamanlandı.` : '')
 export const ACILIS = [
   { tarih: '2026-12-24', gun: 'Per', ad: 'App Store duyurusu', metin: 'appstore', kareler: ['appstore'], adres: 'https://www.instagram.com/p/DhVON8UzkGh/' },
   { tarih: '2026-12-25', gun: 'Cum', ad: 'Kumaş sorusu', metin: 'soru-1', kareler: ['soru-1', 'soru-2', 'soru-3', 'soru-4'], plan: '12.30' },
-  { tarih: '2026-12-26', gun: 'Cmt', ad: 'Aynı soru, aynı D', metin: 'ayni-d', kareler: ['ayni-d'] },
-  { tarih: '2026-12-27', gun: 'Paz', ad: 'Bunu biliyordum', metin: 'biliyordum', kareler: ['biliyordum'] },
+  { tarih: '2026-12-26', gun: 'Cmt', ad: 'Aynı soru, aynı D', metin: 'ayni-d', kareler: ['ayni-d'], plan: '12.30' },
+  { tarih: '2026-12-27', gun: 'Paz', ad: 'Bunu biliyordum', metin: 'biliyordum', kareler: ['biliyordum'], plan: '12.30' },
 ]
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -107,7 +107,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       }
       const r = YERINE[yer.id] ? gunler.find((x) => x.id === YERINE[yer.id]) : yer
       m += `\n### ${tarih(yer.tarih)} ${GUN[yer.gun]}: ${baslik(r)}\n\n`
-      m += `Video \`${r.id}.mp4\`, ${sure(r)} saniye.`
+      m += `Video \`${r.id}.mp4\`, ${sure(r)} saniye.${durum(yer)}`
       m += (r.soru && r.kalip === 'sure' ? ` ${r.ders}: ${r.soru}` : '') + '\n\n'
       if (cevap(r)) m += `Cevap: ${cevap(r)}\n\n`
       m += '```text\n' + paylasim(r) + '\n```\n\n' + `Sabit yorum: ${sabit(r)}\n` + ogle
