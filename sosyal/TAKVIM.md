@@ -6,13 +6,13 @@
 
 ### 24 Aralık Perşembe: App Store duyurusu
 
-Görsel `appstore.png`. [Paylaşıldı](https://www.instagram.com/p/DhVON8UzkGh/).
+Görsel `appstore.png`. [Paylaşıldı](https://www.instagram.com/p/DhVON8UzkGh/). [TikTok](https://www.tiktok.com/@telafidefteri/photo/7723200270691306759).
 
 ```text
 Yanlış defterin cebinde. YKS, LGS, ALES ve KPSS için, iPhone’da. App Store’da ara: telafi yanlış defteri.
 ```
 
-Reels `h1-per.mp4`: Cevap 10 değil, 5 saniyen var. [Paylaşıldı](https://www.instagram.com/reel/DhVPKg4zdKP/).
+Reels `h1-per.mp4`: Cevap 10 değil, 5 saniyen var. [Paylaşıldı](https://www.instagram.com/reel/DhVPKg4zdKP/). [TikTok](https://www.tiktok.com/@telafidefteri/video/7723200811051797767).
 
 ```text
 Akla ilk gelen sayı, sağlaması yapılmamış sayıdır. Sen kaç dedin?
@@ -24,7 +24,7 @@ Yanlış yaptıysan kaydet, yarın yeniden sorsun: Telafi, App Store’da.
 
 Sabit yorum: Kaç dedin? Harfini yaz, takıldığın satırı buradan anlatayım.
 
-Reels `acilis.mp4`: Açılış filmi, 31 saniye. [Paylaşıldı](https://www.instagram.com/reel/DhVWtqkTjPn/).
+Reels `acilis.mp4`: Açılış filmi, 31 saniye. [Paylaşıldı](https://www.instagram.com/reel/DhVWtqkTjPn/). [TikTok](https://www.tiktok.com/@telafidefteri/video/7723201236870237448).
 
 ```text
 Ekimde D. Kasımda D. Aralıkta yine D.
@@ -40,7 +40,7 @@ iPhone için, App Store’da. Ara: telafi yanlış defteri
 
 ### 25 Aralık Cuma: Kumaş sorusu
 
-Görsel `soru-1.png`, `soru-2.png`, `soru-3.png`, `soru-4.png`, bu sırayla kaydırmalı. Business Suite'te 12.30 için zamanlandı.
+Görsel `soru-1.png`, `soru-2.png`, `soru-3.png`, `soru-4.png`, bu sırayla kaydırmalı. [Paylaşıldı](https://www.instagram.com/p/DhXdZgVjb_j/). [TikTok](https://www.tiktok.com/@telafidefteri/photo/7723201470157344020).
 
 ```text
 Kalanın yarısı mı, bütünün yarısı mı? Soruda tek sözcük, cevapta 36 metre fark. Sen hangi şıkkı işaretledin?
