@@ -99,6 +99,8 @@ Her pazar akşamı, her video için beş sayı yazılır: ortalama izlenme yüzd
 
 İki reels'i görenlerin neredeyse hepsi takipçi değildi. Tek gün, tek soru: yön gösterir, kural koydurmaz.
 
+**Deneme reels'i** (yalnızca takipçi olmayanlara gösterilen reels) şimdilik kapalı: profesyonel hesapta en az 200 takipçi istiyor ([Instagram Yardım](https://help.instagram.com/1013292530224018), 25 Aralık 2026'da okundu). Daha önce paylaşılmış içeriğin denemesi az kişiye gösterilebilir, yani her deneme için yeni video gerekir. 200 takipçiye ulaşınca yeniden bakılacak.
+
 Takvimin içinde bir deneme duruyor, **saat:** tek haftalar 18.30, çift haftalar 21.00. Aynı günün iki saati karşılaştırılır. "En iyi saat" listelerine bakmıyoruz, bizim takipçimiz ne zaman bakıyorsa o. Süre bütün ay 5 saniye, karşılaştırmaya karışmasın.
 
 İkinci haftanın sonunda en iyi kalıp haftada iki güne çıkar, en zayıfı bir hafta daha denenir, yine zayıfsa düşer. İlk hedef takipçi sayısı değil: bir videonun, takipçimiz olmayanlara gösterilmesi. Dört haftadan önce sayı hedefi koymuyoruz, elimizde karşılaştıracak veri yok.
