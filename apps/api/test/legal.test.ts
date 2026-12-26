@@ -65,11 +65,11 @@ describe('hukuki sayfalar', () => {
 
   it('hata bildiriminin gittiği şirket iki metinde de yazar; yapay zekâ izninin sürümü değişmez', () => {
     for (const k of ['privacy', 'notice'] as const) {
-      expect(legalPage(k)).toContain('Salesforce, Inc.');
+      expect(legalPage(k)).toContain('Slack Technologies Limited');
       expect(legalPage(k)).toContain('Aynı hataların Slack’teki kısa bildirimi');
     }
     expect(legalPage('privacy')).not.toContain('Bu kaydı da yalnızca uygulamayı işleten kişi görür');
-    expect(legalPage('notice')).toContain('abonelik takibi ve hata bildirimi sağlayıcılarımız ABD’dedir');
+    expect(legalPage('notice')).toContain('Hata bildirimi sağlayıcımız İrlanda’dadır, veriyi ABD’de de işler.');
     expect(AI_CONSENT_VERSION).toBe('2026-12-25');
   });
 
