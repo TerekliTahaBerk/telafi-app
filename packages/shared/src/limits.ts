@@ -10,7 +10,9 @@ export const INSIGHT_MIN_QUESTIONS = 5;
 export const PRODUCTS = { monthly: 'com.digiones.telafi.plus.aylik', yearly: 'com.digiones.telafi.plus.yillik' } as const;
 export const TERMS_VERSION = '2026-12-25';
 export const AI_CONSENT_VERSION = '2026-12-25';
-export const NOTICE_VERSION = '2026-12-25';
+/** Sayfa metni değişince ilerler; yapay zekâ izninin kapsamı değişmedikçe izin sürümü aynı kalır. */
+export const PRIVACY_VERSION = '2026-12-26';
+export const NOTICE_VERSION = '2026-12-26';
 
 /** Bunun altında okuma "emin değil" sayılır: ekranda uyarı çıkar, PDF'te temizlenmiş fotoğraf kullanılır. */
 export const LOW_CONFIDENCE = 0.75;
