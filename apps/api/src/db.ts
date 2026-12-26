@@ -4,7 +4,8 @@ import { env } from './env.ts';
 import { log } from './log.ts';
 
 pg.types.setTypeParser(1082, (v) => v); // date: metin olarak kalsın, saat dilimi kaymasın
-export const pool = new pg.Pool({ connectionString: env.DATABASE_URL, max: 10 });
+// JIT kapalı: sorgular küçük, tahminler büyük olunca Postgres her sorguyu yüzlerce milisaniye derliyor.
+export const pool = new pg.Pool({ connectionString: env.DATABASE_URL, max: 10, options: '-c jit=off' });
 pool.on('error', (e) => log('error', 'db_pool', { message: e.message }));
 
 export type Db = pg.Pool | pg.PoolClient;
