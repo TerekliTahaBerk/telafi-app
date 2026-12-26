@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { PAGES } from '@telafi/shared';
+import { AI_CONSENT_VERSION, PAGES } from '@telafi/shared';
 import { afterEach, describe, expect, it } from 'vitest';
 import { env } from '../src/env.ts';
 import { BACKUP_DAYS, LEGAL, LEGAL_KINDS, legalPage } from '../src/legal.ts';
@@ -59,8 +59,18 @@ describe('hukuki sayfalar', () => {
     for (const k of ['privacy', 'notice'] as const) {
       const html = legalPage(k);
       expect(html).toContain('RevenueCat, Inc.');
-      expect(html).toContain('<time datetime="2026-12-25">');
+      expect(html).toContain('<time datetime="2026-12-26">');
     }
+  });
+
+  it('hata bildiriminin gittiği şirket iki metinde de yazar; yapay zekâ izninin sürümü değişmez', () => {
+    for (const k of ['privacy', 'notice'] as const) {
+      expect(legalPage(k)).toContain('Salesforce, Inc.');
+      expect(legalPage(k)).toContain('Aynı hataların Slack’teki kısa bildirimi');
+    }
+    expect(legalPage('privacy')).not.toContain('Bu kaydı da yalnızca uygulamayı işleten kişi görür');
+    expect(legalPage('notice')).toContain('abonelik takibi ve hata bildirimi sağlayıcılarımız ABD’dedir');
+    expect(AI_CONSENT_VERSION).toBe('2026-12-25');
   });
 
   it('hata kaydında ne olduğu ve süresi iki metinde de yazar', () => {
